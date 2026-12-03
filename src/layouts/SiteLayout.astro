@@ -366,20 +366,20 @@ const websiteSchema = {
         }
       }, { capture: true });
 
-      // Preserve the page that initiated a quote request, including buttons
-      // rendered by product cards and category templates.
+      // Keep quote context in session storage instead of creating crawlable
+      // contact URL variants with product/source query parameters.
       const sourcePageUrl = document.body.dataset.pageUrl || cleanTrackingUrl(window.location.href);
-      document.querySelectorAll('a[href]').forEach((link) => {
-        const href = link.getAttribute('href');
-        if (!href || link.hasAttribute('data-preserve-contact-url')) return;
-        const quoteUrl = new URL(href, window.location.origin);
-        if (quoteUrl.origin !== window.location.origin || quoteUrl.pathname !== '/contact/') return;
-        // Keep the main navigation Contact link as a page entry point, but
-        // attach the originating page to every contact and quote destination.
-        const isMainContactLink = link.closest('#main-nav') && !link.classList.contains('nav-cta');
-        if (!quoteUrl.searchParams.get('source')) quoteUrl.searchParams.set('source', sourcePageUrl);
-        if (!isMainContactLink && !quoteUrl.hash) quoteUrl.hash = 'quote-form';
-        link.setAttribute('href', `${quoteUrl.pathname}${quoteUrl.search}${quoteUrl.hash}`);
+      document.querySelectorAll('a[href="/contact/"], a[href^="/contact/#"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const product = link.getAttribute('data-contact-product') || '';
+          const source = link.getAttribute('data-contact-source') || sourcePageUrl;
+          if (!product && !source) return;
+          try {
+            window.sessionStorage.setItem('yic-contact-context', JSON.stringify({ product, source }));
+          } catch {
+            // The contact page still works without session storage.
+          }
+        });
       });
     </script>
   </body>

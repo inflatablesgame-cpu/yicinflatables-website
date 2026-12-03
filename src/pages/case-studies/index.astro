@@ -64,7 +64,7 @@ const collectionSchema = {
 
   {unmatchedBuyerReferences.length > 0 && <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Buyer references</p><h2>Additional Buyer References</h2></div><p>Customer-reference images without a matching project photo in this gallery are shown separately.</p></div><div class="buyer-reference-grid buyer-reference-grid-single">{unmatchedBuyerReferences.map((reference) => <figure class="buyer-reference"><img src={reference.image} alt={`Flag and partially obscured customer name for ${reference.country}`} loading="lazy" width="111" height="72" /><figcaption>{reference.country}</figcaption></figure>)}</div></div></section>}
 
-  <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Similar project</p><h2>Planning a Commercial Inflatable Project?</h2><p>Send your category, available space, quantity, theme or artwork, target market, and delivery timing for a factory discussion.</p></div><a class="button button-secondary" href="/contact/?source=/case-studies/">Request a factory quote</a></div></section>
+  <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Similar project</p><h2>Planning a Commercial Inflatable Project?</h2><p>Send your category, available space, quantity, theme or artwork, target market, and delivery timing for a factory discussion.</p></div><a class="button button-secondary" href="/contact/" data-contact-source="https://yicinflatables.com/case-studies/">Request a factory quote</a></div></section>
   <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)}></script>
   <script>
     const filterButtons = Array.from(document.querySelectorAll('[data-case-filter]'));

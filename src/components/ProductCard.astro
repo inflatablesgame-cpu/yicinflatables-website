@@ -41,6 +41,6 @@ const sourcePageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).h
         <small class="product-card-material">{cardLabel}</small>
       </>
     )}
-    <div class="card-actions"><a href={url}>View details</a><a href={`/contact/?product=${encodeURIComponent(displayTitle)}&source=${encodeURIComponent(sourcePageUrl)}`}>Get quote</a></div>
+    <div class="card-actions"><a href={url}>View details</a><a href="/contact/" data-contact-product={displayTitle} data-contact-source={sourcePageUrl}>Get quote</a></div>
   </div>
 </article>

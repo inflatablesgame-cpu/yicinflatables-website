@@ -77,8 +77,15 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       MSCLKID: attribution.msclkid ?? '',
     };
     const query = new URLSearchParams(window.location.search);
-    const queryProduct = query.get('product') || defaultProduct || '';
-    const querySource = query.get('source') || '';
+    let storedContext = {};
+    try {
+      const parsedContext = JSON.parse(window.sessionStorage.getItem('yic-contact-context') || '{}');
+      if (parsedContext && typeof parsedContext === 'object') storedContext = parsedContext;
+    } catch {
+      storedContext = {};
+    }
+    const queryProduct = query.get('product') || defaultProduct || String(storedContext.product || '');
+    const querySource = query.get('source') || String(storedContext.source || '');
     const referrer = document.referrer;
     const canonicalOrigin = new URL(defaultSourceUrl).origin;
     const allowedSourceOrigins = new Set([window.location.origin, canonicalOrigin]);
