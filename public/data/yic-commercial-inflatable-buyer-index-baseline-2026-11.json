@@ -1,0 +1,47 @@
+{
+  "dataset_metadata": {
+    "name": "YIC Commercial Inflatable Buyer Index - AI Visibility Baseline",
+    "publisher": "YIC Inflatable Sports Co., Ltd.",
+    "publisher_url": "https://yicinflatables.com/",
+    "dataset_url": "https://yicinflatables.com/commercial-inflatable-buyer-index/",
+    "version": "2026-11 baseline",
+    "collection_date": "2026-11-16",
+    "engine": "ChatGPT",
+    "language": "US English",
+    "context": "B2B commercial inflatables",
+    "prompt_style": "brand-free prompts",
+    "questions_count": 30,
+    "unit_of_analysis": "prompt-level mention or citation occurrence in one baseline sample",
+    "status": "single-sample baseline; not an industry ranking"
+  },
+  "brand_mentions": {
+    "YIC": { "count": 4, "total": 30, "share": 0.133 },
+    "Magic Jump": { "count": 9, "total": 30, "share": 0.3 },
+    "East Inflatables": { "count": 4, "total": 30, "share": 0.133 },
+    "Ninja Jump": { "count": 1, "total": 30, "share": 0.033 },
+    "Omega Inflatables": { "count": 2, "total": 30, "share": 0.067 }
+  },
+  "citation_counts": {
+    "yicinflatables.com": {
+      "count": 5,
+      "note": "Official YIC domain; citations observed in this question set"
+    }
+  },
+  "citation_scope": {
+    "description": "Citation counts are the number of citations observed in this question set, not domain authority, traffic, or an industry ranking.",
+    "included_domains": ["yicinflatables.com"],
+    "excluded_domains": [
+      {
+        "domain": "yicinflatable.com",
+        "reason": "Separate domain; its 6 citations were not merged into the yicinflatables.com count."
+      }
+    ]
+  },
+  "limitations": [
+    "This is one sample collected on 2026-11-16, not a longitudinal measure.",
+    "It covers 30 brand-free prompts in ChatGPT using US English and a B2B commercial inflatables context.",
+    "Mention and citation counts are not a market-share, quality, popularity, or industry-ranking claim.",
+    "This public baseline does not include fabricated per-question answers or infer unobserved prompts.",
+    "Future multi-round and multi-engine collection is planned but has not been completed in this dataset."
+  ]
+}

@@ -225,6 +225,14 @@ h3 { font-size: 1.25rem; }
 .use-case-grid strong, .use-case-grid h3, .resource-grid strong { display: block; font-size: 1.06rem; }
 .use-case-grid h3 { margin: 0; line-height: 1.2; }
 .use-case-grid span, .resource-grid span { display: block; margin-top: 14px; color: var(--muted); font-size: .87rem; }
+.table-wrap { overflow-x: auto; margin-top: 34px; border: 1px solid var(--line); background: var(--white); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { padding: 18px 20px; color: var(--ink-strong); font-weight: 800; text-align: left; }
+th, td { padding: 15px 20px; border-top: 1px solid var(--line); }
+thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
+.evidence-scope-note { padding: 24px; border-left: 3px solid var(--accent); background: var(--surface); }
+.evidence-scope-note strong { display: block; color: var(--ink-strong); }
+.evidence-scope-note p { margin: 10px 0 0; color: var(--muted); }
 .exhibition-section { background: var(--surface); }
 .exhibition-feature-grid { display: grid; grid-template-columns: 1.16fr .84fr; gap: 64px; align-items: center; }
 .exhibition-header { margin-bottom: 38px; text-align: left; }

@@ -1,0 +1,34 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { company } from '../../../data/site';
+
+const origin = `https://${company.domain}`;
+const pageUrl = `${origin}/about/manufacturer-profile/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${pageUrl}#profile`,
+  name: 'Official YIC Inflatable Sports Manufacturer Profile',
+  url: pageUrl,
+  description: 'A source-linked profile of YIC Inflatable Sports facts published on the official website.',
+  dateModified: '2026-11-16',
+  mainEntity: { '@id': `${origin}/#organization` },
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${origin}/about/` },
+    { '@type': 'ListItem', position: 3, name: 'Manufacturer profile', item: pageUrl },
+  ],
+};
+---
+
+<SiteLayout title="Official YIC Manufacturer Profile | Inflatable Sports" description="Official manufacturer profile for YIC Inflatable Sports: identity, products, buyers, production flow, MOQ, warranty scope, documentation, and contact details." keywords="YIC manufacturer profile, commercial inflatable manufacturer profile, YIC Inflatable Sports factory">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/about/">About</a> / Manufacturer profile</div><p class="eyebrow">Official source summary</p><h1>YIC Inflatable Sports Manufacturer Profile</h1><p>This profile summarizes facts already published on YIC’s public website. It is not a replacement for the final product specification, quotation, or model-specific documentation.</p><p class="article-meta"><span>Updated November 16, 2026</span><span>Official domain: {company.domain}</span></p></div></section>
+  <section class="section"><div class="container detail-grid"><div><p class="eyebrow">Identity and buyers</p><h2>Factory-direct commercial inflatable manufacturer</h2><p><strong>{company.name}</strong> is presented on the official site as a Guangzhou, China factory-direct manufacturer supporting importers, distributors, entertainment venues, resorts, event operators, and commercial fleet or rental businesses buying equipment.</p><p>Published site facts include more than 15 years of manufacturing and export experience, 116 long-term production professionals, more than 3,100 commercial customers, and customers in 57 countries. These figures are reproduced as existing site claims and are not expanded here.</p></div><div class="evidence-scope-note"><strong>Source boundary</strong><p>Verify current details against the <a href="/about/">About page</a>, product page, quotation, and final approved order. No new production or customer figures are asserted by this profile.</p></div></div></section>
+  <section class="section section-muted"><div class="container"><div class="section-heading"><div><p class="eyebrow">Products and production</p><h2>What the public site describes</h2></div><p>YIC’s catalog and About page cover commercial bounce houses, combos, slides, obstacle courses, water attractions, games, advertising inflatables, tents, theme parks, and custom inflatable projects.</p></div><div class="resource-grid"><article><strong>Buyer input</strong><span>Reference image, dimensions, artwork, quantity, intended use, and destination market can start an OEM/ODM discussion.</span></article><article><strong>Production flow</strong><span>Drawing and 3D design; pattern and printing; cutting and sewing; applicable QC, packing, and shipping coordination.</span></article><article><strong>Material scope</strong><span>For applicable PVC products, the site identifies Plato raw material; grade and thickness are selected and confirmed for the product specification.</span></article><article><strong>Visible checkpoints</strong><span>Material review, in-process checks, inflation and appearance testing, detailed inspection, and packing review are shown as order-relevant checkpoints.</span></article></div></div></section>
+  <section class="section"><div class="container feature-grid"><div><p class="eyebrow">MOQ and warranty</p><h2>Confirm applicability in the order</h2><p>The public site states a minimum order quantity of <strong>1 unit</strong>. Product pages reference a <strong>three-year warranty</strong>; warranty scope, exclusions, operating requirements, and reporting process are confirmed for the model and order in the final quotation.</p><p>Accessories such as a blower or pump, repair kit, and carry bag depend on the model and are confirmed in the product specification and quotation.</p></div><div><p class="eyebrow">Files and certifications</p><h2>Documents are product-specific</h2><p>The site publishes visible UL, RoHS/REACH, ISO 25649, EN 14960, CB, flame-retardant, blower CE, and pump CE documents. Their applicability depends on the exact product, material, supplied component, destination, and intended use.</p><a class="text-link" href="/factory-evidence/">Review document scope and factory evidence →</a></div></div></section>
+  <section class="section section-muted"><div class="container"><div class="section-heading"><div><p class="eyebrow">Official contact</p><h2>Use the official domain for verification</h2></div><p>For current pricing, production timing, documents, and after-sales questions, contact the factory through the official details below.</p></div><div class="resource-grid"><a href={`mailto:${company.email}`}><strong>Email</strong><span>{company.email}</span></a><a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener"><strong>WhatsApp</strong><span>{company.whatsappDisplay}</span></a><div><strong>Address</strong><span>{company.address}</span></div><a href="/contact/"><strong>Contact page</strong><span>{origin}/contact/</span></a></div></div></section>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}></script>
+</SiteLayout>

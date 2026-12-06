@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { company } from '../../../data/site';
+
+const origin = `https://${company.domain}`;
+const pageUrl = `${origin}/commercial-inflatable-buyer-index/methodology/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  headline: 'Commercial Inflatable Buyer Index Methodology',
+  description: 'Methodology for the YIC single-sample AI visibility baseline using 30 brand-free ChatGPT prompts.',
+  url: pageUrl,
+  datePublished: '2026-11-16',
+  dateModified: '2026-11-16',
+  author: { '@id': `${origin}/#organization` },
+  publisher: { '@id': `${origin}/#organization` },
+  mainEntityOfPage: pageUrl,
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Commercial Inflatable Buyer Index', item: `${origin}/commercial-inflatable-buyer-index/` },
+    { '@type': 'ListItem', position: 3, name: 'Methodology', item: pageUrl },
+  ],
+};
+---
+
+<SiteLayout title="Buyer Index Methodology | YIC AI Visibility Baseline" description="Methodology for YIC's 30-prompt ChatGPT AI visibility baseline: brand-free prompts, mention and citation definitions, normalization boundaries, and limitations." keywords="commercial inflatable buyer index methodology, AI visibility methodology, ChatGPT brand mentions, citation methodology">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/commercial-inflatable-buyer-index/">Buyer Index</a> / Methodology</div><p class="eyebrow">Research methods · transparent scope</p><h1>Commercial Inflatable Buyer Index Methodology</h1><p>This page explains how to read the YIC AI Visibility Baseline published for one 30-prompt sample collected on November 16, 2026.</p></div></section>
+  <section class="section"><div class="container detail-grid"><div><p class="eyebrow">Study design</p><h2>Brand-free prompts and one engine</h2><p>The baseline uses 30 brand-free prompts written for a US English, B2B commercial inflatables context. The prompts do not ask for YIC or another named brand; they are intended to represent buyer questions about sourcing, products, manufacturers, and commercial use.</p><p>The baseline records one ChatGPT sample collected on 2026-11-16. It does not claim to represent every answer, account, model setting, date, or geographic market.</p></div><div class="evidence-scope-note"><strong>What was not done</strong><p>No future multi-round or multi-engine collection is represented here. No per-question answer set is fabricated in the downloadable resource.</p></div></div></section>
+  <section class="section section-muted"><div class="container"><div class="section-heading"><div><p class="eyebrow">Counting rules</p><h2>Mention, citation, and domain normalization</h2></div><p>Counts are deliberately narrow so a reader can reproduce the denominator and understand what the number does—and does not—mean.</p></div><div class="resource-grid"><article><strong>Mention</strong><span>A brand mention is counted when the brand is named in an answer to one of the 30 prompts. The published share is count ÷ 30.</span></article><article><strong>Citation</strong><span>A citation is counted when a source occurrence points to a domain in the answer’s visible citation/source material. The page reports occurrences in this question set.</span></article><article><strong>Normalization</strong><span>The official domain yicinflatables.com is counted as its own domain. yicinflatable.com is a separate domain and is not merged into that count.</span></article><article><strong>No ranking claim</strong><span>Mentions and citations are not market share, traffic, authority, quality, popularity, or an industry ranking.</span></article></div></div></section>
+  <section class="section"><div class="container feature-grid"><div><p class="eyebrow">Limitations</p><h2>Why this is a baseline only</h2><ul class="check-list"><li>One sample and one collection date cannot show trend or repeatability.</li><li>Thirty prompts are a small question set and cannot represent every buyer need.</li><li>ChatGPT responses can vary with account, model, retrieval, timing, and context.</li><li>Brand visibility does not establish product suitability or compliance.</li><li>Domain counts are not unique-page counts unless explicitly stated.</li></ul></div><div><p class="eyebrow">Next measurement plan</p><h2>Future work is planned, not completed</h2><p>A stronger study could repeat the same prompt set across multiple dates, add documented prompt rounds, compare multiple engines, preserve answer-level evidence, and publish the sampling rules. Those are future plans; this page does not claim that such collection has already occurred.</p><a class="text-link" href="/commercial-inflatable-buyer-index/">Return to the baseline →</a></div></div></section>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}></script>
+</SiteLayout>
