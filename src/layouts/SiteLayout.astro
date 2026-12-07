@@ -12,7 +12,6 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   preloadImage?: boolean;
-  keywords?: string;
   robots?: string;
   lang?: string;
 }
@@ -27,8 +26,7 @@ const {
   ogType = 'website',
   publishedTime,
   modifiedTime,
-  keywords = 'commercial inflatable manufacturer, inflatable products, OEM inflatable, YIC Inflatable Sports',
-  robots = 'index, follow, max-image-preview:large',
+   robots = 'index, follow, max-image-preview:large',
   lang = 'en',
   preloadImage = false,
 } = Astro.props;
@@ -105,7 +103,6 @@ const websiteSchema = {
     <meta name="viewport" content="width=device-width" />
     <meta name="google-site-verification" content="j1vf24ZJ28QUa0qTs29UU95k1Qoti3IOGBKgPFJjlOI" />
     <meta name="description" content={compactDescription} />
-    <meta name="keywords" content={keywords} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalUrl} />
     {preloadImage && <link rel="preload" as="image" href={socialImage} fetchpriority="high" />}

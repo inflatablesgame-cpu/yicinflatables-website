@@ -17,8 +17,6 @@ export function GET() {
     '/inflatable-bounce-house-guide/',
     '/inflatable-water-slide-space-requirements/',
     '/faq/',
-    '/privacy/',
-    '/terms/',
     '/shipping/',
     ...caseStudyCards.map((caseStudy) => `/case-studies/${caseStudy.id}/`),
     ...blogArticles.map((article) => `/blog/${article.slug}/`),
