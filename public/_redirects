@@ -26,6 +26,7 @@
 /product/* /products/:splat 301
 /inflatables-for-sale/ /products/ 301
 /how-oem-inflatable-production-works-from-brief-to-shipment/ /blog/oem-odm-inflatable-manufacturing-process/ 301
+/blog/commercial-pvc-thickness-guide/ /blog/commercial-tpu-material-specification/ 301
 
 # Retire legacy paths with HTTP redirects rather than static HTML refresh pages.
 /buyer-guides/  /blog/  301

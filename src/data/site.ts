@@ -75,6 +75,13 @@ const productGalleryImageAltOverrides: Record<string, string[]> = {
     'Interior view of the Iron Man bounce house showing its printed superhero panel and padded floor',
     'Design rendering of the Iron Man bounce house with a 4 by 4 meter footprint and 4 meter height',
   ],
+  'graffiti-inflatable-bounce': [
+    'Graffiti bounce house front view showing orange and blue printed panels around the entrance',
+    'Graffiti bounce house combo side view showing the enclosed jumping area and mesh window',
+    'Graffiti bounce house combo with a low front slide beside the enclosed jumping area',
+    'Graffiti inflatable bounce house viewed from the rear with its printed panels and blower tube',
+    'Rear corner of the graffiti bounce house combo showing the blower tube and enclosed structure',
+  ],
 };
 
 function conciseAlt(value: string, limit = 125) {
@@ -90,15 +97,46 @@ function conciseAlt(value: string, limit = 125) {
     .replace(/\s+/g, ' ')
     .replace(/\s+([,.;:])/g, '$1')
     .trim();
-  const cleanEnding = (text: string) => text
-    .replace(/[\s,;:.-]+$/, '')
-    .replace(/(?:^|\s)(?:and|or|with|for|to|a|an|the)$/i, '')
-    .replace(/[\s,;:.-]+$/, '')
-    .trim();
+  const cleanEnding = (text: string) => {
+    let cleaned = text.replace(/[\s,;:.-]+$/, '').trim();
+    while (/\b(?:and|or|with|for|to|a|an|the)$/i.test(cleaned)) {
+      cleaned = cleaned.replace(/\s+\b(?:and|or|with|for|to|a|an|the)$/i, '').trim();
+    }
+    return cleaned.replace(/[\s,;:.-]+$/, '').trim();
+  };
   if (sentence.length <= limit) return cleanEnding(sentence);
-  return cleanEnding(sentence.slice(0, limit)
-    .replace(/\s+\S*$/, '')
-  );
+  return cleanEnding(sentence.slice(0, limit + 1).replace(/\s+\S*$/, ''));
+}
+
+function productGalleryAltCandidates(product: Product) {
+  const keyword = productImageKeyword(product);
+  const detail = productDetailContent(product);
+  const primaryAlt = productImageAlt(product);
+  const applications = detail.applications.map((item) => item.title.trim()).filter(Boolean);
+  const descriptions = [
+    primaryAlt,
+    ...applications.map((application) => `${keyword} for ${application.toLowerCase()}`),
+  ];
+  const uniqueDescriptions = [...new Map(descriptions
+    .map((description) => conciseAlt(description))
+    .filter(Boolean)
+    .map((description) => [description.toLowerCase(), description])).values()];
+
+  const buyers = [
+    ...detail.primaryBuyer.split(/,|\band\b/i).map((buyer) => buyer.trim()).filter(Boolean),
+    'commercial event operators',
+    'inflatable distributors',
+    'commercial rental businesses',
+    'family entertainment venues',
+  ];
+  for (const buyer of buyers) {
+    if (uniqueDescriptions.length >= product.images.length) break;
+    const description = conciseAlt(`${keyword} for ${buyer}`);
+    if (uniqueDescriptions.some((item) => item.toLowerCase() === description.toLowerCase())) continue;
+    uniqueDescriptions.push(description);
+  }
+
+  return uniqueDescriptions.slice(0, product.images.length);
 }
 
 let productImageAltCache: Map<string, string> | undefined;
@@ -154,7 +192,8 @@ function buildProductImageAltCache() {
   const candidates = products.map((product) => ({
     product,
     alt: (() => {
-      if (product.productSlug === 'iron-man-bounce-house') return productGalleryImageAltOverrides[product.productSlug][0];
+      const curatedMainImageAlt = productGalleryImageAltOverrides[product.productSlug]?.[0];
+      if (curatedMainImageAlt) return conciseAlt(curatedMainImageAlt);
       const keyword = productImageKeyword(product);
       const fact = productImageFact(product);
       const description = fact.toLowerCase().includes(keyword.toLowerCase())
@@ -184,7 +223,7 @@ function buildProductImageAltCache() {
 export function productImageAlt(product: Product) {
   productImageAltCache ??= buildProductImageAltCache();
   return (productImageAltCache.get(product.slug) ?? productHeadingTitle(product))
-    .replace(/(?:,\s*)?(?:and|or|with|for|to|a|an|the)$/i, '')
+    .replace(/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i, '')
     .replace(/[\s,;:.-]+$/, '')
     .trim();
 }
@@ -192,11 +231,7 @@ export function productImageAlt(product: Product) {
 export function productGalleryImageAlt(product: Product, index: number) {
   const curatedAlt = product.imageAlts?.[index] ?? productGalleryImageAltOverrides[product.productSlug]?.[index];
   if (curatedAlt?.trim()) return conciseAlt(curatedAlt);
-
-  // Match the verified peer pattern: use one stable, factual product identity
-  // for gallery images unless a real image-specific description has been
-  // reviewed. Do not invent front/side/rear/interior views from the index.
-  return productImageAlt(product);
+  return productGalleryAltCandidates(product)[index] ?? productImageAlt(product);
 }
 
 export function categoryImageAlt(category: Category) {
@@ -266,25 +301,13 @@ export type ProductComplianceProfile = {
  * same certification scope. The final approved order file remains the source
  * of truth for the model, material, electrical components and destination.
  */
-export function productComplianceProfile(product: Product): ProductComplianceProfile {
-  const searchable = `${product.category} ${product.title} ${product.sourceName}`.toLowerCase();
-  const isWater = /water|pool|floating|aquatic/.test(searchable);
-  const isElectrical = /blower|pump|mechanical|bull|wipeout|sweeper|air dancer/.test(searchable);
-  const euDocuments = isWater
-    ? 'ISO 25649 where applicable, RoHS / REACH material records, and CE documentation for specified blower or pump components'
-    : /tent|advertising|display|food truck|bar|kiosk/.test(searchable)
-      ? 'RoHS / REACH material records and CE documentation for specified electrical or inflation components'
-      : 'EN 14960 where applicable, RoHS / REACH material records, and CE documentation for specified blower or pump components';
-  const usDocuments = isElectrical
-    ? 'UL and CB records for specified electrical components, plus the applicable product and material documentation'
-    : 'UL / CB component records where applicable, plus the applicable product and material documentation';
-  const badge = isWater ? 'ISO 25649 · CE · UL' : /tent|advertising|display|food truck|bar|kiosk/.test(searchable) ? 'RoHS / REACH · CE' : 'EN 14960 · CE · UL';
+export function productComplianceProfile(_product: Product): ProductComplianceProfile {
   return {
-    badge,
-    summary: `Market documentation: Europe ${euDocuments}; United States ${usDocuments}; flame-retardant material report where applicable`,
-    eu: `European buyer files can include ${euDocuments}.`,
-    us: `United States buyer files can include ${usDocuments}.`,
-    fire: 'A flame-retardant report is matched to the applicable PVC or textile material and confirmed against the approved order requirements.',
+    badge: 'Confirm for selected model',
+    summary: 'Confirm the documents that apply to the selected model, material, supplied components, destination and intended use.',
+    eu: 'Ask YIC to confirm the documents applicable to this configuration and destination.',
+    us: 'Ask YIC to confirm the documents applicable to this configuration and destination.',
+    fire: 'Ask YIC whether a flame-retardant test report is available for the specified model and material.',
     scope: 'The final approved order file identifies the documents applicable to this model, material, electrical components and destination. Public certificates and component reports are not presented as blanket certification for every configuration.',
   };
 }
@@ -297,54 +320,16 @@ export type ProductEvidenceProfile = {
 
 export type ProductLeadTimeProfile = {
   range: string;
-  sizeBand: 'compact' | 'standard' | 'large' | 'project' | 'custom';
+  sizeBand: 'confirmed';
   basis: string;
 };
 
-function referenceDimensionValues(product: Product) {
-  const source = product.dimensions.toLowerCase().replace(',', '.');
-  const values = [...source.matchAll(/\d+(?:\.\d+)?/g)]
-    .map((match) => Number(match[0]))
-    .filter((value) => Number.isFinite(value) && value > 0);
-  const usesFeet = /(?:\bft\b|feet|foot|')/.test(source);
-  return usesFeet ? values.map((value) => value * 0.3048) : values;
-}
-
-/**
- * Use the listed reference size as a planning range, not a production promise.
- * Custom artwork, quantity, approved drawing revisions and destination-specific
- * requirements are still confirmed in the quotation before manufacturing starts.
- */
-export function productLeadTimeProfile(product: Product): ProductLeadTimeProfile {
-  if (!product.dimensions || /custom dimensions available/i.test(product.dimensions)) {
-    return {
-      range: '7–14 Work Days',
-      sizeBand: 'custom',
-      basis: 'Custom dimensions or project scope use the longest 7–14 work-day planning window after the approved drawing, artwork, quantity and accessory list are confirmed.',
-    };
-  }
-
-  const values = referenceDimensionValues(product);
-  const largest = Math.max(...values, 0);
-  const footprint = values.length >= 2 ? values[0] * values[1] : 0;
-  const projectCategory = ['Inflatable Theme Park', 'Inflatable Water Park'].includes(product.category);
-
-  if (largest >= 20 || footprint >= 180 || (projectCategory && largest >= 10)) {
-    return { range: '11–14 Work Days', sizeBand: 'project', basis: 'Large reference footprint or project-scale assembly requires the longest 11–14 work-day production and inspection window after approval.' };
-  }
-  if (largest >= 12 || footprint >= 90) {
-    return { range: '9–11 Work Days', sizeBand: 'large', basis: 'Large-format reference dimensions require additional cutting, construction, inspection and export-packing time.' };
-  }
-  if (largest >= 7 || footprint >= 45) {
-    return { range: '8–10 Work Days', sizeBand: 'large', basis: 'The reference size needs a longer production and inspection window than compact catalog models.' };
-  }
-  if (largest >= 4 || footprint >= 16) {
-    return { range: '6–8 Work Days', sizeBand: 'standard', basis: 'This standard-size reference model is scheduled after the approved specification and artwork are released.' };
-  }
+/** Production timing depends on the approved product configuration and order. */
+export function productLeadTimeProfile(_product: Product): ProductLeadTimeProfile {
   return {
-    range: '5–7 Work Days',
-    sizeBand: 'compact',
-    basis: 'This compact reference model has the shortest standard production window after specification approval.'
+    range: 'Confirmed in quotation',
+    sizeBand: 'confirmed',
+    basis: 'Production timing is confirmed in the quotation after the model, configuration, quantity, artwork and order requirements are reviewed.',
   };
 }
 
@@ -368,15 +353,9 @@ export function productEvidenceProfile(product: Product): ProductEvidenceProfile
 }
 
 export function productOrderConfirmation(product: Product) {
-  const leadTime = productLeadTimeProfile(product);
-  const hasCustomDimensions = !product.dimensions || /custom dimensions available/i.test(product.dimensions);
-  const referenceSize = product.dimensions?.trim() || 'custom dimensions';
-  const timingStatement = hasCustomDimensions
-    ? `Because this is a custom-dimension or project-scope order, the standard production window is ${leadTime.range}`
-    : `The listed ${referenceSize} reference size is planned for ${leadTime.range}`;
   const detail = productDetailContent(product);
   const confirmationItems = detail.quoteItems.slice(0, 2).map((item) => item.charAt(0).toLowerCase() + item.slice(1)).join('; ');
-  const confirmation = `Before ordering this model, approve the drawing, artwork, quantity, accessories, packing, and destination requirements in writing. ${timingStatement} after those approvals. The 3-year warranty applies to the final approved product configuration. Before payment, make sure the quotation records ${confirmationItems}.`;
+  const confirmation = `Before ordering this model, approve the drawing, artwork, quantity, accessories, packing, and destination requirements in writing. Production timing and warranty terms are confirmed for this model and order in the quotation. Before payment, make sure the quotation records ${confirmationItems}.`;
   return sanitizeB2BCopy(product, confirmation);
 }
 
@@ -392,7 +371,16 @@ export function productHasRentalSearchIntent(product: Product) {
  */
 export function sanitizeB2BCopy(product: Product, value: string) {
   const copy = productHasRentalSearchIntent(product) ? value : sanitizeNonRentalB2BCopy(value);
-  return copy.replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
+  const materialAwareCopy = /\bTPU\b/i.test(product.material)
+    ? copy
+    : copy
+      .replace(/\b(?:the\s+)?(?:final|exact)\s+TPU\s+(?:grade|specification)\b/gi, 'the listed material and construction details')
+      .replace(/\bTPU\s+(?:grade|specification)\b/gi, 'material specification')
+      .replace(/\bTPU\s+material\b/gi, 'material')
+      .replace(/\bCommercial\s+TPU\b/gi, product.material)
+      .replace(/\bTPU\s+(construction|options|colors|panels)\b/gi, `${product.material} $1`)
+      .replace(/\bTPU\b/gi, product.material);
+  return materialAwareCopy.replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
 }
 
 export function sanitizeNonRentalB2BCopy(value: string) {
@@ -720,23 +708,23 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     related: ['Inflatable Games', 'Bounce House Combo', 'Inflatable Slide'],
   },
   'Inflatable Slide': {
-    title: 'Wholesale Water Slides for Sale | YIC',
-    description: 'Wholesale water slides for sale and commercial water slides for distributors, resorts, venues, and fleet buyers. Request a YIC factory quote.',
-    keywords: 'wholesale water slides, water slides for sale, buy inflatable water slide, commercial water slide, commercial inflatable slide for sale, commercial inflatable slip and slide, inflatable slip and slide for adults, giant inflatable slide, commercial inflatable slide, blow up slide, large inflatable slide for sale, inflatable dry slide, commercial event slide wholesale',
-    h1: 'Wholesale Water Slides for Sale and Commercial Inflatable Slides',
-    intro: 'YIC supplies wholesale water slides and commercial water slides for sale to importers, distributors, water parks, resorts, family entertainment centers, events, and seasonal recreation venues. Buyers can buy inflatable water slide models in dry, wet-play, themed, and combo formats, with the final configuration confirmed for the intended site. Party rental fleets are also served as downstream commercial buyers. Compare the models below, then confirm the available height, landing zone, site conditions, intended users, artwork, quantity, and destination for a factory quotation.',
+    title: 'Commercial Inflatable Slides for Sale | OEM Manufacturer | YIC',
+    description: 'Explore commercial inflatable slides for event operators, venues, distributors, and rental fleets. Compare models and confirm site fit with YIC.',
+    keywords: 'commercial inflatable slide, commercial inflatable slides for sale, inflatable slide manufacturer, commercial dry slide, inflatable event slide, giant inflatable slide, inflatable slip and slide for adults, inflatable slide OEM',
+    h1: 'Commercial Inflatable Slides for Events and Venues',
+    intro: 'YIC supplies commercial inflatable slides to importers, distributors, family entertainment centers, event operators, and commercial rental businesses. Compare the models in this catalog by theme, activity format, site footprint, landing area, intended users, and transport plan. For water-slide models and wet-use planning, browse the dedicated commercial water slide catalog. Send the selected model, venue details, artwork, quantity, and destination to request a factory quotation.',
     options: ['Dry inflatable slides', 'Commercial water slides', 'Themed and character slides', 'Slide and bounce-house combos'],
     buyers: [{ title: 'Family entertainment centers and event venues', text: 'Plan height, queue, landing, supervision, and guest flow around a busy indoor or outdoor attraction area.' }, { title: 'Water parks and resorts', text: 'Coordinate wet-use layout, water supply, anchoring, drainage, access, and seasonal operations.' }, { title: 'Importers and distributors', text: 'Develop a commercial slide range with custom themes, defined specifications, and destination-ready packing.' }],
     oem: 'For a custom slide, share the desired height, footprint, landing arrangement, theme, color, artwork, use environment, and quantity. YIC can review the structure, accessories, testing, and export packing.',
     faq: [{ question: 'What is the difference between a dry slide and a water slide?', answer: 'A dry slide is planned for dry landing and general event or rental use, while a water slide requires suitable water flow, wet-use planning, landing, drainage, anchoring, and local operating procedures.' }, { question: 'How should I plan the site for an inflatable slide?', answer: 'Confirm the footprint, height clearance, access route, landing area, anchoring surface, queue, supervision, blower position, and any water or drainage requirements.' }, { question: 'Can the slide be made in a custom theme or height?', answer: 'Yes. YIC can review theme artwork, colors, slide height, platform and landing layout, branding, and other project-specific requirements.' }],
-    related: ['Bounce House Combo', 'Inflatable Water Park', 'Inflatable Obstacle Course'],
+    related: ['Bounce House Combo', 'Inflatable Water Slide', 'Inflatable Water Park', 'Inflatable Obstacle Course'],
   },
   'Inflatable Tent': {
     title: 'Commercial Inflatable Tent Manufacturer | YIC',
-    description: 'Commercial inflatable tents, event domes, marquees, and outdoor shelters for exhibitions and hospitality. Confirm layout and anchoring with YIC.',
+    description: 'OEM commercial inflatable tent manufacturer for event agencies, exhibitors, distributors, and hospitality brands. Plan a branded shelter with YIC.',
     keywords: 'commercial inflatable tent, outdoor inflatable shelter manufacturer, commercial inflatable tents, commercial inflatable tent for sale, inflatable event tent wholesale, white wedding castle inflatable, commercial bubble tent, inflatable dome tent for events, blow up party tent',
     h1: 'Commercial Inflatable Tents for Events, Exhibitions and Activations',
-    intro: 'YIC manufactures inflatable tents, event marquees, and branded outdoor shelters for exhibitions, activations, hospitality, sports promotions, and event agencies. Choose a dome, tunnel, bar, or enclosed shelter format, then confirm the footprint, entrance, windows, lighting, artwork, anchoring, and destination. Custom inflatable event spaces can be developed for repeat campaigns and commercial use.',
+    intro: 'YIC is an OEM commercial inflatable tent manufacturer serving event agencies, exhibitors, distributors, and hospitality brands. The range includes inflatable event tents, marquees, dome shelters, branded bars, and tunnels for activations, sports promotions, and temporary commercial spaces. Share the intended use, footprint, entrance and window layout, artwork, anchoring plan, quantity, and destination so the factory can scope a quotation around the project.',
     options: ['Inflatable dome tents', 'Branded exhibition shelters', 'Inflatable bars and tunnels', 'Custom pop-up event spaces'],
     buyers: [{ title: 'Exhibitors and event agencies', text: 'Create a distinctive branded space that can be packed, transported, and reused across campaigns.' }, { title: 'Retail and hospitality brands', text: 'Plan entrances, counters, graphics, and guest flow around a promotion, sampling area, or temporary venue.' }, { title: 'Distributors', text: 'Build a private-label event shelter range with repeatable specifications, artwork, and packing options.' }],
     oem: 'Send your reference image, footprint, use environment, branding, openings, windows, lighting, quantity, and destination. YIC can support layout, artwork, production checks, and export preparation.',
@@ -999,13 +987,13 @@ function cleanProductSummarySentence(value: string, product: Product) {
     .replace(/\bCustom artwork, colors, layout, and functional details can be developed around\b.*$/i, '')
     .replace(/\b\d+(?:\.\d+)?\s*(?:m|cm|mm|ft|in)\s*(?:dia(?:meter)?|high|wide|long)\b/gi, '')
     .replace(/\b\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?)*(?:\s*(?:m|cm|mm|ft|in))?\b/gi, '')
-    .replace(/\bCommercial grade\s+\d+(?:\.\d+)?\s*mm(?:\s*\([^)]*\))?\s*PVC\b/gi, '')
-    .replace(/\b\d+(?:\.\d+)?\s*mm(?:\s*\([^)]*\))?\s*PVC\b/gi, '')
-    .replace(/\bCommercial\s+(?:TPU|PVC)\b/gi, '')
+    .replace(/\bCommercial grade\s+\d+(?:\.\d+)?\s*mm(?:\s*\([^)]*\))?\s*TPU\b/gi, '')
+    .replace(/\b\d+(?:\.\d+)?\s*mm(?:\s*\([^)]*\))?\s*TPU\b/gi, '')
+    .replace(/\bCommercial\s+(?:TPU|TPU)\b/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
   if (product.material) sentence = sentence.replace(new RegExp(escapeRegExp(product.material), 'gi'), '');
-  if (/\b(?:PVC|TPU|Oxford)\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b/i.test(sentence)) return '';
+  if (/\b(?:TPU|TPU|TPU)\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b/i.test(sentence)) return '';
   if (/^(?:plan|confirm|review|specify|send|provide|use|add|offer|create|build|match|coordinate|check|compare|before production|related searches|related buyer|buyers searching|commercial applications|typical buyers|explore)\b/i.test(sentence)) return '';
   if (/^YIC Inflatable Sports manufactures commercial inflatables for\b/i.test(sentence)) return '';
   if (/^YIC manufactures\b.*\bfor\b/i.test(sentence) && (sentence.match(/,/g)?.length ?? 0) >= 3) return '';
@@ -1072,8 +1060,8 @@ const newInflatableTentProfiles: Record<string, NewInflatableTentProfile> = {
   'inflatable-emergency-tent': { keywords: ['inflatable emergency tent', 'rapid-deployment inflatable shelter', 'commercial emergency response tent', 'inflatable relief shelter for sale'], visual: 'a blue-and-white response shelter marked with a medical cross in the supplied image', purpose: 'The visible layout is suited to planning a temporary response, triage, or field-support space; actual emergency, medical, fire, and weather suitability must be verified against the final specification and applicable standards.', buyer: 'emergency-response planners, humanitarian organizations, field teams, and public-sector procurement groups', options: 'interior zones, entry points, identification graphics, power and ventilation planning, anchoring, and transport package', use: 'temporary field support and response-site planning' },
   'inflatable-geodesic-dome': { keywords: ['inflatable geodesic dome', 'geodesic inflatable event dome', 'commercial dome shelter for events', 'inflatable dome venue structure'], visual: 'a cluster of transparent geometric domes in a lakeside hospitality setting', purpose: 'The faceted transparent appearance lends itself to distinctive event, dining, or glamping concepts where visibility and guest experience are central to the site plan.', buyer: 'hospitality venues, glamping developers, event producers, and experiential agencies', options: 'dome diameter, access, transparent panels, connected layout, interior fit-out, anchoring, and branding', use: 'destination hospitality, pop-up dining, and immersive event environments' },
   'inflatable-dome-shelter': { keywords: ['inflatable dome shelter', 'open inflatable dome event shelter', 'commercial inflatable reception shelter', 'inflatable outdoor event pavilion'], visual: 'an open-sided white arched shelter with a spacious covered interior', purpose: 'The open entrance and covered central area create a welcoming transition or gathering space for outdoor events and brand experiences.', buyer: 'event agencies, outdoor venues, exhibition teams, and rental operators', options: 'opening width, side treatment, interior plan, logo placement, lighting, anchoring, and footprint', use: 'open-air reception, hospitality, and event wayfinding' },
-  'inflatable-igloo-dome-tent': { keywords: ['inflatable igloo dome tent', 'white inflatable igloo shelter', 'commercial dome tent for events', 'inflatable winter event dome'], visual: 'a white Oxford-fabric igloo dome staged as an outdoor refreshment and rest area', purpose: 'The igloo silhouette creates a memorable sheltered stop for winter festivals, outdoor hospitality, and branded guest areas.', buyer: 'festival producers, hospitality operators, event rental businesses, and destination venues', options: 'service or guest entrance, counter placement, interior furnishings, branded panels, lighting, and anchoring', use: 'festival refreshment points and winter event hospitality' },
-  'inflatable-igloo-party-tent': { keywords: ['inflatable igloo party tent', 'commercial inflatable igloo event tent', 'winter party dome tent', 'white inflatable party dome for sale'], visual: 'a white Oxford-fabric igloo dome arranged for a winter market or seasonal gathering', purpose: 'The rounded enclosure offers a distinct visual setting for seasonal gatherings, pop-up hospitality, and photo-ready event programming.', buyer: 'seasonal event organizers, hospitality brands, party rental operators, and festival venues', options: 'entry layout, seasonal graphics, interior seating plan, lighting, logo placement, and anchoring', use: 'winter markets, private parties, and seasonal brand activations' },
+  'inflatable-igloo-dome-tent': { keywords: ['inflatable igloo dome tent', 'white inflatable igloo shelter', 'commercial dome tent for events', 'inflatable winter event dome'], visual: 'a white commercial TPU igloo dome staged as an outdoor refreshment and rest area', purpose: 'The igloo silhouette creates a memorable sheltered stop for winter festivals, outdoor hospitality, and branded guest areas.', buyer: 'festival producers, hospitality operators, event rental businesses, and destination venues', options: 'service or guest entrance, counter placement, interior furnishings, branded panels, lighting, and anchoring', use: 'festival refreshment points and winter event hospitality' },
+  'inflatable-igloo-party-tent': { keywords: ['inflatable igloo party tent', 'commercial inflatable igloo event tent', 'winter party dome tent', 'white inflatable party dome for sale'], visual: 'a white commercial TPU igloo dome arranged for a winter market or seasonal gathering', purpose: 'The rounded enclosure offers a distinct visual setting for seasonal gatherings, pop-up hospitality, and photo-ready event programming.', buyer: 'seasonal event organizers, hospitality brands, party rental operators, and festival venues', options: 'entry layout, seasonal graphics, interior seating plan, lighting, logo placement, and anchoring', use: 'winter markets, private parties, and seasonal brand activations' },
   'silver-airdome-inflatable-tents': { keywords: ['silver airdome inflatable tent', 'silver inflatable event dome', 'commercial inflatable exhibition dome', 'branded inflatable airdome shelter'], visual: 'a silver exterior and blue interior arched dome used as a branded exhibition space', purpose: 'The metallic exterior and contrasting interior help create a high-visibility event destination with room to coordinate branded visitor flow.', buyer: 'exhibition contractors, event producers, sports activations, and brand experience agencies', options: 'interior color, access points, logo and graphic placement, lighting, anchoring, and packing', use: 'exhibitions, sponsor activations, and branded event hospitality' },
 };
 
@@ -1187,17 +1175,17 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     faqQuestions: ['What is an inflatable cocktail bar used for?', 'How much event space should I reserve for this 4 x 3 x 3 m bar?', 'Can the canopy, tiki masks, and front graphics carry my campaign branding?', 'Does this tiki inflatable bar include drink-making or electrical equipment?', 'How should an event team manage setup and guest flow around the counter?', 'What details are needed for an inflatable cocktail bar quote?'],
   },
   'blow-up-tiki-bar': {
-    keywords: ['blow up tiki bar', 'inflatable tiki bar', 'inflatable cocktail bar', 'Oxford fabric tiki bar'],
+    keywords: ['blow up tiki bar', 'inflatable tiki bar', 'inflatable cocktail bar', 'Commercial TPU tiki bar'],
     visual: 'an orange-canopy tropical bar with palm columns, a bamboo-look front counter, and a printed island-style front emblem',
-    purpose: 'The Oxford-fabric blow up tiki bar is positioned as a lightweight visual hospitality and promotional backdrop for temporary events, provided the final specification confirms the intended weather exposure, blower, accessories, and operating setup.',
+    purpose: 'The commercial TPU blow up tiki bar is positioned as a lightweight visual hospitality and promotional backdrop for temporary events, provided the final specification confirms the intended weather exposure, blower, accessories, and operating setup.',
     buyer: 'party-rental businesses, beach-event organizers, pop-up hospitality teams, resorts, beverage promoters, and event-production companies',
     application: 'temporary tiki bars, beach parties, indoor tropical events, sampling counters, sponsor hospitality, and promotional displays',
-    options: 'Oxford-fabric colors, canopy artwork, palm details, printed front emblem, logo panels, counter arrangement, blower interface, accessories, and carry packing',
-    faqQuestions: ['What is a blow up tiki bar designed for?', 'How should I use the 4 x 3 x 3 m reference size in an event layout?', 'What is the listed material for this Oxford fabric tiki bar?', 'Can the orange canopy and island-style graphics be changed?', 'Which weather, setup, and storage points should operators confirm?', 'What is needed for a blow up tiki bar factory quotation?'],
+    options: 'commercial TPU colors, canopy artwork, palm details, printed front emblem, logo panels, counter arrangement, blower interface, accessories, and carry packing',
+    faqQuestions: ['What is a blow up tiki bar designed for?', 'How should I use the 4 x 3 x 3 m reference size in an event layout?', 'What is the listed material for this Commercial TPU tiki bar?', 'Can the orange canopy and island-style graphics be changed?', 'Which weather, setup, and storage points should operators confirm?', 'What is needed for a blow up tiki bar factory quotation?'],
   },
   'inflatable-air-dancer-for-sale': {
-    keywords: ['inflatable air dancer for sale', 'yellow inflatable air dancer', 'custom air dancer', 'Oxford fabric advertising inflatables'],
-    visual: 'a tall yellow Oxford-fabric inflatable air dancer with two arms, a friendly printed face, and a blower-mounted base for high-visibility movement',
+    keywords: ['inflatable air dancer for sale', 'yellow inflatable air dancer', 'custom air dancer', 'Commercial TPU advertising inflatables'],
+    visual: 'a tall yellow commercial TPU inflatable air dancer with two arms, a friendly printed face, and a blower-mounted base for high-visibility movement',
     purpose: 'This 5 m promotional air dancer is designed to attract attention to a storefront, roadside event, exhibition, opening, or campaign location; its motion depends on the compatible blower and actual site conditions.',
     buyer: 'retail stores, car dealerships, event-rental businesses, opening-event organizers, roadside promoters, exhibition teams, and advertising agencies',
     application: 'store openings, roadside promotions, retail attention-getters, car-lot advertising, outdoor events, exhibition entrances, and rental inventory',
@@ -1308,7 +1296,7 @@ const newWaterParkProfiles: Record<string, NewWaterParkProfile> = {
     buyer: 'indoor pool operators, aquatic centers, resorts, swim schools, and event or rental providers',
     application: 'supervised pool events, aquatic-center activity sessions, resort recreation, and temporary water obstacle course rental programs',
     options: 'course length, wave arch and slide placement, beach graphics, colors, pool entry and exit, logo panels, anchoring, and included accessories',
-    faqQuestions: ['What obstacles are included in the beach-style inflatable obstacle course in water?', 'How should I plan this water obstacle course for an indoor lap pool?', 'Which PVC specification is listed for this floating course?', 'Can the wave arch, slide, and beach graphics be changed?', 'What pool access and supervision details are needed before installation?', 'What should I provide to request a water obstacle course rental or factory quote?'],
+    faqQuestions: ['What obstacles are included in the beach-style inflatable obstacle course in water?', 'How should I plan this water obstacle course for an indoor lap pool?', 'Which TPU specification is listed for this floating course?', 'Can the wave arch, slide, and beach graphics be changed?', 'What pool access and supervision details are needed before installation?', 'What should I provide to request a water obstacle course rental or factory quote?'],
   },
   'pool-inflatable-obstacle-course': {
     keywords: ['pool inflatable obstacle course', 'pool obstacle course', 'obstacle course in pool', 'home pool obstacle course'],
@@ -1344,7 +1332,7 @@ const newWaterParkProfiles: Record<string, NewWaterParkProfile> = {
     buyer: 'family aquatic centers, hotel and resort pools, leisure clubs, children’s activity venues, and event organizers',
     application: 'jungle-themed splash sessions, resort pool programs, supervised family events, and themed water park activity areas',
     options: 'character artwork, jungle palette, arch and crawl layout, slide orientation, printed panels, dimensions, anchoring, and branded graphics',
-    faqQuestions: ['What makes this jungle splash waterpark different from a generic pool course?', 'Where can a water park with obstacle course layout be used?', 'What PVC material is listed for the jungle splash attraction?', 'Can the jungle characters, arches, and slide layout be customized?', 'How should a venue plan supervised use of this water play obstacle course?', 'What should I include in a quote request for a themed aqua park course?'],
+    faqQuestions: ['What makes this jungle splash waterpark different from a generic pool course?', 'Where can a water park with obstacle course layout be used?', 'What TPU material is listed for the jungle splash attraction?', 'Can the jungle characters, arches, and slide layout be customized?', 'How should a venue plan supervised use of this water play obstacle course?', 'What should I include in a quote request for a themed aqua park course?'],
   },
   'obstacle-course-in-the-water': {
     keywords: ['obstacle course in the water', 'obstacle courses on water', 'aqua obstacle course', 'floating water obstacle course'],
@@ -1371,7 +1359,7 @@ const newWaterParkProfiles: Record<string, NewWaterParkProfile> = {
     buyer: 'outdoor recreation venues, water parks, resorts, campsite operators, municipal event teams, and commercial rental fleets',
     application: 'outdoor water-play zones, resort recreation, summer events, campsite programming, and commercial rental packages',
     options: 'slide count and orientation, entrance and exit flow, color palette, printed artwork, water-play layout, branding, anchors, accessories, and export packing',
-    faqQuestions: ['What does the outdoor inflatable water park configuration include?', 'How should operators plan the footprint and access around this pool?', 'Which PVC material specification is listed for this commercial inflatable water park?', 'Can the slide arrangement, colors, or exterior artwork be changed?', 'What site and operating checks are needed for outdoor use?', 'What should I send to request a quote for a dual slide inflatable water park?'],
+    faqQuestions: ['What does the outdoor inflatable water park configuration include?', 'How should operators plan the footprint and access around this pool?', 'Which TPU material specification is listed for this commercial inflatable water park?', 'Can the slide arrangement, colors, or exterior artwork be changed?', 'What site and operating checks are needed for outdoor use?', 'What should I send to request a quote for a dual slide inflatable water park?'],
   },
   'inflatable-water-pyramid-slide': {
     keywords: ['inflatable water pyramid slide', 'water pyramid inflatable', 'inflatable water slide pyramid', 'floating water slide', 'water park pyramid slide'],
@@ -1391,7 +1379,7 @@ const newWaterParkProfiles: Record<string, NewWaterParkProfile> = {
     buyer: 'water parks, resort pools, lake activity operators, camps, aquatic-event companies, and floating-attraction distributors',
     application: 'supervised iceberg climbing sessions, lake and pool recreation, resort activity schedules, summer camps, and floating water-park programs',
     options: 'step layout, side-frame angle, handle placement, top-rail treatment, colors, printed graphics, anchor points, repair kit, and transport packing',
-    faqQuestions: ['What climbing features are visible on this inflatable water iceberg?', 'How can a venue plan the 6 × 4 × 3 m floating iceberg inflatable?', 'What PVC material specification is listed for this iceberg inflatable climbing wall?', 'Can the steps, side climbing frames, handles, and colors be customized?', 'What water-area, anchoring, and supervision checks should operators prepare?', 'What information is needed to quote an inflatable iceberg water park attraction?'],
+    faqQuestions: ['What climbing features are visible on this inflatable water iceberg?', 'How can a venue plan the 6 × 4 × 3 m floating iceberg inflatable?', 'What TPU material specification is listed for this iceberg inflatable climbing wall?', 'Can the steps, side climbing frames, handles, and colors be customized?', 'What water-area, anchoring, and supervision checks should operators prepare?', 'What information is needed to quote an inflatable iceberg water park attraction?'],
   },
   'inflatable-water-blob-for-sale': {
     keywords: ['inflatable water blob for sale', 'inflatable water blob', 'giant water blob', 'water blob inflatable', 'inflatable blob water toy'],
@@ -1448,7 +1436,7 @@ const newThemeParkProfiles: Record<string, NewThemeParkProfile> = {
     buyer: 'party rental fleets, family entertainment centers, resorts, aquariums, and seasonal event operators',
     application: 'ocean-themed parties, family events, resort kids programs, indoor play sessions, and supervised commercial rentals',
     options: 'shark and sea-life graphics, slide orientation, climbing route, palm details, colors, logo placement, size, and entrance treatment',
-    faqQuestions: ['What ocean features are included in this ocean bouncy castle?', 'How should I plan the 6 × 12 × 5.5 m shark inflatable bounce house footprint?', 'Which PVC construction is listed for this sea-life inflatable playground?', 'Can the shark, dolphin, whale, and palm artwork be changed for a custom project?', 'Is the ocean themed bounce house with slide suitable for rental fleets and venue programs?', 'What should buyers send to request an ocean bouncy castle quotation?'],
+    faqQuestions: ['What ocean features are included in this ocean bouncy castle?', 'How should I plan the 6 × 12 × 5.5 m shark inflatable bounce house footprint?', 'Which TPU construction is listed for this sea-life inflatable playground?', 'Can the shark, dolphin, whale, and palm artwork be changed for a custom project?', 'Is the ocean themed bounce house with slide suitable for rental fleets and venue programs?', 'What should buyers send to request an ocean bouncy castle quotation?'],
     cardSummary: 'Ocean bouncy castle with shark and sea-life artwork, climb access, side slides, and a commercial multi-play layout.',
   },
   'superhero-bounce-house-for-sale': {
@@ -2037,7 +2025,7 @@ const flyingFishProfiles: Record<string, FlyingFishProfile> = {
     application: 'boat-towed rides, resort water activities, beach rentals, and seasonal recreation programs',
     options: 'rider capacity, tow point, handle layout, color blocks, printed graphics, dimensions, repair kit, and packing configuration',
     customizationFocus: 'tow-point reinforcement, rider positions, grab-handle spacing, colorway, logo printing, and accessory package',
-    faqQuestions: ['What is this inflatable flying fish used for?', 'How should an operator plan the tow boat, water area, and rider flow?', 'Which PVC specification and size are listed for this flying fish towable?', 'Can the tow point, handles, colors, and artwork be customized?', 'What pre-ride inspection and supervision procedures should be used?', 'What details are needed for an inflatable flying fish quotation?'],
+    faqQuestions: ['What is this inflatable flying fish used for?', 'How should an operator plan the tow boat, water area, and rider flow?', 'Which TPU specification and size are listed for this flying fish towable?', 'Can the tow point, handles, colors, and artwork be customized?', 'What pre-ride inspection and supervision procedures should be used?', 'What details are needed for an inflatable flying fish quotation?'],
   },
   'fly-fishing-inflatable-boat': {
     keywords: ['flying fish towable', 'flying fish boat', 'inflatable flying fish boat', 'flying fish yacht', 'inflatable flying fish towable'],
@@ -2073,7 +2061,7 @@ const flyingFishProfiles: Record<string, FlyingFishProfile> = {
     application: 'group towable rides, resort water recreation, beach attractions, and repeat summer rental sessions',
     options: 'tow point, rider positions, handle layout, colorway, printed graphics, dimensions, reinforcement, and packing',
     customizationFocus: 'tow hardware, passenger arrangement, grip layout, color and logo artwork, repair kit, and carrying bags',
-    faqQuestions: ['What makes this flying fish towable suitable for commercial water activities?', 'How should the tow boat and riding lane be planned?', 'What PVC and reference size are specified for this towable banana boat?', 'Can the rider layout, handles, colors, and logos be customized?', 'Which inspection and supervision steps should operators follow?', 'What details are needed for a towable banana boat quotation?'],
+    faqQuestions: ['What makes this flying fish towable suitable for commercial water activities?', 'How should the tow boat and riding lane be planned?', 'What TPU and reference size are specified for this towable banana boat?', 'Can the rider layout, handles, colors, and logos be customized?', 'Which inspection and supervision steps should operators follow?', 'What details are needed for a towable banana boat quotation?'],
   },
   'inflatable-flying-fish-for-sale': {
     keywords: ['inflatable flying fish', 'flying fish towable', 'inflatable flying fish boat', 'flying fish boat', 'inflatable flying fish for sale'],
@@ -2097,7 +2085,7 @@ const flyingFishProfiles: Record<string, FlyingFishProfile> = {
     application: 'group towable rides, family water recreation, beach-club programs, and seasonal rental packages',
     options: 'rider layout, tow point, handle positions, color and print treatment, footprint, reinforcement, repair kit, and export packing',
     customizationFocus: 'three-rider configuration, tow hardware, grip handles, color blocks, brand graphics, and commercial accessories',
-    faqQuestions: ['Is this inflatable flying fish boat designed for fishing?', 'What water-site and tow-boat information should be confirmed?', 'Which PVC grade and reference size are listed for this flying fish towable?', 'Can the three-rider arrangement and printed artwork be customized?', 'How should an operator inspect and supervise this towable?', 'What should a buyer provide for an inflatable flying fish boat quote?'],
+    faqQuestions: ['Is this inflatable flying fish boat designed for fishing?', 'What water-site and tow-boat information should be confirmed?', 'Which TPU grade and reference size are listed for this flying fish towable?', 'Can the three-rider arrangement and printed artwork be customized?', 'How should an operator inspect and supervise this towable?', 'What should a buyer provide for an inflatable flying fish boat quote?'],
   },
   'blow-up-banana': {
     keywords: ['blow up banana', 'inflatable banana boat', 'giant inflatable banana', 'big inflatable banana', 'banana towable tube', 'towable banana boat'],
@@ -2109,7 +2097,7 @@ const flyingFishProfiles: Record<string, FlyingFishProfile> = {
     application: 'banana boat rides, resort recreation, beach attractions, group water activities, and seasonal towable rentals',
     options: 'rider capacity, tow point, seat and handle spacing, banana length, colorway, logo panels, reinforcement, and packing accessories',
     customizationFocus: 'rider count, tow-point reinforcement, grip spacing, banana profile, color and logo artwork, repair kit, and carrying bags',
-    faqQuestions: ['What is this blow up banana designed for?', 'How should a venue plan the tow boat, riding lane, and rider access?', 'Which PVC specification and reference size are listed for this inflatable banana boat?', 'Can the rider capacity, handle spacing, colors, and branding be customized?', 'What inspection and supervision procedures belong in each banana-boat session?', 'What details should I send for a giant inflatable banana quotation?'],
+    faqQuestions: ['What is this blow up banana designed for?', 'How should a venue plan the tow boat, riding lane, and rider access?', 'Which TPU specification and reference size are listed for this inflatable banana boat?', 'Can the rider capacity, handle spacing, colors, and branding be customized?', 'What inspection and supervision procedures belong in each banana-boat session?', 'What details should I send for a giant inflatable banana quotation?'],
   },
 };
 
@@ -2441,14 +2429,14 @@ type ObstacleCourseProfile = {
 };
 
 const obstacleCourseProfiles: Record<string, ObstacleCourseProfile> = {
-  'red-and-yellow-obstacle-course': { displayTitle: 'Obstacle Course Bounce House with Slide', keywords: ['obstacle course bounce house with slide', 'obstacle course bounce house', 'obstacle course with slide', 'bounce obstacle course'], visual: 'a red-and-yellow linear obstacle course with a tall rear climbing-and-slide section, low pop-up barriers, a central bounce-and-pass-through area, and circular front openings', purpose: 'The visible climb, bounce, barrier, and slide sequence creates a clear all-in-one obstacle attraction for rental fleets, school activity days, and family-event operators.', buyer: 'party-rental companies, schools, family entertainment centers, event agencies, and inflatable distributors', application: 'school field days, birthday events, community activities, family entertainment, and commercial rental programs', customization: 'color layout, slide height, barrier sequence, circular openings, logo panels, dimensions, accessories, and export packing', cardSummary: 'Obstacle course bounce house with slide, red-and-yellow barriers, a central bounce route, and a tall slide for rental and event programs.', faqQuestions: ['What features are included in this obstacle course bounce house with slide?', 'How should I plan space for the red-and-yellow obstacle course bounce house?', 'Can the slide, barrier route, and printed branding be customized?', 'What PVC material is specified for this obstacle course with slide?', 'What operating checks are needed for a bounce-and-slide obstacle course?', 'What details are needed for an obstacle course bounce house with slide quotation?'] },
+  'red-and-yellow-obstacle-course': { displayTitle: 'Obstacle Course Bounce House with Slide', keywords: ['obstacle course bounce house with slide', 'obstacle course bounce house', 'obstacle course with slide', 'bounce obstacle course'], visual: 'a red-and-yellow linear obstacle course with a tall rear climbing-and-slide section, low pop-up barriers, a central bounce-and-pass-through area, and circular front openings', purpose: 'The visible climb, bounce, barrier, and slide sequence creates a clear all-in-one obstacle attraction for rental fleets, school activity days, and family-event operators.', buyer: 'party-rental companies, schools, family entertainment centers, event agencies, and inflatable distributors', application: 'school field days, birthday events, community activities, family entertainment, and commercial rental programs', customization: 'color layout, slide height, barrier sequence, circular openings, logo panels, dimensions, accessories, and export packing', cardSummary: 'Obstacle course bounce house with slide, red-and-yellow barriers, a central bounce route, and a tall slide for rental and event programs.', faqQuestions: ['What features are included in this obstacle course bounce house with slide?', 'How should I plan space for the red-and-yellow obstacle course bounce house?', 'Can the slide, barrier route, and printed branding be customized?', 'What TPU material is specified for this obstacle course with slide?', 'What operating checks are needed for a bounce-and-slide obstacle course?', 'What details are needed for an obstacle course bounce house with slide quotation?'] },
   'wipeout-inflatable-obstacle-course-for-sale': { displayTitle: 'Inflatable Challenge Course', keywords: ['inflatable challenge course', 'inflatable wipeout course', 'interactive obstacle course', 'obstacle course party'], visual: 'a colorful green, orange, blue, and yellow challenge course with four oversized round obstacles, an entry arch, a dual-lane climb, and two slide exits', purpose: 'The oversized ball obstacles and twin-slide finish create a visual challenge format for supervised group events, party-rental packages, and family activity programs.', buyer: 'party-rental operators, family entertainment centers, schools, camps, event companies, and distributors', application: 'obstacle course parties, school activity days, camps, family venues, and commercial rental events', customization: 'ball-obstacle count, color palette, dual-slide configuration, arch details, logo panels, dimensions, accessories, and packing', cardSummary: 'Inflatable challenge course with oversized ball obstacles, an entry arch, a climb section, and dual slides for group events.', faqQuestions: ['What makes this an inflatable challenge course?', 'How should I plan the 15.2 m challenge-course footprint and dual slide exits?', 'Can the oversized ball obstacles and color layout be customized?', 'Is this inflatable wipeout course suitable for obstacle course parties?', 'How should operators manage entry, exit, and supervision for the ball-obstacle route?', 'What information is needed for an inflatable challenge course factory quote?'] },
   'fun-run-obstacle-inflatable': { displayTitle: 'Fun Run Obstacle Course', keywords: ['fun run obstacle course', 'inflatable obstacle course run', 'inflatable race course', 'field day obstacle course'], visual: 'a red-and-blue linear obstacle course with a long pass-through route, circular front openings, mesh side walls, climbing elements, and a slide finish', purpose: 'The long, linear layout supports organized participant flow for fun runs, school field days, corporate activity sessions, and repeat-use rental events.', buyer: 'event organizers, school activity teams, party-rental businesses, corporate event agencies, and family entertainment operators', application: 'fun runs, school field days, community festivals, corporate team activities, and rental programs', customization: 'race-route length, colors, obstacle sequence, start and finish graphics, logo panels, slide treatment, accessories, and export packing', cardSummary: 'Fun run obstacle course with a long red-and-blue pass-through route, climbing challenges, and a slide finish for organized events.', faqQuestions: ['What activities suit this fun run obstacle course?', 'How should I plan the linear inflatable obstacle course run and participant flow?', 'Can the colors, start-and-finish graphics, and obstacle sequence be customized?', 'What material is listed for this inflatable race course?', 'What queue, staffing, and supervision plan is recommended for a field day obstacle course?', 'What should I include in a fun run obstacle course quote request?'] },
   'jungle-obstacle-course-inflatable': { displayTitle: 'Jungle Obstacle Course', keywords: ['jungle obstacle course', 'jungle inflatable obstacle course', 'safari obstacle course', 'large inflatable obstacle course'], visual: 'a long jungle-themed course with palm-tree columns, striped bridge details, multiple climbing slopes, a central obstacle route, and tall slide sections', purpose: 'The palm and safari-style visual treatment turns a long challenge layout into a recognizable jungle attraction for resorts, rental fleets, school events, and family venues.', buyer: 'commercial rental fleets, resorts, family entertainment centers, schools, event agencies, and inflatable distributors', application: 'jungle parties, safari-themed events, resort recreation, school fun days, and commercial rental programs', customization: 'palm-tree treatment, safari graphics, course length, slide configuration, colors, logo panels, obstacle modules, and accessories', cardSummary: 'Jungle obstacle course with palm-tree columns, multiple climbing slopes, safari styling, and slide sections for commercial events.', faqQuestions: ['What features are shown on this jungle obstacle course?', 'How should buyers plan the 18.3 m jungle inflatable obstacle course footprint?', 'Can the palm trees, safari graphics, and slide sections be customized?', 'Is this large jungle course suitable for resort and rental programs?', 'What setup and supervision checks matter for a long safari obstacle course?', 'What should I send for a jungle obstacle course factory quotation?'] },
   'tropical-bounce-house-obstacle-course': { displayTitle: 'Tropical Obstacle Course', keywords: ['tropical obstacle course', 'tropical bounce obstacle course', 'inflatable obstacle course with slide', 'outdoor inflatable course'], visual: 'a compact tropical course with palm-tree columns, a covered bounce-and-obstacle area, a front entry, and a tall blue slide with bright yellow and orange trim', purpose: 'The compact tropical theme combines bounce play, obstacles, and a visible slide for resort packages, backyard-style event layouts, and commercial rentals where a shorter footprint is preferred.', buyer: 'party-rental companies, resorts, schools, family entertainment venues, event agencies, and distributors', application: 'tropical parties, resort recreation, school events, family celebrations, and outdoor rental programs', customization: 'palm graphics, colorway, slide finish, logo panels, route features, dimensions, accessories, and export packing', cardSummary: 'Tropical obstacle course with palm-tree styling, a bounce-and-obstacle area, and a tall slide for resort and party events.', faqQuestions: ['What is included in this tropical obstacle course?', 'How should I plan the compact tropical bounce obstacle course footprint?', 'Can the palm-tree graphics, colors, and slide treatment be customized?', 'Does this inflatable obstacle course with slide suit outdoor rental events?', 'What pre-use inspection and weather checks should operators complete?', 'What information is needed for a tropical obstacle course quotation?'] },
   'red-and-blue-obstacle-course': { displayTitle: 'Inflatable Obstacle Course Party', keywords: ['inflatable obstacle course party', 'obstacle course birthday party', 'obstacle course moon bounce', 'indoor inflatable obstacle course'], visual: 'a compact blue, red, yellow, and green castle-style course with tall pointed towers, rounded entry arches, mesh bounce sections, and a short slide', purpose: 'The compact castle-style layout gives party operators a bright obstacle-and-bounce attraction for birthday packages, school events, indoor venues, and family celebrations.', buyer: 'party-rental companies, birthday-event operators, schools, indoor play venues, family entertainment centers, and distributors', application: 'obstacle course parties, birthday celebrations, school fun days, indoor events, and commercial rentals', customization: 'tower accents, color layout, logo panels, obstacle features, slide treatment, dimensions, accessories, and packing', cardSummary: 'Inflatable obstacle course party unit with castle towers, bounce sections, rounded arches, and a compact slide for birthday events.', faqQuestions: ['What is this inflatable obstacle course party unit designed for?', 'How should I plan the compact obstacle course birthday party footprint?', 'Can the castle towers, colors, and printed branding be customized?', 'Does the layout include a bounce area, obstacles, and a slide?', 'Is this obstacle course moon bounce suitable for indoor event venues?', 'What should I include in an inflatable obstacle course party quotation?'] },
   'ninja-warrior-kids-obstacle-course': { displayTitle: 'Ninja Warrior Blow Up Course', keywords: ['ninja warrior blow up course', 'ninja warrior inflatable course', 'ninja inflatable obstacle course', 'inflatable ninja course'], visual: 'a compact blue, red, yellow, and green course with oversized rounded arches, mesh-sided play zones, bounce activity, pass-through obstacles, and a short slide', purpose: 'The arch-led route provides a compact ninja-style challenge format for supervised school events, parties, indoor venues, and rental packages without claiming affiliation with any television program or brand.', buyer: 'party-rental operators, schools, camps, family entertainment centers, indoor venues, and event agencies', application: 'ninja-style challenges, school activity days, birthday parties, camps, indoor events, and rental programs', customization: 'arch layout, color palette, logo panels, obstacle route, slide details, dimensions, accessories, and export packing', cardSummary: 'Ninja warrior blow up course with oversized arches, bounce-and-obstacle play zones, mesh sides, and a compact slide.', faqQuestions: ['What is included in this ninja warrior blow up course?', 'How should I plan the compact ninja warrior inflatable course footprint?', 'Can the arch layout, colors, and course modules be customized?', 'Does this product claim affiliation with a ninja television program or brand?', 'What supervision and participant-flow controls should be used for a ninja inflatable obstacle course?', 'What should I send for a ninja warrior blow up course factory quotation?'] },
-  'beach-themed-bouncy-castle': { displayTitle: 'Beach Themed Inflatable Obstacle Course', keywords: ['beach inflatable obstacle course', 'beach themed bouncy castle', 'tropical obstacle course', 'inflatable obstacle course with slide'], visual: 'a blue, yellow, and orange beach-style obstacle course with palm-tree columns, a front surfboard detail, climbing access, and a slide', purpose: 'The beach graphics and slide-led layout create a sunny themed attraction for resort events, seaside promotions, family days, and rental packages.', buyer: 'party-rental companies, resorts, family entertainment centers, beach-event organizers, and distributors', application: 'beach parties, resort recreation, tropical events, family days, and commercial rental programs', customization: 'palm or surf artwork, colors, slide treatment, logo panels, lane layout, dimensions, accessories, and export packing', cardSummary: 'Beach inflatable obstacle course with palms, surfboard styling, climbing play, and a slide for resort, party, and rental programs.', faqQuestions: ['What is this beach inflatable obstacle course designed for?', 'How should I plan the beach-themed bouncy castle footprint?', 'Can the palm, surfboard, and slide artwork be customized?', 'Which PVC specification is listed for this tropical obstacle course?', 'What setup and supervision checks are needed for beach or resort events?', 'What should I send for a beach inflatable obstacle course quotation?'] },
+  'beach-themed-bouncy-castle': { displayTitle: 'Beach Themed Inflatable Obstacle Course', keywords: ['beach inflatable obstacle course', 'beach themed bouncy castle', 'tropical obstacle course', 'inflatable obstacle course with slide'], visual: 'a blue, yellow, and orange beach-style obstacle course with palm-tree columns, a front surfboard detail, climbing access, and a slide', purpose: 'The beach graphics and slide-led layout create a sunny themed attraction for resort events, seaside promotions, family days, and rental packages.', buyer: 'party-rental companies, resorts, family entertainment centers, beach-event organizers, and distributors', application: 'beach parties, resort recreation, tropical events, family days, and commercial rental programs', customization: 'palm or surf artwork, colors, slide treatment, logo panels, lane layout, dimensions, accessories, and export packing', cardSummary: 'Beach inflatable obstacle course with palms, surfboard styling, climbing play, and a slide for resort, party, and rental programs.', faqQuestions: ['What is this beach inflatable obstacle course designed for?', 'How should I plan the beach-themed bouncy castle footprint?', 'Can the palm, surfboard, and slide artwork be customized?', 'Which TPU specification is listed for this tropical obstacle course?', 'What setup and supervision checks are needed for beach or resort events?', 'What should I send for a beach inflatable obstacle course quotation?'] },
   'jungle-island-obstacle-course': { displayTitle: 'Jungle Island Obstacle Course', keywords: ['jungle island obstacle course', 'jungle obstacle course', 'tropical obstacle course', 'inflatable obstacle course with slide'], visual: 'a compact jungle-island course with palm trees, a hut-style peak, crawl-through obstacles, and a short slide', purpose: 'The island theme combines recognizable jungle scenery with a compact run-and-slide sequence for family events and tropical rental packages.', buyer: 'party-rental operators, resorts, schools, family venues, and event companies', application: 'tropical parties, resort recreation, school events, family entertainment, and rental programs', customization: 'jungle graphics, palm details, hut peak, colors, logo panels, route elements, accessories, and packing', cardSummary: 'Jungle island obstacle course with palm details, hut styling, crawl-through challenges, and a compact slide.', faqQuestions: ['What features are shown on this jungle island obstacle course?', 'How much room should I allow for the listed jungle course?', 'Can the palm trees, hut design, and printed artwork be changed?', 'Is this jungle obstacle course suitable for commercial rental?', 'How should operators manage entry, exit, and child supervision?', 'What information is needed for a jungle island obstacle course factory quote?'] },
   'jungle-inflatable-obstacle-course': { displayTitle: 'Jungle Inflatable Obstacle Course', keywords: ['jungle inflatable obstacle course', 'jungle obstacle course', 'inflatable obstacle course for sale', 'tropical inflatable obstacle course'], visual: 'a palm-tree jungle obstacle course with a central climbing section, bright striped pillars, and a green slide finish', purpose: 'The palm-tree structure gives rental fleets and family venues a recognizable tropical challenge route with climbing, passing, and sliding activity.', buyer: 'commercial rental fleets, family entertainment centers, resorts, schools, and event agencies', application: 'jungle parties, tropical events, school fun days, resort programs, and inflatable rentals', customization: 'palm-tree layout, animal or jungle graphics, colors, slide position, logo printing, route modules, and accessories', cardSummary: 'Jungle inflatable obstacle course with palm columns, climbing activity, pass-through challenges, and a slide finish.', faqQuestions: ['What is included in this jungle inflatable obstacle course?', 'How should buyers plan the 12 x 4 m jungle course footprint?', 'Can this tropical obstacle course be branded for a rental fleet?', 'What material is specified for the inflatable jungle course?', 'What operational checks matter for repeat jungle-course rentals?', 'What should buyers include in a jungle inflatable obstacle course inquiry?'] },
   'western-bounce-obstacle-course': { displayTitle: 'Western Bounce Obstacle Course', keywords: ['western bounce obstacle course', 'cowboy inflatable obstacle course', 'western themed obstacle course', 'inflatable obstacle course for sale'], visual: 'a western-style bounce obstacle course with tall cowboy-themed decorative columns, a run-through route, and a slide', purpose: 'The western styling gives rodeo-themed parties, ranch events, and rental operators a recognizable themed challenge attraction with a clear entry-to-slide flow.', buyer: 'party-rental companies, rodeo-event organizers, family venues, schools, and themed-event agencies', application: 'western parties, rodeo events, school fairs, family days, and commercial rentals', customization: 'western or cowboy artwork, colors, route length, slide layout, logo panels, accessories, and export packing', cardSummary: 'Western bounce obstacle course with cowboy-themed details, run-through play, and a slide for rodeo and party events.', faqQuestions: ['What events suit this western bounce obstacle course?', 'How should I plan the western obstacle course footprint and slide exit?', 'Can cowboy graphics and brand panels be customized?', 'Does this course combine bounce, obstacles, and a slide?', 'What staffing and inspection routine is recommended for rental use?', 'What should I include in a western themed obstacle course quote request?'] },
@@ -3422,7 +3410,7 @@ export function productKeyFeatures(product: Product) {
     `Product search focus: ${interactiveProfile.keywords[0]}`,
     `Format shown: ${interactiveProfile.visibleLayout}`,
     `Play concept: ${interactiveProfile.gameMechanic}`,
-    'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+    'Commercial TPU listed for this model',
     `Specify ${interactiveProfile.customizationFocus} before production`,
   ];
   const bubbleTent = bubbleTentProfile(product);
@@ -3462,25 +3450,25 @@ export function productKeyFeatures(product: Product) {
   if (product.category === 'Inflatable Games' && ringTossKeywordSet(product).length) return [
     `Reference footprint: ${product.dimensions.trim()}`,
     'Multi-target ring-toss layout with numbered scoring columns and throwing rings',
-    'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+    'Commercial TPU listed for this model',
     'Confirm throwing line, rings, scoring rules, player rotation, anchoring, and supervised event use before production',
   ];
   if (product.category === 'Inflatable Games' && halloweenMazeKeywordSet(product).length) return [
     'Made-to-order inflatable maze footprint and route layout',
     'Halloween or haunted-house theme with custom graphics and wayfinding',
-    'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+    'Commercial TPU listed for this model',
     'Plan entrance, exit, capacity, queue, staffing, anchoring, and emergency access before production',
   ];
   if (product.category === 'Inflatable Games' && hungryHippoKeywordSet(product).length) return [
     `Reference diameter: ${product.dimensions.trim()}`,
     'Human-scale team game built around a central play area and fast participant turns',
-    'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+    'Commercial TPU listed for this model',
     'Confirm player format, harness or attachment details, staffing, anchoring, and clear operating area before production',
   ];
   if (product.category === 'Inflatable Games' && airHockeyKeywordSet(product).length) return [
     /air hockey table/.test(searchable) ? `Reference footprint: ${product.dimensions.trim()}` : 'Compact inflatable air hockey game format for event and rental programs',
     'Two-player puck game with table-style play surface and visible side rails',
-    'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+    'Commercial TPU listed for this model',
     'Confirm blower, puck compatibility, power, operator position, queue, and anchoring before production',
   ];
   if (product.category === 'Inflatable Games' && connectFourBasketballKeywordSet(product).length) {
@@ -3490,7 +3478,7 @@ export function productKeyFeatures(product: Product) {
       `Reference footprint: ${product.dimensions.trim()}`,
       isCustom ? 'Custom-size Connect Four target-grid and basketball-hoop layout for the approved venue plan' : `${isOutdoor ? 'Outdoor-event' : 'Indoor-venue'} Connect Four basketball layout shown in the product imagery`,
       'Basketball shooting and target openings combine in a Connect Four-style scoring game',
-      'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+      'Commercial TPU listed for this model',
       'Confirm target-grid configuration, ball supply, scoring rules, shooting line, player rotation, anchoring, and queue layout before production',
     ];
   }
@@ -3503,15 +3491,15 @@ export function productKeyFeatures(product: Product) {
   if (product.category === 'Inflatable Games' && axeThrowingKeywordSet(product).length) return [
     /dual target/.test(searchable) ? 'Dual target faces for head-to-head throwing turns' : 'Inflatable target wall designed for supervised axe-style throwing games',
     'Custom footprint, target layout, scoring zones, and event artwork',
-    'Commercial grade 0.55mm (1000D, 18 OZ) PVC listed for this model',
+    'Commercial TPU listed for this model',
     'Plan compatible soft-play projectiles, throwing line, anchoring, blower, and operator position before production',
   ];
   if (product.category === 'Inflatable Games' && soccerFieldKeywordSet(product).length) {
-    if (/human foosball/.test(searchable)) return ['Human-player foosball format with fixed play lanes', `Reference footprint: ${product.dimensions.trim()}`, 'Team, lane, goal, color, and branded-graphic options', 'Commercial PVC with anchoring, blower, packing, and accessory planning'];
+    if (/human foosball/.test(searchable)) return ['Human-player foosball format with fixed play lanes', `Reference footprint: ${product.dimensions.trim()}`, 'Team, lane, goal, color, and branded-graphic options', 'Commercial TPU with anchoring, blower, packing, and accessory planning'];
     if (/soap|slip and slide/.test(searchable)) return ['Wet-play soccer layout with a defined field boundary', `Reference footprint: ${product.dimensions.trim()}`, 'Wet-use material specification and water-flow setup confirmation', 'Drainage, anchoring, supervision, cleaning, and dry-storage planning'];
-    if (/water soccer/.test(searchable)) return ['Water-based soccer play area with perimeter boundaries and goals', `Reference footprint: ${product.dimensions.trim()}`, '0.65 mm PVC specification listed for this model', 'Water-area, depth, anchoring, access, and supervision review'];
+    if (/water soccer/.test(searchable)) return ['Water-based soccer play area with perimeter boundaries and goals', `Reference footprint: ${product.dimensions.trim()}`, 'Commercial TPU specification listed for this model', 'Water-area, depth, anchoring, access, and supervision review'];
     if (/arena/.test(searchable)) return ['Enclosed soccer arena with goals and a contained play area', `Reference footprint: ${product.dimensions.trim()}`, 'Custom colors, goals, markings, and venue branding', 'Surface, anchoring, access, and participant-flow planning'];
-    if (/(?:large|giant) inflatable soccer field/.test(searchable) && !/custom dimensions available/.test(product.dimensions)) return ['Large-format field boundary for organized group play', `Reference footprint: ${product.dimensions.trim()}`, 'Commercial PVC specification listed for this model', 'Site access, anchoring, ground preparation, and installation review'];
+    if (/(?:large|giant) inflatable soccer field/.test(searchable) && !/custom dimensions available/.test(product.dimensions)) return ['Large-format field boundary for organized group play', `Reference footprint: ${product.dimensions.trim()}`, 'Commercial TPU specification listed for this model', 'Site access, anchoring, ground preparation, and installation review'];
     if (/custom dimensions available/.test(product.dimensions)) return ['Made-to-order field dimensions based on a venue plan', 'Custom boundary, goal, entry, and field-marking configuration', 'Brand colors, logos, and event graphics available for review', 'Commercial material, blower, anchoring, packing, and accessories confirmed by quote'];
     return ['Portable inflatable soccer field with defined perimeter boundaries', `Reference footprint: ${product.dimensions.trim()}`, 'Custom field markings, colors, goals, and branding', 'Commercial setup, anchoring, packing, and storage planning'];
   }
@@ -3519,7 +3507,7 @@ export function productKeyFeatures(product: Product) {
     const isHuman = /human billiards|soccer billiards/.test(searchable);
     const isCustom = /尺寸定制|custom dimensions available/.test(searchable);
     return isHuman
-      ? ['Human-scale soccer-billiards play format with an enclosed field', '4 x 7 x 1.25 m reference footprint for event and FEC planning', 'Custom colors, play layout, branding, and project dimensions', 'Commercial PVC construction with packing and accessory coordination']
+      ? ['Human-scale soccer-billiards play format with an enclosed field', '4 x 7 x 1.25 m reference footprint for event and FEC planning', 'Custom colors, play layout, branding, and project dimensions', 'Commercial TPU construction with packing and accessory coordination']
       : isCustom
         ? ['Made-to-order inflatable billiards layout without a fixed listed size', 'Color and table-zone planning around the venue footprint', 'Custom artwork, branding, and pool or snooker-style play details', 'Commercial material, packing, and accessory options confirmed by quote']
         : ['4 x 7 x 1.25 m inflatable billiards pool-table format', 'Open play area with raised inflatable perimeter walls', 'Outdoor or indoor event configuration subject to site review', 'Custom colors, logo, packing, and commercial order options'];
@@ -3553,7 +3541,7 @@ export function productKeyFeatures(product: Product) {
     const isWater = /water|pool/.test(searchable);
     const isField = /field/.test(searchable);
     return isWater
-      ? ['Floating court and boundary layout for pool or water venues', 'Net, player-zone, and spectator-flow planning', 'Commercial PVC options with custom colors and branding', 'Anchoring, cleaning, drying, storage, and seasonal-use coordination']
+      ? ['Floating court and boundary layout for pool or water venues', 'Net, player-zone, and spectator-flow planning', 'Commercial TPU options with custom colors and branding', 'Anchoring, cleaning, drying, storage, and seasonal-use coordination']
       : isField
         ? ['Portable volleyball field layout for team and event programs', 'Court boundary, net, and player-flow planning', 'Custom dimensions, team colors, logos, and sponsor artwork', 'Packing, anchoring, repair-kit, and rental-fleet coordination']
         : ['Commercial court layout for team play, tournaments, and rentals', 'Net, boundary, access, and spectator-zone planning', 'Custom dimensions, colors, logos, and event artwork', 'Commercial packing, anchoring, cleaning, and storage support'];
@@ -3607,7 +3595,7 @@ export function productKeyFeatures(product: Product) {
   }
   const categoryFeatures: Record<string, string[]> = {
     'Advertising Inflatable': ['Large branded display area', 'Custom logo and campaign artwork', 'Designed for promotions and exhibitions', 'Export-ready packing for event teams'],
-    'Bounce House': ['Recognizable jumping attraction', 'Commercial PVC and reinforced seams', 'Rental-friendly setup and storage planning', 'Custom colors, themes, and dimensions'],
+    'Bounce House': ['Recognizable jumping attraction', 'Commercial TPU and reinforced seams', 'Rental-friendly setup and storage planning', 'Custom colors, themes, and dimensions'],
     'Bounce House Combo': ['Bounce, slide, and play zones in one unit', 'Clear entry, exit, and supervision planning', 'Custom theme, artwork, and feature layout', 'Built for rental fleets and FEC programs'],
     'Bumper Ball': ['Durable bubble-soccer construction', 'Portable format for group activities', 'Custom colors and team branding', 'Accessory and repair-kit coordination'],
     'Inflatable Games': ['Simple, repeat-play game format', 'Visible activity station for events', 'Custom scoring, artwork, and layout', 'Commercial packing and accessory support'],
@@ -4204,7 +4192,7 @@ export function productDisplayTitle(product: Product) {
   if (comboProfile) return comboProfile.displayTitle;
   let title = product.title.trim();
   title = title.replace(/^diameter.*?(?=inflatable\b)/i, '');
-  title = title.replace(/^\d+(?:\.\d+)?mH(?:\s+\d+(?:\.\d+)?mm\s*PVC)?\s*/i, '');
+  title = title.replace(/^\d+(?:\.\d+)?mH(?:\s+\d+(?:\.\d+)?mm\s*TPU)?\s*/i, '');
   title = title.replace(/^\d+(?:\.\d+)?\s*dia\s*x.*?mH\s*/i, '');
   title = title.replace(/^\d+(?:\.\d+)?(?:[x×z]\d+(?:\.\d+)?m?){1,3}\s*/i, '');
   title = title.replace(/^\d+(?:\.\d+)?m(?:x\d+(?:\.\d+)?m){1,3}\s*/i, '');
@@ -4517,7 +4505,7 @@ function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'templ
   if (!['Bounce House', 'Bounce House Combo'].includes(product.category)) return undefined;
   const searchable = `${product.title} ${product.sourceName} ${product.productSlug}`.toLowerCase();
   const features = [
-    /double slide|dual lane|dual slide|two slides/.test(searchable) ? 'two slide lanes' : /slide/.test(searchable) ? 'integrated slide' : '',
+    product.productSlug === 'graffiti-inflatable-bounce' ? 'an integrated front slide' : /double slide|dual lane|dual slide|two slides/.test(searchable) ? 'two slide lanes' : /slide/.test(searchable) ? 'integrated slide' : '',
     /ball pit|ballpit/.test(searchable) ? 'ball-pit play' : '',
     /basketball|hoop/.test(searchable) ? 'basketball hoop' : '',
     /climb|climbing/.test(searchable) ? 'climbing section' : '',
@@ -4553,6 +4541,7 @@ function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'templ
                           : 'listed colorway and artwork';
   const isCombo = product.category === 'Bounce House Combo';
   const playFeatures = features.length ? features.join(', ') : isCombo ? 'a combined bounce-and-play layout' : 'a defined enclosed bounce area';
+  const playFeatureLabel = playFeatures.replace(/^(?:a|an|the)\s+/i, '');
   const coreKeyword = bounceHouseCoreKeyword(product);
   const purpose = /white|wedding|luxury/.test(searchable) && !features.length
     ? `The ${coreKeyword} uses white event styling as a clean visual backdrop for weddings, receptions, brand events, and family venues; buyers can coordinate its footprint and artwork with the wider event design.`
@@ -4572,18 +4561,18 @@ function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'templ
     applications: [
       { title: application, text: `${purpose} Plan the installation around the actual reference footprint, entry and exit, access route, operator position, and supervised guest flow.` },
       { title: 'Venue and event programming', text: isCombo
-        ? `Use the ${playFeatures} as the activity focus; check participant rotation, queue space, staff sightlines, and clearance around each play section.`
-        : `Use the ${playFeatures} as a focused play station; coordinate its colorway and artwork with the event setting without assuming an unlisted slide or ball-pit feature.` },
+        ? `Use the ${playFeatureLabel} as the activity focus; check participant rotation, queue space, staff sightlines, and clearance around each play section.`
+        : `Use the ${playFeatureLabel} as a focused play station; coordinate its colorway and artwork with the event setting without assuming an unlisted slide or ball-pit feature.` },
       { title: 'Distributor and fleet planning', text: `Compare the ${theme}, footprint, packing format, artwork area, and replacement-accessory requirements with the buyer's product range before confirming a wholesale order.` },
     ],
     planningPoints: [
       `Measure the listed ${product.dimensions.trim()} reference footprint, ceiling clearance, entry and exit, blower position, anchoring surface, and spectator separation`,
-      isCombo ? `Confirm each shown play section (${playFeatures}), participant flow, intended age group, staff position, and site-specific operating rules` : `Confirm the bounce-area dimensions, shown feature set (${playFeatures}), entry opening, wall or mesh treatment, intended age group, and supervision plan`,
+      isCombo ? `Confirm each shown play section (${playFeatureLabel}), participant flow, intended age group, staff position, and site-specific operating rules` : `Confirm the bounce-area dimensions, shown feature set (${playFeatureLabel}), entry opening, wall or mesh treatment, intended age group, and supervision plan`,
       `Approve the ${theme}, colors, logo panels, material (${product.material}), accessories, and packing against the final production drawing`,
     ],
     customization: [
       `Adjust the ${theme}, color blocking, printed panels, and logo placement`,
-        isCombo ? `Review the shown ${playFeatures}, entry and exit orientation, and play-zone arrangement` : `Review the bounce-area footprint, ${playFeatures}, entrance position, wall or mesh treatment, and overall proportions`,
+        isCombo ? `Review the shown ${playFeatureLabel}, entry and exit orientation, and play-zone arrangement` : `Review the bounce-area footprint, ${playFeatureLabel}, entrance position, wall or mesh treatment, and overall proportions`,
       'Confirm blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing',
     ],
     operationNote: 'Before use, review the approved layout, anchoring, blower and cable arrangement, entry control, participant rules, inspection routine, supervision, weather exposure, and local venue requirements. Product images do not establish a certified capacity or wind rating.',
@@ -4599,6 +4588,7 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
   if (!['Advertising Inflatable', 'Inflatable Games', 'Inflatable Slide', 'Inflatable Tent', 'Inflatable Theme Park'].includes(product.category)) return undefined;
   const searchable = `${product.title} ${product.sourceName} ${product.productSlug}`.toLowerCase();
   const title = product.title.trim();
+  const displayTitle = title.replace(/\s+display$/i, '');
   const isSlide = product.category === 'Inflatable Slide';
   const isTent = product.category === 'Inflatable Tent';
   const isAdvertising = product.category === 'Advertising Inflatable';
@@ -4615,7 +4605,7 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
                   : /foam/.test(searchable) ? 'contained foam-play area, access, clean-up, and drainage or dry-use plan'
                     : `the activity layout and play rules for ${title}`;
   const purpose = isAdvertising
-    ? `The ${title} display gives campaign teams a recognizable visual landmark for retail promotions, exhibitions, public events, and brand activations. Confirm its viewing direction, artwork, site exposure, blower or power needs, and anchoring for the campaign.`
+    ? `The ${displayTitle} display gives campaign teams a recognizable visual landmark for retail promotions, exhibitions, public events, and brand activations. Confirm its viewing direction, artwork, site exposure, blower or power needs, and anchoring for the campaign.`
     : isThemePark
       ? `The ${title} is planned as a themed play destination for a venue or event project. Match its visible modules, guest route, access points, height clearance, staffing, and supervision plan to the available site.`
     : isSlide
@@ -5038,7 +5028,7 @@ export function productDetailContent(product: Product): DetailContent {
       planningPoints: [
         `${footprint}, height clearance, entry and exit direction, blower position, power route, anchoring surface, and guest circulation`,
         'Venue weather plan, ventilation, event duration, operating supervision, access for setup and packing, and local site requirements',
-        'Commercial PVC specification, cleaning and drying procedure, repair-kit access, transport, and dry storage between installations',
+        'Commercial TPU specification, cleaning and drying procedure, repair-kit access, transport, and dry storage between installations',
       ],
       customization: [
         bubbleTent.customizationFocus,
@@ -5071,7 +5061,7 @@ export function productDetailContent(product: Product): DetailContent {
       planningPoints: [
         `${footprint}, height clearance, entrance direction, inflation position, anchoring surface, interior layout, access route, and guest circulation`,
         'Venue weather plan, ventilation, occupancy, overnight or event duration, operating supervision, campsite rules, and local site requirements',
-        'Commercial PVC specification, cleaning and drying procedure, repair-kit access, transport, and dry storage between installations',
+        'Commercial TPU specification, cleaning and drying procedure, repair-kit access, transport, and dry storage between installations',
       ],
       customization: [
         campingTent.customizationFocus,
@@ -6214,12 +6204,12 @@ function inlineCustomizationCopy(value: string | string[]) {
 }
 
 export function productCatalogSearchText(product: Product) {
-  return `${product.title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`.toLowerCase();
+  return sanitizeB2BCopy(product, `${product.title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase();
 }
 
 export function productCardLabel(product: Product) {
   const materialMatch = product.material.match(/\d+(?:\.\d+)?mm/i);
-  const material = materialMatch ? `${materialMatch[0]} PVC` : /TPU/i.test(product.material) ? 'Commercial TPU' : product.material;
+  const material = product.material;
   const categoryLabels: Record<string, string[]> = {
     'Advertising Inflatable': ['Custom logo & artwork', 'Event display format', 'Brand activation use'],
     'Bounce House': ['Rental fleet format', 'Theme & color options', 'Supervised jump play'],
@@ -6335,7 +6325,7 @@ function buildProductFaqs(product: Product) {
         : `Yes. YIC can review colors, theme treatment, printed artwork, logo panels, dimensions, bounce area, slide layout, access points, accessories, and packing. Send artwork, target footprint, quantity, destination, and delivery timing for a project-specific proposal.${rightsNote}` },
       { question: q4, answer: product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
         ? `Use the listed ${product.dimensions.trim()} reference, then measure the clear floor area, ceiling height, doorways and access route, entry and exit clearance, blower position, and anchoring options. Confirm the venue plan and local operating requirements before ordering.`
-        : `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final PVC grade, reinforcement, seams, netting, slide surface, blower interface, anchors, repair kit, and included accessories in the approved order specification.` },
+        : `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final TPU grade, reinforcement, seams, netting, slide surface, blower interface, anchors, repair kit, and included accessories in the approved order specification.` },
       { question: q5, answer: product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
         ? 'YIC can review blue color variations, printed artwork, logo panels, overall dimensions, the side-slide layout, and the front play-zone configuration. Specify whether a ball pit insert and play balls are required, then confirm those items in the written quotation.'
         : `${content.operationNote} Include pre-use inflation, anchoring, seam and netting checks, blower and cable checks, entry and exit control, participant rules, weather monitoring, cleaning, drying, repair-kit access, transport, and dry storage in the operating routine.${rightsNote}` },
@@ -6350,7 +6340,7 @@ function buildProductFaqs(product: Product) {
       { question: questions[0], answer: `${obstacleCourse.purpose} The reference imagery shows ${obstacleCourse.visual}. Related buyer searches include ${terms.slice(1).join(', ')}; confirm the approved obstacle, slide, artwork, and accessory scope in the production specification.` },
       { question: questions[1], answer: `${/custom dimensions available/i.test(product.dimensions) ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} Reserve practical clearance for the entrance, exit, queue, blower, anchoring, staff position, spectator separation, and safe run-off. Confirm the final layout from the actual site plan.` },
       { question: questions[2], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(obstacleCourse.customization)}. Send reference artwork, colors, logo files, target footprint, participant group, venue conditions, quantity, destination, and delivery timing for a project-specific proposal.` },
-      { question: questions[3], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final PVC grade, reinforcement, seams, slide surface, netting, blower interface, anchoring, accessories, and included equipment in the approved order specification.` },
+      { question: questions[3], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final TPU grade, reinforcement, seams, slide surface, netting, blower interface, anchoring, accessories, and included equipment in the approved order specification.` },
       { question: questions[4], answer: `${content.operationNote} Include pre-use inflation, anchoring, seams, blower and cable checks, entry and exit control, participant rules, weather monitoring, cleaning, drying, repair-kit access, transport, and dry storage in the operating routine.` },
       { question: questions[5], answer: `Send the intended use (${obstacleCourse.application}), venue or site plan, target participant group, dimensions, artwork and branding files, obstacle and slide preferences, quantity, destination, packing needs, and requested delivery date. The factory quotation can then confirm the final ${terms[0]} configuration.` },
     ];
@@ -6409,7 +6399,7 @@ function buildProductFaqs(product: Product) {
     return [
       { question: questions[0], answer: `${waterSlide.purpose} Related buying searches for this image-led configuration include ${terms.slice(1).join(', ')}. The approved specification should confirm the exact slide, pool, and accessory scope.` },
       { question: questions[1], answer: `Start with the listed ${product.dimensions.trim()} reference, then allow practical clearance for the entry, exit, queue, ${isWetSlide ? 'landing or pool area, blower, anchoring, water supply, drainage' : 'slide run-out, blower, anchoring, access route'}, operator position, and spectator separation. Confirm the final layout from the actual site plan.` },
-      { question: questions[2], answer: `The catalog lists ${product.material}. Confirm the final PVC grade, thickness, reinforcement, seams, slide surface, valves, water connection, accessories, and included equipment in the approved production specification.` },
+      { question: questions[2], answer: `The catalog lists ${product.material}. Confirm the final TPU grade, thickness, reinforcement, seams, slide surface, valves, water connection, accessories, and included equipment in the approved production specification.` },
       { question: questions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(waterSlide.customizationFocus)}. Send reference artwork, preferred colors, logo files, site footprint, water and drainage plan, quantity, and destination for a project-specific proposal.` },
       { question: questions[4], answer: `${content.operationNote} Staff should include pre-use inflation, anchoring, seams, surface, access, ${isWetSlide ? 'water-flow, landing or pool, ' : ''}supervision, cleaning, drying, repair-kit access, and storage in the operating routine.` },
       { question: questions[5], answer: `Share the venue type, intended use (${waterSlide.application}), site plan, target dimensions, lane and landing preference, ${isWetSlide ? 'water supply and drainage details, ' : ''}branding, quantity, destination, packing needs, and delivery date. The factory quotation can then confirm the final ${terms[0]} configuration.` },
@@ -6431,7 +6421,7 @@ function buildProductFaqs(product: Product) {
     return [
       { question: flyingFish.faqQuestions[0], answer: `${flyingFish.purpose} The image-based classification is ${terms[0]}, not a generic fishing boat unless the approved specification says otherwise.` },
       { question: flyingFish.faqQuestions[1], answer: `${customSize ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} ${siteChecks}` },
-      { question: flyingFish.faqQuestions[2], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the exact PVC grade, thickness, seams, valves, reinforcement, and included accessories in the approved order specification.` },
+      { question: flyingFish.faqQuestions[2], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the exact TPU grade, thickness, seams, valves, reinforcement, and included accessories in the approved order specification.` },
       { question: flyingFish.faqQuestions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(flyingFish.customizationFocus)}. Send the ${flyingFish.isTowable ? 'target rider count' : 'target user and equipment requirements'}, reference artwork, preferred colors, logo files, water-site plan, quantity, and destination for a project-specific proposal.` },
       { question: flyingFish.faqQuestions[4], answer: `${content.operationNote} ${operatingChecks}` },
       { question: flyingFish.faqQuestions[5], answer: `This model is positioned around ${terms.join(', ')}. Share the venue type, ${quoteContext}, dimensions, branding, quantity, destination, packing needs, and delivery date for a factory quotation.` },
@@ -6455,7 +6445,7 @@ function buildProductFaqs(product: Product) {
     return [
       { question: newThemePark.faqQuestions[0], answer: `The reference imagery shows ${newThemePark.visual}. It is positioned as a ${newThemePark.coreKeyword}, with supporting buyer searches such as ${newThemePark.keywords.slice(1).join(', ')}. Confirm the final feature list in the approved specification.` },
       { question: newThemePark.faqQuestions[1], answer: `${customDimensions ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference footprint.`} Also plan height clearance, entry and exit, blower space, anchoring, queue, operator position, and a separate spectator area from the actual venue drawing.` },
-      { question: newThemePark.faqQuestions[2], answer: `The catalog lists ${product.material}. Confirm the exact PVC grade, reinforcement, seams, valves, printed artwork, accessories, and included equipment in the final production specification.` },
+      { question: newThemePark.faqQuestions[2], answer: `The catalog lists ${product.material}. Confirm the exact TPU grade, reinforcement, seams, valves, printed artwork, accessories, and included equipment in the final production specification.` },
       { question: newThemePark.faqQuestions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(newThemePark.options)}. Send reference artwork, preferred colors, logo files, target footprint, user group, quantity, destination, and delivery timing for a project-specific proposal.` },
       { question: newThemePark.faqQuestions[4], answer: `${content.operationNote} The venue should also document pre-use inspection, access control, age-appropriate participation, cleaning, drying, repair-kit access, storage, and local operating procedures.` },
       { question: newThemePark.faqQuestions[5], answer: `Share the intended use (${newThemePark.application}), site plan, target dimensions, preferred features, theme reference, branding, quantity, destination, packing, installation needs, and required delivery date. The factory quotation can then confirm the final ${newThemePark.coreKeyword} configuration.` },
@@ -6466,7 +6456,7 @@ function buildProductFaqs(product: Product) {
     return [
       { question: `What is the ${newTent.keywords[0]} designed for?`, answer: `${newTent.purpose} Typical project contexts include ${newTent.use}; final occupancy and operating scope should be matched to the venue.` },
       { question: `What dimensions are listed for this ${newTent.keywords[0]}?`, answer: `The current reference is ${product.dimensions.trim()}. Confirm the required footprint, height clearance, access route, and usable interior area against the installation plan before production.` },
-      { question: `Which material is specified for this model?`, answer: `The listing specifies ${product.material}. Confirm the final fabric or PVC grade, reinforcement, seams, and components on the approved production specification; do not infer unlisted certifications.` },
+      { question: `Which material is specified for this model?`, answer: `The listing specifies ${product.material}. Confirm the final fabric or TPU grade, reinforcement, seams, and components on the approved production specification; do not infer unlisted certifications.` },
       { question: `Can the layout and branding be customized?`, answer: `Yes. The project can be reviewed for ${newTent.options}. Send reference artwork, logo files, venue drawings, quantity, and required delivery timing for a tailored quotation.` },
       { question: `What site and setup details should I prepare?`, answer: `Share the installation surface, indoor or outdoor setting, access and exit direction, blower or power location, anchoring method, weather exposure, event duration, and local venue requirements. Final setup must follow the approved instructions.` },
       { question: `What information is needed for a factory quote?`, answer: `Provide the intended use (${newTent.use}), target dimensions, material preference, artwork, options, quantity, destination country, packing or installation needs, and target delivery date. YIC can then review the project specification and quotation.` },
@@ -6962,7 +6952,7 @@ function initializeProductFaqs() {
   productFaqCache = new Map(products.map((product) => {
     const faqs = (faqDrafts.get(product.slug) ?? []).map((faq) => {
       const key = normalizedProductText(faq.answer);
-      if ((answerCounts.get(key) ?? 0) < 2 || /material|pvc|thickness|certificate|compliance/i.test(faq.question)) return faq;
+      if ((answerCounts.get(key) ?? 0) < 2 || /material|TPU|thickness|certificate|compliance/i.test(faq.question)) return faq;
       const context = productFaqPlanningContext(product, faq.question, faq.answer);
       if (!context) return faq;
       return { ...faq, answer: `${faq.answer.replace(/[.\s]+$/g, '')}. Model-specific planning: ${context.replace(/[.\s]+$/g, '').charAt(0).toUpperCase()}${context.replace(/[.\s]+$/g, '').slice(1)}.` };

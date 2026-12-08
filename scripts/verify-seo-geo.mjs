@@ -11,6 +11,8 @@ const failures = [];
 const publicRoot = path.resolve('public');
 const homePageSource = await readFile(path.resolve('src/pages/index.astro'), 'utf8');
 const contactPageSource = await readFile(path.resolve('src/pages/contact/index.astro'), 'utf8');
+const layoutSource = await readFile(path.resolve('src/layouts/SiteLayout.astro'), 'utf8');
+const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
 
 const duplicates = (label, values) => {
   const groups = new Map();
@@ -41,17 +43,19 @@ for (const product of products) {
   if (/\bcommercial\s+commercial\b/i.test(alt)) failures.push(product.slug + ': product image ALT repeats “commercial”');
   if (!alt.toLowerCase().includes(productImageKeyword(product).toLowerCase())) failures.push(product.slug + ': product image ALT omits its mapped image keyword');
   if (/\blisted (?:at|for)\s+in\b|\blisted for for\b/i.test(alt)) failures.push(product.slug + ': product image ALT contains broken dimension wording');
-  if (/(?:,\s*)?(?:and|or|with|for|to|a|an|the)$/i.test(alt)) failures.push(product.slug + ': product image ALT ends with an incomplete phrase');
-  product.images.forEach((_image, index) => {
-    const galleryAlt = productGalleryImageAlt(product, index);
+  if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(alt)) failures.push(product.slug + ': product image ALT ends with an incomplete phrase');
+  const galleryAlts = product.images.map((_image, index) => productGalleryImageAlt(product, index));
+  const normalizedGalleryAlts = galleryAlts.map((galleryAlt) => galleryAlt.trim().toLowerCase().replace(/\s+/g, ' '));
+  if (new Set(normalizedGalleryAlts).size !== normalizedGalleryAlts.length) {
+    failures.push(product.slug + ': gallery ALT values are duplicated within the product page');
+  }
+  galleryAlts.forEach((galleryAlt, index) => {
     if (!galleryAlt.trim()) failures.push(product.slug + ': gallery ALT ' + (index + 1) + ' is empty');
     if (galleryAlt.length < 10 || galleryAlt.length > 125) {
       failures.push(product.slug + ': gallery ALT ' + (index + 1) + ' must be 10–125 characters');
     }
-    const curatedGalleryAlt = product.imageAlts?.[index] ?? undefined;
-    if (index > 0 && curatedGalleryAlt?.trim() && galleryAlt.toLowerCase() === productGalleryImageAlt(product, index - 1).toLowerCase()) {
-      failures.push(product.slug + ': adjacent curated gallery ALT values are duplicated at ' + index + ' and ' + (index + 1));
-    }
+    if (/\b(?:image|photo)\s*\d+\b/i.test(galleryAlt)) failures.push(product.slug + ': gallery ALT uses a generic photo-number label');
+    if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(galleryAlt)) failures.push(product.slug + ': gallery ALT ends with an incomplete phrase');
   });
 }
 
@@ -81,6 +85,11 @@ async function checkImageAltSource(directory) {
 }
 
 await checkImageAltSource(path.resolve('src'));
+
+const llmsSource = await readFile(path.resolve('public/llms.txt'), 'utf8');
+if (/TPU across (?:the|its) (?:inflatable )?product catalog|uses commercial TPU across/i.test(llmsSource)) {
+  failures.push('public/llms.txt presents TPU as a catalog-wide material instead of a model-specific material');
+}
 
 for (const article of blogArticles) {
   if (article.image && (!article.image.alt.trim() || article.image.alt.length > 125)) {
@@ -176,16 +185,19 @@ for (const product of products) {
     faqJsonLdText,
     features,
   ].join(' ');
-  const generatedCopy = [leadDescription, detail.purpose, orderConfirmation, faqText, features]
-    .map((text) => sanitizeB2BCopy(product, text))
-    .join(' ');
+  const generatedCopy = sanitizeB2BCopy(product, visibleProductText);
+  if (!/\bTPU\b/i.test(product.material) && /\bTPU\b/i.test(generatedCopy)) {
+    failures.push(product.slug + ': generated product-page text claims TPU although the catalog lists ' + product.material);
+  }
   if (!primaryKeyword || !heading || !meta) failures.push(product.slug + ': missing a public SEO field');
   if (faqs.length < 6) failures.push(product.slug + ': expected at least 6 product FAQs, found ' + faqs.length);
   if (!faqs.some((faq) => /minimum order quantity/i.test(faq.question) && /1 unit/i.test(faq.answer))) failures.push(product.slug + ': missing the confirmed 1-unit MOQ in product FAQ and FAQPage schema input');
   if (!/\bMOQ\s+1\s+unit\b/i.test(catalogSearchText)) failures.push(product.slug + ': missing the confirmed 1-unit MOQ from the product search index');
   if (new Set(faqs.map((faq) => faq.question.trim().toLowerCase())).size < 6) failures.push(product.slug + ': product FAQs are not sufficiently distinct');
-  if (!/^(?:5–7|6–8|7–9|8–10|9–11|10–12|11–14|5–12|7–14) Work Days$/.test(leadTime.range)) failures.push(product.slug + ': invalid size-based lead-time range');
-  if (!orderConfirmation.includes(leadTime.range) || /7-10 Work Days/i.test(orderConfirmation)) failures.push(product.slug + ': order confirmation does not use the size-based lead-time profile');
+  if (leadTime.range !== 'Confirmed in quotation') failures.push(product.slug + ': production timing must be confirmed for the specific order');
+  if (!/production timing and warranty terms are confirmed for this model and order/i.test(orderConfirmation)) failures.push(product.slug + ': order confirmation must leave timing and warranty scope model-specific');
+  if (/\b(?:3 years|three-year|\d+–\d+ Work Days)\b/i.test(visibleProductText)) failures.push(product.slug + ': product output contains an unsupported sitewide warranty or size-derived lead-time promise');
+  if (compliance.badge !== 'Confirm for selected model') failures.push(product.slug + ': documentation badge must direct buyers to confirm model scope');
   if (!productHasRentalSearchIntent(product) && /\b(?:for rent|rentals? available|book (?:a )?rental|local rental service|hire this)\b/i.test(leadDescription)) failures.push(product.slug + ': ordinary B2B lead description reads like a rental-service offer');
   if (productHasRentalSearchIntent(product) && !/factory-direct supply for commercial operators|does not provide local consumer rentals/i.test(productManufacturerSupplyNote(product))) failures.push(product.slug + ': missing manufacturer-supply clarification for rental search intent');
   if (/\bcommercial\s+commercial\b|party commercial fleets|\b(\w+)(?:\s+\1)+\b/i.test(leadDescription + ' ' + orderConfirmation)) failures.push(product.slug + ': generated copy contains a repeated or malformed phrase');
@@ -203,6 +215,14 @@ for (const product of products) {
 
 if (!faqItems.some((faq) => /minimum order quantity/i.test(faq.question) && /1 unit/i.test(faq.answer))) {
   failures.push('Site-wide buyer FAQ does not state the confirmed 1-unit MOQ');
+}
+if (!contactPageSource.includes('href="#quote-form"')) failures.push('Contact page hero is missing a direct link to the inquiry form');
+if (!contactPageSource.includes('data-appearance="interaction-only"')) failures.push('Contact form Turnstile should only show interaction when required');
+if (!layoutSource.includes('analyticsWindow.gtag = function')) failures.push('Google tag must expose gtag on window for lead events');
+for (const eventName of ['form_start', 'form_blocked', 'form_submit_attempt', 'form_submit_success', 'form_submit_error']) {
+  if (!contactPageSource.includes(`'${eventName}'`) || !analyticsApiSource.includes(`'${eventName}'`)) {
+    failures.push('Inquiry funnel event is missing from the contact page or analytics API: ' + eventName);
+  }
 }
 const moqLeadTimeArticle = blogArticles.find((article) => article.slug === 'inflatable-moq-lead-time-and-quotation');
 if (!moqLeadTimeArticle || !/minimum order quantity is 1 unit|orders starting at 1 unit/i.test(moqLeadTimeArticle.intro + ' ' + moqLeadTimeArticle.sections.map((section) => section.body).join(' '))) {
@@ -271,6 +291,22 @@ if (!sharkWaterSlide || !productFaqs(sharkWaterSlide).some((faq) => /different s
   failures.push('Shark water-slide product is missing its product-specific customization FAQ');
 }
 
+const slideCategoryProfile = categorySeoProfile('Inflatable Slide');
+const waterSlideCategoryProfile = categorySeoProfile('Inflatable Water Slide');
+const leadTimeGuide = buyerQuestionArticles.find((article) => article.slug === 'inflatable-moq-lead-time-and-quotation');
+const leadTimeCopy = leadTimeGuide
+  ? [leadTimeGuide.answer, leadTimeGuide.intro, ...leadTimeGuide.sections.map((section) => section.heading + ' ' + section.body), leadTimeGuide.buyerFramework.decision, ...(leadTimeGuide.faqs ?? []).flatMap((faq) => [faq.question, faq.answer])].join(' ')
+  : '';
+if (/wholesale water slides|water slides for sale/i.test(slideCategoryProfile.title + ' ' + slideCategoryProfile.description + ' ' + slideCategoryProfile.keywords + ' ' + slideCategoryProfile.h1)) {
+  failures.push('Inflatable Slide category targets the dedicated water-slide category search intent');
+}
+if (!waterSlideCategoryProfile || !slideCategoryProfile.related.includes('Inflatable Water Slide')) {
+  failures.push('Inflatable Slide category is missing its link path to the dedicated water-slide category');
+}
+if (!leadTimeGuide || /5[–-]14\s*(?:work|working)\s*days/i.test(leadTimeCopy)) {
+  failures.push('Inflatable lead-time guide contains an unverified fixed production-time claim');
+}
+
 const onlineBuyingGuide = blogArticles.find((article) => article.slug === 'where-to-buy-commercial-bounce-houses-online');
 const qualityGuide = blogArticles.find((article) => article.slug === 'what-defines-high-quality-commercial-inflatables');
 if (!onlineBuyingGuide || !/where to buy bounce houses/i.test(onlineBuyingGuide.keywords)
@@ -278,7 +314,7 @@ if (!onlineBuyingGuide || !/where to buy bounce houses/i.test(onlineBuyingGuide.
   failures.push('Commercial bounce-house sourcing guide is missing online-buying or auction intent');
 }
 if (!qualityGuide || !/high quality inflatables online/i.test(qualityGuide.keywords)
-  || !qualityGuide.faqs?.some((faq) => /thicker PVC/i.test(faq.question))) {
+  || !qualityGuide.faqs?.some((faq) => /thicker material/i.test(faq.question))) {
   failures.push('Commercial inflatable quality guide is missing its online-buying or material-evaluation intent');
 }
 for (const article of [onlineBuyingGuide, qualityGuide].filter(Boolean)) {

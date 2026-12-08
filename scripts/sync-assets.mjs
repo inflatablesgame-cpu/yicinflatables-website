@@ -31,7 +31,7 @@ function cleanCategoryName(value) {
 
 function cleanProductName(value) {
   const withoutMaterialNotes = value
-    .replace(/材料.*?PVC/iu, ' ')
+    .replace(/材料.*?(?:PVC|TPU|Oxford)/iu, ' ')
     .replace(/材料\s*\d+(?:\.\d+)?\s*TPU/iu, ' ')
     .replace(/材料\s*Oxford/iu, ' ')
     .replace(/材料是牛津布/iu, ' ')
@@ -39,7 +39,7 @@ function cleanProductName(value) {
   return withoutMaterialNotes
     .replace(/^\s*\d+(?:\.\d+)?\s*m?\s*diameter\s*\+.*?(?=\binflatable\b)/i, '')
     .replace(/^\s*\d+(?:\.\d+)?\s*dia\s*x.*?mH\s*/i, '')
-    .replace(/^\s*\d+(?:\.\d+)?mH(?:\s+\d+(?:\.\d+)?mm\s*PVC)?\s*/i, '')
+    .replace(/^\s*\d+(?:\.\d+)?mH(?:\s+\d+(?:\.\d+)?mm\s*(?:PVC|TPU|Oxford))?\s*/i, '')
     .replace(/^\s*\d+(?:\.\d+)?(?:[x×z]\d+(?:\.\d+)?m?){1,3}\s*(?:m\b)?\s*/i, '')
     .replace(/^\s*\d+(?:\.\d+)?m(?:\s*[x×]\s*\d+(?:\.\d+)?m){1,3}\s*/i, '')
     .replace(/^\s*[\d.]+\s*m\s+Dia\s+/i, '')

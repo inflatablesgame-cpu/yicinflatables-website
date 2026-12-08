@@ -19,6 +19,9 @@ type AnalyticsEvent = {
   utmContent?: string;
   gclid?: string;
   msclkid?: string;
+  statusCode?: string;
+  reason?: string;
+  channel?: string;
 };
 
 const allowedEvents = new Set([
@@ -26,6 +29,11 @@ const allowedEvents = new Set([
   'whatsapp_click',
   'quote_click',
   'email_click',
+  'form_start',
+  'form_blocked',
+  'form_submit_attempt',
+  'form_submit_success',
+  'form_submit_error',
 ]);
 
 function cleanText(value: unknown, maxLength = 500) {
@@ -54,6 +62,9 @@ function cleanEvent(value: unknown): AnalyticsEvent | null {
     utmContent: cleanText(input.utmContent, 300),
     gclid: cleanText(input.gclid, 300),
     msclkid: cleanText(input.msclkid, 300),
+    statusCode: cleanText(input.statusCode, 10),
+    reason: cleanText(input.reason, 100),
+    channel: cleanText(input.channel, 40),
   };
 }
 

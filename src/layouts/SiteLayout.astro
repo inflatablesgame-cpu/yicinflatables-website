@@ -92,11 +92,17 @@ const websiteSchema = {
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GMMWMWHNMY"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  const analyticsWindow = window as Window & {
+    dataLayer?: IArguments[];
+    gtag?: (...args: unknown[]) => void;
+  };
+  analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
+  analyticsWindow.gtag = function () {
+    analyticsWindow.dataLayer?.push(arguments);
+  };
+  analyticsWindow.gtag('js', new Date());
 
-  gtag('config', 'G-GMMWMWHNMY');
+  analyticsWindow.gtag('config', 'G-GMMWMWHNMY');
 </script>
 
     <meta charset="UTF-8" />
@@ -325,7 +331,7 @@ const websiteSchema = {
         if (!navigator.sendBeacon('/api/analytics', eventBlob)) {
           fetch('/api/analytics', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, keepalive: true }).catch(() => undefined);
         }
-        if (eventType !== 'page_view' && typeof trackingWindow.gtag === 'function') {
+        if (eventType !== 'page_view' && eventType !== 'form_submit_success' && typeof trackingWindow.gtag === 'function') {
           trackingWindow.gtag('event', eventType, {
             event_category: 'lead_interaction',
             link_text: details.linkLabel || '',

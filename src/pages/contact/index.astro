@@ -16,7 +16,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
 ---
 
 <SiteLayout title="Contact an Inflatable Products Supplier | YIC" description="Contact YIC, a factory-direct inflatable products supplier, for commercial product quotes, OEM/ODM development, specifications, and export coordination." keywords="inflatable products supplier contact, contact inflatable manufacturer, commercial inflatable quote, OEM inflatable supplier, factory inflatable quotation">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Contact</div><p class="eyebrow">Talk to the factory</p><h1>Contact an Inflatable Products Supplier</h1><p>Send a model, quantity, destination, and any artwork or dimensions. We will reply with the next practical step.</p></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Contact</div><p class="eyebrow">Talk to the factory</p><h1>Contact an Inflatable Products Supplier</h1><p>Send a model, quantity, destination, and any artwork or dimensions. We will reply with the next practical step.</p><div class="hero-actions"><a class="button" href="#quote-form">Request a quote</a></div></div></section>
   <section class="section"><div class="container contact-grid">
     <div class="contact-copy"><p class="eyebrow">Direct contact</p><h2>Clear answers, from the people coordinating your order</h2><p>For the fastest response, include the product category, target quantity, country, preferred size, branding requirements, and expected delivery date.</p><div class="contact-list"><div class="contact-list-group"><span>Email</span><span>{company.teamEmails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}</span></div><div class="contact-list-group"><span>WhatsApp</span><span>{company.teamWhatsApp.map((number, index) => <a href={`https://wa.me/${number}`} target="_blank" rel="noopener">{company.teamWhatsAppDisplay[index]}</a>)}</span></div><a href={company.facebook} target="_blank" rel="noopener"><span>Facebook</span><span>YIC Inflatable Sports</span></a><a href={company.youtube} target="_blank" rel="noopener"><span>YouTube</span><span>@YICInflatables</span></a><div><span>Website</span><span>{company.domain}</span></div></div></div>
     <form id="quote-form" class="quote-form" data-quote-form action={formEndpoint} method="post">
@@ -31,7 +31,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
         <div class="form-field"><label for="destination">Delivery destination <span>(optional)</span></label><input id="destination" name="Destination" autocomplete="off" placeholder="Country, city or port" /></div>
         <div class="form-field"><label for="timeline">Target delivery date <span>(optional)</span></label><input id="timeline" name="Timeline" placeholder="Month or date" /></div>
         <div class="form-field full"><label for="message">Requirements <span>(optional)</span></label><textarea id="message" name="Requirements" placeholder="Quantity, size, logo, colors, delivery date, and any other details">{prefillMessage}</textarea></div>
-        <div class="form-field full turnstile-field"><div class="cf-turnstile" data-sitekey="0x4AAAAAAF4ZMJcE6ROgut-Q" data-theme="light"></div></div>
+        <div class="form-field full turnstile-field"><div class="cf-turnstile" data-sitekey="0x4AAAAAAF4ZMJcE6ROgut-Q" data-theme="light" data-appearance="interaction-only"></div></div>
         <input type="text" name="Website" tabindex="-1" autocomplete="off" aria-hidden="true" class="form-honeypot" />
         <input type="hidden" name="Form Started At" value="" />
         <input type="hidden" name="Email" value="" />
@@ -64,6 +64,12 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
     const emailInput = document.querySelector('input[name="Email"]');
     const phoneInput = document.querySelector('input[name="Phone / WhatsApp"]');
     const formStartedAtInput = document.querySelector('input[name="Form Started At"]');
+    const trackingWindow = window as Window & {
+      yicTrack?: (eventType: string, details?: Record<string, string>) => void;
+    };
+    form?.addEventListener('focusin', () => {
+      trackingWindow.yicTrack?.('form_start', { product: queryProduct });
+    }, { once: true });
     if (formStartedAtInput) formStartedAtInput.value = String(Date.now());
     const attribution = window.yicTrackingAttribution ?? {};
     const attributionFields = {
@@ -147,6 +153,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       }
       const turnstileToken = form.querySelector('[name="cf-turnstile-response"]')?.value || '';
       if (!turnstileToken) {
+        trackingWindow.yicTrack?.('form_blocked', { product: queryProduct, reason: 'turnstile_token_missing' });
         if (toast) toast.textContent = 'Please complete the spam check before sending.';
         toast?.classList.add('is-visible');
         return;
@@ -158,10 +165,12 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       for (const [key, value] of data.entries()) payload.set(key, String(value));
       payload.set('Subject', subject);
       payload.set('Message', message);
+      trackingWindow.yicTrack?.('form_submit_attempt', { product: queryProduct });
       fetch(formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: payload })
         .then(async (response) => {
           const result = await response.json().catch(() => ({}));
           if (!response.ok) {
+            trackingWindow.yicTrack?.('form_submit_error', { product: queryProduct, statusCode: String(response.status) });
             if (response.status === 400 || response.status === 403) {
               if (toast) toast.textContent = result.error || 'Please check the form and try again.';
               toast?.classList.add('is-visible');
@@ -176,6 +185,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
               product: String(data.get('Product') || ''),
             });
           }
+          trackingWindow.yicTrack?.('form_submit_success', { product: queryProduct, channel: String(result.channel || 'unknown') });
           if (toast) toast.textContent = 'Thanks. Your request has been sent.';
           toast?.classList.add('is-visible');
           form.reset();
@@ -191,6 +201,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
           });
         })
         .catch(() => {
+          trackingWindow.yicTrack?.('form_submit_error', { product: queryProduct, reason: 'delivery_or_network_failure' });
           window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
           if (toast) toast.textContent = 'The request could not be sent automatically. Your email draft is ready to send.';
           toast?.classList.add('is-visible');
