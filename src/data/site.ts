@@ -68,6 +68,167 @@ export function productCardImage(product: Pick<Product, 'images'>) {
 }
 
 const productGalleryImageAltOverrides: Record<string, string[]> = {
+  'inflatable-logo-display': [
+    'Purple illuminated circular logo display above a red inflatable base in the factory showroom',
+    'Teal illuminated logo ring on a red inflatable base, photographed from the front',
+    'Lime-green circular logo ring over a red inflatable base in a factory product photo',
+    'Red illuminated circular logo display above its matching red inflatable plinth',
+    'Blue circular branded sign mounted on a red inflatable display base',
+  ],
+  'inflatable-candy-shop': [
+    'Brown-and-white candy-shop inflatable truck with a striped serving awning, front view',
+    'Candy-shop truck display showing its striped awning and side panel from an angle',
+    'Three-quarter view of the brown candy-shop inflatable with a front service counter',
+    'Side and rear view of the candy-shop truck with its inflatable serving-window structure',
+    'Product rendering of the brown-and-white candy-shop truck with striped awning',
+  ],
+  'pop-up-tent-food-truck': [
+    'Pink-and-white inflatable food truck with striped awning and front counter, showroom view',
+    'Angled view of the pink food-truck display showing the serving window and side panel',
+    'Side view of the pink-and-white inflatable truck booth and its counter layout',
+    'Rear view of the pink inflatable truck showing its enclosed interior structure',
+    'Interior view of the pink truck booth with its counter and blue wall panel',
+  ],
+  'inflatable-tiki-bar-for-sale': [
+    'Tiki bar inflatable with palm details, thatched canopy and front counter, three-quarter view',
+    'Front view of the tropical inflatable bar with palm columns and a thatched roof',
+    'Angled side view of the tiki bar showing its open counter and canopy',
+    'Rear view of the inflatable tiki bar with its enclosed back panel and roof',
+    'Product rendering of the tropical bar with palm-tree columns and canopy',
+  ],
+  'inflatable-pool-bar': [
+    'Red-and-white inflatable pool bar with a wide front counter and branded canopy',
+    'Angled view of the white event bar showing its red base and open service counter',
+    'Side view of the red-and-white pool bar with its canopy and counter panels',
+    'Front view of the inflatable bar with red curtains and a wide service opening',
+    'Three-quarter view of the red-and-white bar structure in the factory showroom',
+  ],
+  'inflatable-hungry-hippo-game-for-sale': [
+    'Round Hungry Hippo inflatable game with four colored player bays around a central play area',
+    'Angled view of the Hungry Hippo game showing its blue, orange, yellow and red sections',
+    'Four-sided inflatable Hungry Hippo arena arranged around the center play space',
+    'View into the Hungry Hippo game showing colored player lanes and the central opening',
+    'Close-up of a yellow game-piece area and attached play equipment inside the arena',
+  ],
+  'inflatable-water-roller-ball': [
+    'Transparent water roller ball with bright pink and green inner supports on a wet floor',
+    'Side view of the clear water roller showing its circular pink and green inner panels',
+    'Three-quarter view of the transparent inflatable water roller ball in the showroom',
+    'Front view through the clear roller ball to its colored interior supports',
+    'Product drawing of the transparent water roller ball and its internal support layout',
+  ],
+  'human-foosball-inflatable-for-sale': [
+    'Red human foosball field with black perimeter rails, goal openings and white center markings',
+    'Raised view of the human foosball court showing its red play area and black side rails',
+    'Angled view of the outdoor foosball inflatable with goals at both ends',
+    'Side view of the long red foosball field with perimeter barriers and entry points',
+    'End view of the human foosball court showing the black goal and boundary layout',
+  ],
+  'human-sized-whac-a-mole': [
+    'Colorful round Whac-A-Mole inflatable with several player openings around the top',
+    'Angled view of the circular Whac-A-Mole game showing its green top and printed sides',
+    'Front view of the game booth with multiple yellow-rimmed openings and character graphics',
+    'Close view across the Whac-A-Mole play surface and its raised openings',
+    'Side detail of the printed green-and-white inflatable game wall',
+  ],
+  'human-whack-a-mole-team-building-game': [
+    'Black-and-yellow round Whack-A-Mole inflatable with raised circular player openings',
+    'Angled view of the tire-style Whack-A-Mole game showing its yellow-and-black body',
+    'Top view into the circular game with padded openings and the central play area',
+    'Interior detail of the inflatable game showing its yellow inner surface and openings',
+    'Product drawing of the round black-and-yellow Whack-A-Mole game structure',
+  ],
+  'inflatable-whack-a-mole-game-for-adults': [
+    'Green-and-gray Whack-A-Mole inflatable with circular play openings and raised center feature',
+    'Front angle of the green Whack-A-Mole game showing its gray inflatable perimeter',
+    'Side view of the adult Whack-A-Mole game with yellow-rimmed openings',
+    'Interior view of the gray inflatable play area and its round central surface',
+    'Soft play mallets and target pieces supplied for the Whack-A-Mole game',
+  ],
+  'inflatable-whack-a-mole-game-manufacturer': [
+    'Bright green Whack-A-Mole inflatable with colored target openings and printed character panels',
+    'Angled view of the green inflatable game showing its round raised perimeter',
+    'Front view of the Whack-A-Mole booth with yellow entry arches and printed game graphics',
+    'Close view inside the game showing its green and gray inflatable wall structure',
+    'Set of soft play mallets and target pieces for the inflatable Whack-A-Mole game',
+  ],
+  'batter-up-inflatable-game': [
+    'Red-and-yellow Batter Up inflatable baseball game with a blue front base and target area',
+    'Angled view of the Batter Up game showing its red frame, yellow supports and netting',
+    'Side view of the baseball inflatable with its open hitting area and front platform',
+    'Rear view of the red game structure showing the enclosed back panel and support frame',
+    'Product rendering of the Batter Up baseball game with its target and hitting layout',
+  ],
+  'commercial-inflatable-gaga-ball-pit': [
+    'Blue-and-green octagonal inflatable Gaga ball pit with a wide open playing area',
+    'Angled view of the Gaga ball arena showing its blue walls and green top rail',
+    'Side view of the octagonal inflatable court and its low perimeter walls',
+    'Interior view across the open Gaga ball pit floor and padded boundaries',
+    'Top-down product drawing of the blue-and-green octagonal Gaga ball court',
+  ],
+  'inflatable-slip-and-slide-with-pool': [
+    'Blue-and-white slip-and-slide inflatable with arched lanes and a front splash pool',
+    'Angled view of the water slide showing its white arches and blue landing pool',
+    'Side view of the blue slip-and-slide layout with raised side walls and pool finish',
+    'Wide view across the dual wet-play lanes and the pool landing area',
+    'Front view of the arched slide entrance above the blue splash pool',
+  ],
+  'white-inflatable-pool-slide-combo': [
+    'White inflatable pool-slide combo with a side slide and shallow front pool',
+    'Angled view of the white slide combo showing its climb wall and pool section',
+    'Front view of the pool slide with its climbing holds and broad landing area',
+    'Side view of the white inflatable slide and enclosed pool layout',
+    'Close view of the inflatable pool interior and slide run-out surface',
+  ],
+  'adventure-play-inflatable-park': [
+    'Colorful inflatable play park with character panels, climbing sections and a central slide',
+    'Side view of the play park showing its tall towers and connected obstacle area',
+    'Close view of the parallel slide lanes between the themed character panels',
+    'Detail of a round crawl-through tunnel in the red, yellow and blue play structure',
+    'Product rendering of the multi-zone adventure play inflatable park',
+  ],
+  'dinosaur-inflatable-playground': [
+    'Dinosaur inflatable playground with large dinosaur figures above a colorful obstacle course',
+    'Angled view of the dinosaur play course with its green, orange and yellow sections',
+    'Close view of the large dinosaur figure above the inflatable play route',
+    'Detail of the dinosaur-themed course showing its tunnel and climbing elements',
+    'Product rendering of the dinosaur playground and its connected activity modules',
+  ],
+  'teddy-bear-bounce-house': [
+    'Pink teddy-bear inflatable playground with arched play openings and raised bear figures',
+    'Angled view of the pink play course with its teddy-bear landmarks and side arches',
+    'Side view showing the pink inflatable barriers and elevated teddy-bear figure',
+    'Close view of a circular tunnel opening in the pink inflatable playground',
+    'Detail of the pink bounce and slide area with its soft arched entrance',
+  ],
+  'super-mario-commercial-bounce-house': [
+    'Colorful character bounce house with Mario-themed artwork, front entrance and side slide',
+    'Angled view of the character inflatable showing its raised figures and blue side walls',
+    'Close view down the red-and-yellow slide lane with blue climbing steps',
+    'Interior view of the slide and climbing steps between the inflatable side walls',
+    'Product rendering of the colorful character bounce-house and slide structure',
+  ],
+  'super-mario-theme-bounce-house': [
+    'Colorful character bounce house with Mario-themed artwork and a raised slide section',
+    'Front view of the character inflatable showing its towers, entrance and play area',
+    'Angled side view of the bounce house with its long raised slide lane',
+    'Side profile of the multicolor inflatable slide and its climbing access',
+    'Close view of the colorful slide lane and blue climbing steps',
+  ],
+  'commercial-inflatable-paddle-boat-pool-for-sale': [
+    'Blue rectangular inflatable pool with small colorful paddle boats arranged inside',
+    'View across the pool with a guest beside the blue inflatable perimeter wall',
+    'Outdoor water-play session in the blue pool with a participant and paddle boat',
+    'Indoor view of the shallow inflatable pool with colorful water-play equipment',
+    'Wide view of the pool interior and its blue inflatable side wall',
+  ],
+  'floating-island-inflatable-water-park': [
+    'Circular floating water park with a blue perimeter ring and central yellow play feature',
+    'Angled view of the round floating island with a blue ring and green-yellow center',
+    'Side view of the circular water-play platform and its raised central attraction',
+    'Wide view of the floating inflatable ring beside the pool edge',
+    'Top-down product drawing of the circular floating island and central play area',
+  ],
   'iron-man-bounce-house': [
     'Front view of a red Iron Man bounce house combo with a character-shaped entrance and front step',
     'Side view of the Iron Man bounce house showing the enclosed jumping area and mesh window',
@@ -85,12 +246,13 @@ const productGalleryImageAltOverrides: Record<string, string[]> = {
 };
 
 function conciseAlt(value: string, limit = 125) {
-  const sentence = value.trim()
+  let sentence = value.trim()
     .replace(/\blisted at \d+(?:\.\d+)?\s*m\s*(?:dia|diameter) in Commercial TPU\b/gi, 'configured')
     .replace(/\b\d+(?:\.\d+)?\s*m\s*(?:dia|diameter)\b/gi, '')
     .replace(/\b\d+(?:\.\d+)?\s*(?:x|×)\s*\d+(?:\.\d+)?(?:\s*(?:x|×)\s*\d+(?:\.\d+)?)?\s*(?:m|cm|mm|ft|feet|inch|inches)\b/gi, '')
     .replace(/\b(?:commercial grade\s+)?\d+(?:\.\d+)?\s*mm\b/gi, '')
     .replace(/\b\d+\s*(?:oz|denier)\b/gi, '')
+    .replace(/\bOxford fabric\b/gi, '')
     .replace(/\bcommercial TPU\b/gi, '')
     .replace(/\blisted (?:at|for)\s+in\b/gi, 'listed for')
     .split(/(?<=[.!?])\s+/)[0]
@@ -105,59 +267,101 @@ function conciseAlt(value: string, limit = 125) {
     return cleaned.replace(/[\s,;:.-]+$/, '').trim();
   };
   if (sentence.length <= limit) return cleanEnding(sentence);
-  return cleanEnding(sentence.slice(0, limit + 1).replace(/\s+\S*$/, ''));
+  const commaBeforeLimit = sentence.lastIndexOf(',', limit);
+  let shortened = commaBeforeLimit >= Math.floor(limit * 0.55)
+    ? sentence.slice(0, commaBeforeLimit)
+    : sentence.slice(0, limit + 1).replace(/\s+\S*$/, '');
+  return cleanEnding(shortened);
 }
 
-function productGalleryAltCandidates(product: Product) {
+function productGalleryAltText(value: string) {
+  const description = conciseAlt(value);
+  return description.length < 60 ? conciseAlt(`${description} in its catalog view`) : description;
+}
+
+function includeProductImageKeyword(product: Product, value: string) {
   const keyword = productImageKeyword(product);
-  const detail = productDetailContent(product);
-  const primaryAlt = productImageAlt(product);
-  const applications = detail.applications.map((item) => item.title.trim()).filter(Boolean);
-  const descriptions = [
-    primaryAlt,
-    ...applications.map((application) => `${keyword} for ${application.toLowerCase()}`),
-  ];
-  const uniqueDescriptions = [...new Map(descriptions
-    .map((description) => conciseAlt(description))
-    .filter(Boolean)
-    .map((description) => [description.toLowerCase(), description])).values()];
-
-  const buyers = [
-    ...detail.primaryBuyer.split(/,|\band\b/i).map((buyer) => buyer.trim()).filter(Boolean),
-    'commercial event operators',
-    'inflatable distributors',
-    'commercial rental businesses',
-    'family entertainment venues',
-  ];
-  for (const buyer of buyers) {
-    if (uniqueDescriptions.length >= product.images.length) break;
-    const description = conciseAlt(`${keyword} for ${buyer}`);
-    if (uniqueDescriptions.some((item) => item.toLowerCase() === description.toLowerCase())) continue;
-    uniqueDescriptions.push(description);
-  }
-
-  return uniqueDescriptions.slice(0, product.images.length);
+  return value.toLowerCase().includes(keyword.toLowerCase())
+    ? productGalleryAltText(value)
+    : productGalleryAltText(`${keyword.charAt(0).toUpperCase()}${keyword.slice(1)}: ${value}`);
 }
 
 let productImageAltCache: Map<string, string> | undefined;
 
-function productImageFact(product: Product) {
-  const visibleFeature = productKeyFeatures(product).find((feature) => /^(?:visible layout|visual format|format shown|visible format):/i.test(feature));
-  if (visibleFeature) {
-    return visibleFeature
-      .replace(/^(?:visible layout|visual format|format shown|visible format):\s*/i, '')
-      .replace(/;.*$/, '')
-      .replace(/\s+to (?:create|provide|support|form|make)\b.*$/i, '')
-      .replace(/\s+for (?:weddings|receptions|events|exhibitions|festivals|retail|public|brand|family)\b.*$/i, '')
-      .trim();
-  }
+function productImageFeatureFacts(product: Product) {
+  const keyword = productImageKeyword(product).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const excludedFeature = /^(?:reference|commercial application|application|custom|specify|confirm|plan|review|commercial TPU|commercial grade|material|listed|core buyer|product search|typical project|game planning|rfq|play concept|commercial use|project planning|buyer|target buyers|customization|quote|designed for|export ready)/i;
+  const facts = productKeyFeatures(product)
+    .filter((feature) => /^(?:visible layout|visual format|format shown|visible format|play features):/i.test(feature)
+      || !/^[^:]{2,45}:/.test(feature))
+    .map((feature) => sanitizeB2BCopy(product, feature)
+      .replace(/^(?:visible layout|visual format|format shown|visible format|play features|activity format):\s*/i, '')
+      .replace(/\s*Reference (?:size|footprint|diameter|dimensions|training enclosure):?[^.]*\.?/gi, '')
+      .replace(/\b(?:commercial grade\s+)?\d+(?:\.\d+)?\s*(?:mm|oz|denier)(?:\s*\([^)]*\))?\s*(?:TPU|PVC|Oxford fabric)?\b/gi, '')
+      .replace(/\b\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?)*(?:\s*(?:m|cm|mm|ft|in))?\b/gi, '')
+      .replace(/\b\d+(?:\.\d+)?\s*(?:m|cm|mm|ft|in)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim())
+    .filter((fact) => {
+      const normalizedFact = fact.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      return fact.length >= 18 && fact.length <= 180
+        && !excludedFeature.test(fact)
+        && !/large branded display area|export.ready packing|custom logo and campaign artwork/i.test(fact)
+        && !/uses .{2,50} to create a recognizable bounce area|uses castle or princess styling|format creates a project.specific shelter/i.test(fact)
+        && normalizedFact !== keyword
+        && !normalizedFact.startsWith(`${keyword} ${keyword}`);
+    })
+    .map((fact) => fact.replace(/[.;:,\s]+$/, '').trim())
+    .filter(Boolean);
+  return [...new Map(facts.map((fact) => [fact.toLowerCase(), fact])).values()];
+}
 
+function productImageFact(product: Product) {
+  const searchable = `${product.title} ${product.sourceName} ${product.productSlug}`.toLowerCase();
+  if (/foam[- ]?(?:party[- ]?)?pit/.test(searchable)) return 'with a contained wall layout for supervised foam-party play';
+  if (/airbag|landing ramp/.test(searchable)) return 'with an inflatable landing surface for action-sports practice';
+  if (/inflatable trampoline/.test(searchable)) return 'with a raised inflatable jumping surface for supervised play';
+  if (product.category === 'Bumper Ball') return 'with a transparent spherical body-worn design for supervised group play';
+  if (/water walking ball|zorb water ball/.test(searchable)) return 'with a clear sphere for a supervised water-walking session';
+  const waterSlide = waterSlideProfile(product);
+  if (waterSlide?.visual) return waterSlide.visual;
+  const waterPark = newWaterParkProfile(product);
+  if (waterPark?.visual) return waterPark.visual;
+  const themePark = newThemeParkProfile(product);
+  if (themePark?.visual) return themePark.visual;
+  const featureFact = productImageFeatureFacts(product)[0];
+  if (featureFact) return featureFact;
+  if (product.category === 'Bounce House' || product.category === 'Bounce House Combo') {
+    return 'with an enclosed bounce area and pictured entrance';
+  }
+  if (product.category === 'Advertising Inflatable') return 'as a custom promotional display in its catalog configuration';
+  if (product.category === 'Inflatable Tent') return 'with a covered structure, entrance, and event-space layout';
   const purpose = sanitizeB2BCopy(product, productDetailContent(product).purpose)
     .split(/(?<=[.!?])\s+/)[0]
     .replace(/;.*$/, '')
     .replace(/\s+to (?:create|provide|support|form|make)\b.*$/i, '')
     .replace(/\s+for (?:weddings|receptions|events|exhibitions|festivals|retail|public|brand|family)\b.*$/i, '');
-  if (/\b(?:shows?|features?|combines?|uses?)\b/i.test(purpose)) return purpose;
+  const gameFormat = purpose.match(/commercial inflatable game format organized around ([^.]+)\./i);
+  if (gameFormat) {
+    const keyword = productImageKeyword(product);
+    const mechanic = gameFormat[1].replace(new RegExp(`\\s+for ${escapeRegExp(product.title)}$`, 'i'), '').trim();
+    if (/activity layout and play rules/i.test(mechanic) && /\b(?:3|4)\s+in\s+1\b/i.test(keyword)) {
+      return `${keyword} with multiple game stations for carnival play`;
+    }
+    if (/activity layout and play rules/i.test(mechanic) && /carnival games/i.test(keyword)) {
+      return `${keyword} with interactive target and challenge stations`;
+    }
+    if (/activity layout and play rules/i.test(mechanic) && /soccer field/i.test(keyword)) {
+      return `${keyword} with a defined boundary for soccer play`;
+    }
+    if (/activity layout and play rules/i.test(mechanic) && /trampoline/i.test(keyword)) {
+      return `${keyword} with an inflatable jumping surface for supervised play`;
+    }
+    if (/activity layout and play rules/i.test(mechanic)) return `${keyword} with an interactive game format`;
+    return `${keyword} with a game layout for ${mechanic}`;
+  }
+  if (purpose.length >= 24 && !/^(?:operators should|confirm |plan |review |send |provide |before (?:use|operation|production)|this listing focuses on|this listing features|this listing is positioned|the reference footprint|no fixed reference dimensions)/i.test(purpose)
+    && !/reference (?:size|dimensions|footprint|landing format)|custom dimensions available/i.test(purpose)) return purpose;
 
   const categoryFacts: Record<string, string> = {
     'Advertising Inflatable': 'as a custom promotional display in its catalog configuration',
@@ -179,6 +383,8 @@ function productImageFact(product: Product) {
 export function productImageKeyword(product: Product) {
   const cleaned = productPrimaryKeyword(product)
     .replace(/\b\d+(?:\.\d+)?\s*(?:x|×)\s*\d+(?:\.\d+)?(?:\s*(?:x|×)\s*\d+(?:\.\d+)?)?\s*(?:m|cm|mm|ft|feet|inch|inches)\b/gi, '')
+    .replace(/\b\d+(?:\.\d+)?\s*(?:m|cm|mm|ft|feet|inch|inches)(?:\s*(?:dia(?:meter)?|high|wide|long))?\b/gi, '')
+    .replace(/\s+\b(?:for sale|for rent|rental|manufacturer|wholesale|supplier|oem supplier)\b$/i, '')
     .replace(/\s+model$/i, '')
     .replace(/\bcommercial\s+commercial\b/gi, 'commercial')
     .replace(/\s+/g, ' ')
@@ -193,8 +399,13 @@ function buildProductImageAltCache() {
     product,
     alt: (() => {
       const curatedMainImageAlt = productGalleryImageAltOverrides[product.productSlug]?.[0];
-      if (curatedMainImageAlt) return conciseAlt(curatedMainImageAlt);
       const keyword = productImageKeyword(product);
+      if (curatedMainImageAlt) {
+        const curatedAlt = conciseAlt(curatedMainImageAlt);
+        return curatedAlt.toLowerCase().includes(keyword.toLowerCase())
+          ? curatedAlt
+          : conciseAlt(`${keyword.charAt(0).toUpperCase()}${keyword.slice(1)}: ${curatedAlt}`);
+      }
       const fact = productImageFact(product);
       const description = fact.toLowerCase().includes(keyword.toLowerCase())
         ? fact
@@ -216,7 +427,8 @@ function buildProductImageAltCache() {
   return new Map(candidates.map(({ product, alt }) => {
     if ((counts.get(alt.toLowerCase()) ?? 0) === 1) return [product.slug, alt];
     const title = productHeadingTitle(product);
-    return [product.slug, conciseAlt(`${title}: ${alt}`)];
+    const slugLabel = product.productSlug.replace(/-/g, ' ');
+    return [product.slug, conciseAlt(`${title} (${slugLabel}): ${alt}`)];
   }));
 }
 
@@ -228,10 +440,59 @@ export function productImageAlt(product: Product) {
     .trim();
 }
 
+let productGalleryImageAltCache: Map<string, string[]> | undefined;
+
+function buildProductGalleryImageAltCache() {
+  const entries = products.flatMap((product) => {
+    const keyword = productImageKeyword(product);
+    const mainAlt = productImageAlt(product);
+    const visualMatch = mainAlt.match(/\b(shown as|shown with|showing)\s+(.+)$/i);
+    const visualFact = (visualMatch?.[2] || productImageFact(product))
+      .replace(/^(?:as|with)\s+/i, '')
+      .replace(/[.!?]+$/, '')
+      .trim();
+    const capitalizedKeyword = `${keyword.charAt(0).toUpperCase()}${keyword.slice(1)}`;
+    const galleryViews = [
+      mainAlt,
+      `${capitalizedKeyword}: ${visualFact}.`,
+      `Catalog view of ${keyword} showing ${visualFact}.`,
+      `The ${keyword} is pictured with ${visualFact}.`,
+      `Product gallery view: ${keyword} with ${visualFact}.`,
+    ].map(productGalleryAltText);
+
+    return product.images.map((_image, index) => {
+      const curatedAlt = product.imageAlts?.[index] ?? productGalleryImageAltOverrides[product.productSlug]?.[index];
+      return {
+        product,
+        index,
+        alt: curatedAlt?.trim() ? includeProductImageKeyword(product, curatedAlt) : galleryViews[index % galleryViews.length],
+      };
+    });
+  });
+
+  const counts = new Map<string, number>();
+  for (const { alt } of entries) {
+    const key = alt.toLowerCase().replace(/\s+/g, ' ');
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+
+  const result = new Map<string, string[]>();
+  for (const { product, index, alt } of entries) {
+    const key = alt.toLowerCase().replace(/\s+/g, ' ');
+    const disambiguatedAlt = (counts.get(key) ?? 0) > 1
+      ? conciseAlt(`${productImageKeyword(product)} (${product.productSlug.replace(/-/g, ' ')}): ${alt}`)
+      : alt;
+    const uniqueAlt = productGalleryAltText(disambiguatedAlt);
+    const productAlts = result.get(product.slug) ?? [];
+    productAlts[index] = uniqueAlt;
+    result.set(product.slug, productAlts);
+  }
+  return result;
+}
+
 export function productGalleryImageAlt(product: Product, index: number) {
-  const curatedAlt = product.imageAlts?.[index] ?? productGalleryImageAltOverrides[product.productSlug]?.[index];
-  if (curatedAlt?.trim()) return conciseAlt(curatedAlt);
-  return productGalleryAltCandidates(product)[index] ?? productImageAlt(product);
+  productGalleryImageAltCache ??= buildProductGalleryImageAltCache();
+  return productGalleryImageAltCache.get(product.slug)?.[index] ?? productImageAlt(product);
 }
 
 export function categoryImageAlt(category: Category) {
@@ -389,7 +650,7 @@ export function sanitizeNonRentalB2BCopy(value: string) {
     .replace(/party[- ]rental businesses?/gi, 'party distributors and event operators')
     .replace(/party[- ]rental companies?/gi, 'party distributors and event operators')
     .replace(/rental[- ]fleet buyers?/gi, 'commercial fleet buyers')
-    .replace(/rental[- ]fleets?/gi, 'commercial equipment fleets')
+    .replace(/rental[- ]fleets?/gi, (match) => /s$/i.test(match) ? 'commercial equipment fleets' : 'commercial equipment fleet')
     .replace(/rental[- ]operators?/gi, 'commercial event operators')
     .replace(/rental[- ]programs?/gi, 'repeat-use commercial programs')
     .replace(/rental[- ]packages?/gi, 'commercial event packages')
@@ -708,7 +969,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     related: ['Inflatable Games', 'Bounce House Combo', 'Inflatable Slide'],
   },
   'Inflatable Slide': {
-    title: 'Commercial Inflatable Slides for Sale | OEM Manufacturer | YIC',
+    title: 'Commercial Inflatable Slides for Sale | YIC',
     description: 'Explore commercial inflatable slides for event operators, venues, distributors, and rental fleets. Compare models and confirm site fit with YIC.',
     keywords: 'commercial inflatable slide, commercial inflatable slides for sale, inflatable slide manufacturer, commercial dry slide, inflatable event slide, giant inflatable slide, inflatable slip and slide for adults, inflatable slide OEM',
     h1: 'Commercial Inflatable Slides for Events and Venues',
@@ -5949,7 +6210,7 @@ export function productRelatedProducts(product: Product, limit = 4) {
     .map(({ item }) => item);
 }
 
-export function productCardDescription(product: Product) {
+function productCardDescriptionSource(product: Product) {
   const name = cardNameVariant(product);
   const lowerName = name.replace(/^The /, 'the ');
   const application = productApplication(product);
@@ -6013,7 +6274,7 @@ export function productCardDescription(product: Product) {
   if (product.category === 'Inflatable Games' && airHockeyKeywordSet(product).length) return `A commercial inflatable air hockey game for supervised head-to-head play at rental events, FECs, schools, and branded activations. ${reference}`;
   if (product.category === 'Inflatable Games' && connectFourBasketballKeywordSet(product).length) {
     if (product.productSlug === 'connect-four-basketball-inflatable') {
-      return `A custom-size inflatable Connect Four basketball game combining a target grid with multiple hoops and shooting openings. Confirm grid layout, scoring rules, ball supply, and shooting-line plan. ${reference}`;
+      return `A custom inflatable Connect Four basketball game combining a target grid with multiple hoops and shooting openings. Confirm grid layout, scoring rules, ball supply, and shooting-line plan. ${reference}`;
     }
     const scene = product.productSlug === 'inflatable-connect-4-basketball' ? 'Outdoor-event' : 'Indoor-venue';
     return `${scene} inflatable Connect Four basketball game combining a target grid with basketball shooting for supervised contests, school activities, rentals, and branded events. Confirm scoring and player rotation. ${reference}`;
@@ -6187,6 +6448,55 @@ export function productCardDescription(product: Product) {
   };
   const choices = variants[product.category] ?? [`This model is made for ${application}.`];
   return `${choices[cardVariantIndex(product, choices.length)]} ${reference}`;
+}
+
+export function productCardDescription(product: Product) {
+  const description = productCardDescriptionSource(product);
+  const withoutSpecifications = description
+    .replace(/\s*(?:Reference size|Custom dimensions available|listed at)\s*:?[^.]*\.?/gi, '')
+    .replace(/\bCommercial grade\s+\d+(?:\.\d+)?\s*(?:mm|oz|denier)(?:\s*\([^)]*\))?\s*(?:TPU|PVC|Oxford fabric)\b/gi, '')
+    .replace(/\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)(?:\s*\([^)]*\))?\s*(?:TPU|PVC|Oxford fabric)\b/gi, '')
+    .replace(/\b\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?)*(?:\s*(?:m|cm|mm|ft|in))?\b/gi, '')
+    .replace(/\b\d+(?:\.\d+)?\s*(?:m|cm|mm|ft|in)\b(?!\s+\d)/gi, '')
+    .replace(new RegExp(escapeRegExp(product.material), 'gi'), '')
+    .replace(/\b(?:TPU|PVC|Oxford fabric)\b/gi, '')
+    .replace(/\b(?:a|an)\s+(?:diameter|length|width|height)\b/gi, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s+([,.;:])/g, '$1')
+    .replace(/([,;:])\s*([.!?])/g, '$2')
+    .replace(/\.{2,}/g, '.')
+    .replace(/\ba enclosed\b/gi, 'an enclosed')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const sentences = withoutSpecifications
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => sentence.length >= 28);
+  const selected: string[] = [];
+  for (const sentence of sentences) {
+    const remaining = 220 - selected.join(' ').length - (selected.length ? 1 : 0);
+    if (remaining < 40) break;
+    if (sentence.length > remaining) continue;
+    selected.push(sentence);
+    if (selected.join(' ').length >= 170 || selected.length >= 2) break;
+  }
+  const baseDescription = selected.join(' ') || `${productHeadingTitle(product)} for commercial applications.`;
+  const detail = productDetailContent(product);
+  const application = detail.applications[0]?.title || detail.primaryBuyer;
+  const applicationPhrase = application.length > 48
+    ? application.slice(0, 48).replace(/\s+\S*$/, '').replace(/[,;:. ]+$/, '')
+    : application;
+  const suffix = ` Suited to ${applicationPhrase.toLowerCase()}.`;
+  const availableLength = 220 - suffix.length;
+  const completeSentences: string[] = [];
+  for (const sentence of baseDescription.split(/(?<=[.!?])\s+/)) {
+    const candidate = [...completeSentences, sentence].join(' ');
+    if (candidate.length > availableLength) break;
+    completeSentences.push(sentence);
+  }
+  if (completeSentences.length) return `${completeSentences.join(' ')}${suffix}`;
+
+  return `${productHeadingTitle(product)} suits ${applicationPhrase.toLowerCase()}.`;
 }
 
 function inlineCustomizationCopy(value: string | string[]) {
@@ -6964,10 +7274,26 @@ function initializeProductFaqs() {
 export function productFaqs(product: Product) {
   initializeProductFaqs();
   const faqs = productFaqCache!.get(product.slug) ?? buildProductFaqs(product);
-  if (faqs.some((faq) => /minimum order quantity/i.test(faq.question))) return faqs;
+  const hasDedicatedMinimumOrderFaq = faqs.some((faq) => /minimum order quantity/i.test(faq.question));
   const name = productDisplayTitle(product);
+  const withoutDedicatedMinimumOrderFaq = faqs.filter((faq) => !/minimum order quantity/i.test(faq.question));
+  const quotationIndex = withoutDedicatedMinimumOrderFaq.findIndex((faq) => /\b(?:quote|quotation|price|pricing|rfq|inquiry|order request|sourcing)\b/i.test(faq.question));
+  const minimumOrderAnswer = (answer: string) => /minimum order quantity.{0,40}1 unit/i.test(answer)
+    ? answer
+    : `YIC’s minimum order quantity is 1 unit. ${answer}`;
+  if (quotationIndex >= 0) {
+    return withoutDedicatedMinimumOrderFaq.map((faq, index) => index === quotationIndex
+      ? { ...faq, answer: minimumOrderAnswer(faq.answer) }
+      : faq);
+  }
+  if (hasDedicatedMinimumOrderFaq) {
+    const finalFaqIndex = withoutDedicatedMinimumOrderFaq.length - 1;
+    return withoutDedicatedMinimumOrderFaq.map((faq, index) => index === finalFaqIndex
+      ? { ...faq, answer: minimumOrderAnswer(faq.answer) }
+      : faq);
+  }
   return [
-    { question: `What is the minimum order quantity for ${name}?`, answer: `YIC’s minimum order quantity is 1 unit. You can start with one ${name}; final pricing, specifications, accessories, production timing, and shipping are confirmed for the selected configuration and destination.` },
+    { question: `What is the minimum order quantity for ${name}?`, answer: `YIC’s minimum order quantity is 1 unit. Final pricing, specifications, accessories, production timing, and shipping are confirmed for the selected configuration and destination.` },
     ...faqs,
   ];
 }

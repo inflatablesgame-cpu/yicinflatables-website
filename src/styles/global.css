@@ -91,6 +91,10 @@ h3 { font-size: 1.25rem; }
 .hero-note { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 58px; color: rgba(7,24,44,.82); font-size: .9rem; font-weight: 650; }
 .hero-note span { display: flex; align-items: center; gap: 8px; }
 .hero-note i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.home-hero h1 { max-width: 760px; margin-bottom: 18px; }
+.home-hero p { max-width: 680px; font-size: 1.08rem; font-weight: 500; }
+.home-hero .hero-supporting { margin-top: 8px; font-size: 1rem; font-weight: 450; }
+.home-hero .hero-actions { margin-top: 22px; }
 
 .stats { position: relative; z-index: 2; margin-top: -62px; }
 .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); box-shadow: var(--shadow); }
@@ -820,6 +824,12 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
   .hero h1, .page-hero h1, .article-hero h1 { max-width: 100%; font-size: clamp(2rem, 6vw, 2.4rem); }
   .hero .hero-supporting { margin-top: 5px; font-size: .98rem; }
   .hero-note { flex-direction: column; gap: 8px; margin-top: 48px; }
+  .home-hero, .home-hero .hero-content { min-height: 0; }
+  .home-hero .hero-content { padding: 44px 0 88px; }
+  .home-hero h1 { margin-bottom: 16px; }
+  .home-hero p { font-size: 1rem; line-height: 1.48; }
+  .home-hero .hero-supporting { margin-top: 8px; font-size: .94rem; }
+  .home-hero .hero-actions { margin-top: 18px; }
   .stats-inner { grid-template-columns: 1fr 1fr; }
   .stat { padding: 20px 16px; }
   .stat:nth-child(2) { border-right: 0; }

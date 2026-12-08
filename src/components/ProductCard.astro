@@ -1,5 +1,5 @@
 ---
-import { company, productCardDescription, productCardImage, productCardLabel, productDetailContent, productHeadingTitle, productImageAlt, productPath, sanitizeB2BCopy } from '../data/site';
+import { company, productCardDescription, productCardImage, productDetailContent, productHeadingTitle, productImageAlt, productPath, sanitizeB2BCopy } from '../data/site';
 import type { Product } from '../data/site';
 
 interface Props {
@@ -12,9 +12,8 @@ const displayTitle = productHeadingTitle(product);
 const imageLabel = productImageAlt(product);
 const url = productPath(product);
 const detail = productDetailContent(product);
-const applications = sanitizeB2BCopy(product, detail.applications.slice(0, 2).map((application) => application.title).join(' · ') || detail.primaryBuyer);
+const applications = sanitizeB2BCopy(product, detail.applications[0]?.title || detail.primaryBuyer);
 const cardDescription = sanitizeB2BCopy(product, productCardDescription(product));
-const cardLabel = sanitizeB2BCopy(product, productCardLabel(product));
 // The quote should identify the page where the buyer clicked the card
 // (home, product hub, category, or related-products section), not silently
 // replace it with the destination product URL.
@@ -32,14 +31,9 @@ const sourcePageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).h
     {variant === 'selector' ? (
       <dl class="product-selector-meta">
         <div><dt>Application</dt><dd>{applications}</dd></div>
-        <div><dt>Reference size</dt><dd>{product.dimensions || 'Custom dimensions'}</dd></div>
-        <div><dt>Customization</dt><dd>Custom artwork &amp; dimensions · OEM/ODM</dd></div>
       </dl>
     ) : (
-      <>
-        <p class="product-card-description">{cardDescription}</p>
-        <small class="product-card-material">{cardLabel}</small>
-      </>
+      <p class="product-card-description">{cardDescription}</p>
     )}
     <div class="card-actions"><a href={url}>View details</a><a href="/contact/" data-contact-product={displayTitle} data-contact-source={sourcePageUrl}>Get quote</a></div>
   </div>

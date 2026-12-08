@@ -1,6 +1,6 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { categories, categoryImageAlt, categorySeoProfile, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy } from '../src/data/site.ts';
+import { categories, categoryImageAlt, categoryPath, categorySeoProfile, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
 import { blogArticles } from '../src/data/blog.ts';
 import { buyerQuestionArticles as procurementQuestionArticles } from '../src/data/buyer-question-articles.ts';
 import { getBuyerGuideProfile } from '../src/data/buyer-guides.ts';
@@ -12,6 +12,7 @@ const publicRoot = path.resolve('public');
 const homePageSource = await readFile(path.resolve('src/pages/index.astro'), 'utf8');
 const contactPageSource = await readFile(path.resolve('src/pages/contact/index.astro'), 'utf8');
 const layoutSource = await readFile(path.resolve('src/layouts/SiteLayout.astro'), 'utf8');
+const productPageSource = await readFile(path.resolve('src/pages/products/[category]/[product].astro'), 'utf8');
 const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
 
 const duplicates = (label, values) => {
@@ -25,12 +26,17 @@ const duplicates = (label, values) => {
   if (duplicateCount) failures.push(label + ': ' + duplicateCount + ' duplicate value group(s)');
 };
 
+let productGalleryImageCount = 0;
+let distinctProductGalleryAltCount = 0;
+let differentiatedProductGalleryAltCount = 0;
+
 duplicates('Primary keywords', products.map(productPrimaryKeyword));
 duplicates('Product H1 titles', products.map(productHeadingTitle));
 duplicates('SEO titles', products.map(productSeoTitle));
 duplicates('Meta descriptions', products.map(productMetaDescription));
 duplicates('Product lead descriptions', products.map((product) => sanitizeB2BCopy(product, productDescription(product))));
 duplicates('Product image ALT descriptions', products.map(productImageAlt));
+duplicates('Product gallery image ALT descriptions', products.flatMap((product) => product.images.map((_image, index) => productGalleryImageAlt(product, index))));
 for (const category of categories) {
   const alt = categoryImageAlt(category);
   if (alt.length < 60 || alt.length > 125) failures.push(category.slug + ': category hero ALT must be 60–125 characters');
@@ -41,21 +47,40 @@ for (const product of products) {
   if (alt.length < 60 || alt.length > 125) failures.push(product.slug + ': product image ALT must be concise (60–125 characters)');
   if (/\b(?:image|photo)\s*\d+\b/i.test(alt)) failures.push(product.slug + ': product image ALT uses a generic photo-number label');
   if (/\bcommercial\s+commercial\b/i.test(alt)) failures.push(product.slug + ': product image ALT repeats “commercial”');
+  if (/pictured target, lane, court|pictured structure shown in the product catalog/i.test(alt)) failures.push(product.slug + ': product image ALT uses a generic category description');
+  if (/\breference (?:size|dimensions|footprint)|\bcustom dimensions available\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b|\b\d+(?:\.\d+)?\s*[x×]\s*\d/i.test(alt)) failures.push(product.slug + ': product image ALT repeats technical specification data');
   if (!alt.toLowerCase().includes(productImageKeyword(product).toLowerCase())) failures.push(product.slug + ': product image ALT omits its mapped image keyword');
   if (/\blisted (?:at|for)\s+in\b|\blisted for for\b/i.test(alt)) failures.push(product.slug + ': product image ALT contains broken dimension wording');
   if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(alt)) failures.push(product.slug + ': product image ALT ends with an incomplete phrase');
-  const galleryAlts = product.images.map((_image, index) => productGalleryImageAlt(product, index));
-  const normalizedGalleryAlts = galleryAlts.map((galleryAlt) => galleryAlt.trim().toLowerCase().replace(/\s+/g, ' '));
-  if (new Set(normalizedGalleryAlts).size !== normalizedGalleryAlts.length) {
-    failures.push(product.slug + ': gallery ALT values are duplicated within the product page');
+  const curatedGalleryAlts = product.imageAlts ?? [];
+  if (curatedGalleryAlts.length > product.images.length) failures.push(product.slug + ': gallery has more ALT records than images');
+  const normalizedCuratedGalleryAlts = curatedGalleryAlts.map((galleryAlt) => galleryAlt.trim().toLowerCase().replace(/\s+/g, ' '));
+  if (new Set(normalizedCuratedGalleryAlts).size !== normalizedCuratedGalleryAlts.length) {
+    failures.push(product.slug + ': manually curated gallery ALT values are duplicated within the product page');
   }
-  galleryAlts.forEach((galleryAlt, index) => {
-    if (!galleryAlt.trim()) failures.push(product.slug + ': gallery ALT ' + (index + 1) + ' is empty');
-    if (galleryAlt.length < 10 || galleryAlt.length > 125) {
-      failures.push(product.slug + ': gallery ALT ' + (index + 1) + ' must be 10–125 characters');
+  curatedGalleryAlts.forEach((galleryAlt, index) => {
+    if (!galleryAlt.trim()) failures.push(product.slug + ': curated gallery ALT ' + (index + 1) + ' is empty');
+    if (galleryAlt.length < 60 || galleryAlt.length > 125) failures.push(product.slug + ': curated gallery ALT ' + (index + 1) + ' must be 60–125 characters');
+    if (/\b(?:image|photo)\s*\d+\b/i.test(galleryAlt)) failures.push(product.slug + ': curated gallery ALT uses a generic photo-number label');
+    if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(galleryAlt)) failures.push(product.slug + ': curated gallery ALT ends with an incomplete phrase');
+  });
+  const resolvedGalleryAlts = product.images.map((_image, index) => productGalleryImageAlt(product, index).trim());
+  productGalleryImageCount += resolvedGalleryAlts.length;
+  distinctProductGalleryAltCount += new Set(resolvedGalleryAlts.map((galleryAlt) => galleryAlt.toLowerCase().replace(/\s+/g, ' '))).size;
+  if (new Set(resolvedGalleryAlts.map((galleryAlt) => galleryAlt.toLowerCase().replace(/\s+/g, ' '))).size !== resolvedGalleryAlts.length) {
+    failures.push(product.slug + ': gallery images reuse ALT text within the product page');
+  }
+  const primaryGalleryAlt = productImageAlt(product).trim().toLowerCase().replace(/\s+/g, ' ');
+  resolvedGalleryAlts.forEach((galleryAlt, index) => {
+    if (galleryAlt.toLowerCase().replace(/\s+/g, ' ') !== primaryGalleryAlt) differentiatedProductGalleryAltCount += 1;
+    if (!galleryAlt) failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' has no descriptive ALT for the main image');
+    if (galleryAlt.length < 60 || galleryAlt.length > 125) failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' ALT must be 60–125 characters');
+    if (!galleryAlt.toLowerCase().includes(productImageKeyword(product).toLowerCase())) failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' ALT omits its mapped image keyword');
+    if (/\breference (?:size|dimensions|footprint)|\bcustom dimensions available\b|\b(?:TPU|PVC|Oxford fabric)\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b|\b\d+(?:\.\d+)?\s*[x×]\s*\d/i.test(galleryAlt)) {
+      failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' ALT repeats technical specification data');
     }
-    if (/\b(?:image|photo)\s*\d+\b/i.test(galleryAlt)) failures.push(product.slug + ': gallery ALT uses a generic photo-number label');
-    if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(galleryAlt)) failures.push(product.slug + ': gallery ALT ends with an incomplete phrase');
+    if (/\b(?:image|photo)\s*\d+\b/i.test(galleryAlt)) failures.push(product.slug + ': selected gallery ALT uses a generic photo-number label');
+    if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(galleryAlt)) failures.push(product.slug + ': selected gallery ALT ends with an incomplete phrase');
   });
 }
 
@@ -125,6 +150,19 @@ if (/complete compliance documents|without distributor markups|genuine 0\.55\s*m
 if (!/name="Destination"/.test(contactPageSource) || !/name="Timeline"/.test(contactPageSource)) {
   failures.push('Inquiry form is missing structured destination or delivery-timing fields used in the submitted message');
 }
+if (productPageSource.includes('class="sourcing-card-copy">{detail.purpose}')) {
+  failures.push('Product sourcing card repeats the product purpose already used in the lead description');
+}
+if (!productPageSource.includes("detail.template !== 'application' && <article class=\"product-sourcing-card\">")
+  || !productPageSource.includes('detail.applications.map((application) => <li><strong>{application.title}</strong><span>{application.text}</span></li>)')) {
+  failures.push('Product application content must appear once per page template');
+}
+if (!productPageSource.includes('aria-label={`Show product photo ${index + 1} of ${product.images.length} for ${displayTitle}`')
+  || !productPageSource.includes('productGalleryThumbnail(image)} alt={galleryAlt}')
+  || !productPageSource.includes('data-alt={galleryAlt}')
+  || !productPageSource.includes('image: [productDetailImage(product), ...product.images]')) {
+  failures.push('Product gallery images must carry their resolved ALT, update the main image ALT, and expose all gallery images in Product schema');
+}
 
 const contentRepetition = new Map();
 for (const product of products) {
@@ -134,6 +172,29 @@ for (const product of products) {
 for (const [key, count] of contentRepetition) {
   if (count >= 5) failures.push('Product detail purpose is shared by ' + count + ' products: ' + key.slice(0, 110));
 }
+
+let categoryProductCount = 0;
+for (const category of categories) {
+  const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
+  if (categoryProducts.length !== category.count) {
+    failures.push(category.name + ': category count lists ' + category.count + ' products but catalog contains ' + categoryProducts.length);
+  }
+  categoryProductCount += categoryProducts.length;
+  const profile = categorySeoProfile(category.name);
+  if (profile.faq.length < 6) failures.push(category.name + ': category page must include at least six buyer FAQs');
+  if (new Set(profile.faq.map((faq) => faq.question.trim().toLowerCase())).size !== profile.faq.length) {
+    failures.push(category.name + ': category FAQ questions contain duplicates');
+  }
+  if (profile.related.some((related) => !categories.some((item) => item.name === related))) {
+    failures.push(category.name + ': related category contains a broken category reference');
+  }
+  const sanitizedFaqs = profile.faq.map((faq) => sanitizeNonRentalB2BCopy(faq.question + ' ' + faq.answer));
+  if (sanitizedFaqs.some((faq) => /\ba\s+commercial equipment fleets\b/i.test(faq))) {
+    failures.push(category.name + ': category FAQ has a singular/plural fleet agreement error');
+  }
+}
+if (categoryProductCount !== products.length) failures.push('Category pages cover ' + categoryProductCount + ' products but catalog contains ' + products.length);
+if (new Set(categories.map(categoryPath)).size !== categories.length) failures.push('Category pages contain duplicate public URLs');
 
 for (const product of products) {
   const primaryKeyword = productPrimaryKeyword(product);
@@ -147,6 +208,13 @@ for (const product of products) {
   const evidence = productEvidenceProfile(product);
   const compliance = productComplianceProfile(product);
   const cardDescription = productCardDescription(product);
+  if (cardDescription.length > 220) failures.push(product.slug + ': product-card description exceeds 220 characters');
+  if (/(?:[,;:.]\s*|\s+)(?:a|an|the|and|or|with|for|to)$/i.test(cardDescription)) {
+    failures.push(product.slug + ': product-card description ends with an incomplete phrase');
+  }
+  if (/\breference size\b|\bcustom dimensions available\b|\b(?:TPU|PVC|Oxford fabric)\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b|\b\d+(?:\.\d+)?\s*[x×]\s*\d/i.test(cardDescription)) {
+    failures.push(product.slug + ': product-card description repeats technical dimensions or material specifications');
+  }
   const catalogSearchText = productCatalogSearchText(product);
   const features = productKeyFeatures(product).join(' ');
   const faqText = faqs.map((faq) => `${faq.question} ${faq.answer}`).join(' ');
@@ -190,8 +258,10 @@ for (const product of products) {
     failures.push(product.slug + ': generated product-page text claims TPU although the catalog lists ' + product.material);
   }
   if (!primaryKeyword || !heading || !meta) failures.push(product.slug + ': missing a public SEO field');
-  if (faqs.length < 6) failures.push(product.slug + ': expected at least 6 product FAQs, found ' + faqs.length);
-  if (!faqs.some((faq) => /minimum order quantity/i.test(faq.question) && /1 unit/i.test(faq.answer))) failures.push(product.slug + ': missing the confirmed 1-unit MOQ in product FAQ and FAQPage schema input');
+  if (faqs.length !== 6) failures.push(product.slug + ': expected exactly 6 product FAQs, found ' + faqs.length);
+  if (!faqs.some((faq) => /minimum order quantity.{0,40}1 unit/i.test(faq.answer))) {
+    failures.push(product.slug + ': missing the confirmed 1-unit MOQ in product FAQ and FAQPage schema input');
+  }
   if (!/\bMOQ\s+1\s+unit\b/i.test(catalogSearchText)) failures.push(product.slug + ': missing the confirmed 1-unit MOQ from the product search index');
   if (new Set(faqs.map((faq) => faq.question.trim().toLowerCase())).size < 6) failures.push(product.slug + ': product FAQs are not sufficiently distinct');
   if (leadTime.range !== 'Confirmed in quotation') failures.push(product.slug + ': production timing must be confirmed for the specific order');
@@ -385,3 +455,4 @@ if (failures.length) {
 }
 
 console.log('Verified SEO/GEO release quality for ' + products.length + ' products, ' + blogArticles.length + ' buyer guides and ' + caseStudyCards.length + ' case studies.');
+console.log('Checked ' + productGalleryImageCount + ' product gallery images: ' + distinctProductGalleryAltCount + ' unique image ALT descriptions, including ' + differentiatedProductGalleryAltCount + ' descriptions that differ from their product primary-image ALT.');
