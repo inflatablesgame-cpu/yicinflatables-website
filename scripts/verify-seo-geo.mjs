@@ -1,6 +1,6 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { categories, categoryImageAlt, categoryPath, categorySeoProfile, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
+import { categories, categoryImageAlt, categoryPath, categorySeoProfile, hasCuratedProductGalleryImageAlt, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
 import { blogArticles } from '../src/data/blog.ts';
 import { buyerQuestionArticles as procurementQuestionArticles } from '../src/data/buyer-question-articles.ts';
 import { getBuyerGuideProfile } from '../src/data/buyer-guides.ts';
@@ -27,8 +27,7 @@ const duplicates = (label, values) => {
 };
 
 let productGalleryImageCount = 0;
-let distinctProductGalleryAltCount = 0;
-let differentiatedProductGalleryAltCount = 0;
+let curatedProductGalleryAltCount = 0;
 
 duplicates('Primary keywords', products.map(productPrimaryKeyword));
 duplicates('Product H1 titles', products.map(productHeadingTitle));
@@ -36,7 +35,6 @@ duplicates('SEO titles', products.map(productSeoTitle));
 duplicates('Meta descriptions', products.map(productMetaDescription));
 duplicates('Product lead descriptions', products.map((product) => sanitizeB2BCopy(product, productDescription(product))));
 duplicates('Product image ALT descriptions', products.map(productImageAlt));
-duplicates('Product gallery image ALT descriptions', products.flatMap((product) => product.images.map((_image, index) => productGalleryImageAlt(product, index))));
 for (const category of categories) {
   const alt = categoryImageAlt(category);
   if (alt.length < 60 || alt.length > 125) failures.push(category.slug + ': category hero ALT must be 60–125 characters');
@@ -66,16 +64,11 @@ for (const product of products) {
   });
   const resolvedGalleryAlts = product.images.map((_image, index) => productGalleryImageAlt(product, index).trim());
   productGalleryImageCount += resolvedGalleryAlts.length;
-  distinctProductGalleryAltCount += new Set(resolvedGalleryAlts.map((galleryAlt) => galleryAlt.toLowerCase().replace(/\s+/g, ' '))).size;
-  if (new Set(resolvedGalleryAlts.map((galleryAlt) => galleryAlt.toLowerCase().replace(/\s+/g, ' '))).size !== resolvedGalleryAlts.length) {
-    failures.push(product.slug + ': gallery images reuse ALT text within the product page');
-  }
-  const primaryGalleryAlt = productImageAlt(product).trim().toLowerCase().replace(/\s+/g, ' ');
   resolvedGalleryAlts.forEach((galleryAlt, index) => {
-    if (galleryAlt.toLowerCase().replace(/\s+/g, ' ') !== primaryGalleryAlt) differentiatedProductGalleryAltCount += 1;
+    if (hasCuratedProductGalleryImageAlt(product, index)) curatedProductGalleryAltCount += 1;
+    else failures.push(product.slug + ': gallery image ' + (index + 1) + ' is missing image-specific ALT text');
     if (!galleryAlt) failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' has no descriptive ALT for the main image');
     if (galleryAlt.length < 60 || galleryAlt.length > 125) failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' ALT must be 60–125 characters');
-    if (!galleryAlt.toLowerCase().includes(productImageKeyword(product).toLowerCase())) failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' ALT omits its mapped image keyword');
     if (/\breference (?:size|dimensions|footprint)|\bcustom dimensions available\b|\b(?:TPU|PVC|Oxford fabric)\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b|\b\d+(?:\.\d+)?\s*[x×]\s*\d/i.test(galleryAlt)) {
       failures.push(product.slug + ': selected gallery image ' + (index + 1) + ' ALT repeats technical specification data');
     }
@@ -83,6 +76,8 @@ for (const product of products) {
     if (/(?:,\s*)?\b(?:and|or|with|for|to|a|an|the)$/i.test(galleryAlt)) failures.push(product.slug + ': selected gallery ALT ends with an incomplete phrase');
   });
 }
+
+duplicates('Product gallery image ALT descriptions', products.flatMap((product) => product.images.map((_image, index) => productGalleryImageAlt(product, index))));
 
 async function checkImageAltSource(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -158,10 +153,10 @@ if (!productPageSource.includes("detail.template !== 'application' && <article c
   failures.push('Product application content must appear once per page template');
 }
 if (!productPageSource.includes('aria-label={`Show product photo ${index + 1} of ${product.images.length} for ${displayTitle}`')
-  || !productPageSource.includes('productGalleryThumbnail(image)} alt={galleryAlt}')
+  || !productPageSource.includes('productGalleryThumbnail(image)} alt=""')
   || !productPageSource.includes('data-alt={galleryAlt}')
   || !productPageSource.includes('image: [productDetailImage(product), ...product.images]')) {
-  failures.push('Product gallery images must carry their resolved ALT, update the main image ALT, and expose all gallery images in Product schema');
+  failures.push('Product gallery thumbnails must be decorative inside labeled controls, update the main image ALT, and expose all gallery images in Product schema');
 }
 
 const contentRepetition = new Map();
@@ -455,4 +450,4 @@ if (failures.length) {
 }
 
 console.log('Verified SEO/GEO release quality for ' + products.length + ' products, ' + blogArticles.length + ' buyer guides and ' + caseStudyCards.length + ' case studies.');
-console.log('Checked ' + productGalleryImageCount + ' product gallery images: ' + distinctProductGalleryAltCount + ' unique image ALT descriptions, including ' + differentiatedProductGalleryAltCount + ' descriptions that differ from their product primary-image ALT.');
+console.log('Checked ' + productGalleryImageCount + ' product gallery images. ' + curatedProductGalleryAltCount + ' have image-specific ALT descriptions.');

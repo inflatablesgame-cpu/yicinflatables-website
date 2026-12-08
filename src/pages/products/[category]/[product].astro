@@ -153,7 +153,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
           <img class="detail-main-image" data-main-image src={productDetailImage(product)} alt={imageAlt} width="1200" height="900" fetchpriority="high" decoding="async" />
           <span class="detail-certification-badge" aria-label="Confirm documentation for the selected model">{compliance.badge}</span>
         </div>
-        <div class="detail-thumbs">{product.images.map((image, index) => { const galleryAlt = productGalleryImageAlt(product, index); return <button class:list:active={index === 0} type="button" data-image={image} data-alt={galleryAlt} aria-label={`Show product photo ${index + 1} of ${product.images.length} for ${displayTitle}`} aria-pressed={index === 0 ? 'true' : 'false'}><img src={productGalleryThumbnail(image)} alt={galleryAlt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width="240" height="180" /></button>; })}</div>
+        <div class="detail-thumbs">{product.images.map((image, index) => { const galleryAlt = productGalleryImageAlt(product, index); return <button class:list:active={index === 0} type="button" data-image={image} data-alt={galleryAlt} aria-label={`Show product photo ${index + 1} of ${product.images.length} for ${displayTitle}`} aria-pressed={index === 0 ? 'true' : 'false'}><img src={productGalleryThumbnail(image)} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width="240" height="180" /></button>; })}</div>
       </div>
       <div class="detail-copy">
         <p class="eyebrow">{product.category} · Custom OEM/ODM manufacturer · Factory direct</p>
