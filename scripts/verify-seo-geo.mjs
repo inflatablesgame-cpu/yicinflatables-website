@@ -1,5 +1,6 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { Script } from 'node:vm';
 import { categories, categoryImageAlt, categoryPath, categorySeoProfile, hasCuratedProductGalleryImageAlt, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
 import { blogArticles } from '../src/data/blog.ts';
 import { buyerQuestionArticles as procurementQuestionArticles } from '../src/data/buyer-question-articles.ts';
@@ -144,6 +145,16 @@ if (/complete compliance documents|without distributor markups|genuine 0\.55\s*m
 }
 if (!/name="Destination"/.test(contactPageSource) || !/name="Timeline"/.test(contactPageSource)) {
   failures.push('Inquiry form is missing structured destination or delivery-timing fields used in the submitted message');
+}
+const contactInlineScript = contactPageSource.match(/<script define:vars=\{[^>]*\}>([\s\S]*?)<\/script>/)?.[1];
+if (!contactInlineScript) {
+  failures.push('Contact form inline script could not be found for JavaScript syntax validation');
+} else {
+  try {
+    new Script(contactInlineScript, { filename: 'contact-form-inline.js' });
+  } catch (error) {
+    failures.push('Contact form inline script is not valid browser JavaScript: ' + error.message);
+  }
 }
 if (productPageSource.includes('class="sourcing-card-copy">{detail.purpose}')) {
   failures.push('Product sourcing card repeats the product purpose already used in the lead description');

@@ -64,9 +64,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
     const emailInput = document.querySelector('input[name="Email"]');
     const phoneInput = document.querySelector('input[name="Phone / WhatsApp"]');
     const formStartedAtInput = document.querySelector('input[name="Form Started At"]');
-    const trackingWindow = window as Window & {
-      yicTrack?: (eventType: string, details?: Record<string, string>) => void;
-    };
+    const trackingWindow = window;
     form?.addEventListener('focusin', () => {
       trackingWindow.yicTrack?.('form_start', { product: queryProduct });
     }, { once: true });
@@ -121,9 +119,10 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       const value = String(contactMethodInput?.value || '').trim();
       const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       const digits = value.replace(/\D/g, '');
+      const isPhone = /^[+()\d\s.-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
       if (emailInput) emailInput.value = isEmail ? value : '';
-      if (phoneInput) phoneInput.value = !isEmail && digits.length >= 7 ? value : '';
-      contactMethodInput?.setCustomValidity(value && !isEmail && digits.length < 7 ? 'Enter a valid work email or WhatsApp number.' : '');
+      if (phoneInput) phoneInput.value = !isEmail && isPhone ? value : '';
+      contactMethodInput?.setCustomValidity(value && !isEmail && !isPhone ? 'Enter a valid work email or WhatsApp number.' : '');
     };
     contactMethodInput?.addEventListener('input', syncContactMethod);
     Object.entries(attributionFields).forEach(([name, value]) => {
@@ -172,6 +171,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
           if (!response.ok) {
             trackingWindow.yicTrack?.('form_submit_error', { product: queryProduct, statusCode: String(response.status) });
             if (response.status === 400 || response.status === 403) {
+              if (response.status === 403) window.turnstile?.reset?.();
               if (toast) toast.textContent = result.error || 'Please check the form and try again.';
               toast?.classList.add('is-visible');
               return;
