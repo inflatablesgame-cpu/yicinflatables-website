@@ -11,8 +11,11 @@ import { faqItems } from '../src/data/faq.ts';
 const failures = [];
 const publicRoot = path.resolve('public');
 const homePageSource = await readFile(path.resolve('src/pages/index.astro'), 'utf8');
+const aboutPageSource = await readFile(path.resolve('src/pages/about/index.astro'), 'utf8');
 const contactPageSource = await readFile(path.resolve('src/pages/contact/index.astro'), 'utf8');
 const layoutSource = await readFile(path.resolve('src/layouts/SiteLayout.astro'), 'utf8');
+const requestMiddlewareSource = await readFile(path.resolve('functions/_middleware.ts'), 'utf8');
+const responseHeadersSource = await readFile(path.resolve('public/_headers'), 'utf8');
 const productPageSource = await readFile(path.resolve('src/pages/products/[category]/[product].astro'), 'utf8');
 const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
 
@@ -155,6 +158,19 @@ if (!contactInlineScript) {
   } catch (error) {
     failures.push('Contact form inline script is not valid browser JavaScript: ' + error.message);
   }
+}
+if (!requestMiddlewareSource.includes("url.hostname.toLowerCase() !== 'www.yicinflatables.com'")
+  || !requestMiddlewareSource.includes("url.hostname = 'yicinflatables.com';")
+  || !requestMiddlewareSource.includes('status: 301')) {
+  failures.push('WWW requests must permanently redirect to the canonical host while preserving path and query');
+}
+if (!/Strict-Transport-Security:\s*max-age=31536000/i.test(responseHeadersSource)
+  || !/X-Frame-Options:\s*SAMEORIGIN/i.test(responseHeadersSource)) {
+  failures.push('Static page responses are missing HSTS or same-origin framing protection');
+}
+if (!aboutPageSource.includes('src={feedbackDisplayImage}')
+  || !aboutPageSource.includes('width="1400" height="2961"')) {
+  failures.push('About page feedback image must use the optimized full image with intrinsic dimensions');
 }
 if (productPageSource.includes('class="sourcing-card-copy">{detail.purpose}')) {
   failures.push('Product sourcing card repeats the product purpose already used in the lead description');

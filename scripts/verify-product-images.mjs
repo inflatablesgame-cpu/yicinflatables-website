@@ -37,6 +37,7 @@ for (const product of catalog.products) {
 }
 
 for (const asset of [
+  '/assets/optimized/about/customer-feedback-full.webp',
   '/assets/optimized/blog/manufacturer-inspection.webp',
   '/assets/optimized/blog/en14960-document.webp',
   '/assets/optimized/blog/ul-document.webp',

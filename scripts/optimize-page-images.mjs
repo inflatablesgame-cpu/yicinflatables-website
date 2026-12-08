@@ -124,6 +124,13 @@ for (const [sourceUrl, outputUrl, width, quality] of aboutImages) {
   await writeWebp(sourceUrl, outputUrl, width, quality);
 }
 
+await writeContentWebp(
+  '/assets/YIC_customer_feedback_2column_original_layout.webp',
+  '/assets/optimized/about/customer-feedback-full.webp',
+  1400,
+  68,
+);
+
 const blogImages = [
   ['/assets/about%E9%A1%B5/commercial-inflatable-manufacturer-yic-in-process-inspection.webp', '/assets/optimized/blog/manufacturer-inspection.webp', 1100, 68],
   ['/assets/%E8%AF%81%E4%B9%A6/commercial-inflatable-manufacturer-EN14960-certificate.webp', '/assets/optimized/blog/en14960-document.webp', 1100, 68],
