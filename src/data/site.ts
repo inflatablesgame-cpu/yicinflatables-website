@@ -8295,7 +8295,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: obstacleCourse.buyer,
       purpose: obstacleCourse.purpose,
       applications: [
-        { title: obstacleCourse.application, text: `${obstacleCourse.purpose} Match the final installation to the actual footprint, entry and exit direction, guest flow, and approved event plan.` },
+        { title: obstacleCourse.application, text: 'Plan the final installation around the actual footprint, entry and exit direction, guest flow, and approved event plan.' },
         { title: isRace ? 'Races, challenges, and organized group play' : 'Family events and themed rental programs', text: isRace ? 'Plan the starting order, lane or route flow, participant rotation, timing, clear zones, staff positions, and spectator separation for each session.' : 'Plan age-appropriate participant flow, entry and exit, queue control, clear zones, staff position, and supervised use around the actual venue.' },
         { title: 'Commercial rental and repeat-event operation', text: `Review inflation, anchoring, seams, cleaning, drying, inspection, transport, storage, artwork approval, and repeat-event handover before adding this ${obstacleCourse.keywords[0]} to a commercial program.` },
       ],
@@ -8332,7 +8332,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: advertisingDisplay.buyer,
       purpose: advertisingDisplay.purpose,
       applications: [
-        { title: advertisingDisplay.application, text: `${advertisingDisplay.purpose} Match the final installation to the venue plan, approved artwork, and supervised guest or player flow.` },
+        { title: advertisingDisplay.application, text: 'Match the final installation to the venue plan, approved artwork, and supervised guest or player flow.' },
         { title: isTunnel ? 'Team entrances and sponsor activations' : 'Campaign visibility and photo traffic', text: isTunnel ? 'Plan the entry orientation, tunnel length, team timing, venue clearance, sponsor visibility, and controlled athlete and spectator access before each use.' : 'Use the character silhouette as an approachable landmark for photo traffic, retail visibility, campaigns, and family events after reviewing the actual site conditions.' },
         { title: 'Commercial rental and repeat-event operations', text: `Review inflation, anchoring, inspection, cleaning, drying, transport, storage, artwork approval, and repeat-event handover before adding this ${advertisingDisplay.keywords[0]} to an operating fleet.` },
       ],
@@ -8367,7 +8367,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: foodService.buyer,
       purpose: foodService.purpose,
       applications: [
-        { title: foodService.application, text: `${foodService.purpose} Plan the customer approach, service window, staff position, branded presentation, and the final operating scope around the actual venue.` },
+        { title: foodService.application, text: 'Plan the customer approach, service window, staff position, branded presentation, and final operating scope around the actual venue.' },
         { title: 'Events and temporary retail', text: `Use this ${foodService.keywords[0]} for supervised event service or display after confirming the footprint, access, queue management, included equipment, and local venue requirements.` },
         { title: 'Commercial rental and brand activations', text: `Review inflation, anchoring, cleaning, drying, inspection, transport, storage, artwork approval, and repeat-event handling before adding the unit to a rental or activation program.` },
       ],
@@ -8432,7 +8432,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: waterSlide.buyer,
       purpose: waterSlide.purpose,
       applications: [
-        { title: waterSlide.application, text: `${waterSlide.purpose} Plan ${footprint}, guest access, staffing, and a supervised ${isWetSlide ? 'wet-play' : 'slide'} flow around the actual venue.` },
+        { title: waterSlide.application, text: `Plan ${footprint}, guest access, staffing, and a supervised ${isWetSlide ? 'wet-play' : 'slide'} flow around the actual venue.` },
         { title: 'Rental and seasonal recreation', text: `Use the ${waterSlide.keywords[0]} format for a managed rental or recreation program after confirming ${isWetSlide ? 'water supply, drainage, transport, setup, drying, and storage' : 'transport, setup, clear zones, cleaning, drying, and storage'}.` },
         { title: 'Custom commercial projects', text: `Develop the slide around approved artwork, lane and landing treatment, brand visibility, access direction, venue logistics, and the final operating plan.` },
       ],
@@ -8500,7 +8500,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: newWaterPark.buyer,
       purpose: newWaterPark.purpose,
       applications: [
-        { title: newWaterPark.application, text: `${newWaterPark.purpose} Match sessions, guest movement, and supervision to the actual venue plan.` },
+        { title: newWaterPark.application, text: 'Match sessions, guest movement, and supervision to the actual venue plan.' },
         { title: 'Seasonal aquatic events', text: `Position this ${newWaterPark.keywords[0]} for a managed seasonal program after confirming the site, water conditions, access, and operating dates.` },
         { title: 'Commercial venue and rental planning', text: 'Review setup crew, compatible inflation equipment, anchoring, cleaning, drying, storage, and repeat-use needs before adding the unit to a venue or rental program.' },
       ],
@@ -8559,7 +8559,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: newTent.buyer,
       purpose: newTent.purpose,
       applications: [
-        { title: newTent.use, text: `${newTent.purpose} Plan visitor flow, access, staffing, and the operating footprint around the event brief.` },
+        { title: newTent.use, text: 'Plan visitor flow, access, staffing, and the operating footprint around the event brief.' },
         { title: 'Branded event environments', text: `Develop ${newTent.keywords[0]} around the audience journey, venue plan, approved visual identity, and intended event schedule.` },
         { title: 'Rental and temporary installations', text: 'Review setup crew, power or blower location, anchoring, packing, cleaning, storage, and repeat-use procedures before deployment.' },
       ],
@@ -8998,7 +8998,7 @@ export function productDetailContent(product: Product): DetailContent {
       primaryBuyer: ballProfile.buyer,
       purpose: ballProfile.purpose,
       applications: [
-        { title: ballProfile.application, text: `${ballProfile.purpose} Confirm water conditions, access, session flow, and supervision with the venue operator.` },
+        { title: ballProfile.application, text: 'Confirm water conditions, access, session flow, and supervision with the venue operator.' },
         { title: 'Aquatic events and festivals', text: `Use ${waterWalkingBallKeywordSet(product)[1]} as a managed session activity with a controlled queue, trained staff, participant briefing, and defined water-area boundaries.` },
         { title: 'Commercial rental programs', text: 'Evaluate transport, inflation equipment, session turnover, cleaning, inspection, and dry storage before adding the attraction to a rental fleet.' },
       ],

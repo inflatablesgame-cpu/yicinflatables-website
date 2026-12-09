@@ -771,6 +771,8 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
   .error-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .category-grid { grid-auto-rows: 175px; }
   .feature-grid, .detail-grid, .contact-grid, .contact-location-grid { grid-template-columns: 1fr; gap: 42px; }
+  .product-detail-page.category-template-1 .detail-grid,
+  .product-detail-page.category-template-11 .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 42px; }
   .about-feedback-copy { position: static; }
   .case-reference-layout { grid-template-columns: 1fr; gap: 32px; }
   .exhibition-feature-grid { grid-template-columns: 1fr; gap: 42px; }
