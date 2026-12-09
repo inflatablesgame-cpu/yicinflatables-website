@@ -5302,7 +5302,7 @@ const waterSlideProfiles: Record<string, WaterSlideProfile> = {
   'blue-tropical-theme-water-slide-with-pool': {
     keywords: ['blue inflatable water slide', 'inflatable water slide with pool', 'tropical water slide', 'commercial water slide', 'blue tropical water slide with pool'],
     visual: 'a blue tropical single-lane water slide with palm accents, a raised climbing entry, and a pool finish',
-    purpose: 'The blue tropical format is a compact themed wet-play attraction for operators looking for a low-competition blue inflatable water slide search focus without losing pool and palm relevance.',
+    purpose: 'The blue base, palm accents, raised climbing entry, and pool finish give this water slide a tropical look for resort recreation and supervised seasonal events.',
     buyer: 'party-rental operators, resorts, pool venues, event companies, and commercial inflatable suppliers',
     application: 'poolside rentals, blue tropical party packages, resort kids activities, and supervised seasonal events',
     options: 'blue colorway, tropical palms, pool finish, slide height, printed logos, water inlet, anchoring, repair kit, and packing',
@@ -6920,6 +6920,11 @@ function buildProductMetaDescription(product: Product) {
 export function productKeyFeatures(product: Product) {
   const detail = productDetailContent(product);
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
+  if (product.productSlug === 'white-bounce-house-with-double-slide') return [
+    'Visible layout: an enclosed white bounce area, central climbing wall, and two side slides',
+    'Commercial application: weddings, receptions, styled events, and supervised family venues',
+    'Confirm whether a ball pit is included in the exact configuration before ordering',
+  ];
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') return [
     'Central orange climbing ladder with two side slides',
     'Raised front entry and mesh panels for operator visibility',
@@ -7010,7 +7015,7 @@ export function productKeyFeatures(product: Product) {
   }
   const interactiveProfile = interactiveGameProfile(product);
   if (interactiveProfile) return [
-    `Product search focus: ${interactiveProfile.keywords[0]}`,
+    `Game format: ${interactiveProfile.keywords[0]}`,
     `Format shown: ${interactiveProfile.visibleLayout}`,
     `Play concept: ${interactiveProfile.gameMechanic}`,
     'Commercial TPU listed for this model',
@@ -7287,7 +7292,7 @@ const bounceComboSeoProfiles: Record<string, BounceComboSeoProfile> = {
     buyer: 'wedding-rental companies, party-rental fleets, event stylists, and family entertainment operators',
     application: 'white-theme events, weddings, premium birthdays, rental packages, and family venues',
     cardSummary: 'White bounce house with an enclosed jump area, central climbing wall, two side slides, and a neutral finish for premium events.',
-    faqQuestions: ['What play features are visible on this white bounce house with slide and ball pit search listing?', 'Does the shown white bounce house include a ball pit?', 'How should I plan a white bounce house with double slide at an event site?', 'Can a ball pit, white finish, or custom branding be specified?', 'Which material and maintenance details should be confirmed for white event use?', 'What should I provide for a white bounce house with slide and ball pit quote?'],
+    faqQuestions: ['Which play features are shown on this white double-slide bounce house?', 'How should I plan the reference footprint for an event site?', 'Can I request a ball pit for this configuration?', 'Which material and dimensions are listed for this model?', 'What setup and supervision checks should I plan?', 'What information should I provide for a white double-slide bounce house quote?'],
   },
   'bouncer-slide-combo-for-sale': {
     displayTitle: 'Bounce House Slide Combo for Sale',
@@ -7326,7 +7331,7 @@ const bounceComboSeoProfiles: Record<string, BounceComboSeoProfile> = {
     purpose: 'This compact blue combo can be evaluated for indoor entertainment venues when the usable footprint, ceiling clearance, access route, anchoring, and operating rules suit the site.',
     buyer: 'indoor play centers, party-rental companies, family entertainment venues, and inflatable distributors',
     application: 'indoor play areas, supervised birthday events, family entertainment venues, and commercial rental programs',
-    cardSummary: 'Indoor bounce house with ball pit search focus, shown as a compact blue bounce-and-slide combo for supervised venues and rentals.',
+    cardSummary: 'Compact blue bounce house with mesh walls, a side slide, and a shallow front play extension for supervised indoor venues.',
     faqQuestions: ['What features are visible on this indoor bounce house with ball pit?', 'Can this blue bounce house with ball pit be installed indoors?', 'Does the pictured unit include play balls in the front extension?', 'What site measurements are needed before ordering this compact indoor bounce house?', 'Can the blue bounce house combo with slide be customized?', 'What information should I send for a factory quotation?'],
   },
 };
@@ -7396,7 +7401,7 @@ const bounceHouseCoreKeywords: Record<string, string> = {
   'commercial-princess-bouncy-castle': 'princess bouncy castle',
   'minion-bounce-house-with-slide': 'the minions playground bounce house',
   'pink-and-purple-bounce-house-combo': 'pink castle bounce house',
-  'white-bounce-house-with-double-slide': 'white bounce house with slide and ball pit',
+  'white-bounce-house-with-double-slide': 'white bounce house with double slide',
   'bouncer-slide-combo-for-sale': 'bounce house slide combo for sale',
   'commercial-grade-bounce-house-and-slide': 'commercial bounce house with slide',
   'slide-bounce-house-combo': 'slide bounce house combo',
@@ -8107,13 +8112,15 @@ function productCategoryPosition(product: Product) {
 function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'template'> | undefined {
   if (!['Bounce House', 'Bounce House Combo'].includes(product.category)) return undefined;
   const searchable = `${product.title} ${product.sourceName} ${product.productSlug}`.toLowerCase();
-  const features = [
-    product.productSlug === 'graffiti-inflatable-bounce' ? 'an integrated front slide' : /double slide|dual lane|dual slide|two slides/.test(searchable) ? 'two slide lanes' : /slide/.test(searchable) ? 'integrated slide' : '',
-    /ball pit|ballpit/.test(searchable) ? 'ball-pit play' : '',
-    /basketball|hoop/.test(searchable) ? 'basketball hoop' : '',
-    /climb|climbing/.test(searchable) ? 'climbing section' : '',
-    /obstacle/.test(searchable) ? 'obstacle-play elements' : '',
-  ].filter(Boolean);
+  const features = product.productSlug === 'white-bounce-house-with-double-slide'
+    ? ['two slide lanes', 'central climbing section']
+    : [
+      product.productSlug === 'graffiti-inflatable-bounce' ? 'an integrated front slide' : /double slide|dual lane|dual slide|two slides/.test(searchable) ? 'two slide lanes' : /slide/.test(searchable) ? 'integrated slide' : '',
+      /ball pit|ballpit/.test(searchable) ? 'ball-pit play' : '',
+      /basketball|hoop/.test(searchable) ? 'basketball hoop' : '',
+      /climb|climbing/.test(searchable) ? 'climbing section' : '',
+      /obstacle/.test(searchable) ? 'obstacle-play elements' : '',
+    ].filter(Boolean);
   const theme = /white|wedding|luxury/.test(searchable) ? 'white event styling'
     : /dinosaur|dino/.test(searchable) ? 'dinosaur artwork'
       : /paint splatter|graffiti/.test(searchable) ? 'paint-splatter or graffiti artwork'
@@ -8144,9 +8151,13 @@ function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'templ
                           : 'listed colorway and artwork';
   const isCombo = product.category === 'Bounce House Combo';
   const playFeatures = features.length ? features.join(', ') : isCombo ? 'a combined bounce-and-play layout' : 'a defined enclosed bounce area';
-  const playFeatureLabel = playFeatures.replace(/^(?:a|an|the)\s+/i, '');
+  const playFeatureLabel = product.productSlug === 'white-bounce-house-with-double-slide'
+    ? 'two slide lanes and a central climbing section'
+    : playFeatures.replace(/^(?:a|an|the)\s+/i, '');
   const coreKeyword = bounceHouseCoreKeyword(product);
-  const purpose = /white|wedding|luxury/.test(searchable) && !features.length
+  const purpose = product.productSlug === 'white-bounce-house-with-double-slide'
+    ? 'This white double-slide bounce house has an enclosed bounce area, central climbing wall, and two side slides for weddings, receptions, and styled events. The supplied images do not confirm a ball-pit insert, so confirm that feature in the quotation.'
+    : /white|wedding|luxury/.test(searchable) && !features.length
     ? `The ${coreKeyword} uses white event styling as a clean visual backdrop for weddings, receptions, brand events, and family venues; buyers can coordinate its footprint and artwork with the wider event design.`
     : isCombo
       ? `The ${coreKeyword} combines ${theme} with ${playFeatures} to create active play and a recognizable themed focal point; the final feature list should follow the supplied product image and approved drawing.`
@@ -9860,7 +9871,10 @@ function inlineCustomizationCopy(value: string | string[]) {
 }
 
 export function productCatalogSearchText(product: Product) {
-  return sanitizeB2BCopy(product, `${product.title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase();
+  const title = product.productSlug === 'white-bounce-house-with-double-slide'
+    ? productHeadingTitle(product)
+    : product.title;
+  return sanitizeB2BCopy(product, `${title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase();
 }
 
 export function productCardLabel(product: Product) {
@@ -9963,7 +9977,7 @@ function buildProductFaqs(product: Product) {
   if (comboProfile) {
     const [q1, q2, q3, q4, q5, q6] = comboProfile.faqQuestions;
     const ballPitNote = product.productSlug === 'white-bounce-house-with-double-slide'
-      ? ' The supplied reference image visibly shows a central climb and two side slides; it does not independently verify a ball pit. If a ball pit is required, request it as a confirmed option in the approved specification.'
+      ? ' The supplied images show a central climbing wall and two side slides but do not confirm a ball-pit insert. Confirm whether a ball pit can be included in this model and list the agreed configuration in the quotation.'
       : product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
         ? ' The image shows a shallow front extension, but no loose play balls are visible; confirm whether balls and a defined ball-pit insert are included in the quoted package.'
         : '';
@@ -9974,17 +9988,19 @@ function buildProductFaqs(product: Product) {
       ? ' The themed imagery is reference styling only; this listing does not claim official affiliation, authorization, or a license. Buyers must confirm artwork rights and the approved production artwork before ordering.'
       : '';
     return [
-      { question: q1, answer: `${comboProfile.purpose} The supplied imagery shows ${comboProfile.visual}. Related buyer searches include ${comboProfile.keywords.slice(1).join(', ')}. Confirm the approved feature and accessory scope before production.${ballPitNote}` },
+      { question: q1, answer: `${comboProfile.purpose} The supplied imagery shows ${comboProfile.visual}. Confirm the approved feature and accessory scope before production.${ballPitNote}` },
       { question: q2, answer: `${/custom dimensions available/i.test(product.dimensions) ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} Reserve practical clearance for entry, exit, blower space, anchoring, supervision, queueing, spectators, and safe run-off. Confirm the final layout from the actual site plan.${indoorUseNote}` },
-      { question: q3, answer: product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
+      { question: q3, answer: product.productSlug === 'white-bounce-house-with-double-slide'
+        ? 'The supplied images do not confirm a ball-pit insert. Ask YIC to confirm whether one can be included in the selected model, and record the agreed configuration in the written quotation.'
+        : product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
         ? 'The supplied image shows a shallow front extension, but does not show loose play balls or confirm a ball-pit insert. Ask YIC to list the pit configuration and whether balls are included in the written quotation and approved specification.'
         : `Yes. YIC can review colors, theme treatment, printed artwork, logo panels, dimensions, bounce area, slide layout, access points, accessories, and packing. Send artwork, target footprint, quantity, destination, and delivery timing for a project-specific proposal.${rightsNote}` },
       { question: q4, answer: product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
         ? `Use the listed ${product.dimensions.trim()} reference, then measure the clear floor area, ceiling height, doorways and access route, entry and exit clearance, blower position, and anchoring options. Confirm the venue plan and local operating requirements before ordering.`
-        : `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final TPU grade, reinforcement, seams, netting, slide surface, blower interface, anchors, repair kit, and included accessories in the approved order specification.` },
+        : `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final material specification, reinforcement, seams, netting, slide surface, blower interface, anchors, repair kit, and included accessories in the approved order specification.` },
       { question: q5, answer: product.productSlug === 'blue-bounce-house-with-ball-pit-for-sale'
         ? 'YIC can review blue color variations, printed artwork, logo panels, overall dimensions, the side-slide layout, and the front play-zone configuration. Specify whether a ball pit insert and play balls are required, then confirm those items in the written quotation.'
-        : `${content.operationNote} Include pre-use inflation, anchoring, seam and netting checks, blower and cable checks, entry and exit control, participant rules, weather monitoring, cleaning, drying, repair-kit access, transport, and dry storage in the operating routine.${rightsNote}` },
+        : `${content.operationNote}${rightsNote}` },
       { question: q6, answer: `Send the intended use (${comboProfile.application}), site plan, participant group, required footprint, artwork and rights confirmation where applicable, preferred colors, feature changes, quantity, destination, packing needs, and target delivery date. The factory quotation can then confirm the final ${comboProfile.keywords[0]} configuration.${ballPitNote}` },
     ];
   }

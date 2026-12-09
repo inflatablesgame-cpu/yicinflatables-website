@@ -276,8 +276,15 @@ for (const product of products) {
     faqJsonLdText,
     features,
   ].join(' ');
-  if (/\b(?:search intent|lead the page'?s search|target keyword strategy)\b/i.test(visibleProductText)) {
+  if (/\b(?:search intent|search focus|search listing|lead the page'?s search|target keyword strategy)\b/i.test(visibleProductText)) {
     failures.push(product.slug + ': generated product-page copy contains internal SEO-planning language');
+  }
+  if (product.productSlug === 'white-bounce-house-with-double-slide') {
+    const buyerFacingProductCopy = [leadDescription, ...detail.applications.map((item) => item.text), ...features, cardDescription, catalogSearchText].join(' ');
+    if (/\b(?:with|including|includes|features)\s+(?:a\s+)?ball pit\b/i.test(buyerFacingProductCopy)) {
+      failures.push(product.slug + ': product copy claims a ball pit without confirmed configuration evidence');
+    }
+    if (/ball pit/i.test(primaryKeyword)) failures.push(product.slug + ': primary keyword claims an unconfirmed ball-pit configuration');
   }
   const generatedCopy = sanitizeB2BCopy(product, visibleProductText);
   if (!/\bTPU\b/i.test(product.material) && /\bTPU\b/i.test(generatedCopy)) {
