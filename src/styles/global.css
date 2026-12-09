@@ -765,7 +765,6 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
 .conversion-rail strong { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.2); font-size: .66rem; }
 .rail-quote { background: var(--accent); }
 .rail-whatsapp { background: #1da85b; }
-.mobile-whatsapp { display: none; }
 
 @media (max-width: 980px) {
   .category-grid { grid-template-columns: repeat(2, 1fr); }
@@ -881,7 +880,6 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
   .footer-bottom { display: block; }
   .footer-bottom span { display: block; margin-bottom: 6px; }
   .conversion-rail { display: none; }
-  .mobile-whatsapp { position: fixed; z-index: 30; right: 16px; bottom: 16px; display: inline-flex; min-height: 52px; align-items: center; padding: 0 19px; border-radius: 26px; background: #1da85b; box-shadow: 0 10px 25px rgba(7,24,44,.25); color: var(--white); font-size: .86rem; font-weight: 800; }
 }
 
 @media (max-width: 540px) {

@@ -209,7 +209,6 @@ const websiteSchema = {
       <a class="rail-quote" href="/contact/" aria-label="Request a quotation"><span>Get a quote</span><strong>RFQ</strong></a>
       <a class="rail-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp"><span>WhatsApp</span><strong>WA</strong></a>
     </div>
-    <a class="mobile-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp">WhatsApp</a>
     <script>
       const menuButton = document.querySelector('.menu-toggle');
       const navigation = document.querySelector('#main-nav');
@@ -219,6 +218,7 @@ const websiteSchema = {
         const isOpen = navigation?.classList.toggle('is-open') ?? false;
         menuButton.setAttribute('aria-expanded', String(isOpen));
         menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        menuButton.textContent = isOpen ? 'Close' : 'Menu';
       });
       productsToggle?.addEventListener('click', (event) => {
         if (window.matchMedia('(max-width: 700px)').matches) {
@@ -254,6 +254,7 @@ const websiteSchema = {
         navigation?.classList.remove('is-open');
         menuButton?.setAttribute('aria-expanded', 'false');
         menuButton?.setAttribute('aria-label', 'Open menu');
+        if (menuButton) menuButton.textContent = 'Menu';
         productsDropdown?.classList.remove('is-open');
         productsToggle?.setAttribute('aria-expanded', 'false');
       });
