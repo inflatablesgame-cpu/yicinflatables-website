@@ -3944,12 +3944,16 @@ export function productLeadTimeProfile(_product: Product): ProductLeadTimeProfil
 export function productEvidenceProfile(product: Product): ProductEvidenceProfile {
   const detail = productDetailContent(product);
   const leadTime = productLeadTimeProfile(product);
-  const dimensions = product.dimensions?.trim() || 'Custom dimensions available';
+  const dimensions = /custom dimensions available/i.test(product.dimensions)
+    ? 'confirmed against the venue plan'
+    : product.dimensions?.trim() || 'Project dimensions confirmed in quotation';
   const useFocus = detail.applications[0]?.title ?? product.category;
   const planningFocus = detail.planningPoints[0] ?? 'the approved dimensions, application, accessory scope and destination requirements';
   const primaryKeyword = productPrimaryKeyword(product);
   return {
-    specification: `${dimensions} reference size · ${product.material}`,
+    specification: /custom dimensions available/i.test(product.dimensions)
+      ? `Project dimensions: ${dimensions} · ${product.material}`
+      : `${dimensions} reference size · ${product.material}`,
     procurement: `Factory-direct supply for ${productTargetBuyers(product).join(', ')}. For ${primaryKeyword}, the final quotation confirms layout, accessories, artwork, packing, destination requirements and the ${leadTime.range} production window. Confirm ${detail.quoteItems[0] ?? planningFocus}.`,
     productionRecord: `${leadTime.basis} The production file for ${primaryKeyword} records the approved drawing, artwork, materials, dimensions, in-process checks, inflation or operation review, final inspection and export packing.`,
   };
@@ -3983,7 +3987,7 @@ export function sanitizeB2BCopy(product: Product, value: string) {
       .replace(/\bCommercial\s+TPU\b/gi, product.material)
       .replace(/\bTPU\s+(construction|options|colors|panels)\b/gi, `${product.material} $1`)
       .replace(/\bTPU\b/gi, product.material);
-  return materialAwareCopy.replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
+  return normalizeCustomDimensionWording(materialAwareCopy).replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
 }
 
 export function sanitizeNonRentalB2BCopy(value: string) {
@@ -4492,7 +4496,7 @@ function buildProductDescription(product: Product) {
   const newTent = newInflatableTentProfile(product);
   if (newTent) {
     const detail = productDetailContent(product);
-    return `YIC manufactures ${newTent.keywords[0]} for ${prioritizedBuyerDisplay(detail.primaryBuyer)}. This ${product.dimensions.trim()} design is presented as ${newTent.visual}. ${newTent.purpose} The product is specified in ${product.material}; buyers can discuss dimensions, layout, branding, access, anchoring, and packing for their project. Related searches include ${newTent.keywords.slice(1).join(', ')}. Confirm the final site plan, materials, equipment, and operating requirements before production.`;
+    return `YIC manufactures ${newTent.keywords[0]} for ${prioritizedBuyerDisplay(detail.primaryBuyer)}. The design is presented as ${newTent.visual}. ${newTent.purpose} The product is specified in ${product.material}; buyers can discuss dimensions, layout, branding, access, anchoring, and packing for their project. Related searches include ${newTent.keywords.slice(1).join(', ')}. Confirm the final site plan, materials, equipment, and operating requirements before production.`;
   }
   if (product.category === 'Bounce House' || product.category === 'Bounce House Combo') {
     const comboProfile = bounceComboSeoProfile(product);
@@ -4643,7 +4647,26 @@ function initializeProductDescriptions() {
 
 export function productDescription(product: Product) {
   initializeProductDescriptions();
-  return productDescriptionCache!.get(product.slug) ?? buildProductDescriptionSummary(product);
+  return normalizeCustomDimensionWording(productDescriptionCache!.get(product.slug) ?? buildProductDescriptionSummary(product));
+}
+
+function normalizeCustomDimensionWording(value: string) {
+  return value
+    .replace(/\b(?:confirm|plan) the (?:listed )?custom dimensions available reference footprint\b/gi, 'confirm the project-specific footprint')
+    .replace(/\b(?:confirm|plan) the (?:listed )?custom dimensions available reference\b/gi, 'confirm the project-specific dimensions')
+    .replace(/\bthe (?:listed )?custom dimensions available reference footprint\b/gi, 'the project-specific footprint')
+    .replace(/\bthe (?:listed )?custom dimensions available reference\b/gi, 'the project-specific dimensions')
+    .replace(/\b(?:listed )?custom dimensions available reference footprint\b/gi, 'project-specific footprint')
+    .replace(/\b(?:listed )?custom dimensions available reference size\b/gi, 'project-specific dimensions')
+    .replace(/\b(?:listed )?custom dimensions available size\b/gi, 'project-specific size')
+    .replace(/\bthis custom dimensions available design\b/gi, 'this custom-sized design')
+    .replace(/\bat the listed custom dimensions available size\b/gi, 'at the project-specific size')
+    .replace(/\bthe listed custom dimensions available size\b/gi, 'the project-specific size')
+    .replace(/\breference size custom dimensions available\b/gi, 'project dimensions confirmed against the venue plan')
+    .replace(/\breference footprint: custom dimensions available\b/gi, 'project footprint confirmed against the venue plan')
+    .replace(/\blisted reference size is custom dimensions available\b/gi, 'no fixed reference size is listed')
+    .replace(/\bcurrent reference is custom dimensions available\b/gi, 'this model is sized for the project rather than listed with a fixed reference')
+    .replace(/\bcustom dimensions available\b/gi, 'project-specific size');
 }
 
 function escapeRegExp(value: string) {
@@ -6917,9 +6940,12 @@ function buildProductMetaDescription(product: Product) {
   return truncateMeta(`YIC manufactures commercial inflatables for ${buyer}. Ask about the ${variant} model, OEM/ODM options, and factory pricing.`, 158);
 }
 
-export function productKeyFeatures(product: Product) {
+function buildProductKeyFeatures(product: Product) {
   const detail = productDetailContent(product);
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
+  const referenceDimensions = /custom dimensions available/i.test(product.dimensions)
+    ? 'Project dimensions: confirm against the approved venue plan and order specification'
+    : `Reference dimensions: ${product.dimensions.trim()}`;
   if (product.productSlug === 'white-bounce-house-with-double-slide') return [
     'White combo layout with an enclosed bounce area, central climbing wall, two side slides, and a built-in ball pit',
     'Commercial application: weddings, receptions, styled events, and supervised family venues',
@@ -6934,21 +6960,21 @@ export function productKeyFeatures(product: Product) {
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return [
     `Visible layout: ${obstacleCourse.visual}`,
-    `Reference construction: ${product.dimensions.trim()} · ${product.material}`,
+    `${referenceDimensions} · ${product.material}`,
     `Commercial application: ${obstacleCourse.application}`,
     `Customize ${obstacleCourse.customization} before production`,
   ];
   const advertisingDisplay = advertisingDisplayProfile(product);
   if (advertisingDisplay) return [
     `Visible format: ${advertisingDisplay.visual}`,
-    `Reference construction: ${product.dimensions.trim()} · ${product.material}`,
+    `${referenceDimensions} · ${product.material}`,
     `Commercial application: ${advertisingDisplay.application}`,
     `Customize ${advertisingDisplay.options} before production`,
   ];
   const foodService = foodServiceProfile(product);
   if (foodService && !isAirDancerProfile(product)) return [
     `Visible format: ${foodService.visual}`,
-    `Reference construction: ${product.dimensions.trim()} · ${product.material}`,
+    `${referenceDimensions} · ${product.material}`,
     `Commercial application: ${foodService.application}`,
     `Customize ${foodService.options} before production`,
   ];
@@ -6964,14 +6990,14 @@ export function productKeyFeatures(product: Product) {
   const waterSlide = waterSlideProfile(product);
   if (waterSlide) return [
     `Visible layout: ${waterSlide.visual}`,
-    `Reference construction: ${product.dimensions.trim()} · ${product.material}`,
+    `${referenceDimensions} · ${product.material}`,
     `Commercial application: ${waterSlide.application}`,
     `Customize ${waterSlide.customizationFocus} before production`,
   ];
   const flyingFish = flyingFishProfile(product);
   if (flyingFish) return [
     `Visible format: ${flyingFish.visual}`,
-    `Reference construction: ${product.dimensions.trim()} · ${product.material}`,
+    `${referenceDimensions} · ${product.material}`,
     `Commercial use: ${flyingFish.application}`,
     `Customize ${flyingFish.customizationFocus} before production`,
   ];
@@ -6992,7 +7018,9 @@ export function productKeyFeatures(product: Product) {
   const newTent = newInflatableTentProfile(product);
   if (newTent) return [
     `Visual format: ${newTent.visual}`,
-    `Reference dimensions: ${product.dimensions.trim()}`,
+    /custom dimensions available/i.test(product.dimensions)
+      ? 'Project dimensions: Confirmed against the venue plan and final order specification'
+      : `Reference dimensions: ${product.dimensions.trim()}`,
     `Listed construction: ${product.material}`,
     `Project planning: ${newTent.options}`,
   ];
@@ -7107,8 +7135,8 @@ export function productKeyFeatures(product: Product) {
     if (/soap|slip and slide/.test(searchable)) return ['Wet-play soccer layout with a defined field boundary', `Reference footprint: ${product.dimensions.trim()}`, 'Wet-use material specification and water-flow setup confirmation', 'Drainage, anchoring, supervision, cleaning, and dry-storage planning'];
     if (/water soccer/.test(searchable)) return ['Water-based soccer play area with perimeter boundaries and goals', `Reference footprint: ${product.dimensions.trim()}`, 'Commercial TPU specification listed for this model', 'Water-area, depth, anchoring, access, and supervision review'];
     if (/arena/.test(searchable)) return ['Enclosed soccer arena with goals and a contained play area', `Reference footprint: ${product.dimensions.trim()}`, 'Custom colors, goals, markings, and venue branding', 'Surface, anchoring, access, and participant-flow planning'];
-    if (/(?:large|giant) inflatable soccer field/.test(searchable) && !/custom dimensions available/.test(product.dimensions)) return ['Large-format field boundary for organized group play', `Reference footprint: ${product.dimensions.trim()}`, 'Commercial TPU specification listed for this model', 'Site access, anchoring, ground preparation, and installation review'];
-    if (/custom dimensions available/.test(product.dimensions)) return ['Made-to-order field dimensions based on a venue plan', 'Custom boundary, goal, entry, and field-marking configuration', 'Brand colors, logos, and event graphics available for review', 'Commercial material, blower, anchoring, packing, and accessories confirmed by quote'];
+    if (/(?:large|giant) inflatable soccer field/.test(searchable) && !/custom dimensions available/i.test(product.dimensions)) return ['Large-format field boundary for organized group play', `Reference footprint: ${product.dimensions.trim()}`, 'Commercial TPU specification listed for this model', 'Site access, anchoring, ground preparation, and installation review'];
+    if (/custom dimensions available/i.test(product.dimensions)) return ['Made-to-order field dimensions based on a venue plan', 'Custom boundary, goal, entry, and field-marking configuration', 'Brand colors, logos, and event graphics available for review', 'Commercial material, blower, anchoring, packing, and accessories confirmed by quote'];
     return ['Portable inflatable soccer field with defined perimeter boundaries', `Reference footprint: ${product.dimensions.trim()}`, 'Custom field markings, colors, goals, and branding', 'Commercial setup, anchoring, packing, and storage planning'];
   }
   if (product.category === 'Inflatable Games' && isNewBilliardsProduct(product) && /billiard|pool table|snooker/.test(searchable)) {
@@ -7186,7 +7214,7 @@ export function productKeyFeatures(product: Product) {
                   : /boxing|joust|gladiator/.test(searchable) ? 'participant zones, protective boundary, accessories, and supervised turns'
                     : `the activity layout and play rules for ${title}`;
     return [
-      `Product focus: ${title} · reference size ${product.dimensions.trim()}`,
+      `Product focus: ${title} · ${/custom dimensions available/i.test(product.dimensions) ? 'project dimensions confirmed against the approved venue plan' : `reference size ${product.dimensions.trim()}`}`,
       `Game planning: confirm ${activity} against the actual venue and user group`,
       `Construction listed for this model: ${product.material}`,
       'RFQ details: send site dimensions, activity rules, compatible accessories, artwork, quantity, and destination for confirmation',
@@ -7215,6 +7243,10 @@ export function productKeyFeatures(product: Product) {
     'Inflatable Water Park': ['Modular water-play attraction', 'Water depth and anchoring review', 'Custom modules, colors, and branding', 'Seasonal storage and delivery planning'],
   };
   return categoryFeatures[product.category] ?? [detail.purpose, ...detail.customization.slice(0, 3)];
+}
+
+export function productKeyFeatures(product: Product) {
+  return buildProductKeyFeatures(product).map(normalizeCustomDimensionWording);
 }
 
 export function productTargetBuyers(product: Product) {
@@ -7970,7 +8002,16 @@ function initializeProductMetaDescriptions() {
 
 export function productMetaDescription(product: Product) {
   initializeProductMetaDescriptions();
-  return finalProductMetaDescriptions!.get(product.slug) ?? buildProductMetaDescription(product);
+  const description = normalizeCustomDimensionWording(finalProductMetaDescriptions!.get(product.slug) ?? buildProductMetaDescription(product));
+  if (!/custom dimensions available/i.test(product.dimensions)) return description;
+  return description
+    .replace(/\s*(?:project-specific (?:size|dimensions)|custom dimensions)(?=[,.]|$)/gi, '')
+    .replace(/([.!?]),\s*/g, '$1 ')
+    .replace(/([.!?])\1+/g, '$1')
+    .replace(/\s+([,.])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .replace(/[,.\s]+$/g, '')
+    .trim();
 }
 
 const productApplications: Record<string, string> = {
@@ -8292,7 +8333,7 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
   };
 }
 
-export function productDetailContent(product: Product): DetailContent {
+function buildProductDetailContent(product: Product): DetailContent {
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) {
@@ -8926,7 +8967,7 @@ export function productDetailContent(product: Product): DetailContent {
   }
   if (product.category === 'Inflatable Games' && airHockeyKeywordSet(product).length) {
     const isTable = /air hockey table/.test(searchable);
-    const isCustom = /custom dimensions available/.test(product.dimensions);
+    const isCustom = /custom dimensions available/i.test(product.dimensions);
     const position = productCategoryPosition(product);
     const templateIndex = Math.max(0, position) % 30;
     const template: DetailTemplate = templateIndex < 10 ? 'specification' : templateIndex < 20 ? 'application' : 'custom-project';
@@ -9076,7 +9117,7 @@ export function productDetailContent(product: Product): DetailContent {
     const isWater = /water soccer/.test(searchable);
     const isArena = /arena/.test(searchable);
     const isLarge = /(?:large|giant) inflatable soccer field/.test(searchable);
-    const isCustom = /custom dimensions available/.test(product.dimensions);
+    const isCustom = /custom dimensions available/i.test(product.dimensions);
     const position = productCategoryPosition(product);
     const templateIndex = Math.max(0, position) % 30;
     const template: DetailTemplate = templateIndex < 10 ? 'specification' : templateIndex < 20 ? 'application' : 'custom-project';
@@ -9463,6 +9504,22 @@ export function productDetailContent(product: Product): DetailContent {
   return { ...profile, template };
 }
 
+export function productDetailContent(product: Product): DetailContent {
+  const detail = buildProductDetailContent(product);
+  return {
+    ...detail,
+    purpose: normalizeCustomDimensionWording(detail.purpose),
+    applications: detail.applications.map((application) => ({
+      title: normalizeCustomDimensionWording(application.title),
+      text: normalizeCustomDimensionWording(application.text),
+    })),
+    planningPoints: detail.planningPoints.map(normalizeCustomDimensionWording),
+    customization: detail.customization.map(normalizeCustomDimensionWording),
+    operationNote: normalizeCustomDimensionWording(detail.operationNote),
+    quoteItems: detail.quoteItems.map(normalizeCustomDimensionWording),
+  };
+}
+
 export function productSeoKeywords(product: Product) {
   const content = productDetailContent(product);
   const name = productDisplayTitle(product);
@@ -9574,7 +9631,9 @@ function productCardDescriptionSource(product: Product) {
   const name = cardNameVariant(product);
   const lowerName = name.replace(/^The /, 'the ');
   const application = productApplication(product);
-  const reference = product.dimensions ? `Reference size: ${product.dimensions.trim()}.` : 'Custom dimensions available.';
+  const reference = /custom dimensions available/i.test(product.dimensions)
+    ? 'Project dimensions are confirmed against the venue plan and final order specification.'
+    : product.dimensions ? `Reference size: ${product.dimensions.trim()}.` : 'Project dimensions are confirmed against the venue plan.';
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') {
     return `Commercial jungle bounce house with a central climb, two side slides and mesh panels. ${product.dimensions.trim()} reference size.`;
@@ -9676,12 +9735,14 @@ function productCardDescriptionSource(product: Product) {
     if (/slip and slide/.test(searchable)) return `A wet-play soccer field that combines match activity with a slip-and-slide surface for seasonal events and rental packages. ${reference}`;
     if (/water soccer/.test(searchable)) return `A water-based soccer field with perimeter boundaries and goals, subject to site-depth, anchoring, and supervision review. ${reference}`;
     if (/arena/.test(searchable)) return `A contained small-sided soccer arena with goals and visible play boundaries for events, schools, and recreation venues. ${reference}`;
-    if (/(?:large|giant) inflatable soccer field/.test(searchable) && !/custom dimensions available/.test(product.dimensions)) return `A large-format soccer field boundary for organized matches and sports events. ${reference}`;
-    if (/custom dimensions available/.test(product.dimensions)) return `A made-to-order inflatable soccer field developed around your venue plan, match format, access, colors, and branding. ${reference}`;
+    if (/(?:large|giant) inflatable soccer field/.test(searchable) && !/custom dimensions available/i.test(product.dimensions)) return `A large-format soccer field boundary for organized matches and sports events. ${reference}`;
+    if (/custom dimensions available/i.test(product.dimensions)) return `A made-to-order inflatable soccer field developed around your venue plan, match format, access, colors, and branding. ${reference}`;
     return `A portable inflatable soccer pitch with a defined perimeter for clubs, school programs, events, and commercial rental packages. ${reference}`;
   }
   if (product.category === 'Inflatable Games' && isNewBilliardsProduct(product) && /billiard|pool table|snooker/.test(searchable)) {
-    const reference = product.dimensions ? `Reference size: ${product.dimensions.trim()}.` : 'Custom dimensions available.';
+    const reference = /custom dimensions available/i.test(product.dimensions)
+      ? 'Project dimensions are confirmed against the approved venue plan.'
+      : product.dimensions ? `Reference size: ${product.dimensions.trim()}.` : 'Custom dimensions are confirmed against the approved venue plan.';
     if (/human billiards|soccer billiards/.test(searchable)) return `Human-scale soccer billiards turns a familiar table game into an active group challenge for FECs, event rentals, sports bars, and resorts. ${reference}`;
     if (/尺寸定制|custom dimensions available/.test(searchable)) return `A made-to-order inflatable billiards layout planned around your floor plan, game format, colors, and event branding. ${reference}`;
     return `A 4 x 7 x 1.25 m inflatable billiards pool-table game with raised perimeter walls for supervised events, rental packages, and venue play. ${reference}`;
@@ -9859,9 +9920,9 @@ export function productCardDescription(product: Product) {
     if (candidate.length > availableLength) break;
     completeSentences.push(sentence);
   }
-  if (completeSentences.length) return `${completeSentences.join(' ')}${suffix}`;
+  if (completeSentences.length) return normalizeCustomDimensionWording(`${completeSentences.join(' ')}${suffix}`);
 
-  return `${productHeadingTitle(product)} suits ${applicationPhrase.toLowerCase()}.`;
+  return normalizeCustomDimensionWording(`${productHeadingTitle(product)} suits ${applicationPhrase.toLowerCase()}.`);
 }
 
 function inlineCustomizationCopy(value: string | string[]) {
@@ -9882,7 +9943,7 @@ export function productCatalogSearchText(product: Product) {
   const title = product.productSlug === 'white-bounce-house-with-double-slide'
     ? productHeadingTitle(product)
     : product.title;
-  return sanitizeB2BCopy(product, `${title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase();
+  return normalizeCustomDimensionWording(sanitizeB2BCopy(product, `${title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase());
 }
 
 export function productCardLabel(product: Product) {
@@ -9974,7 +10035,9 @@ function buildProductFaqs(product: Product) {
   }
   const name = productDisplayTitle(product);
   const content = productDetailContent(product);
-  const dimensions = product.dimensions ? `The listed reference size is ${product.dimensions.trim()}.` : 'No fixed reference size is listed for this model.';
+  const dimensions = /custom dimensions available/i.test(product.dimensions)
+    ? 'No fixed reference size is listed for this model. Confirm project dimensions against the approved venue plan.'
+    : product.dimensions ? `The listed reference size is ${product.dimensions.trim()}.` : 'No fixed reference size is listed for this model.';
   const applicationNames = content.applications.map((item) => item.title.toLowerCase()).join(', ') || productApplication(product);
   const planning = content.planningPoints.join('; ').toLowerCase();
   const customization = inlineCustomizationCopy(content.customization);
@@ -10135,7 +10198,7 @@ function buildProductFaqs(product: Product) {
   if (newTent) {
     return [
       { question: `What is the ${newTent.keywords[0]} designed for?`, answer: `${newTent.purpose} Typical project contexts include ${newTent.use}; final occupancy and operating scope should be matched to the venue.` },
-      { question: `What dimensions are listed for this ${newTent.keywords[0]}?`, answer: `The current reference is ${product.dimensions.trim()}. Confirm the required footprint, height clearance, access route, and usable interior area against the installation plan before production.` },
+      { question: `What dimensions are listed for this ${newTent.keywords[0]}?`, answer: `${/custom dimensions available/i.test(product.dimensions) ? 'This model is sized for the project rather than listed with a fixed reference.' : `The listed reference is ${product.dimensions.trim()}.`} Confirm the required footprint, height clearance, access route, and usable interior area against the installation plan before production.` },
       { question: `Which material is specified for this model?`, answer: `The listing specifies ${product.material}. Confirm the final fabric or TPU grade, reinforcement, seams, and components on the approved production specification; do not infer unlisted certifications.` },
       { question: `Can the layout and branding be customized?`, answer: `Yes. The project can be reviewed for ${newTent.options}. Send reference artwork, logo files, venue drawings, quantity, and required delivery timing for a tailored quotation.` },
       { question: `What site and setup details should I prepare?`, answer: `Share the installation surface, indoor or outdoor setting, access and exit direction, blower or power location, anchoring method, weather exposure, event duration, and local venue requirements. Final setup must follow the approved instructions.` },
@@ -10275,7 +10338,7 @@ function buildProductFaqs(product: Product) {
   }
   if (product.category === 'Inflatable Games' && airHockeyKeywordSet(product).length) {
     const terms = airHockeyKeywordSet(product);
-    const isCustom = /custom dimensions available/.test(product.dimensions);
+    const isCustom = /custom dimensions available/i.test(product.dimensions);
     return [
       { question: `How is the ${name} inflatable air hockey game played?`, answer: `It is designed for supervised head-to-head puck play on an inflatable table-style surface. Confirm the approved puck, striker, scoring rules, and game setup in the final product specification.` },
       { question: `How much floor space should I plan for the game?`, answer: `${isCustom ? 'For the made-to-order model, provide the desired playing area, overall footprint, access, and ceiling clearance.' : `Start with the ${product.dimensions.trim()} reference footprint and add room for player access, blower placement, queues, and spectators.`} Share a site plan before confirming production.` },
@@ -10335,7 +10398,7 @@ function buildProductFaqs(product: Product) {
     const isWater = /water soccer/.test(searchable);
     const isArena = /arena/.test(searchable);
     const isLarge = /large inflatable soccer field/.test(searchable);
-    const isCustom = /custom dimensions available/.test(product.dimensions);
+    const isCustom = /custom dimensions available/i.test(product.dimensions);
     const wetUse = isSoap || isSlipSlide || isWater;
     const dimensionText = isCustom ? 'No fixed reference size is listed. Provide your target dimensions and site plan.' : `The listed reference size is ${product.dimensions.trim()}.`;
     const modelType = isFoosball ? 'human-scale foosball' : isSoap ? 'soap-football' : isSlipSlide ? 'slip-and-slide soccer' : isWater ? 'water soccer' : isArena ? 'small-sided soccer arena' : isLarge ? 'large-format soccer field' : isCustom ? 'custom-size soccer field' : 'portable soccer field';
@@ -10599,6 +10662,14 @@ function productFaqPlanningContext(product: Product, question: string, answer: s
   return candidates.find((candidate) => candidate && !normalizedAnswer.includes(normalizedProductText(candidate))) ?? '';
 }
 
+function normalizeProductFaqWording(faqs: Array<{ question: string; answer: string }>) {
+  return faqs.map((faq) => ({
+    ...faq,
+    question: normalizeCustomDimensionWording(faq.question),
+    answer: normalizeCustomDimensionWording(faq.answer),
+  }));
+}
+
 let productFaqCache: Map<string, Array<{ question: string; answer: string }>> | undefined;
 
 function initializeProductFaqs() {
@@ -10648,7 +10719,7 @@ function initializeProductFaqs() {
 
 export function productFaqs(product: Product) {
   initializeProductFaqs();
-  const faqs = productFaqCache!.get(product.slug) ?? buildProductFaqs(product);
+  const faqs = normalizeProductFaqWording(productFaqCache!.get(product.slug) ?? buildProductFaqs(product));
   const hasDedicatedMinimumOrderFaq = faqs.some((faq) => /minimum order quantity/i.test(faq.question));
   const name = productDisplayTitle(product);
   const withoutDedicatedMinimumOrderFaq = faqs.filter((faq) => !/minimum order quantity/i.test(faq.question));

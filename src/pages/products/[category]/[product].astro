@@ -30,6 +30,10 @@ const batchTemplate = productBatch(product);
 const description = clean(productDescription(product));
 const metaDescription = clean(productMetaDescription(product));
 const faqs = productFaqs(product).map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
+const hasProjectSpecificDimensions = /custom dimensions available/i.test(product.dimensions);
+const customerFacingDimensions = hasProjectSpecificDimensions
+  ? 'Confirm against the venue plan and final order specification'
+  : product.dimensions || 'Confirm in quotation';
 const normalizedDimensions = product.dimensions.replace(/[×\s]/g, '').toLowerCase();
 const normalizedDescription = description.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const keyFeatureCandidates = productKeyFeatures(product)
@@ -115,7 +119,7 @@ const schema = {
     { '@type': 'Article', name: procurementGuide.label, url: `https://${company.domain}${procurementGuide.href}` },
   ],
   additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Reference dimensions', value: product.dimensions || 'Custom dimensions available' },
+    { '@type': 'PropertyValue', name: hasProjectSpecificDimensions ? 'Project dimensions' : 'Reference dimensions', value: customerFacingDimensions },
     { '@type': 'PropertyValue', name: 'Material', value: product.material },
     { '@type': 'PropertyValue', name: 'Minimum order quantity', value: '1 unit' },
     { '@type': 'PropertyValue', name: 'Customization', value: customizationSummary },
@@ -159,7 +163,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <p class="eyebrow">{product.category} · Custom OEM/ODM manufacturer · Factory direct</p>
         <h1>{headingTitle}</h1>
         <p>{description}</p>
-        <div class="detail-meta"><div><span>Material</span><strong>{product.material}</strong></div><div><span>Best for</span><strong>{buyerDisplay}</strong></div><div><span>Reference size</span><strong>{product.dimensions || 'Custom dimensions available'}</strong></div><div><span>Customization</span><strong>{customizationSummary}</strong></div><div><span>MOQ</span><strong>1 unit</strong></div><div><span>Warranty terms</span><strong>Confirmed in quotation</strong></div><div><span>Accessories</span><strong>{accessoryLabel}</strong></div><div><span>Production timing</span><strong>{leadTime.range}</strong></div><div><span>Market documents</span><strong>{compliance.badge}</strong></div></div>
+        <div class="detail-meta"><div><span>Material</span><strong>{product.material}</strong></div><div><span>Best for</span><strong>{buyerDisplay}</strong></div><div><span>{hasProjectSpecificDimensions ? 'Project dimensions' : 'Reference size'}</span><strong>{customerFacingDimensions}</strong></div><div><span>Customization</span><strong>{customizationSummary}</strong></div><div><span>MOQ</span><strong>1 unit</strong></div><div><span>Warranty terms</span><strong>Confirmed in quotation</strong></div><div><span>Accessories</span><strong>{accessoryLabel}</strong></div><div><span>Production timing</span><strong>{leadTime.range}</strong></div><div><span>Market documents</span><strong>{compliance.badge}</strong></div></div>
         <div class="detail-actions"><a class="button" href="/contact/" data-contact-product={displayTitle} data-contact-source={pageUrl}>Request a quote</a><a class="button button-secondary" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a quotation for ${displayTitle}. Product URL: ${pageUrl}. Please confirm specifications, customization options, lead time, and shipping details.`)}`} target="_blank" rel="noopener">WhatsApp us</a></div>
         <div class="detail-trust"><div><strong>Factory direct</strong><span>Made-to-order B2B equipment for importers, distributors, venues, and commercial operators</span></div><div><strong>Custom project</strong><span>Artwork, layout, colors, and size options</span></div><div><strong>Buyer focused</strong><span>Built around your market and venue</span></div></div>
       </div>

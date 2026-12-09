@@ -18,6 +18,11 @@ const requestMiddlewareSource = await readFile(path.resolve('functions/_middlewa
 const responseHeadersSource = await readFile(path.resolve('public/_headers'), 'utf8');
 const productPageSource = await readFile(path.resolve('src/pages/products/[category]/[product].astro'), 'utf8');
 const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
+if (!productPageSource.includes('const customerFacingDimensions =')
+  || /<strong>\{product\.dimensions\s*\|\|\s*['"]Custom dimensions available['"]\}<\/strong>/.test(productPageSource)
+  || /name: ['"]Reference dimensions['"], value: product\.dimensions/.test(productPageSource)) {
+  failures.push('Product page template exposes the internal custom-dimensions placeholder in visible specifications or Product JSON-LD');
+}
 
 const duplicates = (label, values) => {
   const groups = new Map();
@@ -263,9 +268,23 @@ for (const product of products) {
   const compliance = productComplianceProfile(product);
   const cardDescription = productCardDescription(product);
   if (cardDescription.length > 220) failures.push(product.slug + ': product-card description exceeds 220 characters');
+  if (/[,.]\s*[,.]|[.!?]\s*,/.test(meta)) failures.push(product.slug + ': meta description contains adjacent punctuation');
   if (/\.\d+\.\s*Suited to\b/i.test(cardDescription)) failures.push(product.slug + ': product-card description contains a decimal-dimension fragment');
   if (/(?:[,;:.]\s*|\s+)(?:a|an|the|and|or|with|for|to)$/i.test(cardDescription)) {
     failures.push(product.slug + ': product-card description ends with an incomplete phrase');
+  }
+  if (/custom dimensions available|listed reference size is project-specific size/i.test([
+    productDescription(product),
+    cardDescription,
+    productKeyFeatures(product).join(' '),
+    productFaqs(product).map((faq) => faq.question + ' ' + faq.answer).join(' '),
+    productCatalogSearchText(product),
+    productMetaDescription(product),
+    JSON.stringify(detail),
+    JSON.stringify(evidence),
+    productOrderConfirmation(product),
+  ].join(' '))) {
+    failures.push(product.slug + ': customer-facing product copy exposes the internal “custom dimensions available” catalog value');
   }
   if (/\breference size\b|\bcustom dimensions available\b|\b(?:TPU|PVC|Oxford fabric)\b|\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)\b|\b\d+(?:\.\d+)?\s*[x×]\s*\d/i.test(cardDescription)) {
     failures.push(product.slug + ': product-card description repeats technical dimensions or material specifications');
