@@ -8961,7 +8961,7 @@ export function productDetailContent(product: Product): DetailContent {
     };
   }
   if (product.category === 'Inflatable Games' && connectFourBasketballKeywordSet(product).length) {
-    const isCustom = /custom dimensions available/.test(product.dimensions);
+    const isCustom = /custom dimensions available/i.test(product.dimensions);
     const isOutdoor = product.productSlug === 'inflatable-connect-4-basketball';
     const position = productCategoryPosition(product);
     const templateIndex = Math.max(0, position) % 30;
@@ -9850,7 +9850,8 @@ export function productCardDescription(product: Product) {
   const applicationPhrase = application.length > 48
     ? application.slice(0, 48).replace(/\s+\S*$/, '').replace(/[,;:. ]+$/, '')
     : application;
-  const suffix = ` Suited to ${applicationPhrase.toLowerCase()}.`;
+  const readableApplicationPhrase = applicationPhrase.replace(/^[A-Z]/, (letter) => letter.toLowerCase());
+  const suffix = ` Suited to ${readableApplicationPhrase}.`;
   const availableLength = 220 - suffix.length;
   const completeSentences: string[] = [];
   for (const sentence of baseDescription.split(/(?<=[.!?])\s+/)) {
@@ -10286,9 +10287,14 @@ function buildProductFaqs(product: Product) {
   }
   if (product.category === 'Inflatable Games' && connectFourBasketballKeywordSet(product).length) {
     const terms = connectFourBasketballKeywordSet(product);
-    const isCustom = /custom dimensions available/.test(product.dimensions);
+    const isCustom = /custom dimensions available/i.test(product.dimensions);
+    const gameQuestion = isCustom
+      ? 'How does the custom-size basketball Connect Four game work?'
+      : product.productSlug === 'inflatable-connect-4-basketball'
+        ? 'How does the outdoor basketball Connect Four game work?'
+        : 'How does the indoor basketball Connect Four game work?';
     return [
-      { question: `How does the ${name} Connect Four basketball game work?`, answer: `Players shoot compatible basketballs toward the hoops and target openings to play a Connect Four-style scoring game. Confirm the exact scoring and winning rules, target layout, and turn format in the approved specification.` },
+      { question: gameQuestion, answer: `Players shoot compatible basketballs toward the hoops and target openings to play a Connect Four-style scoring game. Confirm the exact scoring and winning rules, target layout, and turn format in the approved specification.` },
       { question: `How much space is required for the game and shooting line?`, answer: `${isCustom ? 'For this custom-size model, provide the intended footprint, target height, shooting distance, access route, and clearance.' : `Start with the ${product.dimensions.trim()} reference footprint, then add a marked shooting distance, side access, queue, operator position, and separated spectator area.`} Review the complete layout against the venue plan before production.` },
       { question: `Which basketballs, hoop positions, and scoring rules should I specify?`, answer: `Confirm ball size and quantity, hoop positions, target-grid layout, scoring or win conditions, shooting distance, player age group, turn duration, and team rotation so the equipment and game rules work together.` },
       { question: `Can the Connect Four grid and branding be customized?`, answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(content.customization)}. Provide a venue plan, brand files, preferred colors, and event format for artwork and layout approval.` },

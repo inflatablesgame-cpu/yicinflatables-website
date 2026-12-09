@@ -160,6 +160,16 @@ if (connectFourProductTitles.length !== 3
   failures.push('Basketball Connect Four products must retain distinct outdoor, indoor, and custom-size keyword targets');
 }
 
+const customConnectFour = products.find((product) => product.productSlug === 'connect-four-basketball-inflatable');
+const connectFourFaqs = customConnectFour ? productFaqs(customConnectFour) : [];
+if (!customConnectFour
+  || /shown in an indoor venue/i.test(productDetailContent(customConnectFour).purpose)
+  || !/made-to-order model/i.test(productDetailContent(customConnectFour).purpose)
+  || !/^How does the custom-size basketball Connect Four game work\?$/i.test(connectFourFaqs[0]?.question ?? '')
+  || !/FEC programs/.test(productCardDescription(customConnectFour))) {
+  failures.push('Custom Connect Four page must retain custom-size positioning, a non-duplicated FAQ, and correct FEC capitalization');
+}
+
 const redirectsSource = await readFile(path.resolve('public/_redirects'), 'utf8');
 if (!redirectsSource.includes('/product/commercial-connect-four-inflatable-basketball-game/ /products/inflatable-games/connect-four-basketball-inflatable/ 301')) {
   failures.push('Legacy commercial Connect Four basketball URL must permanently redirect to its current product page');
