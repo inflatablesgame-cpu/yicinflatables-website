@@ -146,8 +146,8 @@ const websiteSchema = {
         <nav id="main-nav" class="main-nav" aria-label="Main navigation">
           <a class:list:active={currentPath === '/'} aria-current={currentPath === '/' ? 'page' : undefined} href="/">Home</a>
           <div class="nav-dropdown">
-            <a class:list:active={currentPath.startsWith('/products')} class="nav-products-toggle" href="/products/" aria-current={currentPath.startsWith('/products') ? 'page' : undefined} aria-haspopup="true" aria-expanded="false">Products <span class="nav-chevron" aria-hidden="true">⌄</span></a>
-            <div class="nav-dropdown-menu" aria-label="Product categories">
+            <a class:list:active={currentPath.startsWith('/products')} class="nav-products-toggle" href="/products/" aria-current={currentPath.startsWith('/products') ? 'page' : undefined} aria-expanded="false" aria-controls="product-categories-menu">Products <span class="nav-chevron" aria-hidden="true">⌄</span></a>
+            <div class="nav-dropdown-menu" id="product-categories-menu" role="group" aria-label="Product categories" inert>
               <a class="nav-all-products" href="/products/">All products</a>
               {categories.map((category) => <a href={categoryPath(category)}>{category.name}</a>)}
             </div>
@@ -160,7 +160,7 @@ const websiteSchema = {
           <a class:list:active={currentPath === '/contact/'} aria-current={currentPath === '/contact/' ? 'page' : undefined} href="/contact/">Contact</a>
           <div class="nav-search-wrap">
             <button class="nav-search" type="button" aria-expanded="false" aria-controls="nav-search-form" aria-label="Open site search" title="Search products and blog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 5 5"></path></svg></button>
-            <form class="nav-search-form" id="nav-search-form" action="/search/" method="get" role="search">
+            <form class="nav-search-form" id="nav-search-form" action="/search/" method="get" role="search" hidden>
               <label class="sr-only" for="nav-search-input">Search products or blog</label>
               <input id="nav-search-input" name="q" type="search" placeholder="Search..." autocomplete="off" />
               <button type="submit" aria-label="Submit search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 5 5"></path></svg></button>
@@ -214,6 +214,22 @@ const websiteSchema = {
       const navigation = document.querySelector('#main-nav');
       const productsToggle = document.querySelector('.nav-products-toggle');
       const productsDropdown = productsToggle?.closest('.nav-dropdown');
+      const productsMenu = document.querySelector('#product-categories-menu');
+      const mobileNavigation = window.matchMedia('(max-width: 700px)');
+      const updateProductsExpanded = () => {
+        if (!productsToggle || !productsDropdown || !productsMenu) return;
+        const isOpen = mobileNavigation.matches
+          ? productsDropdown.classList.contains('is-open')
+          : productsDropdown.matches(':hover') || productsDropdown.contains(document.activeElement);
+        productsToggle.setAttribute('aria-expanded', String(isOpen));
+        productsMenu.inert = !isOpen;
+      };
+      productsDropdown?.addEventListener('mouseenter', updateProductsExpanded);
+      productsDropdown?.addEventListener('mouseleave', updateProductsExpanded);
+      productsDropdown?.addEventListener('focusin', updateProductsExpanded);
+      productsDropdown?.addEventListener('focusout', () => queueMicrotask(updateProductsExpanded));
+      mobileNavigation.addEventListener('change', updateProductsExpanded);
+      updateProductsExpanded();
       menuButton?.addEventListener('click', () => {
         const isOpen = navigation?.classList.toggle('is-open') ?? false;
         menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -221,30 +237,33 @@ const websiteSchema = {
         menuButton.textContent = isOpen ? 'Close' : 'Menu';
       });
       productsToggle?.addEventListener('click', (event) => {
-        if (window.matchMedia('(max-width: 700px)').matches) {
+        if (mobileNavigation.matches) {
           event.preventDefault();
-          const isOpen = productsDropdown?.classList.toggle('is-open') ?? false;
-          productsToggle.setAttribute('aria-expanded', String(isOpen));
+          productsDropdown?.classList.toggle('is-open');
+          updateProductsExpanded();
         }
       });
       const searchToggle = document.querySelector('.nav-search');
       const searchForm = document.querySelector('#nav-search-form');
       const searchInput = document.querySelector('#nav-search-input');
-      searchToggle?.addEventListener('click', () => {
-        const isOpen = searchForm?.classList.toggle('is-open') ?? false;
+      const setSearchOpen = (isOpen) => {
+        if (!searchToggle || !searchForm) return;
+        searchForm.hidden = !isOpen;
+        searchForm.classList.toggle('is-open', isOpen);
         searchToggle.setAttribute('aria-expanded', String(isOpen));
         if (isOpen) searchInput?.focus();
+      };
+      searchToggle?.addEventListener('click', () => {
+        setSearchOpen(Boolean(searchForm?.hidden));
       });
       document.addEventListener('click', (event) => {
         if (!searchForm?.contains(event.target) && !searchToggle?.contains(event.target)) {
-          searchForm?.classList.remove('is-open');
-          searchToggle?.setAttribute('aria-expanded', 'false');
+          setSearchOpen(false);
         }
       });
       searchInput?.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
-          searchForm?.classList.remove('is-open');
-          searchToggle?.setAttribute('aria-expanded', 'false');
+          setSearchOpen(false);
           searchToggle?.focus();
         }
       });
@@ -256,7 +275,7 @@ const websiteSchema = {
         menuButton?.setAttribute('aria-label', 'Open menu');
         if (menuButton) menuButton.textContent = 'Menu';
         productsDropdown?.classList.remove('is-open');
-        productsToggle?.setAttribute('aria-expanded', 'false');
+        updateProductsExpanded();
       });
 
       type TrackingDetails = Record<string, string>;

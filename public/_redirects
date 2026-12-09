@@ -13,7 +13,6 @@
 /products/bounce-house-combo/4mx4mx2-5m-lion-king-bounce-house/ /products/bounce-house-combos/lion-king-bounce-house/ 301
 /products/bounce-house-combo/ /products/bounce-house-combos/ 301
 /products/bounce-house-combo/* /products/bounce-house-combos/:splat 301
-/product /products/ 301
 /product/bounce-house-combo/ /products/bounce-house-combos/ 301
 /product/bounce-house-combo/* /products/bounce-house-combos/:splat 301
 /product/shark-inflatable-water-slide-2/ /products/inflatable-water-slide/shark-inflatable-water-slide-with-pool/ 301
@@ -24,6 +23,7 @@
 /product/commercial-connect-four-inflatable-basketball-game/ /products/inflatable-games/connect-four-basketball-inflatable/ 301
 /product/inflatable-foam-pit-airbag/ /products/inflatable-games/airbag-landing-ramp-for-sale/ 301
 /product/yellow-castle-bounce-house/ /products/bounce-house/pastel-yellow-bounce-house/ 301
+/product /products/ 301
 /product/* /products/:splat 301
 /inflatables-for-sale/ /products/ 301
 /how-oem-inflatable-production-works-from-brief-to-shipment/ /blog/oem-odm-inflatable-manufacturing-process/ 301

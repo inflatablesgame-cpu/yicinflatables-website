@@ -23,6 +23,19 @@ if (!productPageSource.includes('const customerFacingDimensions =')
   || /name: ['"]Reference dimensions['"], value: product\.dimensions/.test(productPageSource)) {
   failures.push('Product page template exposes the internal custom-dimensions placeholder in visible specifications or Product JSON-LD');
 }
+if (!layoutSource.includes('aria-controls="product-categories-menu"')
+  || !layoutSource.includes('role="group" aria-label="Product categories" inert')
+  || !layoutSource.includes('const updateProductsExpanded = () =>')
+  || !layoutSource.includes("addEventListener('focusin', updateProductsExpanded)")
+  || !layoutSource.includes("addEventListener('mouseenter', updateProductsExpanded)")
+  || !layoutSource.includes('productsMenu.inert = !isOpen')) {
+  failures.push('Product navigation must associate its category list with the trigger and expose desktop hover and keyboard expansion state');
+}
+if (!/id="nav-search-form"[^>]*\shidden(?:\s|>)/.test(layoutSource)
+  || !layoutSource.includes('searchForm.hidden = !isOpen')
+  || !layoutSource.includes('aria-controls="nav-search-form"')) {
+  failures.push('Closed site-search controls must be removed from keyboard navigation and kept synchronized with their toggle');
+}
 
 const duplicates = (label, values) => {
   const groups = new Map();
@@ -176,7 +189,15 @@ if (!customConnectFour
 }
 
 const redirectsSource = await readFile(path.resolve('public/_redirects'), 'utf8');
-if (!redirectsSource.includes('/product/commercial-connect-four-inflatable-basketball-game/ /products/inflatable-games/connect-four-basketball-inflatable/ 301')) {
+const redirectLines = redirectsSource.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+const connectFourRedirectIndex = redirectLines.findIndex((line) => line.startsWith('/product/commercial-connect-four-inflatable-basketball-game/ '));
+const productRootRedirectIndex = redirectLines.findIndex((line) => line === '/product /products/ 301');
+const productWildcardRedirectIndex = redirectLines.findIndex((line) => line === '/product/* /products/:splat 301');
+if (connectFourRedirectIndex < 0
+  || !redirectLines[connectFourRedirectIndex].includes('/products/inflatable-games/connect-four-basketball-inflatable/ 301')
+  || productRootRedirectIndex < 0
+  || connectFourRedirectIndex > productRootRedirectIndex
+  || productWildcardRedirectIndex < productRootRedirectIndex) {
   failures.push('Legacy commercial Connect Four basketball URL must permanently redirect to its current product page');
 }
 

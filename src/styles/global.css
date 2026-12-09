@@ -64,6 +64,7 @@ h3 { font-size: 1.25rem; }
 .nav-search svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
 .nav-search:hover { color: var(--teal); }
 .nav-search-form { position: absolute; z-index: 45; top: 56px; right: -4px; display: flex; width: 250px; padding: 7px; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(-5px); transition: opacity .18s, transform .18s; }
+.nav-search-form[hidden] { display: none; }
 .nav-search-form.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .nav-search-form input { min-width: 0; flex: 1; height: 36px; padding: 0 10px; border: 0; outline: 0; color: var(--ink); }
 .nav-search-form button { display: grid; width: 36px; height: 36px; place-items: center; border: 0; background: var(--ink); color: var(--white); cursor: pointer; }
