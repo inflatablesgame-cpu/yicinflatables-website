@@ -194,11 +194,11 @@ const connectFourRedirectIndex = redirectLines.findIndex((line) => line.startsWi
 const productRootRedirectIndex = redirectLines.findIndex((line) => line === '/product /products/ 301');
 const productWildcardRedirectIndex = redirectLines.findIndex((line) => line === '/product/* /products/:splat 301');
 if (connectFourRedirectIndex < 0
-  || !redirectLines[connectFourRedirectIndex].includes('/products/ 301')
+  || !redirectLines[connectFourRedirectIndex].includes('/products/inflatable-games/inflatable-connect-4-basketball/ 301')
   || productRootRedirectIndex < 0
   || connectFourRedirectIndex > productRootRedirectIndex
   || productWildcardRedirectIndex < productRootRedirectIndex) {
-  failures.push('Legacy commercial Connect Four URL must permanently redirect to the product catalog before the legacy product wildcard');
+  failures.push('Legacy commercial Connect Four URL must permanently redirect to the outdoor Connect 4 basketball product before the legacy product wildcard');
 }
 
 if (/complete compliance documents|without distributor markups|genuine 0\.55\s*mm|certified anchor D-rings|high-frequency heat-sealed internal baffles/i.test(homePageSource)) {
