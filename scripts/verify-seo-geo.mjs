@@ -231,6 +231,7 @@ for (const product of products) {
   const compliance = productComplianceProfile(product);
   const cardDescription = productCardDescription(product);
   if (cardDescription.length > 220) failures.push(product.slug + ': product-card description exceeds 220 characters');
+  if (/\.\d+\.\s*Suited to\b/i.test(cardDescription)) failures.push(product.slug + ': product-card description contains a decimal-dimension fragment');
   if (/(?:[,;:.]\s*|\s+)(?:a|an|the|and|or|with|for|to)$/i.test(cardDescription)) {
     failures.push(product.slug + ': product-card description ends with an incomplete phrase');
   }
@@ -275,6 +276,9 @@ for (const product of products) {
     faqJsonLdText,
     features,
   ].join(' ');
+  if (/\b(?:search intent|lead the page'?s search|target keyword strategy)\b/i.test(visibleProductText)) {
+    failures.push(product.slug + ': generated product-page copy contains internal SEO-planning language');
+  }
   const generatedCopy = sanitizeB2BCopy(product, visibleProductText);
   if (!/\bTPU\b/i.test(product.material) && /\bTPU\b/i.test(generatedCopy)) {
     failures.push(product.slug + ': generated product-page text claims TPU although the catalog lists ' + product.material);

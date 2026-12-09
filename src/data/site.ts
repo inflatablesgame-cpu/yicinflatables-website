@@ -4513,7 +4513,7 @@ function buildProductDescription(product: Product) {
   const focusedSentence = focusedTerms.length
     ? product.category === 'Bumper Ball'
       ? ` Related product searches include ${focusedTerms.join(', ')}. This model is listed at ${product.dimensions.trim()} and uses ${product.material}; confirm participant fit, intended activity, accessories, and destination-market requirements against the approved specification.`
-      : ` This page covers the ${focusedTerms.join(' and ')} search intent; final dimensions and construction are confirmed against the intended application.`
+      : ` Buyers comparing ${focusedTerms.join(' and ')} can confirm the final dimensions and construction against the intended application.`
     : '';
   return `YIC Inflatable Sports manufactures commercial inflatables for ${prioritizedBuyerDisplay(details.primaryBuyer)}. This listing features the “${name}” model. ${details.purpose} Custom artwork, colors, layout, and functional details can be developed around your venue, brand, and destination-market requirements.${intentSentence}${focusedSentence || ` Buyers researching this format may also compare terms such as ${searchVariants}.`}`;
 }
@@ -5543,7 +5543,7 @@ const legacyWaterSlideProfiles: Record<string, WaterSlideProfile> = {
   'shark-inflatable-water-slide-with-pool': {
     keywords: ['shark water slide', 'shark inflatable water slide rental', 'shark inflatable water slide', 'shark blow up water slide', 'inflatable water slide with pool'],
     visual: 'a large shark-head water slide with open mouth entry, blue wave styling, a long slide route, and a front pool finish',
-    purpose: 'The shark visual is the defining product feature and should lead the page’s search intent for commercial marine-themed rentals and supervised water-play venues.',
+    purpose: 'The shark-head entry, blue wave panels, long slide lane, and front pool give this model a marine theme for supervised resort activities, events, and commercial water-play programs.',
     buyer: 'water parks, resorts, party-rental businesses, marine-theme event operators, and commercial inflatable suppliers',
     application: 'shark-themed party rentals, resort water activities, marine events, and supervised summer family play',
     options: 'shark head artwork, wave panels, slide profile, pool finish, colors, logos, water inlet, anchoring, and export packing',
@@ -7280,13 +7280,13 @@ const bounceComboSeoProfiles: Record<string, BounceComboSeoProfile> = {
     faqQuestions: ['What is included in the pink castle bounce house layout?', 'How should I plan the footprint for a pink and purple bounce house?', 'Can the princess-style artwork and colors be customized?', 'Which material details should be confirmed for a girls party bounce house?', 'How should a rental operator manage entry, exit, and supervision?', 'What information is needed for a pink castle bounce house quote?'],
   },
   'white-bounce-house-with-double-slide': {
-    displayTitle: 'White Bounce House with Slide and Ball Pit',
-    keywords: ['white bounce house with slide and ball pit', 'white bounce house with double slide', 'white ball pit bounce house', 'white wedding bounce house'],
+    displayTitle: 'White Bounce House with Double Slide',
+    keywords: ['white bounce house with double slide', 'white dual-slide bounce house', 'white wedding bounce house', 'white bounce house combo'],
     visual: 'an all-white bounce house with a central climbing wall and two visible side slides',
     purpose: 'The neutral white colorway and dual-slide layout give event and rental buyers a clean base for weddings, celebrations, and custom-branded programs.',
     buyer: 'wedding-rental companies, party-rental fleets, event stylists, and family entertainment operators',
     application: 'white-theme events, weddings, premium birthdays, rental packages, and family venues',
-    cardSummary: 'White bounce house with slide and ball pit search intent, shown as an all-white double-slide combo for premium event and rental programs.',
+    cardSummary: 'White bounce house with an enclosed jump area, central climbing wall, two side slides, and a neutral finish for premium events.',
     faqQuestions: ['What play features are visible on this white bounce house with slide and ball pit search listing?', 'Does the shown white bounce house include a ball pit?', 'How should I plan a white bounce house with double slide at an event site?', 'Can a ball pit, white finish, or custom branding be specified?', 'Which material and maintenance details should be confirmed for white event use?', 'What should I provide for a white bounce house with slide and ball pit quote?'],
   },
   'bouncer-slide-combo-for-sale': {
@@ -9794,7 +9794,11 @@ function productCardDescriptionSource(product: Product) {
 
 export function productCardDescription(product: Product) {
   const description = productCardDescriptionSource(product);
-  const withoutSpecifications = description
+  const exactDimensions = product.dimensions.trim();
+  const withoutExactDimensions = exactDimensions
+    ? description.replace(new RegExp(escapeRegExp(exactDimensions), 'gi'), '')
+    : description;
+  const withoutSpecifications = withoutExactDimensions
     .replace(/\s*(?:Reference size|Custom dimensions available|listed at)\s*:?[^.]*\.?/gi, '')
     .replace(/\bCommercial grade\s+\d+(?:\.\d+)?\s*(?:mm|oz|denier)(?:\s*\([^)]*\))?\s*(?:TPU|PVC|Oxford fabric)\b/gi, '')
     .replace(/\b\d+(?:\.\d+)?\s*(?:mm|oz|denier)(?:\s*\([^)]*\))?\s*(?:TPU|PVC|Oxford fabric)\b/gi, '')
