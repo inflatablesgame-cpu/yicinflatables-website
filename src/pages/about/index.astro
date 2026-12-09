@@ -10,19 +10,21 @@ const feedbackImage = '/assets/YIC_customer_feedback_2column_original_layout.web
 const feedbackDisplayImage = optimizedImage('customer-feedback-full.webp');
 const exhibitionImage = '/assets/commercial-inflatable-manufacturer-clients-exhibition-2026.webp';
 const exhibitionDisplayImage = optimizedImage('exhibition.webp');
-const productionProcessImage = '/assets/production-process-overview.webp';
+const productionProcessImage = '/assets/about/production-process-overview.webp';
+const rawMaterialInspectionImage = '/assets/about/raw-material-inspection.webp';
+const detailedInspectionImage = '/assets/about/factory-detailed-inspection.webp';
 const factoryImages = [
   { src: '/assets/commercial-inflatable-manufacturer-workshop-interior.webp', alt: 'Interior of the YIC commercial inflatable manufacturing workshop' },
-  { src: image('commercial-inflatable-manufacturer-yic-raw-material-inspection.webp'), alt: 'Inflatable material inspection at YIC factory' },
+  { src: rawMaterialInspectionImage, alt: 'Inflatable material inspection at YIC factory' },
   { src: image('commercial-inflatable-manufacturer-yic-in-process-inspection.webp'), alt: 'In-process quality inspection at YIC factory' },
   { src: image('commercial-inflatable-manufacturer-yic-factory-packing-inspection.webp'), alt: 'Finished inflatable packing inspection at YIC factory' },
 ];
 const qualityControlImages = [
-  { src: optimizedImage('raw-material.webp'), full: image('commercial-inflatable-manufacturer-yic-raw-material-inspection.webp'), alt: 'Raw material inspection at YIC factory', title: 'Raw Material', text: 'Materials and accessories are checked against the selected product specification before production.' },
+  { src: optimizedImage('raw-material.webp'), full: rawMaterialInspectionImage, alt: 'Raw material inspection at YIC factory', title: 'Raw Material', text: 'Materials and accessories are checked against the selected product specification before production.' },
   { src: optimizedImage('auto-cutting.webp'), full: image('commercial-inflatable-manufacturing-auto-cutting.webp'), alt: 'Automated inflatable material cutting at YIC factory', title: 'Auto Cutting', text: 'Digital cutting follows the confirmed production pattern.' },
   { src: optimizedImage('in-process.webp'), full: image('commercial-inflatable-manufacturer-yic-in-process-inspection.webp'), alt: 'In-process inflatable production inspection at YIC factory', title: 'In-Process', text: 'Sewing and assembly are checked during production.' },
   { src: optimizedImage('inflation-test.webp'), full: image('commercial-inflatable-manufacturing-capability.webp'), alt: 'Inflatable products prepared for inflation testing at YIC factory', title: 'Inflation Test', text: 'Units are inflated to check shape and air retention.' },
-  { src: optimizedImage('detailed-inspection.webp'), full: '/assets/commercial-inflatable-manufacturer-detailed-inspection.webp', alt: 'Detailed finished inflatable inspection at YIC factory', title: 'Detailed Inspection', text: 'Finished details are reviewed before final approval.' },
+  { src: optimizedImage('detailed-inspection.webp'), full: detailedInspectionImage, alt: 'Detailed finished inflatable inspection at YIC factory', title: 'Detailed Inspection', text: 'Finished details are reviewed before final approval.' },
   { src: optimizedImage('packing-inspection.webp'), full: image('commercial-inflatable-manufacturer-yic-factory-packing-inspection.webp'), alt: 'Inflatable packing inspection at YIC factory', title: 'Packing Inspection', text: 'Products and accessories are checked before export packing.' },
 ];
 const certificates = [
@@ -33,7 +35,7 @@ const certificates = [
   { image: '/assets/%E8%AF%81%E4%B9%A6/commercial-inflatable-manufacturer-CB-certified.webp', name: 'CB certificate' },
   { image: '/assets/%E8%AF%81%E4%B9%A6/commercial-inflatable-manufacturer-flame-retardant-report.webp', name: 'Flame-retardant report' },
   { image: '/assets/%E8%AF%81%E4%B9%A6/commercial-inflatable-manufacturer-huawei-air-blower-ce.webp', name: 'Air blower CE certificate · TÜV' },
-  { image: '/assets/%E8%AF%81%E4%B9%A6/commercial-inflatable-manufacturer-air-pump-ce-certificate.webp', name: 'Air pump CE certificate · TCT' },
+  { image: '/assets/about/air-pump-tct-ce-2014.webp', name: 'TCT air-pump CE certificate · 2014' },
 ];
 ---
 

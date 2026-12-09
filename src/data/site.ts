@@ -4239,11 +4239,11 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     related: ['Inflatable Tent', 'Bounce House', 'Inflatable Games'],
   },
   'Bounce House': {
-    title: 'Commercial Bounce House for Sale | Manufacturer | YIC',
-    description: 'Commercial bounce houses for sale from YIC for importers, distributors, schools, FECs, and venues. Buy commercial bounce house models or request an OEM quote.',
-    keywords: 'commercial bounce house, commercial bounce house for sale, buy commercial bounce house, inflatable bounce house manufacturers, bounce house for sale, bouncy house for sale, adult bounce house, bounce house buy, bounce house commercial, commercial bounce house wholesale, commercial bouncy castle, white bounce house for weddings, bounce house manufacturer',
-    h1: 'Commercial Bounce House for Sale from a B2B Manufacturer',
-    intro: 'YIC manufactures commercial bounce houses for sale to importers, distributors, family entertainment centers, schools, community venues, and event operators. Buyers can buy commercial bounce house models or request a custom factory quotation. Party rental companies are also served as downstream commercial buyers. The range covers classic jump houses, white wedding bouncers, themed castles, sports designs, and custom layouts. Send the preferred theme, footprint, quantity, destination, and artwork requirements for a factory quotation.',
+    title: 'Commercial Bounce Houses | Guangzhou Factory | YIC',
+    description: 'Compare commercial bounce house models for importers, distributors, FECs and venues. YIC manufactures in Guangzhou, China, with MOQ from one unit.',
+    keywords: 'commercial bounce house, commercial bounce houses for sale, bounce house manufacturer, inflatable bounce house manufacturers for US importers, commercial bounce house wholesale, commercial bouncy castle, white bounce house for weddings',
+    h1: 'Commercial Bounce Houses for Importers, Distributors and Venues',
+    intro: 'YIC is a Guangzhou, China bounce house manufacturer supplying importers, distributors, family entertainment centers, schools, community venues, and event operators, including buyers serving the US market. Compare classic jump houses, white wedding designs, themed castles, sports models, and custom layouts. Each product page lists its own available specification. For a factory quotation, share the model, intended use, footprint, quantity, destination, and artwork requirements. The minimum order quantity is one unit.',
     options: ['Classic commercial bounce houses', 'White wedding and luxury bouncers', 'Themed and character jump houses', 'Custom color and artwork designs'],
     buyers: [{ title: 'Family entertainment centers', text: 'Plan a supervised play zone around guest age, venue clearance, access, and expected throughput.' }, { title: 'Importers and distributors', text: 'Build a commercial bounce-house range with defined model specifications, OEM artwork, private-label options, and export packing.' }, { title: 'Schools and event operators', text: 'Use a simple, highly visible attraction for fairs, sports days, festivals, and seasonal programs.' }],
     oem: 'YIC supports custom bounce house OEM and ODM projects, including color palettes, banners, characters, basketball hoops, dimensions, accessories, and commercial packing.',
@@ -5957,9 +5957,9 @@ function waterWalkingBallProfile(product: Product) {
 }
 
 const connectFourBasketballKeywordSets: Record<string, string[]> = {
-  'inflatable-connect-4-basketball': ['inflatable Connect 4 basketball game', 'outdoor Connect Four basketball event game', 'commercial inflatable Connect 4 game'],
-  'inflatable-basketball-connect-4-game': ['inflatable basketball Connect 4 game', 'indoor Connect Four basketball attraction', 'commercial Connect Four game for venues'],
-  'connect-four-basketball-inflatable': ['custom inflatable Connect Four basketball game', 'custom-size Connect Four basketball attraction', 'commercial inflatable Connect Four game for events'],
+  'inflatable-connect-4-basketball': ['outdoor inflatable Connect 4 basketball game', 'outdoor Connect Four basketball event attraction', 'commercial outdoor Connect 4 inflatable game'],
+  'inflatable-basketball-connect-4-game': ['indoor inflatable Connect 4 basketball game', 'indoor Connect Four basketball attraction', 'commercial indoor Connect 4 inflatable game'],
+  'connect-four-basketball-inflatable': ['custom-size inflatable Connect Four basketball game', 'custom inflatable basketball Connect 4 attraction', 'made-to-order Connect Four basketball inflatable'],
 };
 
 const airHockeyKeywordSets: Record<string, string[]> = {
@@ -9548,6 +9548,13 @@ function relatedKeywordTokens(product: Product) {
  * every detail page does not repeat the category's first four products.
  */
 export function productRelatedProducts(product: Product, limit = 4) {
+  if (connectFourBasketballKeywordSet(product).length) {
+    return products
+      .filter((item) => item.categorySlug === product.categorySlug
+        && item.slug !== product.slug
+        && connectFourBasketballKeywordSet(item).length > 0)
+      .slice(0, limit);
+  }
   const candidates = products.filter((item) => item.categorySlug === product.categorySlug && item.slug !== product.slug);
   if (candidates.length <= limit) return candidates;
   const currentTokens = relatedKeywordTokens(product);

@@ -142,6 +142,28 @@ for (const [categoryName, phrase] of [
     failures.push(categoryName + ': missing its mapped Semrush buyer-intent keyword');
   }
 }
+const bounceHouseProfile = categorySeoProfile('Bounce House');
+if (!/Guangzhou, China bounce house manufacturer/i.test(bounceHouseProfile.intro)
+  || !/US market/i.test(bounceHouseProfile.intro)
+  || !/MOQ from one unit/i.test(bounceHouseProfile.description)) {
+  failures.push('Bounce House category must clarify YIC manufacturing location, US buyer market, and one-unit MOQ');
+}
+
+const connectFourProductTitles = products
+  .filter((product) => ['inflatable-connect-4-basketball', 'inflatable-basketball-connect-4-game', 'connect-four-basketball-inflatable'].includes(product.productSlug))
+  .map((product) => productPrimaryKeyword(product).toLowerCase());
+if (connectFourProductTitles.length !== 3
+  || new Set(connectFourProductTitles).size !== 3
+  || !connectFourProductTitles.some((keyword) => keyword.includes('outdoor'))
+  || !connectFourProductTitles.some((keyword) => keyword.includes('indoor'))
+  || !connectFourProductTitles.some((keyword) => keyword.includes('custom-size'))) {
+  failures.push('Basketball Connect Four products must retain distinct outdoor, indoor, and custom-size keyword targets');
+}
+
+const redirectsSource = await readFile(path.resolve('public/_redirects'), 'utf8');
+if (!redirectsSource.includes('/product/commercial-connect-four-inflatable-basketball-game/ /products/inflatable-games/connect-four-basketball-inflatable/ 301')) {
+  failures.push('Legacy commercial Connect Four basketball URL must permanently redirect to its current product page');
+}
 
 if (/complete compliance documents|without distributor markups|genuine 0\.55\s*mm|certified anchor D-rings|high-frequency heat-sealed internal baffles/i.test(homePageSource)) {
   failures.push('Homepage contains a broad material, certification, construction, or price claim that is not scoped to a confirmed product');

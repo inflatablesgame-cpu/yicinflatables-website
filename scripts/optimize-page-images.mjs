@@ -112,11 +112,11 @@ const aboutImages = [
   ['/assets/YIC_customer_feedback_2column_original_layout.webp', '/assets/optimized/about/customer-feedback.webp', 700],
   ['/assets/commercial-inflatable-manufacturer-clients-exhibition-2026.webp', '/assets/optimized/about/exhibition.webp', 1000],
   ['/assets/%E6%96%B0LOGO.webp', '/assets/yic-logo-128.webp', 128, 80],
-  ['/assets/about%E9%A1%B5/commercial-inflatable-manufacturer-yic-raw-material-inspection.webp', '/assets/optimized/about/raw-material.webp', 320],
+  ['/assets/about/raw-material-inspection.webp', '/assets/optimized/about/raw-material.webp', 320],
   ['/assets/about%E9%A1%B5/commercial-inflatable-manufacturing-auto-cutting.webp', '/assets/optimized/about/auto-cutting.webp', 320],
   ['/assets/about%E9%A1%B5/commercial-inflatable-manufacturer-yic-in-process-inspection.webp', '/assets/optimized/about/in-process.webp', 320],
   ['/assets/about%E9%A1%B5/commercial-inflatable-manufacturing-capability.webp', '/assets/optimized/about/inflation-test.webp', 320],
-  ['/assets/commercial-inflatable-manufacturer-detailed-inspection.webp', '/assets/optimized/about/detailed-inspection.webp', 320],
+  ['/assets/about/factory-detailed-inspection.webp', '/assets/optimized/about/detailed-inspection.webp', 320],
   ['/assets/about%E9%A1%B5/commercial-inflatable-manufacturer-yic-factory-packing-inspection.webp', '/assets/optimized/about/packing-inspection.webp', 320],
 ];
 

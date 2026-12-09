@@ -4,6 +4,9 @@ dist-new/
 .astro/
 .wrangler/
 work/
+tmp/
+public/assets/生产流程.webp
+public/assets/证书/air pump CE.webp
 .env
 .env.*
 !.env.example
