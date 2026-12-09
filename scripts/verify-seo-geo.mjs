@@ -281,10 +281,13 @@ for (const product of products) {
   }
   if (product.productSlug === 'white-bounce-house-with-double-slide') {
     const buyerFacingProductCopy = [leadDescription, ...detail.applications.map((item) => item.text), ...features, cardDescription, catalogSearchText].join(' ');
-    if (/\b(?:with|including|includes|features)\s+(?:a\s+)?ball pit\b/i.test(buyerFacingProductCopy)) {
-      failures.push(product.slug + ': product copy claims a ball pit without confirmed configuration evidence');
+    if (!/\b(?:built-in|includes|with)\b[^.]{0,80}\bball pit\b/i.test(buyerFacingProductCopy)) {
+      failures.push(product.slug + ': confirmed built-in ball pit is missing from buyer-facing product copy');
     }
-    if (/ball pit/i.test(primaryKeyword)) failures.push(product.slug + ': primary keyword claims an unconfirmed ball-pit configuration');
+    if (!/ball pit/i.test(primaryKeyword)) failures.push(product.slug + ': primary keyword omits the confirmed ball-pit feature');
+    if (/confirm whether a ball pit|images do not confirm a ball pit|ask yic to confirm whether one can be included/i.test(faqText)) {
+      failures.push(product.slug + ': FAQ still treats the built-in ball pit as unconfirmed');
+    }
   }
   const generatedCopy = sanitizeB2BCopy(product, visibleProductText);
   if (!/\bTPU\b/i.test(product.material) && /\bTPU\b/i.test(generatedCopy)) {
