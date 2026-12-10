@@ -764,6 +764,66 @@ export const blogArticles: BlogArticle[] = [
   shortTitle: article.shortTitle ?? shortTitles[article.slug],
 }));
 
+// Editorial topic groups use the site's existing article coverage. The first
+// item is the current hub; remaining articles are spokes. Groups are based on
+// topic and buyer task, not on unverified volume or SERP-overlap assumptions.
+export const blogTopicClusters: Record<string, string[]> = {
+  'rental-fleet-planning': [
+    'how-to-start-a-bounce-house-rental-business',
+    'planning-a-party-rental-inflatable-fleet',
+    'seasonal-inflatable-inventory-planning',
+  ],
+  'bounce-house-buying': [
+    'where-to-buy-commercial-bounce-houses-online',
+    'commercial-vs-residential-bounce-houses',
+    'product-specifications-for-inflatable-buyers',
+    'what-defines-high-quality-commercial-inflatables',
+  ],
+  'water-attraction-planning': [
+    'commercial-inflatable-slide-buying-guide',
+    'how-to-plan-an-inflatable-water-park',
+    'custom-shark-water-slide-design-guide',
+    'water-walking-ball-vs-water-ball',
+    'donde-comprar-toboganes-inflables-comerciales',
+  ],
+  'games-and-venue-selection': [
+    'inflatable-games-for-family-entertainment-centers',
+    'inflatable-obstacle-course-design-guide',
+    'commercial-inflatable-playground-and-ball-pit-buying-guide',
+  ],
+  'sourcing-and-ordering': [
+    'how-to-choose-commercial-inflatable-manufacturer',
+    'inflatable-moq-lead-time-and-quotation',
+    'inflatable-rfq-checklist-for-factory-quotation',
+    'calculate-landed-cost-commercial-inflatable',
+    'shipping-commercial-inflatables-internationally',
+    'inflatable-manufacturers-in-usa-buyer-guide',
+    'oem-odm-inflatable-manufacturing-process',
+  ],
+  'quality-compliance-and-care': [
+    'commercial-inflatable-pre-shipment-quality-checks',
+    'international-inflatable-compliance-documents',
+    'en-14960-and-astm-inflatable-safety',
+    'commercial-tpu-material-specification',
+    'commercial-inflatable-maintenance-and-repair',
+    'choosing-inflatable-blower',
+  ],
+  'custom-and-seasonal-displays': [
+    'custom-branded-inflatable-tent',
+    'commercial-christmas-inflatables-buying-guide',
+  ],
+};
+
+export function getRelatedBlogArticles(slug: string) {
+  const cluster = Object.values(blogTopicClusters).find((slugs) => slugs.includes(slug));
+  if (!cluster) return [];
+  const members = cluster.map((item) => blogArticles.find((article) => article.slug === item)).filter((article): article is BlogArticle => Boolean(article));
+  const hub = members[0];
+  const spokes = members.filter((article) => article.slug !== hub.slug);
+  if (slug === hub.slug) return spokes.slice(0, 3);
+  return [hub, ...spokes.filter((article) => article.slug !== slug).slice(0, 2)];
+}
+
 export function getBlogArticle(slug: string) {
   return blogArticles.find((article) => article.slug === slug);
 }

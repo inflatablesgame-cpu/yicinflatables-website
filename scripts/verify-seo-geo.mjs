@@ -2,13 +2,26 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { Script } from 'node:vm';
 import { categories, categoryImageAlt, categoryPath, categorySeoProfile, hasCuratedProductGalleryImageAlt, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
-import { blogArticles } from '../src/data/blog.ts';
+import { blogArticles, blogTopicClusters, getRelatedBlogArticles } from '../src/data/blog.ts';
 import { buyerQuestionArticles as procurementQuestionArticles } from '../src/data/buyer-question-articles.ts';
 import { getBuyerGuideProfile } from '../src/data/buyer-guides.ts';
 import { caseStudyCards } from '../src/data/case-studies.ts';
 import { faqItems } from '../src/data/faq.ts';
 
 const failures = [];
+const clusteredBlogSlugs = Object.values(blogTopicClusters).flat();
+if (clusteredBlogSlugs.length !== blogArticles.length || new Set(clusteredBlogSlugs).size !== clusteredBlogSlugs.length) {
+  failures.push('Blog topic clusters must assign every article exactly once');
+}
+for (const slug of clusteredBlogSlugs) {
+  if (!blogArticles.some((article) => article.slug === slug)) failures.push('Blog topic cluster references unknown article: ' + slug);
+}
+for (const article of blogArticles) {
+  const related = getRelatedBlogArticles(article.slug);
+  if (!related.length || related.length > 3 || related.some((item) => item.slug === article.slug)) {
+    failures.push('Blog ' + article.slug + ': topic-cluster links must show 1–3 relevant sibling articles');
+  }
+}
 const publicRoot = path.resolve('public');
 const homePageSource = await readFile(path.resolve('src/pages/index.astro'), 'utf8');
 const aboutPageSource = await readFile(path.resolve('src/pages/about/index.astro'), 'utf8');

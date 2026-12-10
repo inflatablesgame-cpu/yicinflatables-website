@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { blogArticles, getBlogArticle } from '../../data/blog';
+import { blogArticles, getBlogArticle, getRelatedBlogArticles } from '../../data/blog';
 import { getBuyerGuideProfile } from '../../data/buyer-guides';
 import { categories, categoryPath, company, products, productDetailImage, productImageAlt, productPath, seoTitle } from '../../data/site';
 
@@ -93,10 +93,7 @@ const relatedCategories = relatedCategorySlugs
 const relatedProducts = (article.relatedProductSlugs ?? [])
   .map((slug) => products.find((product) => product.productSlug === slug))
   .filter((product): product is (typeof products)[number] => Boolean(product));
-const relatedArticles = [
-  ...blogArticles.filter((item) => item.slug !== article.slug && item.category === article.category),
-  ...blogArticles.filter((item) => item.slug !== article.slug && item.category !== article.category),
-].slice(0, 3);
+const relatedArticles = getRelatedBlogArticles(article.slug);
 const guideProfile = getBuyerGuideProfile(article.category);
 const buyerFramework = article.buyerFramework ?? guideProfile;
 const isRentalProcurementGuide = article.category === 'Rental Business' || /\b(?:rental|rentals|for rent|hire)\b/i.test([article.title, article.keywords, article.intro].join(' '));
