@@ -350,6 +350,40 @@ for (const category of categories) {
 if (categoryProductCount !== products.length) failures.push('Category pages cover ' + categoryProductCount + ' products but catalog contains ' + products.length);
 if (new Set(categories.map(categoryPath)).size !== categories.length) failures.push('Category pages contain duplicate public URLs');
 
+const grayClimbingWall = products.find((product) => product.productSlug === 'blow-up-rock-climbing-wall');
+const multicolorClimbingWall = products.find((product) => product.productSlug === 'inflatable-rock-climbing-wall-for-sale');
+if (!grayClimbingWall || !multicolorClimbingWall) {
+  failures.push('The two distinct commercial climbing-wall models must remain listed separately');
+} else {
+  for (const product of [grayClimbingWall, multicolorClimbingWall]) {
+    if (product.dimensions !== '10 x 10 x 7.8 m' || product.material !== 'Commercial grade 0.55mm (1000D, 18 OZ) PVC') {
+      failures.push(product.productSlug + ': confirmed climbing-wall dimensions or material changed');
+    }
+  }
+  const grayCopy = [productDescription(grayClimbingWall), productDetailContent(grayClimbingWall).purpose].join(' ');
+  const multicolorCopy = [productDescription(multicolorClimbingWall), productDetailContent(multicolorClimbingWall).purpose].join(' ');
+  if (!/gray.{0,50}climbing face|gray hold-covered climbing face/i.test(grayCopy) || !/red-and-white/i.test(grayCopy)) {
+    failures.push('Gray climbing-wall model copy is missing its gray face or red-and-white base distinction');
+  }
+  if (!/red-and-blue/i.test(multicolorCopy) || !/yellow/i.test(multicolorCopy)) {
+    failures.push('Multicolor climbing-wall model copy is missing its red-and-blue face or yellow base distinction');
+  }
+  for (const product of [grayClimbingWall, multicolorClimbingWall]) {
+    const firstQuestion = productFaqs(product)[0]?.question ?? '';
+    if (/\bwall\s+inflatable\s+rock\s+climbing\s+wall\b/i.test(firstQuestion) || !/^What is this inflatable rock climbing wall designed for\?/i.test(firstQuestion)) {
+      failures.push(product.productSlug + ': climbing-wall FAQ opening question is awkward or malformed');
+    }
+  }
+}
+
+for (const slug of ['inflatable-connect-4-basketball', 'inflatable-basketball-connect-4-game', 'connect-four-basketball-inflatable']) {
+  const product = products.find((item) => item.productSlug === slug);
+  const meta = product ? productMetaDescription(product) : '';
+  if (!product || /\b(?:and|or|with|for|to|the|a|an|of|in|player)$/i.test(meta.trim().replace(/[.!?]+$/, ''))) {
+    failures.push(slug + ': Connect Four metadata is missing or ends mid-phrase');
+  }
+}
+
 for (const product of products) {
   const primaryKeyword = productPrimaryKeyword(product);
   const heading = productHeadingTitle(product);
@@ -388,6 +422,7 @@ for (const product of products) {
   const features = productKeyFeatures(product).join(' ');
   const faqText = faqs.map((faq) => `${faq.question} ${faq.answer}`).join(' ');
   const faqInputText = JSON.stringify(faqs);
+  if (/[.!?]{2,}/.test(faqText)) failures.push(product.slug + ': product FAQ contains repeated sentence punctuation');
   const visibleProductText = [
     leadDescription,
     detail.productType,
