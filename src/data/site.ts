@@ -10872,6 +10872,12 @@ function initializeProductFaqs() {
 export function productFaqs(product: Product) {
   initializeProductFaqs();
   const faqs = normalizeProductFaqWording(productFaqCache!.get(product.slug) ?? buildProductFaqs(product));
+  if (product.productSlug === 'shark-inflatable-water-slide-with-pool') {
+    const customizationIndex = faqs.findIndex((faq) => /customize this shark water slide/i.test(faq.question));
+    if (customizationIndex > 0) {
+      faqs.unshift(faqs.splice(customizationIndex, 1)[0]);
+    }
+  }
   const hasDedicatedMinimumOrderFaq = faqs.some((faq) => /minimum order quantity/i.test(faq.question));
   const name = productDisplayTitle(product);
   const withoutDedicatedMinimumOrderFaq = faqs.filter((faq) => !/minimum order quantity/i.test(faq.question));

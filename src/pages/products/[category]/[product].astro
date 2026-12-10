@@ -106,6 +106,10 @@ const buyerGuides: Record<string, { href: string; label: string }> = {
   'Advertising Inflatable': { href: '/blog/custom-branded-inflatable-tent/', label: 'Read the custom branded inflatable guide' },
 };
 const buyerGuide = buyerGuides[product.category] ?? { href: '/blog/how-to-choose-commercial-inflatable-manufacturer/', label: 'Read the commercial inflatable sourcing guide' };
+if (product.productSlug === 'shark-inflatable-water-slide-with-pool') {
+  buyerGuide.href = '/blog/custom-shark-water-slide-design-guide/';
+  buyerGuide.label = 'Read the shark water-slide customization brief';
+}
 const procurementGuide = { href: '/blog/inflatable-rfq-checklist-for-factory-quotation/', label: 'Open the factory RFQ checklist' };
 const schema = {
   '@context': 'https://schema.org', '@type': 'Product', '@id': `${pageUrl}#product`,
