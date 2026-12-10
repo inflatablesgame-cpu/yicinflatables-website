@@ -57,6 +57,54 @@ duplicates('SEO titles', products.map(productSeoTitle));
 duplicates('Meta descriptions', products.map(productMetaDescription));
 duplicates('Product lead descriptions', products.map((product) => sanitizeB2BCopy(product, productDescription(product))));
 duplicates('Product image ALT descriptions', products.map(productImageAlt));
+
+const pilotProducts = Object.fromEntries([
+  'commercial-grade-white-bounce-house',
+  'commercial-inflatable-water-slide-manufacturer',
+  'commercial-inflatable-obstacle-course-for-sale',
+].map((slug) => [slug, products.find((product) => product.productSlug === slug)]));
+const pilotFacts = {
+  'commercial-grade-white-bounce-house': { dimensions: '3 x 3 x 2.4 m', material: 'Commercial grade 0.55mm (1000D, 18 OZ) PVC' },
+  'commercial-inflatable-water-slide-manufacturer': { dimensions: '8 x 4.5 x 6 m', material: 'Commercial grade 0.55mm (1000D, 18 OZ) PVC' },
+  'commercial-inflatable-obstacle-course-for-sale': { dimensions: '9 x 3.5 x 3 m', material: 'Commercial grade 0.55mm (1000D, 18 OZ) PVC' },
+};
+for (const [slug, product] of Object.entries(pilotProducts)) {
+  if (!product) {
+    failures.push('Phase 5 product-page pilot is missing from the catalog: ' + slug);
+    continue;
+  }
+  if (product.dimensions !== pilotFacts[slug].dimensions || product.material !== pilotFacts[slug].material) {
+    failures.push(slug + ': phase 5 must preserve the verified catalog dimensions and material');
+  }
+  const title = productSeoTitle(product);
+  const description = productMetaDescription(product);
+  if (title.length > 62) failures.push(slug + ': pilot SEO title exceeds 62 characters');
+  if (description.length > 158) failures.push(slug + ': pilot meta description exceeds 158 characters');
+  if (/\b(?:from\s+\$?\d|\b\d+(?:\.\d{2})?\s?USD|in stock|\d+ reviews?)\b/i.test(title + ' ' + description)) {
+    failures.push(slug + ': quote-led product page must not invent price, stock, or review claims');
+  }
+}
+const whiteBouncePilot = pilotProducts['commercial-grade-white-bounce-house'];
+if (whiteBouncePilot && (!productSeoTitle(whiteBouncePilot).toLowerCase().includes('commercial bounce house for sale')
+  || !productMetaDescription(whiteBouncePilot).includes(whiteBouncePilot.dimensions))) {
+  failures.push('Phase 5 white bounce-house pilot must retain its mapped purchase query and catalog reference dimensions');
+}
+const obstaclePilot = pilotProducts['commercial-inflatable-obstacle-course-for-sale'];
+if (obstaclePilot && (!productMetaDescription(obstaclePilot).toLowerCase().includes('commercial inflatable obstacle course')
+  || !productMetaDescription(obstaclePilot).includes(obstaclePilot.dimensions)
+  || !/factory quote/i.test(productMetaDescription(obstaclePilot)))) {
+  failures.push('Phase 5 obstacle-course pilot needs product-specific metadata, accurate reference dimensions, and a quotation CTA');
+}
+const waterSlidePilot = pilotProducts['commercial-inflatable-water-slide-manufacturer'];
+if (waterSlidePilot) {
+  const materialFaq = productFaqs(waterSlidePilot).find((faq) => /which material is listed/i.test(faq.question));
+  if (!materialFaq || !materialFaq.answer.includes(waterSlidePilot.material) || /\bTPU\b/i.test(materialFaq.answer)) {
+    failures.push('Phase 5 water-slide pilot material FAQ must match the catalog and avoid conflicting material suggestions');
+  }
+  if (productFaqs(waterSlidePilot).some((faq) => /related buying searches/i.test(faq.answer))) {
+    failures.push('Phase 5 water-slide pilot FAQ must not expose keyword-research phrasing to buyers');
+  }
+}
 for (const category of categories) {
   const alt = categoryImageAlt(category);
   if (alt.length < 60 || alt.length > 125) failures.push(category.slug + ': category hero ALT must be 60–125 characters');

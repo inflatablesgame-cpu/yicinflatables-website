@@ -5520,6 +5520,14 @@ const legacyWaterSlideProfiles: Record<string, WaterSlideProfile> = {
     application: 'commercial water-slide fleets, white-label projects, resort recreation, and supervised seasonal venue programs',
     options: 'height and lane layout, white or custom colors, landing or pool configuration, logos, water routing, anchoring, and export packing',
     customizationFocus: 'commercial slide dimensions, lane configuration, neutral or branded colors, landing layout, logos, and factory accessory package',
+    faqQuestions: [
+      'Which commercial programs suit this white water slide?',
+      'How should buyers plan the 8 x 4.5 x 6 m reference footprint?',
+      'Which material is listed for this commercial water slide?',
+      'Can the white slide layout and branding be customized?',
+      'What wet-use, drainage, and supervision checks are needed?',
+      'What details should I include in a factory quotation?',
+    ],
     cardSummary: 'Commercial white water slide for B2B fleets, wholesale projects, and custom branding.',
   },
   'triple-lane-inflatable-water-slide': {
@@ -6803,6 +6811,8 @@ function buildProductSeoTitle(product: Product) {
   if (product.productSlug === 'human-foosball-inflatable-rental') return seoTitle('Large Human Foosball Inflatable | Commercial Supply');
   if (product.productSlug === 'commercial-inflatable-pools-for-sale') return seoTitle('Commercial Inflatable Splash Pool Manufacturer');
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return seoTitle('Commercial Inflatable Water Slide Manufacturer');
+  if (product.productSlug === 'commercial-grade-white-bounce-house') return seoTitle('Commercial Bounce House for Sale');
+  if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') return seoTitle('Commercial Inflatable Obstacle Course for Sale');
   if (product.productSlug === 'human-foosball-game-for-sale') return seoTitle('Human Foosball Game for Sale | 10 x 5.6 m');
   if (product.productSlug === 'connect-four-basketball-inflatable') return seoTitle('Custom Inflatable Connect 4 Basketball Game');
   if (product.productSlug === 'inflatable-connect-4-basketball') return seoTitle('Inflatable Connect 4 Basketball Game | Outdoor Event');
@@ -6867,6 +6877,12 @@ function buildProductSeoTitle(product: Product) {
 }
 
 function buildProductMetaDescription(product: Product) {
+  if (product.productSlug === 'commercial-grade-white-bounce-house') {
+    return truncateMeta(`Commercial bounce house for sale in white event styling for weddings and venues. ${product.dimensions.trim()} reference; customize artwork. Request a factory quote.`, 158);
+  }
+  if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') {
+    return truncateMeta(`Commercial inflatable obstacle course for races, schools, and FECs. ${product.dimensions.trim()} reference; customize modules, lanes, and branding. Request a factory quote.`, 158);
+  }
   if (product.productSlug === 'inflatable-basketball-connect-4-game') {
     return truncateMeta(`Indoor inflatable Connect 4 basketball game for venues, schools, and event operators. Fixed-size model; plan floor clearance, shooting line, scoring, and team rotation.`, 158);
   }
@@ -8002,6 +8018,7 @@ export function productSeoTitle(product: Product) {
   if (connectFourBasketballKeywordSet(product).length
     || product.productSlug === 'commercial-inflatable-pools-for-sale'
     || product.productSlug === 'commercial-inflatable-water-slide-manufacturer'
+    || product.productSlug === 'commercial-grade-white-bounce-house'
     || product.productSlug === 'human-foosball-game-for-sale'
     || product.productSlug === 'blow-up-rock-climbing-wall'
     || product.productSlug === 'inflatable-rock-climbing-wall-for-sale'
@@ -8059,6 +8076,9 @@ function initializeProductMetaDescriptions() {
 }
 
 export function productMetaDescription(product: Product) {
+  if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') {
+    return normalizeCustomDimensionWording(buildProductMetaDescription(product));
+  }
   if (['blow-up-rock-climbing-wall', 'inflatable-rock-climbing-wall-for-sale', 'human-foosball-inflatable-rental'].includes(product.productSlug)) {
     return normalizeCustomDimensionWording(buildProductMetaDescription(product));
   }
@@ -10258,9 +10278,11 @@ function buildProductFaqs(product: Product) {
       `What information is needed for a ${terms[0]} factory quotation?`,
     ];
     return [
-      { question: questions[0], answer: `${waterSlide.purpose} Related buying searches for this image-led configuration include ${terms.slice(1).join(', ')}. The approved specification should confirm the exact slide, pool, and accessory scope.` },
+      { question: questions[0], answer: product.productSlug === 'commercial-inflatable-water-slide-manufacturer'
+        ? `${waterSlide.purpose} The reference imagery shows ${waterSlide.visual}. Confirm the exact slide, pool, and accessory scope in the approved specification.`
+        : `${waterSlide.purpose} Related buying searches for this image-led configuration include ${terms.slice(1).join(', ')}. The approved specification should confirm the exact slide, pool, and accessory scope.` },
       { question: questions[1], answer: `Start with the listed ${product.dimensions.trim()} reference, then allow practical clearance for the entry, exit, queue, ${isWetSlide ? 'landing or pool area, blower, anchoring, water supply, drainage' : 'slide run-out, blower, anchoring, access route'}, operator position, and spectator separation. Confirm the final layout from the actual site plan.` },
-      { question: questions[2], answer: `The catalog lists ${product.material}. Confirm the final TPU grade, thickness, reinforcement, seams, slide surface, valves, water connection, accessories, and included equipment in the approved production specification.` },
+      { question: questions[2], answer: `The catalog lists ${product.material}. Confirm the final material grade, thickness, reinforcement, seams, slide surface, valves, water connection, accessories, and included equipment in the approved production specification.` },
       { question: questions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(waterSlide.customizationFocus)}. Send reference artwork, preferred colors, logo files, site footprint, water and drainage plan, quantity, and destination for a project-specific proposal.` },
       { question: questions[4], answer: `${content.operationNote} Staff should include pre-use inflation, anchoring, seams, surface, access, ${isWetSlide ? 'water-flow, landing or pool, ' : ''}supervision, cleaning, drying, repair-kit access, and storage in the operating routine.` },
       { question: questions[5], answer: `Share the venue type, intended use (${waterSlide.application}), site plan, target dimensions, lane and landing preference, ${isWetSlide ? 'water supply and drainage details, ' : ''}branding, quantity, destination, packing needs, and delivery date. The factory quotation can then confirm the final ${terms[0]} configuration.` },
