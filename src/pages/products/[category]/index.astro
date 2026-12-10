@@ -46,7 +46,6 @@ const collectionSchema = {
   about: { '@type': 'Thing', name: `Commercial ${category.name}` },
   mainEntity: { '@type': 'ItemList', numberOfItems: pageProducts.length, itemListElement: pageProducts.map((product, index) => ({ '@type': 'ListItem', position: index + 1, url: productAbsoluteUrl(product), name: productDisplayTitle(product) })) },
 };
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cleanProfile.faq.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
 ---
 
 <SiteLayout title={cleanProfile.title} description={cleanProfile.description} image={category.heroImage} imageAlt={categoryImageAlt(category)} keywords={profile.keywords ?? `${category.name.toLowerCase()}, commercial ${category.name.toLowerCase()}, ${category.name.toLowerCase()} manufacturer, custom ${category.name.toLowerCase()}, OEM inflatables`}>
@@ -77,5 +76,4 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
   <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </SiteLayout>

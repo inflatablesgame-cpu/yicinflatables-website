@@ -70,7 +70,6 @@ const homeSchema = {
     { '@type': 'WebPage', '@id': `https://${company.domain}/#webpage`, name: 'Commercial Inflatable Manufacturer | YIC Inflatable Sports', url: `https://${company.domain}/`, isPartOf: { '@id': `https://${company.domain}/#website` }, about: { '@id': `https://${company.domain}/#organization` } },
   ],
 };
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
 ---
 
 <SiteLayout title="Commercial Inflatable Manufacturer | YIC" description="YIC manufactures commercial bounce houses, water slides, obstacle courses and games for importers, distributors and venues. Factory-direct OEM/ODM; MOQ 1 unit." image={heroImage} imageAlt="Commercial inflatable park with bounce houses, slides, and family entertainment attractions" keywords="commercial inflatable manufacturer, commercial inflatables wholesale, inflatable bounce house manufacturer, commercial inflatable water slides, inflatable obstacle course manufacturer, YIC Inflatable Sports">
@@ -115,5 +114,4 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Factory quotation</p><h2>Need a quote for commercial inflatables?</h2><p>Send us your product list, target quantity, dimensions, branding, or custom requirements.</p></div><div class="hero-actions"><a class="button button-secondary" href="/contact/">Request a factory quote</a><a class="button button-secondary" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a quotation. Page URL: https://${company.domain}/`)}`} target="_blank" rel="noopener">WhatsApp the factory</a></div></div></section>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(homeSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </SiteLayout>

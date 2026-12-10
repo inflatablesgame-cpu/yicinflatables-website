@@ -79,15 +79,6 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://yicinflatables.com/products/' },
   ],
 };
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: productHubFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-  })),
-};
 ---
 
 <SiteLayout
@@ -99,7 +90,6 @@ const faqSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
   <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Products</div><p class="eyebrow">Wholesale OEM Manufacturer &amp; Factory</p><h1>Commercial Inflatables for Sale from a Wholesale Factory</h1><p>Browse commercial inflatables for sale by category, business application, and model. Compare bounce houses, wholesale water slides, inflatable aqua parks, games, and other commercial formats, then send YIC your product list, quantity, destination, and customization requirements for a factory quotation.</p></div></section>
 
   <section class="section product-hub-intro"><div class="container"><div class="hub-intro-copy"><p class="eyebrow">Commercial product hub</p><h2>Wholesale commercial inflatables for importers and distributors</h2><p>YIC Inflatable Sports supplies commercial inflatables for sale to importers, distributors, family entertainment centers, resorts, event operators, and downstream rental fleets. The wholesale catalog includes bounce houses, bounce house packages, wholesale water slides, inflatable aqua parks, obstacle courses, inflatable games, theme parks, advertising inflatables, and inflatable tents. Product-specific materials, custom sizing, artwork, private label, and OEM/ODM production can be reviewed for each order.</p></div></div></section>

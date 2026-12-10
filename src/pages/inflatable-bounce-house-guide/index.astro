@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { company, products, productPath } from '../../data/site';
+import { company, products, productDetailImage, productPath } from '../../data/site';
 
 const bounceHouse = products.find((product) => product.productSlug === 'modern-white-bounce-houses');
 const combo = products.find((product) => product.productSlug === 'commercial-grade-bounce-house-and-slide');
@@ -25,15 +25,6 @@ const articleSchema = {
   author: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/about/` },
   publisher: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/` },
 };
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-  })),
-};
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -47,7 +38,7 @@ const breadcrumbSchema = {
 <SiteLayout
   title={title}
   description={description}
-  image={bounceHouse?.images[0]}
+  image={bounceHouse ? productDetailImage(bounceHouse) : undefined}
   imageAlt="Commercial white bounce house model for B2B product evaluation"
   ogType="article"
   publishedTime="2026-11-12"
@@ -67,7 +58,7 @@ const breadcrumbSchema = {
 
     <div class="container article-layout">
       <div class="article-content">
-        {bounceHouse && <figure class="article-feature-image"><img src={bounceHouse.images[0]} alt="Commercial white bounce house model for distributor and venue sourcing" width="1200" height="800" fetchpriority="high" /><figcaption>Review the final model dimensions, features, accessories, and artwork against the approved quotation.</figcaption></figure>}
+        {bounceHouse && <figure class="article-feature-image"><img src={productDetailImage(bounceHouse)} alt="Commercial white bounce house model for distributor and venue sourcing" width="1200" height="800" fetchpriority="high" /><figcaption>Review the final model dimensions, features, accessories, and artwork against the approved quotation.</figcaption></figure>}
         <section class="article-direct-answer"><p class="eyebrow">Quick answer</p><p>Choose a commercial bounce house by matching its play format, dimensions, construction details, accessories, and destination requirements to the buyers or venue it will serve. Before comparing price, request the complete product specification and confirm exactly what is included.</p></section>
 
         <section>
@@ -128,5 +119,4 @@ const breadcrumbSchema = {
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </SiteLayout>

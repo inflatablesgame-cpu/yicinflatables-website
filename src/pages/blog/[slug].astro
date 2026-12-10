@@ -115,15 +115,6 @@ const articleSchema = {
   author: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/about/` },
   publisher: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/`, logo: { '@type': 'ImageObject', url: `https://${company.domain}/assets/yic-logo-128.webp` } },
 };
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: articleFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-  })),
-};
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -169,5 +160,4 @@ const breadcrumbSchema = {
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </SiteLayout>

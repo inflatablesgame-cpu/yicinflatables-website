@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { categories, categoryPath, company, products, productPath } from '../../data/site';
+import { categories, categoryPath, company, products, productDetailImage, productPath } from '../../data/site';
 
 const pageUrl = `https://${company.domain}/inflatable-water-slide-space-requirements/`;
 const waterSlideCategory = categories.find((category) => category.slug === 'inflatable-water-slide');
@@ -27,15 +27,6 @@ const articleSchema = {
   author: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/about/` },
   publisher: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/` },
 };
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-  })),
-};
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -49,7 +40,7 @@ const breadcrumbSchema = {
 <SiteLayout
   title={title}
   description={description}
-  image={waterSlide?.images[0]}
+  image={waterSlide ? productDetailImage(waterSlide) : undefined}
   imageAlt="Commercial inflatable water slide model used for site and space planning"
   ogType="article"
   publishedTime="2026-11-12"
@@ -69,7 +60,7 @@ const breadcrumbSchema = {
 
     <div class="container article-layout">
       <div class="article-content">
-        {waterSlide && <figure class="article-feature-image"><img src={waterSlide.images[0]} alt="Commercial inflatable water slide product for venue site planning" width="1200" height="800" fetchpriority="high" /><figcaption>Use the approved product dimensions and site plan. Product photography is not a measurement drawing.</figcaption></figure>}
+        {waterSlide && <figure class="article-feature-image"><img src={productDetailImage(waterSlide)} alt="Commercial inflatable water slide product for venue site planning" width="1200" height="800" fetchpriority="high" /><figcaption>Use the approved product dimensions and site plan. Product photography is not a measurement drawing.</figcaption></figure>}
         <section class="article-direct-answer"><p class="eyebrow">Quick answer</p><p>Inflatable water slide space requirements depend on the exact model and site. Plan beyond the slide footprint to include required clearance, access, entry and exit, landing or pool, blower and anchoring, water supply and drainage, queues, operators, and spectators. Confirm the final layout with the manufacturer and venue before ordering.</p></section>
 
         <section>
@@ -127,5 +118,4 @@ const breadcrumbSchema = {
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </SiteLayout>

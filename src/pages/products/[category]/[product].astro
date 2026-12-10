@@ -146,7 +146,6 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 4, name: displayTitle },
   ],
 };
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
 ---
 
 <SiteLayout title={productSeoTitle(product)} description={metaDescription} image={productDetailImage(product)} imageAlt={imageAlt} keywords={seoKeywords}>
@@ -189,7 +188,6 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
   <script>
     const gallery = document.querySelector('[data-gallery]');
     const mainImage = gallery?.querySelector('[data-main-image]');

@@ -37,7 +37,6 @@ const schema = {
   about: { '@id': `${origin}/#organization` },
   mainEntity: { '@type': 'ItemList', itemListElement: [...processEvidence.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title })), ...documents.map((item, index) => ({ '@type': 'ListItem', position: processEvidence.length + index + 1, name: item.name }))] },
 };
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
 ---
 
 <SiteLayout title="Factory Quality and Documentation Evidence | YIC" description="Review YIC factory-process evidence and documentation scope for commercial inflatable B2B orders, including market-specific certificate and component-file guidance." image={processEvidence[0].image} imageAlt="YIC commercial inflatable raw material inspection" keywords="commercial inflatable factory evidence, inflatable quality control, EN 14960 documentation, ASTM F2374, CE blower document, inflatable manufacturer inspection">
@@ -48,5 +47,4 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <section class="section section-muted"><div class="container"><div class="section-heading"><div><p class="eyebrow">Buyer FAQ</p><h2>Evidence and compliance questions</h2></div><p>Use these questions when comparing a catalog model with your market, venue and order requirements.</p></div><div class="faq-list">{faqs.map((faq) => <details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></div></section>
   <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Model-specific review</p><h2>Need evidence for a particular product and destination?</h2><p>Send the product URL, quantity, destination, intended use and required documents. YIC will confirm the relevant order scope before production.</p></div><a class="button button-secondary" href="/contact/">Request documentation review</a></div></section>
   <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 </SiteLayout>

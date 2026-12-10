@@ -29,6 +29,8 @@ const contactPageSource = await readFile(path.resolve('src/pages/contact/index.a
 const layoutSource = await readFile(path.resolve('src/layouts/SiteLayout.astro'), 'utf8');
 const requestMiddlewareSource = await readFile(path.resolve('functions/_middleware.ts'), 'utf8');
 const responseHeadersSource = await readFile(path.resolve('public/_headers'), 'utf8');
+const bounceHouseGuideSource = await readFile(path.resolve('src/pages/inflatable-bounce-house-guide/index.astro'), 'utf8');
+const waterSlideSpaceGuideSource = await readFile(path.resolve('src/pages/inflatable-water-slide-space-requirements/index.astro'), 'utf8');
 const productPageSource = await readFile(path.resolve('src/pages/products/[category]/[product].astro'), 'utf8');
 const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
 if (!productPageSource.includes('const customerFacingDimensions =')
@@ -171,6 +173,9 @@ async function checkImageAltSource(directory) {
     }
     if (!entry.name.endsWith('.astro')) continue;
     const source = await readFile(filePath, 'utf8');
+    if (/['"]@type['"]\s*:\s*['"]FAQPage['"]/.test(source)) {
+      failures.push(filePath + ': commercial site pages should retain visible FAQs without publishing FAQPage markup that is ineligible for Google FAQ rich results');
+    }
     for (const match of source.matchAll(/<img\b[^>]*>/gs)) {
       const imageTag = match[0];
       if (!/\balt\s*=/.test(imageTag)) failures.push(filePath + ': image element is missing an ALT attribute');
@@ -284,8 +289,16 @@ if (!requestMiddlewareSource.includes("url.hostname.toLowerCase() !== 'www.yicin
   failures.push('WWW requests must permanently redirect to the canonical host while preserving path and query');
 }
 if (!/Strict-Transport-Security:\s*max-age=31536000/i.test(responseHeadersSource)
-  || !/X-Frame-Options:\s*SAMEORIGIN/i.test(responseHeadersSource)) {
-  failures.push('Static page responses are missing HSTS or same-origin framing protection');
+  || !/X-Frame-Options:\s*SAMEORIGIN/i.test(responseHeadersSource)
+  || !/^\/\*\s*\r?\n\s+Strict-Transport-Security:/m.test(responseHeadersSource)
+  || !/\/\_astro\/\*\s*\r?\n\s+Cache-Control:\s*public,\s*max-age=31536000,\s*immutable/i.test(responseHeadersSource)) {
+  failures.push('Cloudflare Pages headers must use valid path-rule syntax, retain security headers, and cache fingerprinted Astro assets immutably');
+}
+if (!bounceHouseGuideSource.includes('image={bounceHouse ? productDetailImage(bounceHouse) : undefined}')
+  || !bounceHouseGuideSource.includes('src={productDetailImage(bounceHouse)}')
+  || !waterSlideSpaceGuideSource.includes('image={waterSlide ? productDetailImage(waterSlide) : undefined}')
+  || !waterSlideSpaceGuideSource.includes('src={productDetailImage(waterSlide)}')) {
+  failures.push('Buyer guide feature and social images must use the existing optimized product-detail image variants');
 }
 if (!aboutPageSource.includes('src={feedbackDisplayImage}')
   || !aboutPageSource.includes('width="1400" height="2961"')) {
@@ -374,15 +387,7 @@ for (const product of products) {
   const catalogSearchText = productCatalogSearchText(product);
   const features = productKeyFeatures(product).join(' ');
   const faqText = faqs.map((faq) => `${faq.question} ${faq.answer}`).join(' ');
-  const faqJsonLdText = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  });
+  const faqInputText = JSON.stringify(faqs);
   const visibleProductText = [
     leadDescription,
     detail.productType,
@@ -406,7 +411,7 @@ for (const product of products) {
     cardDescription,
     catalogSearchText,
     faqText,
-    faqJsonLdText,
+    faqInputText,
     features,
   ].join(' ');
   if (/\b(?:search intent|search focus|search listing|lead the page'?s search|target keyword strategy)\b/i.test(visibleProductText)) {
@@ -433,7 +438,7 @@ for (const product of products) {
   }
   if (faqs.length !== 6) failures.push(product.slug + ': expected exactly 6 product FAQs, found ' + faqs.length);
   if (!faqs.some((faq) => /minimum order quantity.{0,40}1 unit/i.test(faq.answer))) {
-    failures.push(product.slug + ': missing the confirmed 1-unit MOQ in product FAQ and FAQPage schema input');
+    failures.push(product.slug + ': missing the confirmed 1-unit MOQ from the product FAQ');
   }
   if (!/\bMOQ\s+1\s+unit\b/i.test(catalogSearchText)) failures.push(product.slug + ': missing the confirmed 1-unit MOQ from the product search index');
   if (new Set(faqs.map((faq) => faq.question.trim().toLowerCase())).size < 6) failures.push(product.slug + ': product FAQs are not sufficiently distinct');
