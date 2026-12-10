@@ -4442,6 +4442,15 @@ function prioritizedBuyerDisplay(value: string) {
 }
 
 function buildProductDescription(product: Product) {
+  if (product.productSlug === 'blow-up-rock-climbing-wall') {
+    return `YIC manufactures this blow-up rock climbing wall for commercial event operators, family entertainment centers, and rental businesses. Its product imagery shows a tall gray climbing face with colorful holds above a red-and-white padded base. Buyers can review the hold pattern, visual treatment, entry approach, and supervision plan for their intended program. Confirm the site footprint, access, anchoring, clear zones, and final configuration against the approved specification before ordering.`;
+  }
+  if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') {
+    return `YIC manufactures this inflatable rock climbing wall for sale to event venues, family entertainment centers, and commercial rental fleets. This model is visually distinct, with a multicolor red-and-blue climbing face and a yellow padded base. Plan the display orientation, participant approach, queue, supervision position, and surrounding clear space for the venue. Confirm access, anchoring, and the final setup against the approved specification before production.`;
+  }
+  if (product.productSlug === 'human-foosball-inflatable-rental') {
+    return `YIC supplies this large-format human foosball inflatable as commercial equipment for event operators and rental businesses; YIC does not provide local event rentals. The product imagery shows an outdoor red-and-black court with raised player rails and a blue entry ramp. Its ${product.dimensions.trim()} reference format is suited to buyers planning a larger event footprint. Review transport, setup access, player flow, spectator clearance, anchoring, and supervision before requesting a factory quotation.`;
+  }
   if (product.productSlug === 'commercial-inflatable-pools-for-sale') {
     return `YIC manufactures commercial inflatable splash pools for water-slide landings and supervised water-play layouts. This ${product.dimensions.trim()} model is a pool component, not a stand-alone slide. Specify the slide interface, wall height, inlet and drainage details, anchoring, material, and destination before requesting a factory quote.`;
   }
@@ -5862,7 +5871,7 @@ const soccerFieldKeywordSets: Record<string, string[]> = {
   'inflatable-soccer-field-slip-and-slide': ['inflatable soccer field slip and slide', 'inflatable soccer field slip and slide rental', 'inflatable slip soccer field', 'soccer slide field inflatable'],
   'inflatable-water-soccer-field': ['inflatable water soccer field', 'water inflatable soccer field', 'inflatable soccer field water', 'inflatable water soccer field for rent'],
   'slip-and-slide-soccer-field-rent': ['slip and slide soccer field rent', 'soccer field slip and slide rental', 'inflatable wet soccer field', 'slip and slide soccer field rental'],
-  'human-foosball-inflatable-rental': ['human foosball inflatable rental', 'human foosball game rental', 'large human foosball rental attraction', 'commercial human foosball inflatable'],
+  'human-foosball-inflatable-rental': ['large human foosball inflatable', 'commercial human foosball game', 'human foosball equipment for rental businesses'],
   'large-inflatable-soccer-field': ['large inflatable soccer field', 'large soccer pitch inflatable', 'commercial large inflatable soccer field', 'portable large soccer field inflatable'],
   'soccer-blow-up-field': ['soccer blow up field', 'soccer field blow up', 'blow up soccer field', 'inflatable soccer field for sale'],
   'blow-up-soccer-field': ['custom-size inflatable soccer field', 'portable inflatable soccer field', 'commercial inflatable soccer field', 'modular inflatable soccer pitch'],
@@ -6789,6 +6798,9 @@ function productIntentKeyword(product: Product) {
 
 function buildProductSeoTitle(product: Product) {
   const name = productDisplayTitle(product);
+  if (product.productSlug === 'blow-up-rock-climbing-wall') return seoTitle('Blow-Up Rock Climbing Wall | Commercial Model');
+  if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return seoTitle('Inflatable Rock Climbing Wall for Sale');
+  if (product.productSlug === 'human-foosball-inflatable-rental') return seoTitle('Large Human Foosball Inflatable | Commercial Supply');
   if (product.productSlug === 'commercial-inflatable-pools-for-sale') return seoTitle('Commercial Inflatable Splash Pool Manufacturer');
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return seoTitle('Commercial Inflatable Water Slide Manufacturer');
   if (product.productSlug === 'human-foosball-game-for-sale') return seoTitle('Human Foosball Game for Sale | 10 x 5.6 m');
@@ -6855,6 +6867,15 @@ function buildProductSeoTitle(product: Product) {
 }
 
 function buildProductMetaDescription(product: Product) {
+  if (product.productSlug === 'blow-up-rock-climbing-wall') {
+    return truncateMeta(`YIC's blow-up rock climbing wall has a gray face, colorful holds, and a red-and-white base. Plan site access, supervision, and anchoring.`, 158);
+  }
+  if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') {
+    return truncateMeta(`Commercial inflatable rock climbing wall for sale with red-and-blue face and yellow base. Plan site fit, participant flow, and factory sourcing.`, 158);
+  }
+  if (product.productSlug === 'human-foosball-inflatable-rental') {
+    return truncateMeta(`Large human foosball inflatable for event operators and rental fleets—not local rentals. Plan transport, setup, player flow, and spectator clearance.`, 158);
+  }
   if (product.productSlug === 'commercial-inflatable-pools-for-sale') {
     return truncateMeta(`Commercial inflatable splash pool manufacturer for water-slide landings. ${product.dimensions.trim()}. Confirm the slide interface, drainage, material, anchoring, and factory quote.`, 158);
   }
@@ -6946,6 +6967,24 @@ function buildProductKeyFeatures(product: Product) {
   const referenceDimensions = /custom dimensions available/i.test(product.dimensions)
     ? 'Project dimensions: confirm against the approved venue plan and order specification'
     : `Reference dimensions: ${product.dimensions.trim()}`;
+  if (product.productSlug === 'blow-up-rock-climbing-wall') return [
+    'Gray climbing face with colorful holds and a red-and-white padded base',
+    `${referenceDimensions} · ${product.material}`,
+    'Climbing-focused presentation for supervised commercial events and venues',
+    'Plan the approach, queue, operator sightlines, anchoring, and clear area',
+  ];
+  if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return [
+    'Multicolor red-and-blue climbing face with a yellow padded base',
+    `${referenceDimensions} · ${product.material}`,
+    'Color-led visual treatment for venue, event, distributor, and fleet purchasing',
+    'Plan the display orientation, participant approach, queue, anchoring, and clear area',
+  ];
+  if (product.productSlug === 'human-foosball-inflatable-rental') return [
+    'Commercial product supply for event operators and rental fleets—not a local rental service',
+    `${referenceDimensions} · ${product.material}`,
+    'Outdoor red-and-black court imagery with raised rails and a blue entry ramp',
+    'Plan transport, setup access, team flow, spectator clearance, and supervision',
+  ];
   if (product.productSlug === 'white-bounce-house-with-double-slide') return [
     'White combo layout with an enclosed bounce area, central climbing wall, two side slides, and a built-in ball pit',
     'Commercial application: weddings, receptions, styled events, and supervised family venues',
@@ -7586,12 +7625,16 @@ function initializeUniquePrimaryKeywords() {
 // Keep the canonical phrase consistent across visible headings and image labels.
 export function productPrimaryKeyword(product: Product) {
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return 'commercial water slide manufacturer';
+  if (product.productSlug === 'human-foosball-inflatable-rental') return 'large human foosball inflatable';
   initializeUniquePrimaryKeywords();
   return uniquePrimaryKeywordMap!.get(product.slug) ?? baseProductPrimaryKeyword(product);
 }
 
 export function productKeywordVariants(product: Product) {
   const name = productDisplayTitle(product);
+  if (product.productSlug === 'human-foosball-inflatable-rental') {
+    return ['large human foosball inflatable', 'commercial human foosball game', 'human foosball equipment for rental businesses', 'human foosball game for events'];
+  }
   if (product.productSlug === 'commercial-inflatable-pools-for-sale') {
     return ['inflatable splash pool manufacturer', 'commercial inflatable splash pool', 'water slide splash pool', 'inflatable pool for water slides'];
   }
@@ -7868,6 +7911,9 @@ export function productDisplayTitle(product: Product) {
  * intent suffix so the visible title remains useful and unambiguous.
  */
 function productHeadingBase(product: Product) {
+  if (product.productSlug === 'blow-up-rock-climbing-wall') return 'Blow-Up Rock Climbing Wall';
+  if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return 'Inflatable Rock Climbing Wall for Sale';
+  if (product.productSlug === 'human-foosball-inflatable-rental') return 'Large Human Foosball Inflatable for Event Operators';
   const baseTitle = normalizeCoreKeyword(productPrimaryKeyword(product));
   const title = baseTitle ? baseTitle.charAt(0).toUpperCase() + baseTitle.slice(1) : productDisplayTitle(product).trim();
   const words = title.split(/\s+/).filter(Boolean);
@@ -7947,7 +7993,10 @@ export function productSeoTitle(product: Product) {
   if (connectFourBasketballKeywordSet(product).length
     || product.productSlug === 'commercial-inflatable-pools-for-sale'
     || product.productSlug === 'commercial-inflatable-water-slide-manufacturer'
-    || product.productSlug === 'human-foosball-game-for-sale') {
+    || product.productSlug === 'human-foosball-game-for-sale'
+    || product.productSlug === 'blow-up-rock-climbing-wall'
+    || product.productSlug === 'inflatable-rock-climbing-wall-for-sale'
+    || product.productSlug === 'human-foosball-inflatable-rental') {
     return buildProductSeoTitle(product);
   }
   const candidate = baseProductSeoTitles!.get(product.slug) ?? buildProductSeoTitle(product);
@@ -8001,6 +8050,9 @@ function initializeProductMetaDescriptions() {
 }
 
 export function productMetaDescription(product: Product) {
+  if (['blow-up-rock-climbing-wall', 'inflatable-rock-climbing-wall-for-sale', 'human-foosball-inflatable-rental'].includes(product.productSlug)) {
+    return normalizeCustomDimensionWording(buildProductMetaDescription(product));
+  }
   initializeProductMetaDescriptions();
   const description = normalizeCustomDimensionWording(finalProductMetaDescriptions!.get(product.slug) ?? buildProductMetaDescription(product));
   if (!/custom dimensions available/i.test(product.dimensions)) return description;
@@ -8335,6 +8387,63 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
 
 function buildProductDetailContent(product: Product): DetailContent {
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
+  if (product.productSlug === 'blow-up-rock-climbing-wall') return {
+    template: 'application',
+    productType: 'commercial blow-up rock climbing wall',
+    primaryBuyer: 'family entertainment centers, event operators, and commercial rental businesses',
+    purpose: 'The gray hold-covered climbing face and red-and-white padded base give this model a distinct climbing-wall presentation for supervised commercial activity.',
+    applications: [
+      { title: 'Climbing-focused event attraction', text: 'Use the hold-covered face as the visual and activity focus; plan the participant approach, queue, operator sightlines, and supervision for the venue.' },
+      { title: 'Family entertainment and activity programs', text: 'Review how the climbing activity fits the surrounding attractions, guest flow, age-group rules, and staffing plan.' },
+      { title: 'Commercial rental fleets', text: 'Assess transport access, setup sequence, anchoring, inspection, cleaning, drying, and storage before adding the model to a repeat-booking fleet.' },
+    ],
+    planningPoints: [
+      'Plan the approach to the climbing face, queue, operator position, spectator separation, and clear area using the approved site plan.',
+      'Confirm access route, installation surface, anchoring, blower position, electrical arrangement, weather plan, and supervision requirements.',
+      `Review the climbing-face artwork and hold layout against the listed ${product.dimensions.trim()} reference and ${product.material} specification before production.`,
+    ],
+    customization: ['Climbing-face colors and visual treatment', 'Hold pattern, logo artwork, and approved graphics', 'Anchoring, accessories, packing, and destination requirements'],
+    operationNote: 'Use only under the approved operating instructions. The venue operator should confirm anchoring, inspection, participant rules, supervision, weather conditions, and clear access before each session.',
+    quoteItems: ['Venue type, activity format, target participant group, and event schedule', 'Site plan, approach direction, queue, supervision position, artwork, and requested accessories', 'Quantity, destination, packing, and target delivery schedule'],
+  };
+  if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return {
+    template: 'custom-project',
+    productType: 'commercial inflatable rock climbing wall for sale',
+    primaryBuyer: 'event venues, family entertainment centers, distributors, and commercial rental fleets',
+    purpose: 'The red-and-blue multicolor climbing face and yellow padded base distinguish this model visually from YIC’s gray-face climbing-wall listing.',
+    applications: [
+      { title: 'Color-led event presentation', text: 'Plan the multicolor wall as part of the event’s visual environment, including viewing direction, approach, queue, and nearby attractions.' },
+      { title: 'Venue and distributor procurement', text: 'Confirm the intended market, site layout, artwork needs, and operating plan before selecting this model for a commercial program.' },
+      { title: 'Rental fleet planning', text: 'Review transport, handling, setup access, anchoring, inspection, cleaning, drying, and storage for repeat event use.' },
+    ],
+    planningPoints: [
+      'Confirm the wall’s display orientation, participant approach, queue route, operator sightlines, and spectator clearance.',
+      'Check the venue access route, installation surface, anchoring, blower position, electrical arrangement, weather plan, and supervision requirements.',
+      `Approve the color treatment and graphics against the listed ${product.dimensions.trim()} reference and ${product.material} specification.`,
+    ],
+    customization: ['Red-and-blue color treatment and yellow base presentation', 'Approved logo, artwork, and market-specific graphics', 'Anchoring, accessories, packing, and destination requirements'],
+    operationNote: 'Use only under the approved operating instructions. The venue operator should confirm anchoring, inspection, participant rules, supervision, weather conditions, and clear access before each session.',
+    quoteItems: ['Venue or distribution market, activity format, intended participants, and use schedule', 'Site plan, preferred orientation, artwork or logo files, accessories, and destination-market requirements', 'Quantity, destination, packing, and target delivery schedule'],
+  };
+  if (product.productSlug === 'human-foosball-inflatable-rental') return {
+    template: 'specification',
+    productType: 'large-format commercial human foosball inflatable',
+    primaryBuyer: 'event operators, party rental businesses, festivals, schools, and corporate team-building organizers',
+    purpose: 'This is equipment supplied to commercial buyers—not a local human foosball rental service. The outdoor imagery shows a red-and-black court with raised player rails and a blue entry ramp.',
+    applications: [
+      { title: 'Large event and team-building programs', text: 'Plan the match area, participant entry, team rotation, spectator zone, and operator position for the event site.' },
+      { title: 'Rental fleet procurement', text: 'Assess vehicle access, loading, setup crew, event turnaround, cleaning, inspection, drying, and storage for repeated bookings.' },
+      { title: 'Festival and school activities', text: 'Coordinate team size and match flow with the event schedule, staff supervision, participant rules, and surrounding activities.' },
+    ],
+    planningPoints: [
+      `Plan transport and installation around the listed ${product.dimensions.trim()} reference footprint, access route, entry ramp, anchoring, and spectator clearance.`,
+      'Set the player and team rotation, match rules, queue, operator positions, supervision, emergency access, and event schedule.',
+      `Review the court layout, player rails, accessories, and packing against the listed ${product.material} specification and approved drawing.`,
+    ],
+    customization: ['Court color and approved event or team artwork', 'Player-rail and entry layout confirmed against the product drawing', 'Anchoring, accessories, repair kit, transport, and export packing'],
+    operationNote: 'This page describes product supply, not event rental service. Operators should follow the approved setup and use instructions and confirm anchoring, inspection, participant rules, supervision, weather conditions, and clear access.',
+    quoteItems: ['Event or rental-fleet use, venue type, match format, and operating schedule', 'Transport access, setup area, player flow, spectator clearance, artwork, and accessory needs', 'Quantity, destination, packing, and requested delivery schedule'],
+  };
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) {
     const position = productCategoryPosition(product);
