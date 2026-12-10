@@ -4256,7 +4256,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
   },
   'Bounce House Combo': {
     title: 'Commercial Bounce House Packages | OEM Factory | YIC',
-    description: 'Commercial bounce house packages with slides and play features for distributors, venues, and rental fleets. Compare models and request an OEM quote from YIC.',
+    description: 'Commercial bounce house packages for sale with slides and play features. Compare models for distributors, venues, and rental fleets; request an OEM quote.',
     keywords: 'commercial bounce house packages, commercial bounce house with slide, water slide bounce house, jumpy house with water, bounce house combo for sale, commercial bounce house combo, bounce house and slide, bouncy castle with slide, commercial combo bouncer wholesale',
     h1: 'Commercial Bounce House Packages for B2B Buyers',
     intro: 'YIC manufactures commercial bounce house packages for sale as combo units that combine jumping, sliding, basketball, ball pits, and themed play in one attraction. Importers, distributors, family entertainment centers, and event operators can compare multi-activity layouts and request OEM or private-label production. Party rental companies are also served as downstream buyers. Confirm the play sequence, target age group, dimensions, artwork, and quantity for a factory quote; compare each model’s listed specification rather than assuming every package includes the same features.',
@@ -4280,7 +4280,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
   },
   'Inflatable Games': {
     title: 'Commercial Inflatable Games Manufacturer | YIC',
-    description: 'Commercial inflatable sports and carnival games for distributors, venues, schools, and events. Discuss custom layouts, artwork, and wholesale orders with YIC.',
+    description: 'Commercial inflatable sports and carnival games for distributors, venues, schools, and events. Ask YIC about custom layouts, artwork, and wholesale orders.',
     keywords: 'commercial inflatable games, inflatable sports games manufacturer, custom inflatable games manufacturer, human foosball, blow up soccer, inflatable soccer field for sale, inflatable carnival games, inflatable boxing ring, inflatable jousting, inflatable soccer, connect four basketball, inflatable dart board, inflatable games wholesale',
     h1: 'Custom Commercial Inflatable Games from a B2B Manufacturer',
     intro: 'YIC is a commercial inflatable games manufacturer for importers, distributors, family entertainment centers, sports programs, festivals, and event buyers. The catalog covers inflatable sports games, target challenges, carnival play, and repeat-play activity stations. OEM/ODM projects can adapt the game objective, player flow, artwork, and footprint. Share the intended application, target players, quantity, and destination for a factory quotation.',
@@ -4303,8 +4303,8 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     related: ['Inflatable Games', 'Bumper Ball', 'Inflatable Theme Park'],
   },
   'Inflatable Obstacle Course': {
-    title: 'Commercial Inflatable Obstacle Courses | YIC',
-    description: 'Commercial obstacle courses, fun runs and challenge layouts for venues, events and distributors. Custom layouts and factory quotes from YIC.',
+    title: 'Commercial Inflatable Obstacle Courses for Sale | YIC',
+    description: 'Commercial inflatable obstacle courses for venues, events, and distributors. Compare race and challenge layouts, then request a custom factory quote.',
     keywords: 'commercial inflatable obstacle course for sale, adult inflatable obstacle course, 5k inflatable obstacle course, blow up maze, inflatable race track, ninja obstacle course, commercial fun run inflatables, inflatable obstacle run',
     h1: 'Commercial Inflatable Obstacle Courses, Fun Runs & Themed Challenges',
     intro: 'YIC manufactures commercial inflatable obstacle courses for activity operators, family entertainment centers, schools, race organizers, event buyers, and distributors. Party rental companies are also served as downstream commercial buyers. The range includes compact themed courses, Jungle and Beach layouts, Tractor and Panda designs, Ninja and Army challenges, adult inflatable obstacle courses, long fun runs, white wedding obstacle formats, and modular 5K-style race sections. Confirm the usable footprint, participant flow, target age, theme, length, quantity, and site conditions; custom obstacle sequences and branded graphics are available for commercial projects.',
@@ -4373,7 +4373,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
 
 categorySeoProfiles['Inflatable Water Slide'] = {
   title: 'Wholesale Water Slides for Commercial Buyers | YIC',
-  description: 'Wholesale inflatable water slides for distributors, resorts, event venues, and rental fleets. Compare wet-use models and request a factory quotation from YIC.',
+  description: 'Wholesale commercial water slides for resorts, venues, and rental fleets. Compare wet-use models and request a factory quote from YIC.',
   keywords: 'wholesale water slides, wholesale inflatable water slides, water slides for sale, commercial inflatable water slides, buy inflatable water slide, commercial water slide, bouncy water slide for sale, water slide bounce house, water slide blow up, commercial water slide for sale, large inflatable water slides, inflatable water slides wholesale',
   h1: 'Wholesale Inflatable Water Slides for Commercial Buyers',
   intro: 'YIC manufactures commercial water slides for sale and large inflatable water slides for importers, distributors, resorts, pool venues, events, and seasonal recreation operators. Party-rental fleets are served as downstream commercial buyers. Browse tropical water slides, palm tree water slides, jungle water slides, princess water slides, shark water slides, dolphin water slides, rainbow water slides, wet-dry water slides, pool-finish slides, and dual-lane or triple-lane racing formats. Every project should be matched to the usable footprint, height clearance, water supply, drainage, landing or splash-pool plan, access route, supervision, artwork, quantity, and destination before a factory quotation is confirmed.',
