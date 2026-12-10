@@ -4372,10 +4372,10 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
 };
 
 categorySeoProfiles['Inflatable Water Slide'] = {
-  title: 'Commercial Water Slides for Sale | OEM & Wholesale | YIC',
-  description: 'Commercial water slides for sale, large inflatable water slides, and wet/dry formats for distributors, resorts, and events. Compare lanes and themes with YIC.',
-  keywords: 'water slides for sale, commercial inflatable water slides, buy inflatable water slide, commercial water slide, bouncy water slide for sale, water slide bounce house, water slide blow up, commercial water slide for sale, large inflatable water slides, inflatable water slides wholesale',
-  h1: 'Commercial Water Slides for Sale | OEM & Wholesale',
+  title: 'Wholesale Water Slides for Commercial Buyers | YIC',
+  description: 'Wholesale inflatable water slides for distributors, resorts, event venues, and rental fleets. Compare wet-use models and request a factory quotation from YIC.',
+  keywords: 'wholesale water slides, wholesale inflatable water slides, water slides for sale, commercial inflatable water slides, buy inflatable water slide, commercial water slide, bouncy water slide for sale, water slide bounce house, water slide blow up, commercial water slide for sale, large inflatable water slides, inflatable water slides wholesale',
+  h1: 'Wholesale Inflatable Water Slides for Commercial Buyers',
   intro: 'YIC manufactures commercial water slides for sale and large inflatable water slides for importers, distributors, resorts, pool venues, events, and seasonal recreation operators. Party-rental fleets are served as downstream commercial buyers. Browse tropical water slides, palm tree water slides, jungle water slides, princess water slides, shark water slides, dolphin water slides, rainbow water slides, wet-dry water slides, pool-finish slides, and dual-lane or triple-lane racing formats. Every project should be matched to the usable footprint, height clearance, water supply, drainage, landing or splash-pool plan, access route, supervision, artwork, quantity, and destination before a factory quotation is confirmed.',
   options: ['Commercial water slides for sale and OEM ranges', 'Tropical, jungle, princess, shark, dolphin, rainbow, and wave themes', 'Wet dry water slides with splash-pool or landing options', 'Double, dual-lane, and triple-lane inflatable water-slide layouts'],
   buyers: [
@@ -5746,8 +5746,8 @@ const landingKeywordSets: Record<string, string[]> = {
 
 const climbingKeywordSets: Record<string, string[]> = {
   'blow-up-rock-climbing-wall': ['blow up rock climbing wall', 'blow up rock wall'],
-  'inflatable-rock-climbing-wall-for-sale': ['inflatable rock climbing'],
-  'commercial-mario-kart-theme-inflatable-slide-and-climb-for-sale': ['inflatable rock climbing wall for sale'],
+  'inflatable-rock-climbing-wall-for-sale': ['inflatable rock climbing wall for sale', 'commercial inflatable climbing wall'],
+  'commercial-mario-kart-theme-inflatable-slide-and-climb-for-sale': ['commercial Mario Kart inflatable slide and climb'],
   'commercial-rock-climbing-wall-for-sale': ['inflatable rock wall'],
   'inflatable-climbing-wall': ['inflatable climbing wall'],
   'inflatable-climbing-wall-and-slide': ['inflatable climbing wall and slide', 'rock climbing bounce house'],
@@ -5853,7 +5853,7 @@ const billiardsKeywordSets: Record<string, string[]> = {
 
 const soccerFieldKeywordSets: Record<string, string[]> = {
   'inflatable-soccer-field-for-rent': ['inflatable soccer field to rent', 'inflatable soccer field for rent', 'rent inflatable soccer field', 'inflatable soccer field hire'],
-  'human-foosball-game-for-sale': ['human foosball game for sale', 'human foosball game', 'human foosball table', 'inflatable foosball game'],
+  'human-foosball-game-for-sale': ['human foosball game for sale', '10 x 5.6 m human foosball field', 'inflatable foosball game for events'],
   'inflatable-human-foosball-game-commercial': ['commercial inflatable human foosball game', 'human foosball court for events', 'commercial human foosball inflatable'],
   'inflatable-human-foosball-game-for-sale': ['inflatable human foosball game for sale', 'human foosball inflatable court', 'commercial human foosball game'],
   'inflatable-soccer-arena': ['inflatable soccer arena', 'inflatable soccer field', 'inflatable soccer court', 'soccer field inflatable'],
@@ -6791,7 +6791,7 @@ function buildProductSeoTitle(product: Product) {
   const name = productDisplayTitle(product);
   if (product.productSlug === 'commercial-inflatable-pools-for-sale') return seoTitle('Commercial Inflatable Splash Pool Manufacturer');
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return seoTitle('Commercial Inflatable Water Slide Manufacturer');
-  if (product.productSlug === 'human-foosball-game-for-sale') return seoTitle('Inflatable Human Foosball Game | 10 x 5.6 m');
+  if (product.productSlug === 'human-foosball-game-for-sale') return seoTitle('Human Foosball Game for Sale | 10 x 5.6 m');
   if (product.productSlug === 'connect-four-basketball-inflatable') return seoTitle('Custom Inflatable Connect 4 Basketball Game');
   if (product.productSlug === 'inflatable-connect-4-basketball') return seoTitle('Inflatable Connect 4 Basketball Game | Outdoor Event');
   if (product.productSlug === 'inflatable-basketball-connect-4-game') return seoTitle('Inflatable Connect 4 Basketball Game | Indoor Venue');
@@ -6862,7 +6862,7 @@ function buildProductMetaDescription(product: Product) {
     return truncateMeta(`YIC is a commercial water slide manufacturer for resorts, water parks, and venues. ${product.dimensions.trim()} reference; confirm water supply, landing, drainage, anchoring, and quote details.`, 158);
   }
   if (product.productSlug === 'human-foosball-game-for-sale') {
-    return truncateMeta(`Inflatable human foosball game for events and team programs. 10 x 5.6 m reference footprint; confirm lanes, player count, site clearance, accessories, and factory pricing.`, 158);
+    return truncateMeta(`Human foosball game for sale from YIC for events and team programs. 10 x 5.6 m reference footprint; confirm lanes, player count, site clearance, accessories, and factory pricing.`, 158);
   }
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') {
     return 'Commercial jungle animal bounce house with slide, 9 x 5 x 6 m. Central ladder, twin slides and mesh sides. Factory quote from YIC. MOQ: 1 unit.';
@@ -7599,7 +7599,7 @@ export function productKeywordVariants(product: Product) {
     return ['commercial water slide manufacturer', 'commercial inflatable water slide manufacturer', 'large commercial water slides', 'inflatable water slides for resorts'];
   }
   if (product.productSlug === 'human-foosball-game-for-sale') {
-    return ['inflatable human foosball game', 'human foosball inflatable field', '10 x 5.6 m human foosball game'];
+    return ['human foosball game for sale', '10 x 5.6 m human foosball field', 'human foosball game for events'];
   }
   if (product.productSlug === 'inflatable-mechanical-bull-for-sale') {
     return ['inflatable mechanical bull for sale', 'mechanical bull ride for sale', 'mechanical bull manufacturing company', 'commercial mechanical bull', 'mechanical bull riding machine'];
