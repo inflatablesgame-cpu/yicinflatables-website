@@ -216,6 +216,16 @@ for (const category of categories) {
   if (profile.title.length > 62) failures.push(category.slug + ': category title exceeds 62 characters');
   if (profile.description.length > 158) failures.push(category.slug + ': category meta description exceeds 158 characters');
 }
+const categoryFaqQuestions = categories.flatMap((category) => categorySeoProfile(category.name).faq.map((faq) => faq.question));
+duplicates('Category FAQ questions across categories', categoryFaqQuestions);
+const coreFaqCategories = categories.filter((category) => !['Inflatable Water Park', 'Inflatable Water Slide'].includes(category.name));
+const coreCategoryFaqCount = coreFaqCategories.reduce((count, category) => count + categorySeoProfile(category.name).faq.length, 0);
+if (coreFaqCategories.length !== 10 || coreCategoryFaqCount !== 60) {
+  failures.push('The ten core product categories must provide exactly 60 distinct, category-specific buyer questions');
+}
+if (categories.some((category) => categorySeoProfile(category.name).faq.length < 6)) {
+  failures.push('Every product category must provide at least six buyer questions');
+}
 
 for (const [categoryName, phrase] of [
   ['Bounce House', /inflatable bounce house manufacturers/i],
@@ -668,4 +678,5 @@ if (failures.length) {
 }
 
 console.log('Verified SEO/GEO release quality for ' + products.length + ' products, ' + blogArticles.length + ' buyer guides and ' + caseStudyCards.length + ' case studies.');
+console.log('Verified 60 category-specific buyer questions across the ten core categories, with dedicated water-park and water-slide FAQs retained.');
 console.log('Checked ' + productGalleryImageCount + ' product gallery images. ' + curatedProductGalleryAltCount + ' have image-specific ALT descriptions.');

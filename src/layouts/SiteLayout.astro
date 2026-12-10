@@ -52,7 +52,7 @@ const organizationSchema = {
   email: company.email,
   telephone: company.whatsappDisplay,
   description: 'YIC supplies commercial inflatable equipment factory-direct to rental businesses and other B2B buyers, with OEM/ODM manufacturing support.',
-  sameAs: [company.facebook, company.youtube],
+  sameAs: [company.facebook, company.youtube, company.instagram, company.linkedin],
   address: {
     '@type': 'PostalAddress',
     streetAddress: company.address,
@@ -67,7 +67,14 @@ const organizationSchema = {
     telephone: company.whatsappDisplay,
     availableLanguage: ['English', 'Chinese'],
   }],
-  knowsAbout: ['Commercial inflatables', 'Bounce houses', 'Inflatable slides', 'Inflatable obstacle courses', 'OEM inflatable manufacturing'],
+  knowsAbout: [
+    'Commercial inflatable equipment for rental businesses',
+    'Commercial bounce houses and bounce house combos',
+    'Commercial inflatable water slides and floating water parks',
+    'Inflatable obstacle courses and interactive inflatable games',
+    'Inflatable theme parks and event tents',
+    'OEM and ODM inflatable manufacturing',
+  ],
   areaServed: ['United States', 'United Kingdom', 'Europe', 'Worldwide'],
 };
 const websiteSchema = {
