@@ -6867,6 +6867,15 @@ function buildProductSeoTitle(product: Product) {
 }
 
 function buildProductMetaDescription(product: Product) {
+  if (product.productSlug === 'inflatable-basketball-connect-4-game') {
+    return truncateMeta(`Indoor inflatable Connect 4 basketball game for venues, schools, and event operators. Fixed-size model; plan floor clearance, shooting line, scoring, and team rotation.`, 158);
+  }
+  if (product.productSlug === 'inflatable-connect-4-basketball') {
+    return truncateMeta(`Outdoor inflatable Connect 4 basketball game for festivals and event programs. Plan the ground surface, anchoring, shooting line, scoring, and player rotation.`, 158);
+  }
+  if (product.productSlug === 'connect-four-basketball-inflatable') {
+    return truncateMeta(`Custom-size inflatable Connect Four basketball game for a venue-specific layout. Confirm grid and hoop positions, shooting distance, scoring rules, and site plan.`, 158);
+  }
   if (product.productSlug === 'blow-up-rock-climbing-wall') {
     return truncateMeta(`YIC's blow-up rock climbing wall has a gray face, colorful holds, and a red-and-white base. Plan site access, supervision, and anchoring.`, 158);
   }
