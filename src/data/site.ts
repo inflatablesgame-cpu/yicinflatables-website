@@ -6981,9 +6981,21 @@ function buildProductMetaDescription(product: Product) {
     const terms = ringTossKeywordSet(product);
     return truncateMeta(`Commercial ${terms[0]} for carnivals, school events, rentals, and branded activations. Plan the ${terms[1]} layout, scoring targets, OEM colors, and factory quote.`, 158);
   }
-  const variant = productIntentKeyword(product) || productKeywordVariants(product)[0] || `commercial ${product.category.toLowerCase()}`;
-  const buyer = detail.primaryBuyer.split(',')[0];
-  return truncateMeta(`YIC manufactures commercial inflatables for ${buyer}. Ask about the ${variant} model, OEM/ODM options, and factory pricing.`, 158);
+  const primaryKeyword = productPrimaryKeyword(product);
+  const cardDescription = productCardDescription(product).trim();
+  const rentalIntent = productHasRentalSearchIntent(product);
+  const buyer = productTargetBuyers(product)[0] || 'commercial B2B buyers';
+  const lead = rentalIntent
+    ? 'Factory-direct supply for commercial rental operators—not local consumer rentals. '
+    : cardDescription.toLowerCase().includes(primaryKeyword.toLowerCase())
+      ? `Factory-direct supply from YIC for ${buyer}. `
+      : `YIC manufactures ${primaryKeyword}. `;
+  const available = Math.max(0, 158 - lead.length);
+  let summary = cardDescription;
+  if (summary.length > available) {
+    summary = summary.slice(0, available - 1).replace(/\s+\S*$/, '').replace(/[,:;\-–—.]+$/, '').trim() + '…';
+  }
+  return `${lead}${summary}`;
 }
 
 function buildProductKeyFeatures(product: Product) {

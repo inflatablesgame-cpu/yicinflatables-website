@@ -414,6 +414,10 @@ for (const product of products) {
     failures.push(product.slug + ': generated product-page text claims TPU although the catalog lists ' + product.material);
   }
   if (!primaryKeyword || !heading || !meta) failures.push(product.slug + ': missing a public SEO field');
+  if (meta.length > 158) failures.push(product.slug + ': product meta description exceeds 158 characters');
+  if (meta.startsWith('YIC manufactures commercial inflatables for ')) {
+    failures.push(product.slug + ': product meta description falls back to generic catalog wording');
+  }
   if (faqs.length !== 6) failures.push(product.slug + ': expected exactly 6 product FAQs, found ' + faqs.length);
   if (!faqs.some((faq) => /minimum order quantity.{0,40}1 unit/i.test(faq.answer))) {
     failures.push(product.slug + ': missing the confirmed 1-unit MOQ in product FAQ and FAQPage schema input');
