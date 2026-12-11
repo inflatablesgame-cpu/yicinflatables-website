@@ -4696,23 +4696,25 @@ let productDescriptionCache: Map<string, string> | undefined;
 
 function initializeProductDescriptions() {
   if (productDescriptionCache) return;
-  const summaries = new Map(products.map((product) => [product.slug, buildProductDescriptionSummary(product)]));
-  const counts = new Map<string, number>();
-  for (const summary of summaries.values()) {
-    const key = normalizedProductText(summary);
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  productDescriptionCache = new Map(products.map((product) => {
-    const summary = summaries.get(product.slug) ?? '';
-    if ((counts.get(normalizedProductText(summary)) ?? 0) < 2) return [product.slug, summary];
-    const listingName = productHeadingTitle(product).replace(/\b(\w+)(?:\s+\1\b)+/gi, '$1');
-    const duplicateSafeSummary = truncateMeta(summary, 320, '');
-    return [product.slug, `${duplicateSafeSummary.replace(/[\s,;:.!?-]+$/g, '')}. Listed as ${listingName}.`];
-  }));
+  return withCatalogFallback(() => {
+    const summaries = new Map(products.map((product) => [product.slug, buildProductDescriptionSummary(product)]));
+    const counts = new Map<string, number>();
+    for (const summary of summaries.values()) {
+      const key = normalizedProductText(summary);
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    productDescriptionCache = new Map(products.map((product) => {
+      const summary = summaries.get(product.slug) ?? '';
+      if ((counts.get(normalizedProductText(summary)) ?? 0) < 2) return [product.slug, summary];
+      const listingName = productHeadingTitle(product).replace(/\b(\w+)(?:\s+\1\b)+/gi, '$1');
+      const duplicateSafeSummary = truncateMeta(summary, 320, '');
+      return [product.slug, `${duplicateSafeSummary.replace(/[\s,;:.!?-]+$/g, '')}. Listed as ${listingName}.`];
+    }));
+  });
 }
 
 export function productDescription(product: Product) {
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   if (researched) return normalizeCustomDimensionWording(researched.summary);
   initializeProductDescriptions();
   return normalizeCustomDimensionWording(productDescriptionCache!.get(product.slug) ?? buildProductDescriptionSummary(product));
@@ -7128,7 +7130,7 @@ function buildProductMetaDescription(product: Product) {
 }
 
 function buildProductKeyFeatures(product: Product) {
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   if (researched) return [
     researched.summary,
     ...researched.detail.planningPoints.slice(0, 2),
@@ -7837,6 +7839,734 @@ type SearchConsoleProductResearch = {
 // Product-specific research from the Search Console priority URLs and Semrush
 // US Prompt Research (2026-12-11). Topic choices and copy follow each pictured
 // model; no shared FAQ or product-content template is applied here.
+const priorityProductResearch: Record<string, SearchConsoleProductResearch> = {
+  'floating-island-inflatable-water-park': {
+    keyword: 'floating island inflatable water park',
+    topics: ['Inflatable Water Slides and Play Centers', 'Water Slides and Inflatable Pools', 'Water Slides and Pool Slides', 'Water Slide and Inflatable Rental Services', 'Used Commercial Water Slides and Inflatable Rentals'],
+    summary: 'This floating island inflatable water park is pictured as a blue perimeter pool around a central green-and-yellow climbing and sliding island, with palm-tree details at the rear. The catalog lists 8 × 8 × 1.8 m and commercial grade 0.55mm (1000D, 18 OZ) PVC. Seasonal venues and water-play rental businesses should assess the complete pool-and-island layout, water management, participant routes, and supervision before ordering.',
+    detail: {
+      productType: 'inflatable perimeter pool with a central tropical climb-and-slide island',
+      primaryBuyer: 'seasonal water-play venues, resort recreation buyers, commercial inflatable rental businesses, and family-event suppliers',
+      purpose: 'The reference shows a blue pool perimeter and floor surrounding a low central island with green side rails, a yellow slide, colored climbing holds, and palm-tree decorations. The listing name does not establish that the complete unit is intended to float in a lake. Review installation and water use for the pictured pool-and-island model.',
+      applications: [
+        { title: 'A tropical water-play feature at a seasonal venue', text: 'Plan controlled pool access and a clear route toward the permitted climbing approach. Keep the slide landing free of waiting participants and give supervising staff views across both the island and surrounding water area.' },
+        { title: 'Resort recreation with a defined operating schedule', text: 'Review water supply, permitted water level, hygiene procedures, supervision, and closing arrangements with the facility. Treat water management and care as part of each session rather than assuming a pool perimeter alone defines the operating conditions.' },
+        { title: 'Rental bookings that allow water handling and drying time', text: 'Confirm the site surface, water access, approved emptying route, collection schedule, and drying space before accepting a booking. Include cleaning, inspection, and complete drying in the turnaround plan.' },
+      ],
+      planningPoints: [
+        'The 8 × 8 × 1.8 m catalog size is an overall reference, not a stated water depth, platform height, participant capacity, or required complete event area.',
+        'Confirm the installation method, pool fill requirements, approved island use, inflation arrangement, and existing accessories. Do not substitute lake-aqua-park mooring or rigid pool-slide instructions for this model.',
+        'Plan water hygiene and disposal with the venue and follow the model instructions. The reference does not establish filtration equipment, spray features, a treatment system, or additional accessories.',
+      ],
+      customization: ['Dimensions may be reviewed while retaining the existing blue pool, green-and-yellow island, palm details, climbing and slide layout, listed PVC material, and original accessories.'],
+      operationNote: 'Follow the complete model’s installation, inflation, water-level, participant, supervision, hygiene, and weather instructions. Keep the climbing approach and slide landing separated, control pool access, and clean and dry the pool floor and island before storage.',
+      quoteItems: ['Product URL, quantity, destination, delivery timing, and intended seasonal or rental program', 'Site drawing with the 8 m square reference, access, staff positions, surface, water supply, power, and disposal route', 'Unchanged accessory package, installation and water-use instructions, packed dimensions, shipment weight, and cleaning and drying requirements'],
+    },
+    faqs: [
+      { question: 'What is shown in this floating island water-park model?', answer: 'The reference shows a blue perimeter pool surrounding a central green-and-yellow climbing and sliding island, with colored climbing holds and palm-tree details. Use that pictured configuration when comparing the model with a larger modular aqua park.' },
+      { question: 'Is this product a floating party raft for a lake?', answer: 'The image presents a pool-and-island play layout. The name floating island does not establish open-water raft use, lake mooring, or passenger capacity. Obtain the installation and intended-use instructions for this exact model before choosing the site.' },
+      { question: 'Does the 1.8 m height tell me how much water to add?', answer: 'The catalog gives an overall 8 × 8 × 1.8 m reference. It does not specify fill depth or climbing and sliding platform heights. Follow the model’s approved water-level and participant instructions rather than calculating a fill level from overall height.' },
+      { question: 'How should guests move between the island climb and slide?', answer: 'Use the approved climbing approach and slide direction, with the landing kept clear. Control access and waiting positions so participants do not gather at the slide exit or cross an active sliding route. Set supervision and participant limits from the model instructions.' },
+      { question: 'Does the pool layout include water treatment or filtration equipment?', answer: 'The photograph does not establish a filtration, treatment, or spray system. Confirm the existing itemized package and agree on the required water-hygiene procedure with the venue using the model’s operating instructions.' },
+      { question: 'What makes collection after a water-play booking different?', answer: 'The operator must plan approved water disposal, cleaning of the pool floor and island, inspection, and full drying before packing. Confirm the handling team, access route, packed size, and schedule so collection does not depend on folding wet equipment immediately after play.' },
+    ],
+  },
+  'commercial-inflatable-foam-pit': {
+    keyword: 'commercial inflatable foam pit',
+    topics: ['Inflatable Foam Pits and Air Play Equipment', 'Big Bubble and Foam Party Events', 'Foam Party Locations and Events', 'Foam Party Equipment and Rentals', 'Inflatable Ball Pits for Kids'],
+    summary: 'This commercial inflatable foam pit is a 5 × 5 × 2 m blue enclosure with an arched access opening, raised perimeter walls, and a taller rear section. It offers foam-party operators a defined activity zone to plan around entry, staff visibility, machine placement, cleaning, and drying. The listed construction is commercial grade 0.55mm (1000D, 18 OZ) PVC; the enclosure does not by itself establish a foam-generator or solution package.',
+    detail: {
+      productType: 'blue square foam-party enclosure with an arched entrance',
+      primaryBuyer: 'foam-party rental operators, camp and school-event suppliers, resorts, and seasonal entertainment venues',
+      purpose: 'The two-tone blue enclosure has a clearly pictured arched opening at one side and raised walls around the activity area. The catalog lists 5 × 5 × 2 m overall dimensions. Plan the foam activity around this access arrangement and staff sightlines rather than treating the full enclosure height as a foam-fill depth.',
+      applications: [
+        { title: 'Controlled-entry foam sessions for schools and camps', text: 'Use an external briefing and waiting area, then manage entry and exit through the approved access route. Keep an attendant able to monitor the activity without relying on views through the raised walls.' },
+        { title: 'A defined foam zone at a resort or seasonal venue', text: 'Position the enclosure with clear guest access and a venue-approved plan for water supply, equipment, runoff, and cleanup. Leave dry belongings and the surrounding pedestrian route outside the foam area.' },
+        { title: 'Mobile foam-event equipment between bookings', text: 'Allow time and space to clean, inspect, fully dry, and pack the blue floor and perimeter after each use. Review packed size and handling requirements alongside the existing foam equipment in the rental vehicle.' },
+      ],
+      planningPoints: [
+        'Use the 5 × 5 × 2 m reference to check site and height constraints, then add the operating clearance, entry queue, attendant positions, and equipment space required by the model instructions.',
+        'Confirm the existing generator, foam solution, water connection, and accessory scope in the itemized order. The photograph shows the enclosure without identifying a machine model, output, or solution specification.',
+        'The raised wall and rear section affect staff sightlines. Use the approved foam level, participant limits, access rules, and supervision requirements for this enclosure and the actual solution.',
+      ],
+      customization: ['Dimensions may be discussed without changing the existing blue arched-entry design, raised-wall configuration, listed PVC material, or original accessories.'],
+      operationNote: 'Follow the enclosure, foam-machine, and solution instructions together. Check inflation, anchoring, access, visibility, participant suitability, water and electrical arrangements, surface conditions, and the cleaning and drying procedure.',
+      quoteItems: ['Product URL, quantity, destination, delivery schedule, and proposed foam-event use', 'Site plan showing the 5 m square reference, access, attendants, equipment, water, power, and cleanup route', 'Unchanged accessory and equipment scope, model instructions, solution compatibility information, packed dimensions, shipment weight, and care requirements'],
+    },
+    faqs: [
+      { question: 'What is distinctive about this blue commercial foam pit?', answer: 'The reference shows a square blue enclosure with a side access arch, raised perimeter walls, and a taller rear section. Its listed overall dimensions are 5 × 5 × 2 m.' },
+      { question: 'Can the pit be filled with foam up to its 2 m height?', answer: 'The 2 m figure is an overall catalog dimension, not an approved foam depth. Use the operating instructions to establish the permitted foam level, participant limits, supervision, and access arrangements.' },
+      { question: 'Does purchasing the pit automatically include a foam cannon and solution?', answer: 'Confirm the existing itemized package with YIC. This enclosure photo does not identify a generator, cannon output, tank, solution, or their quantities. Keep the original accessories and plan operation from the actual supplied equipment.' },
+      { question: 'How should staff supervise an enclosure with raised walls?', answer: 'Review the actual sightlines and approved access points before opening. Set staff positions, foam level, participant numbers, and entry and exit rules from the model instructions so the activity remains observable and access stays controlled.' },
+      { question: 'Is this foam pit equivalent to a gymnastics pit or a toddler ball pool?', answer: 'This listing is for a commercial foam-party enclosure. The shared word pit does not establish gymnastics impact protection, suitability for jumping from height, or approval to use it as a toddler ball pool or swimming pool.' },
+      { question: 'What preparation is needed before packing it after a foam event?', answer: 'Follow the specified foam-solution and PVC care instructions, remove residue, inspect the floor, walls, arch, and inflation connections, and dry all surfaces completely before folding. Arrange approved wastewater handling and drying space before accepting the booking.' },
+    ],
+  },
+  'inflatable-mechanical-bull-for-sale': {
+    keyword: 'inflatable mechanical bull for sale',
+    topics: ['Mechanical Bull Entertainment and Rentals', 'Mechanical Bulls and Rentals', 'Mechanical Bull Rentals', 'Mechanical Bull Riding Venues and Rentals', 'Mechanical Bull Equipment and Parts'],
+    summary: 'This inflatable mechanical bull for sale is pictured with a yellow arena floor, brown upper perimeter, gray-and-black outer graphics, and a raised horned rear panel. The catalog lists a 5 m diameter for the inflatable arena. Commercial buyers should assess the mechanical ride, controls, arena, original accessories, and operating documentation as one coordinated purchase before planning staffed festival or private-event bookings.',
+    detail: {
+      productType: 'mechanical bull attraction with a patterned circular inflatable arena',
+      primaryBuyer: 'staffed amusement-rental businesses, festival suppliers, western-event operators, and commercial entertainment venues',
+      purpose: 'The reference presents a central bull, round yellow inflatable floor, front access opening, and console outside the arena. Brown perimeter sections and a horned rear panel create a rodeo presentation. The arena diameter is one specification within the complete attraction: the operating layout must also account for the controls, attendant, rider access, and spectators.',
+      applications: [
+        { title: 'Festival bookings with controlled spectator space', text: 'Map the arena, operator position, queue, and external spectator boundary together. Keep entry under staff control and leave access for inspection and servicing throughout the booking.' },
+        { title: 'Private and corporate events supplied by a ride operator', text: 'Assess the trained-operator requirement, rider briefing, delivery access, setup, and teardown before offering an event package. Local rental rates do not represent the purchase price of this equipment.' },
+        { title: 'A maintained ride system in a commercial fleet', text: 'Record the actual mechanical base and control identifiers alongside the inflatable arena details. Establish inspection, storage, transport, and supplier-support arrangements for those exact components.' },
+      ],
+      planningPoints: [
+        'The listed 5 m diameter does not include the console, attendant, queue, spectator boundary, or all required clearances. Obtain the complete installation drawing and height requirements.',
+        'Confirm the existing mechanical base, bull body, controller, arena, and accessory scope in the quotation. An arena photo alone does not specify control modes, stopping systems, rider limits, or electrical ratings.',
+        'Check power requirements for the mechanical equipment and inflation equipment separately. Keep equipment identifiers and approved part references for future service rather than substituting a generic controller or motor.',
+      ],
+      customization: ['Any dimensional review retains the pictured brown, gray-and-black, and yellow arena design, existing ride configuration, listed commercial PVC material, and original accessories.'],
+      operationNote: 'Use trained operators and the instructions for the complete supplied ride system. Review rider eligibility, controls and stop procedures, inflation, anchoring, inspections, weather limits, and venue requirements before opening the attraction.',
+      quoteItems: ['Product URL, quantity, destination, delivery date, and intended staffed ride program', 'Installation plan including arena, clear height, controls, rider access, spectators, surface, power, and delivery route', 'Unchanged itemized equipment package, model identifiers, operating and maintenance documents, service-part process, packed sizes, and shipment weights'],
+    },
+    faqs: [
+      { question: 'What does the 5 m diameter describe on this mechanical bull listing?', answer: 'It is the catalog reference for the inflatable arena. The complete operating area also needs the model-specific clearance, external control position, attendant access, queue, and spectator separation.' },
+      { question: 'How can I compare mechanical bull purchase quotations accurately?', answer: 'Compare the actual mechanical base, bull body, controls, arena, original accessories, documents, packing, and delivery terms. Ask each quotation to identify the equipment included; generic electric-bull prices can describe very different systems.' },
+      { question: 'Does the pictured controller establish automatic or emergency-stop features?', answer: 'The photograph identifies an external control position but does not document the controller’s functions. Obtain the model’s control specification, stop procedures, operating manual, and inspection requirements before selecting the system.' },
+      { question: 'Can this mechanical bull be rented to customers without an operator?', answer: 'Plan the attraction as a staffed mechanical ride using the training and operating requirements for the supplied system. Rider eligibility, briefing, entry, control settings, and stop procedures require the approved operating plan; the arena does not replace supervision.' },
+      { question: 'What information helps source the correct replacement parts later?', answer: 'Keep the equipment model and serial identifiers, control and power specifications, part references, and maintenance records. Ask YIC to confirm compatibility for the actual supplied system before ordering a replacement rather than selecting a visually similar part.' },
+      { question: 'Are generic rental-company power and rider limits valid for this product?', answer: 'Use the exact model documents. Numbers in local rental listings refer to those providers’ equipment and do not establish this ride’s circuit requirements, rider height or weight limits, clearance, or venue approval.' },
+    ],
+  },
+  'giant-inflatable-soccer-field': {
+    keyword: 'giant inflatable soccer field',
+    topics: ['Inflatable Soccer Fields and Sports Domes', 'Inflatable Soccer and Sports Rentals', 'Inflatable Soccer Goals and Field Goals', 'Soccer Fields and Complexes', 'human-sized inflatable foosball'],
+    summary: 'This giant inflatable soccer field creates an open-air playing boundary with red top rails, a blue base, black mesh panels, yellow supports, and goal areas. The reference shows players on the existing grass surface inside the perimeter. Dimensions are project-specific, allowing rental businesses and sports-event buyers to review the field against usable ground, goal clearance, spectator space, and installation access without changing the listed design or equipment package.',
+    detail: {
+      productType: 'large open-air inflatable soccer perimeter with goal areas',
+      primaryBuyer: 'sports-event rental companies, school recreation programs, community-event suppliers, and commercial soccer-activity operators',
+      purpose: 'The red, blue, black, and yellow perimeter defines the activity area while leaving it open to the sky. Mesh panels allow views across the boundary, and the photographed playing surface is grass. This product is a portable field boundary for organized soccer activity, with a different layout from a roofed sports dome or a human-foosball arena.',
+      applications: [
+        { title: 'Temporary soccer activities at school events', text: 'Assess the usable ground, goal locations, entry, and waiting groups with the school team. Use the approved participant limits and game rules to plan short matches and supervised team changes.' },
+        { title: 'Sports days within a larger outdoor festival', text: 'Reserve space outside the perimeter for spectators, staff, anchoring, inflation equipment, and access. Keep ropes and supports out of public walkways, and plan how staff retrieve balls that leave the open field.' },
+        { title: 'A large portable field in a rental fleet', text: 'Check delivery proximity, ground permission, handling requirements, installation time, and pack-down access before accepting bookings. Agree on the ground condition and the complete site layout with each customer.' },
+      ],
+      planningPoints: [
+        'Provide usable ground dimensions and required field dimensions for the existing perimeter design. Include goal areas, external supports, anchoring clearances, and entry access in the plan.',
+        'The image shows grass inside the boundary; it does not establish a supplied playing floor, artificial turf, roof, or overhead ball-stop net. Confirm the unchanged itemized package.',
+        'Do not infer regulation pitch dimensions, a fixed team count, or suitability for sliding soccer from the product name. Review the approved game format, surface, participant limits, and operating instructions.',
+      ],
+      customization: ['Dimensions can be confirmed for the site while retaining the red-and-blue perimeter, black mesh, yellow supports, goal layout, listed commercial PVC material, and original accessories.'],
+      operationNote: 'Inspect the surface, perimeter, mesh, goals, inflation, and anchoring before play. Control entry and team changes, maintain supervision and clear external access, and follow the supplied participant and weather restrictions.',
+      quoteItems: ['Product URL, quantity, destination, delivery schedule, and intended soccer-event format', 'Usable ground drawing, surface type, access route, goal and spectator areas, and required dimensions', 'Existing package and goal details, inflation and anchoring instructions, power requirements, packed dimensions, and shipment weight'],
+    },
+    faqs: [
+      { question: 'Is this giant soccer field an enclosed sports dome?', answer: 'The pictured field has an open-air perimeter and goal areas. It has no roofed playing enclosure. Sports-dome guidance about heating, lighting, foundations, or weather protection does not describe this model.' },
+      { question: 'Does the inflatable include the playing surface?', answer: 'The reference shows the activity taking place on grass within the inflatable boundary. It does not establish that turf or a separate floor is supplied. Check the existing package and assess the actual ground before booking or installation.' },
+      { question: 'How is this field different from inflatable human foosball?', answer: 'This reference shows an open playing area without transverse player rows. Human foosball uses a defined row system that restricts lateral movement. Use the operating rules for this soccer field rather than applying foosball equipment or player limits.' },
+      { question: 'Can the field dimensions suit my available ground?', answer: 'The catalog lists project-specific dimensions. Send a measured site plan so field dimensions can be reviewed for the existing perimeter and goal layout. The design, listed material, and original accessories remain unchanged.' },
+      { question: 'Does the giant size mean regulation soccer teams can play?', answer: 'The product name does not establish regulation dimensions or an approved team size. Confirm usable playing dimensions, participant limits, and the intended match format in the model instructions before scheduling teams.' },
+      { question: 'What should a rental operator check outside the field?', answer: 'Check support and anchoring locations, inflation equipment, power routes, spectator positions, entry, and service access. The mesh perimeter is open above, so also plan staff-controlled retrieval of balls that leave the playing area.' },
+    ],
+  },
+  'inflatable-carnival-games-for-sale': {
+    keyword: 'inflatable carnival games for sale',
+    topics: ['Inflatable Carnival Games', 'Inflatable Games and Carnival Inflatables', 'Inflatable and Interactive Party Games', 'Carnival and Fairground Games', 'Carnival Equipment and Supplies'],
+    summary: 'These inflatable carnival games for sale are pictured as blue-and-white ocean-themed target stations, including a shark-mouth toss and basket-style targets. Open throwing areas lead toward upright illustrated backboards. Rental companies and school-event suppliers can plan a recognizable midway lineup around short turns, clear throw lines, and supervised ball retrieval. Dimensions are confirmed for the project; the existing design, commercial PVC material, and accessories stay as listed.',
+    detail: {
+      productType: 'ocean-themed inflatable carnival target stations',
+      primaryBuyer: 'carnival-game rental businesses, school-fair suppliers, community-event organizers, and commercial equipment distributors',
+      purpose: 'The reference shows several matching ocean-themed stations arranged side by side. A shark-mouth target and basket-style games offer distinct aiming tasks within a coordinated blue-and-white presentation. Identify the required existing station and quantity in the order, then plan the lineup around throwing distance, ball collection, and access for the attendant.',
+      applications: [
+        { title: 'An ocean-themed school-fair midway', text: 'Set a visible throw line for each approved game and explain the target before a turn begins. Place the waiting line behind the active player, with an attendant controlling retrieval between turns.' },
+        { title: 'Rental packages with matching target games', text: 'Use the pictured station references to document what each booking receives. Check the exact games, quantities, original play implements, inflation equipment, and handling requirements before pricing a package.' },
+        { title: 'Community festivals with several activity stations', text: 'Map the full lineup, queue, throwing direction, equipment access, and walkways. Reset one station only when its throws have stopped, and keep retrieving staff out of adjacent throwing lanes.' },
+      ],
+      planningPoints: [
+        'Project dimensions must cover each ordered station and the combined event layout. Do not infer dimensions or a complete four-game package from the reference photograph.',
+        'Verify the existing target arrangement, original balls or other game implements, and scoring method for each selected station. Matching artwork does not mean that all stations play by the same rules.',
+        'Obtain the actual inflation arrangement and power requirements. A competitor’s linked-booth or single-blower system does not establish how these YIC stations are supplied.',
+      ],
+      customization: ['Confirm dimensions for the intended venue while preserving the existing ocean graphics, target designs, commercial grade 0.55mm (1000D, 18 OZ) PVC, and original accessories.'],
+      operationNote: 'Inspect the targets, station surfaces, inflation, and anchoring before opening. Control throws and retrieval as separate steps, follow the supplied game rules, and use the existing play implements specified for the station.',
+      quoteItems: ['Selected pictured station references, quantity of each, destination, and required delivery date', 'Available layout, throw and waiting areas, surface, overhead clearance, and project dimensions', 'Existing accessory list, station-specific inflation and power requirements, packed sizes, shipment weight, and operating documents'],
+    },
+    faqs: [
+      { question: 'Which games appear in this ocean-themed carnival lineup?', answer: 'The image shows matching blue-and-white target stations, including a shark-mouth toss and basket-style targets with sea-life graphics. Specify the pictured station references and quantities you need so the quotation identifies each game.' },
+      { question: 'Does one order automatically include every station in the photo?', answer: 'The lineup photograph does not define the order quantity or supplied package. Confirm each existing station, quantity, and original accessory list in the quotation before comparing purchase offers.' },
+      { question: 'Can dimensions be set for my event space?', answer: 'The catalog lists custom dimensions. Provide the available space and station plan for dimensional review while retaining the existing ocean design, targets, listed PVC material, and accessories.' },
+      { question: 'How can attendants manage balls and waiting players?', answer: 'Keep the queue behind the active throw line. Stop play before anyone enters the target area to retrieve balls or reset a game, and check that the retrieval route does not cross a neighboring station’s throwing lane.' },
+      { question: 'Can one blower run the entire row?', answer: 'Confirm the inflation arrangement for the exact ordered stations and the existing package. Linked-air systems described for other manufacturers’ booths are not specifications for these units. Plan power from the actual equipment requirements.' },
+      { question: 'Are prizes or electronic scoring part of these games?', answer: 'The listing does not establish a prize assortment or electronic scoring system. Keep the original accessory package and use each station’s supplied play instructions. Any event prizes and staff-managed scorekeeping should be planned separately by the organizer.' },
+    ],
+  },
+  'inflatable-jungle-slide': {
+    keyword: 'inflatable jungle slide',
+    topics: ['Used Commercial Water Slides and Inflatable Rentals', 'Inflatable Water Slides and Dry Slides', 'Dry Slide Rentals and Fun Inflatable Rentals', 'Dry Slide Equipment and Lubricants', 'Inflatable Water Slides for Outdoor Fun'],
+    summary: 'This inflatable jungle slide combines a tall green-and-orange slide structure with animal illustrations, a front entrance arch, and mesh-sided areas. The listed 9 × 5 × 6 m model gives rental businesses a jungle-themed dry-play attraction to assess for event space, overhead clearance, climbing access, landing supervision, and transport. Its material is commercial grade 0.55mm (1000D, 18 OZ) PVC.',
+    detail: {
+      productType: 'jungle-themed commercial inflatable dry slide',
+      primaryBuyer: 'party-rental companies, family entertainment venues, school-event suppliers, and inflatable-equipment distributors',
+      purpose: 'Animal artwork extends across the front arch, towers, and perimeter, giving the slide a recognizable jungle setting. The elevated slide structure sits behind the lower front entrance area. Buyers can use the listed layout to plan a themed attraction while keeping the climbing approach, slide landing, and returning participants under supervision.',
+      applications: [
+        { title: 'Jungle and animal-themed event bookings', text: 'Pair the pictured animal design with an event theme through the surrounding event setup. Keep signs, queues, and decorations outside the operating clearances and approved entry and exit routes.' },
+        { title: 'Dry-play equipment for a rental fleet', text: 'Compare its 9 m length, 5 m width, and 6 m overall height with the sites you actually serve. Check delivery access, handling requirements, blower placement, and the time needed for inspection, cleaning, and packing between bookings.' },
+        { title: 'Indoor venues with sufficient height', text: 'Check the full inflated profile against ceiling fixtures, beams, doors, and the required overhead clearance. A warehouse reference photo does not establish suitability for every indoor venue or anchoring surface.' },
+      ],
+      planningPoints: [
+        'Use 9 × 5 × 6 m as the catalog reference; allow the model-specific clearances, queue, access, landing, blower, and anchoring space beyond the inflatable footprint.',
+        'The 6 m overall height does not state the sliding platform height, rider limits, or hourly throughput. Obtain those model instructions before scheduling groups.',
+        'Keep the listed dry-play configuration. Do not add water, slide lubricants, or substitute landing parts based on advice for another model or mechanical dry-slide equipment.',
+      ],
+      customization: ['Dimensions can be discussed while retaining the existing animal artwork, green-and-orange design, play layout, listed PVC material, and original accessory package.'],
+      operationNote: 'Check the entry, climbing surfaces, slide surface, landing, mesh, anchoring, and inflation before use. Follow the supplied dry-use instructions, participant limits, supervision plan, weather restrictions, and cleaning method.',
+      quoteItems: ['Product URL, quantity, destination, delivery timing, and intended rental or venue use', 'Site footprint, clear height, surface, delivery route, and any dimensional requirement for the same design', 'Confirmation of existing accessories, model operating instructions, packed dimensions, shipment weight, and inflation requirements'],
+    },
+    faqs: [
+      { question: 'What gives this inflatable jungle slide its theme?', answer: 'The reference shows a green-and-orange slide with illustrated animals across the front entrance arch, upright towers, and perimeter panels. The animal artwork and existing layout are part of the pictured model.' },
+      { question: 'Is the 6 m dimension the slide platform height?', answer: 'The catalog lists 9 × 5 × 6 m as the overall reference size. It does not separately state the platform height. Ask for the model drawing and operating limits when comparing slide heights.' },
+      { question: 'Can this jungle slide run as a water slide?', answer: 'The listing presents a dry-play slide. Water use requires approval for this exact model; a hose, water-slide surface, or pool shown on another supplier’s unit does not make this configuration suitable for wet operation.' },
+      { question: 'How should a rental company plan the jungle slide queue?', answer: 'Keep waiting guests away from the landing and the route used by participants leaving the slide. Position attendants to monitor the approved entry, climbing approach, top, and landing according to the model instructions, without blocking their sightlines with event decorations.' },
+      { question: 'What should I compare with a used commercial slide?', answer: 'Compare the exact size, material, layout, operating documentation, accessory package, packing, and delivered quotation. Used-equipment listings may involve wear, repairs, or missing parts; they do not establish the condition or specifications of this YIC model.' },
+      { question: 'Does the listed footprint include all venue space?', answer: 'The 9 × 5 m base reference excludes the additional space your operating plan may require for clearances, anchoring, inflation equipment, the queue, and access. Check the complete layout before accepting a booking or selecting an indoor site.' },
+    ],
+  },
+  'foam-party-inflatable': {
+    keyword: 'foam party inflatable',
+    topics: ['Foam Party Equipment and Rentals', 'Big Bubble and Foam Party Events', 'Foam Party Locations and Events', 'Inflatable Foam Pits and Air Play Equipment', 'Inflatable and Interactive Party Games'],
+    summary: 'This 10 × 10 m foam party inflatable has a blue-and-white perimeter with two blue arch features in the reference image. Its broad square layout gives event operators a large foam-play zone to assess against participant flow, staff coverage, foam-equipment placement, and the full time needed for setup and cleanup. The catalog specifies commercial grade 0.55mm (1000D, 18 OZ) PVC.',
+    detail: {
+      productType: 'large square blue-and-white foam-party enclosure',
+      primaryBuyer: 'foam-party rental companies, school-event suppliers, seasonal attractions, and family recreation venues',
+      purpose: 'The 10 × 10 m square format provides a different venue-planning option from a narrow rectangular pit. Blue arch features interrupt the white-topped perimeter in the product reference. Operators should review the approved access points, circulation, and supervision across the whole enclosure before setting a session format or participant limit.',
+      applications: [
+        { title: 'School and camp foam activity blocks', text: 'Organize arrival, briefing, approved entry, and exit as separate steps. Position staff according to the actual enclosure and participant group, with the waiting group outside the activity area.' },
+        { title: 'A large foam zone within a seasonal event', text: 'Place the square enclosure on the overall site drawing alongside walkways, other attractions, water and electrical routes, and cleanup access. Keep foam delivery and hoses away from participant circulation as required by the equipment instructions.' },
+        { title: 'Rental-fleet capacity planning', text: 'Assess the complete delivery, handling, cleaning, drying, and packing workflow for the 10 m square model. Include the existing foam equipment and accessories in transport and storage planning without assuming they match another supplier’s bundle.' },
+      ],
+      planningPoints: [
+        'The 10 × 10 m catalog footprint does not establish wall height, foam depth, participant capacity, or complete event space. Use the model drawing and operating instructions for those decisions.',
+        'Confirm the existing foam equipment, solution compatibility, water supply, power, and accessories in the itemized order. Colored foam shown in an event image does not establish supplied colorants or a solution specification.',
+        'Arrange participant briefing, access, staff sightlines, a dry belongings or towel area, and venue-approved runoff and cleanup. Schedule full drying before the next booking or storage.',
+      ],
+      customization: ['Reference the existing blue-and-white square enclosure and blue arch features, listed 10 × 10 m dimensions, PVC specification, and original accessories.'],
+      operationNote: 'Follow this enclosure’s operating instructions together with those for the actual foam machine and solution. Confirm participant suitability, controlled access, surface conditions, staff coverage, water and electrical arrangements, cleaning, and waste-water handling.',
+      quoteItems: ['Product URL, quantity, destination, delivery timing, and intended event use', 'Site drawing with the 10 × 10 m enclosure, access, staff and waiting areas, water, power, and runoff arrangements', 'Confirmation of the unchanged existing accessories and foam-equipment scope, model instructions, packed dimensions, shipment weight, and care requirements'],
+    },
+    faqs: [
+      { question: 'What distinguishes this foam party inflatable from the smaller rectangular pits?', answer: 'The catalog lists a 10 × 10 m square footprint, and the reference image shows a blue-and-white perimeter with two blue arch features. Assess the actual access arrangement, staff sightlines, and complete site envelope for this model.' },
+      { question: 'Does the square footprint establish a participant capacity?', answer: 'No participant count or foam depth is established by the 10 × 10 m size alone. Use the approved model instructions and the actual participant group to set the session limits, access, and supervision.' },
+      { question: 'Are colored foam and foam-making equipment part of the order?', answer: 'Check the existing itemized package with YIC. The reference image does not establish a foam-machine model, solution, colorants, hoses, or quantities. Use the specified equipment and solution instructions when planning the event.' },
+      { question: 'How should I organize a large foam-zone session?', answer: 'Brief the group outside the enclosure, control access through the approved entry, and give staff coverage of the complete activity area. Keep waiting participants, dry belongings, equipment, and hoses outside the play route. Follow the supplied participant and foam-use limits.' },
+      { question: 'What venue arrangements are needed for cleanup?', answer: 'Agree on water supply, permitted runoff or wastewater disposal, cleaning access, and the collection schedule before the event. Follow the model and solution care instructions, inspect the enclosure, and allow it to dry completely before folding and storage.' },
+      { question: 'Does this enclosure also work as a gymnastics landing pit?', answer: 'This listing describes foam-party equipment for supervised event activity. A gymnastics landing pit has a different intended use and construction. Do not infer landing, diving, or impact-protection performance from the word pit or the event image.' },
+    ],
+  },
+  'pool-inflatable-obstacle-course': {
+    keyword: 'pool inflatable obstacle course',
+    topics: ['Pool Obstacle Course and Inflatable Water Play', 'Water Obstacle and Trampoline Parks', 'Inflatable Obstacle Course Rentals', 'Portable Obstacle Course', 'Obstacle Course Activities and Ideas'],
+    summary: 'This pool inflatable obstacle course shows a blue-and-white route with wave graphics, palm-tree details, a central character island, and raised climb-and-slide sections in a swimming pool. Its dimensions are project-specific. Aquatic buyers should fit the existing design to the usable pool area, water-depth profile, anchoring, participant movement, and lifeguard access before ordering.',
+    detail: {
+      productType: 'blue-and-white themed inflatable obstacle course for a swimming pool',
+      primaryBuyer: 'aquatic centers, swimming-pool operators, resorts, camps, and commercial water-play equipment buyers',
+      purpose: 'The reference presents a defined route within a swimming pool rather than a land-based splash course or a large lake aqua park. Wave panels, palm details, a central character island, and climb-and-slide features give it a distinct themed sequence. The catalog offers project-specific dimensions while retaining the pictured design, listed material, and existing accessories.',
+      applications: [
+        { title: 'Scheduled aquatic-center activity sessions', text: 'Review the usable pool area and depth profile with the facility team. Plan controlled entry, the permitted course direction, exit and recovery, separation from other swimmers, and clear lifeguard sightlines.' },
+        { title: 'Resort and camp pool programs', text: 'Match the approved participant group and swimming requirements to the program. Schedule briefing and turns around supervision, available water area, and access for pool staff and rescue.' },
+        { title: 'Equipment that must leave the pool between sessions', text: 'Confirm the removal route, handling team, packed size, cleaning instructions, and drying space. A portable inflatable still needs a documented installation and anchoring plan for each pool.' },
+      ],
+      planningPoints: [
+        'Supply the pool drawing, usable water dimensions, depth profile, edge clearances, drains and fittings, access, and existing activities. Confirm project dimensions for the same listed configuration.',
+        'Use the model-specific minimum water-depth, participant, spacing, and anchoring instructions. Generic depth or age guidance from other pool products does not apply automatically.',
+        'Plan controlled entry and exit, swimmer separation, supervision, water recovery, and rescue access. Timed turns or team activities must stay within the approved operating rules.',
+      ],
+      customization: ['Dimensions may be confirmed for the pool plan; retain the existing wave-and-palm design, character island and play layout, commercial grade 0.55mm (1000D, 18 OZ) PVC, and original accessories.'],
+      operationNote: 'Follow the aquatic facility’s operating plan and this model’s water-depth, anchoring, participant, supervision, inspection, and rescue requirements. Keep the course clear of incompatible pool activities and preserve staff sightlines and recovery access.',
+      quoteItems: ['Product URL, quantity, destination, delivery timing, and proposed aquatic program', 'Pool plan and depth profile, usable water area, edge and fitting locations, staff access, and required project dimensions', 'Confirmation of the unchanged design, material, and accessories, installation and aquatic-use instructions, packed dimensions, shipment weight, and care requirements'],
+    },
+    faqs: [
+      { question: 'What features are shown on this pool inflatable obstacle course?', answer: 'The reference image shows a blue-and-white pool route with wave graphics, palm-tree details, a central character island, and raised climbing and sliding features. Use the pictured sequence when planning the pool activity.' },
+      { question: 'Can the course dimensions be matched to my swimming pool?', answer: 'The catalog lists project-specific dimensions. Send the usable pool drawing and depth profile so dimensions can be reviewed for the existing design and play layout. The design, listed PVC material, and original accessories remain as specified.' },
+      { question: 'What water depth does this pool course require?', answer: 'Obtain the requirements for this exact model and configuration. The catalog does not state a universal minimum depth for every obstacle. Review the full pool depth profile, entry, sliding areas, recovery, and anchoring with the facility team before ordering.' },
+      { question: 'How should pool operators plan turns and supervision?', answer: 'Establish controlled entry, permitted course direction, waiting positions, exit and water-recovery routes, and swimmer separation. Use the model’s participant and swimming-ability limits, and preserve lifeguard visibility and rescue access throughout the session.' },
+      { question: 'How does this pool course differ from a backyard water-slide obstacle course?', answer: 'This model is presented within a swimming pool. A land-based inflatable with a hose and splash basin uses a different installation and operating plan. Purchase, anchoring, depth, supervision, and participant decisions must refer to this pool model.' },
+      { question: 'What should I plan if the pool needs the course removed after each session?', answer: 'Confirm the disassembly and removal method, handling requirements, access route, cleaning and drying instructions, packed dimensions, and storage. Reinstall only under the approved pool layout and anchoring instructions.' },
+    ],
+  },
+  'commercial-mechanical-bull-for-sale': {
+    keyword: 'commercial mechanical bull for sale',
+    topics: ['Mechanical Bulls and Rentals', 'Mechanical Bull Entertainment and Rentals', 'Mechanical Bull Equipment and Parts', 'Mechanical Bull Rentals', 'Mechanical Bull Insurance'],
+    summary: 'This commercial mechanical bull for sale is shown inside a round brown-and-yellow inflatable arena with an external control console. The catalog lists a 5 m diameter and commercial grade 0.55mm (1000D, 18 OZ) PVC for the inflatable. Buyers should review the complete ride system, operator position, power, participant limits, and installation documents together when comparing purchase offers.',
+    detail: {
+      productType: 'commercial mechanical bull with a circular inflatable arena',
+      primaryBuyer: 'mechanical-ride rental companies, western-themed event businesses, entertainment venues, and festival operators',
+      purpose: 'The reference photo shows a central bull ride, yellow inflatable floor, brown perimeter with printed outer panels, front access opening, and a separate console operated from outside the arena. The 5 m diameter describes the listed arena reference. It is a starting point for a complete operating layout that also includes the attendant, controls, access, queue, and spectators.',
+      applications: [
+        { title: 'An operator-led attraction in a rental fleet', text: 'Assess the full mechanical and inflatable package, handling, setup, operator training, inspection, and service support before adding the ride to an event program.' },
+        { title: 'Western-themed parties and festivals', text: 'Plan the queue and rider briefing outside the arena, with staff controlling entry and the console positioned according to the operating instructions. Keep spectators clear of the operating area.' },
+        { title: 'Entertainment venues with a defined ride area', text: 'Review floor suitability, overhead and surrounding clearances, electrical supply, operator visibility, and access for the complete installation. Confirm the venue’s operating and insurance requirements for this specific attraction.' },
+      ],
+      planningPoints: [
+        'Use the listed 5 m diameter with the complete installation drawing; include operator controls, rider access, surrounding clearances, waiting participants, and spectators.',
+        'Confirm the bull, drive base, controls, stopping features, inflatable arena, and existing accessory package in the equipment documents. The PVC specification does not describe every mechanical or electrical component.',
+        'Request rider limits, operator training and inspection instructions, electrical requirements, and model-compatible service support. Review the exact attraction with the venue and insurer rather than assuming general event coverage applies.',
+      ],
+      customization: ['Use the existing pictured bull and circular brown-and-yellow arena, listed 5 m diameter, inflatable PVC specification, control arrangement, and original accessories as the reference.'],
+      operationNote: 'Use trained operators and the complete model-specific operating, stopping, inspection, and maintenance procedures. Confirm rider suitability, inflation, anchoring, controls, electrical supply, and clear access before operation.',
+      quoteItems: ['Product URL, quantity, mobile or fixed-venue use, destination, and required delivery date', 'Site drawing showing the 5 m arena reference, operator station, overhead clearance, entry, queue, spectators, and available power', 'Itemized confirmation of the existing ride and accessory package, rider limits, operator and service documentation, packed dimensions, shipment weight, and warranty terms'],
+    },
+    faqs: [
+      { question: 'Does the 5 m diameter cover the whole mechanical bull activity area?', answer: 'The catalog gives a 5 m diameter reference for the listed unit. The complete setup also needs the model’s clearances, operator console, rider access, queue, and spectator area. Use the installation drawing to assess the venue.' },
+      { question: 'What equipment appears in the reference photograph?', answer: 'The image shows a central bull ride, a round inflatable arena with a yellow floor and brown perimeter, a front access opening, and an external control console. Ask the quotation to confirm the exact existing equipment and accessory package.' },
+      { question: 'What should I confirm about the drive and controls?', answer: 'Request the model-specific drive and controller information, electrical requirements, operator instructions, stopping features, inspection routine, and approved service procedure. Do not infer automatic shutoff, speed programs, or sensor functions from generic descriptions of other bulls.' },
+      { question: 'Can this mechanical bull operate without an attendant?', answer: 'Plan it as an operator-led attraction and follow its supplied operating and supervision instructions. The photograph shows an external console and attendant. Confirm training, rider limits, briefing, and stopping procedures before commercial use.' },
+      { question: 'Can I use generic mechanical bull replacement parts?', answer: 'Identify this exact ride model and component before sourcing a replacement. Follow the manufacturer’s compatibility and servicing guidance for the drive, controls, mounting parts, and inflatable equipment. A similar-looking part does not establish compatibility.' },
+      { question: 'What should a rental company check with its venue and insurer?', answer: 'Disclose the actual mechanical bull, mobile or fixed use, operator arrangements, participant activity, and installation plan. Ask the venue and insurer about applicable documentation and coverage requirements. Buying the equipment does not itself establish insurance coverage or local operating approval.' },
+    ],
+  },
+  'inflatable-jacobs-ladder': {
+    keyword: 'inflatable Jacobs ladder',
+    topics: ['Carnival Ladder and Climbing Games', 'Inflatable Carnival Games', 'Inflatable Games and Carnival Inflatables', 'Inflatable and Interactive Party Games', 'Carnival and Fairground Games & Parties'],
+    summary: 'This inflatable Jacobs ladder is a two-lane balance-climbing game with suspended rope ladders above a red inflatable base. Yellow-and-blue side walls and a blue front approach frame the challenge. The listed 7 × 4.5 × 4 m model offers rental companies a skill-based carnival attraction to assess for venue clearance, supervision, participant rotation, and transport.',
+    detail: {
+      productType: 'dual-ladder inflatable carnival balance challenge',
+      primaryBuyer: 'carnival rental businesses, school-fair suppliers, festival operators, and team-event companies',
+      purpose: 'Participants attempt to climb a moving rope ladder while maintaining balance. The product photograph shows two separate ladders suspended toward the raised rear wall, with an inflatable base beneath and a front approach area. The game is a carnival balance challenge rather than a motorized fitness ladder or a handheld wooden toy.',
+      applications: [
+        { title: 'An attended skill challenge at a carnival', text: 'Explain the climbing objective, permitted movements, and stopping procedure before each turn. Keep the waiting line outside the front approach and leave the surrounding area available to the attendant.' },
+        { title: 'School-fair and festival rotations', text: 'Set turn length and changeover rules around the approved participant limits. Staff should monitor ladder access and the inflatable base, allowing the next participant forward only when the lane is ready.' },
+        { title: 'Team-event scoring', text: 'Organizers can plan completion-based or timed attempts within the supplied play rules. Use clear external scoring instructions and review whether the model permits simultaneous ladder use before advertising head-to-head races.' },
+      ],
+      planningPoints: [
+        'Plot the 7 × 4.5 × 4 m structure, overhead clearance, anchors, blower positions, front approach, queue, and attendant access on the venue drawing.',
+        'Check the existing ladders, rungs, attachment points, and front support arrangement using the assembly and inspection instructions. Do not alter the ladder mounting to make the game easier or harder.',
+        'Confirm participant age, height, weight, capacity, and lane-use rules for this model. General carnival answers do not establish those limits or any included bell, timer, scoreboard, or prize equipment.',
+      ],
+      customization: ['Reference the existing two-ladder arrangement, red base, yellow-and-blue side treatment, 7 × 4.5 × 4 m dimensions, commercial grade 0.55mm (1000D, 18 OZ) PVC, and original accessories.'],
+      operationNote: 'Follow the model’s installation, ladder-attachment, participant, and supervision instructions. Inspect the ladders, connections, inflatable base, anchoring, and inflation before opening and as directed during operation; keep the approach and attendant access clear.',
+      quoteItems: ['Product URL, quantity, destination, required arrival date, and proposed event use', 'Venue drawing with the 7 × 4.5 × 4 m reference, front approach, queue, overhead clearance, power, and staff access', 'Confirmation of the existing ladder and accessory package, assembly and inspection instructions, packed dimensions, shipment weight, and service terms'],
+    },
+    faqs: [
+      { question: 'What is an inflatable Jacobs ladder carnival game?', answer: 'It is a balance challenge where a participant tries to climb a suspended rope ladder while it moves beneath them. This model shows two ladders above an inflatable base. It is different from an exercise machine, boat ladder, or handheld Jacob’s Ladder toy.' },
+      { question: 'Can two participants race on the ladders?', answer: 'The photograph shows two ladder lanes. Confirm simultaneous-use permission, participant limits, and lane supervision in this model’s operating instructions before organizing a race. Two visible lanes do not establish an approved capacity by themselves.' },
+      { question: 'How much room should I plan for this model?', answer: 'The catalog lists 7 × 4.5 × 4 m. Add the instructed installation and overhead clearances, front approach, queue, anchoring, blower positions, and staff access to determine the full event area.' },
+      { question: 'Does the game include a bell, scoreboard, or prizes?', answer: 'The reference photo does not establish those items. Keep the existing accessory package as specified and ask the quotation to itemize it. An organizer can plan external scoring and prizes separately without changing the ladder assembly.' },
+      { question: 'What needs checking between climbing sessions?', answer: 'Use the inspection schedule supplied for this model, including the ladder rungs, ropes, attachment points, front support arrangement, inflatable base, inflation, and anchoring. Stop use when a required component needs attention and follow the manufacturer’s servicing guidance.' },
+      { question: 'What should a carnival operator compare before purchase?', answer: 'Compare the actual ladder configuration, approved participants, complete activity space, attendant workflow, assembly requirements, and existing accessories. Request packed dimensions and shipment weight to check delivery and storage, together with operating documentation and service terms.' },
+    ],
+  },
+  'fmx-landing-ramp': {
+    keyword: 'FMX landing ramp',
+    topics: ['Dirt Bike and Freestyle MX Ramps', 'Airbag Jump and Landing Systems', 'Inflatable Bike Accessories and Ramps', 'Stunt Airbags and Inflatable Jump Equipment', 'Bike and BMX Ramps'],
+    summary: 'The FMX landing ramp listing shows a white sloping inflatable landing surface over a black base, with a cyclist in the reference photograph. Its catalog dimensions are 6.1 × 3.7 × 1.8 m. Action-sports buyers should confirm the approved sport, rider and equipment limits, landing geometry, and complete site plan for this exact model before selecting it for a training program.',
+    detail: {
+      productType: 'sloping inflatable action-sports landing ramp',
+      primaryBuyer: 'action-sports facilities, bike-park operators, supervised training venues, and specialist event equipment buyers',
+      purpose: 'The pictured surface slopes from a raised rear section toward a lower front edge. It is a landing component within a larger activity setup; it does not supply a complete launch-and-landing course by itself. The catalog lists 6.1 × 3.7 × 1.8 m in commercial grade 0.55mm (1000D, 18 OZ) PVC. The product name and reference image do not establish approval for every bicycle, motorcycle, stunt, or drop height.',
+      applications: [
+        { title: 'A landing component for an approved training layout', text: 'Have the activity planner review the exact model, intended sport, takeoff arrangement, approach, landing zone, and exit route together. Obtain the model’s operating limits before deciding on exercises.' },
+        { title: 'Facility procurement and compatibility review', text: 'Compare the sloping landing format with the facility’s intended activity. Confirm rider and equipment compatibility, inflation requirements, inspection points, supervision, and access for emergency response.' },
+        { title: 'Transport and storage planning', text: 'Request packed dimensions, shipment weight, handling requirements, and cleaning and drying instructions. Check whether the facility can inspect the landing surface and store the complete existing package between sessions.' },
+      ],
+      planningPoints: [
+        'The 6.1 × 3.7 × 1.8 m catalog dimensions describe the inflatable. They do not define a jump gap, takeoff speed, permitted drop height, landing load, or the full run-in and run-out area.',
+        'Confirm the approved activity and installation with the exact model documentation. The reference photograph depicts cycling; do not infer motorized FMX suitability solely from the listing title.',
+        'Review the specified inflation equipment, pressure instructions, anchoring, surface condition, and stopping procedure. Another brand’s venting system, chamber count, or impact claims are not specifications for this model.',
+      ],
+      customization: ['Use the existing white sloping surface and black base, listed 6.1 × 3.7 × 1.8 m dimensions, PVC specification, and original accessories when confirming the model.'],
+      operationNote: 'Use only the approved activity, installation, inspection, inflation, supervision, and participant limits supplied for this exact model. Obtain a competent site and activity assessment before operation; an inflatable landing surface does not eliminate injury risk.',
+      quoteItems: ['Product URL, proposed sport and equipment, quantity, destination, and required arrival date', 'Complete venue drawing including the takeoff arrangement, approach, landing, exit, clearance, staff, and access', 'Model-specific activity limits and instructions, existing accessory package, inflation requirements, packed dimensions, shipment weight, and service terms'],
+    },
+    faqs: [
+      { question: 'Is this FMX landing ramp a complete jump setup?', answer: 'It is a sloping inflatable landing component. A complete setup also requires a reviewed approach, takeoff arrangement, landing alignment, exit, clearances, supervision, and operating plan. Those cannot be determined from the inflatable’s dimensions alone.' },
+      { question: 'Does the FMX title confirm suitability for a motorcycle?', answer: 'Confirm the approved sport, vehicle or bicycle, rider limits, and landing loads in the documentation for this exact model. The reference image shows a cyclist. Neither the title nor the overall size establishes approval for motorized FMX or particular stunts.' },
+      { question: 'What size is the pictured inflatable landing ramp?', answer: 'The catalog lists 6.1 × 3.7 × 1.8 m in commercial grade 0.55mm (1000D, 18 OZ) PVC. Plan additional activity and installation space using the approved site drawing and model instructions.' },
+      { question: 'Can the inflatable landing surface replace a rigid takeoff ramp?', answer: 'The pictured product is a landing surface. Takeoff and landing components have different functions and must be reviewed as a complete compatible system. Do not use this unit as a launch ramp unless its own documentation expressly approves that use.' },
+      { question: 'What jump gap or landing speed should I use?', answer: 'The catalog does not establish a permitted gap, speed, drop height, or rider load. Obtain the exact model’s operating limits and a competent assessment of the proposed activity and venue. General dimensions from online FMX guides do not apply automatically.' },
+      { question: 'What should an action-sports buyer ask for before ordering?', answer: 'Ask for confirmation of the approved activity and equipment, installation drawing, inflation and inspection instructions, operating limits, existing accessories, packed dimensions, shipment weight, and service terms. Share the complete proposed activity layout for a model-specific review.' },
+    ],
+  },
+  'human-foosball-inflatable-rental': {
+    keyword: 'human foosball inflatable rental',
+    topics: ['human-sized inflatable foosball', 'Inflatable Soccer and Sports Rentals', 'Inflatable and Interactive Party Games', 'Inflatable Soccer Fields and Sports Domes', 'Bubble Football and Rental Services'],
+    summary: 'This 20 × 12 × 3 m human foosball inflatable is listed for commercial rental-fleet procurement. Its reference image shows a long open-air court with red-and-black mesh sides and tall sloping goal ends. Event buyers should assess the full footprint, complete player-row equipment, team changeover, and the handling and storage needed for this large arena.',
+    detail: {
+      productType: '20 × 12 × 3 m mesh-sided inflatable human foosball arena',
+      primaryBuyer: 'large-event rental fleets, team-building organizers, school sports suppliers, and festival activity operators',
+      purpose: 'The long mesh-sided perimeter makes the playing activity visible from outside the court. Sloping red-and-black end frames define the goal areas, while the listed 20 × 12 × 3 m dimensions distinguish this model from smaller foosball courts. Match the complete supplied row system to the intended game and participant group before setting team sizes or advertising match formats.',
+      applications: [
+        { title: 'Festival team matches in a defined activity zone', text: 'Locate the arena within a wider event drawing. Keep spectators outside the playing and installation areas, give teams a separate briefing point, and preserve access along the long perimeter for event staff.' },
+        { title: 'Corporate team-building rotations', text: 'Prepare match timing, scoring, permitted player movement, and a stop signal around the model’s approved game instructions. Allow teams to change over under the attendant’s control before the next match begins.' },
+        { title: 'Large-arena fleet planning', text: 'Assess unloading access, packed volume and weight, handling equipment, assembly work, cleaning, and drying space. Use the complete equipment list to plan transport and storage between venues.' },
+      ],
+      planningPoints: [
+        'Draw the 20 × 12 × 3 m structure on the site plan, then add instructed anchoring and inflation clearances, team access, briefing, spectators, and staff circulation.',
+        'Use the existing row-system instructions to establish player movement, entry and exit, permitted ball, and participant limits. The photograph does not establish a player count or every game component.',
+        'Human foosball and bubble soccer use different player equipment and rules. Do not infer that body bumper balls, open-play soccer, water, or slip-and-slide use are part of this model’s supplied configuration.',
+      ],
+      customization: ['Reference the existing long red-and-black mesh-sided court, sloping goal ends, listed 20 × 12 × 3 m dimensions, commercial grade 0.55mm (1000D, 18 OZ) PVC, and accessory package.'],
+      operationNote: 'Follow the full model’s assembly, participant, supervision, anchoring, and weather instructions. Brief players before access, verify the complete row system, and stop play before a supervised changeover or equipment check.',
+      quoteItems: ['This product URL, quantity, destination, and required arrival date', 'Venue drawing covering the 20 × 12 × 3 m reference, access, power, team waiting areas, spectators, and surface', 'Confirmation of the existing player-row equipment, approved ball, accessories, packed dimensions, shipment weight, handling requirements, and operating documentation'],
+    },
+    faqs: [
+      { question: 'What makes this 20 m human foosball arena different from a smaller court?', answer: 'This model lists 20 × 12 × 3 m and shows a long court with mesh side panels and sloping goal ends. Its complete setup needs a venue and delivery plan for that reference footprint. Smaller courts in rental guides have their own dimensions, equipment, and participant limits.' },
+      { question: 'Is the photograph showing a fully assembled player-row system?', answer: 'The image clearly shows the perimeter and goal ends, but it does not establish every part of the supplied player-row system. Ask YIC to identify the existing game components and assembly instructions before planning the match format or participant count.' },
+      { question: 'Can I use bubble-soccer rules for this human foosball rental unit?', answer: 'Human foosball organizes participants according to a specified row system; bubble soccer uses wearable body bubbles and a different movement format. Follow the instructions for this exact equipment. Do not assume body bubbles or another game’s rules are included or permitted.' },
+      { question: 'How should an event organizer manage team changeovers?', answer: 'Brief teams outside the court, agree on timing and scoring, and stop play before participants enter or leave. Have the attendant manage the complete row arrangement and admit the next team only after the equipment and play area are ready.' },
+      { question: 'What transport questions matter before adding this arena to a rental fleet?', answer: 'Request packed dimensions, shipment weight, the complete component list, and handling requirements. Check vehicle access at the intended venues and available space for inspection, cleaning, full drying, and storage of the arena and existing accessories.' },
+      { question: 'Can I book this page as a local human foosball rental?', answer: 'YIC supplies commercial inflatable equipment for purchase. The rental wording identifies a buyer use case; it is not a local hire booking. Request a quotation for the listed model, quantity, existing equipment package, destination, and delivery schedule.' },
+    ],
+  },
+  'inflatable-stitch-jumping-house': {
+    keyword: 'inflatable Stitch jumping house',
+    topics: ['Jumpers and Inflatables for Sale', 'Jumper and Bounce House Rentals', 'Inflatable Bounce Houses and Combos', 'Bounce House Setup on Concrete', 'Inflatable Climbing Bounces'],
+    summary: 'The inflatable Stitch jumping house combines a blue character-printed bounce enclosure with a right-hand slide and front landing. Its catalog dimensions are 5 × 4.5 × 3.5 m, with commercial grade 0.55mm (1000D, 18 OZ) PVC. Buyers can assess this exact combo against the delivery route, venue surface, overhead clearance, and the way staff will manage entry and sliding turns.',
+    detail: {
+      productType: '5 × 4.5 × 3.5 m character-print jumping-house and slide combo',
+      primaryBuyer: 'commercial combo rental businesses, family-event suppliers, indoor entertainment venues, and inflatable distributors',
+      purpose: 'The photographed model places the entrance below a large illustrated panel on the left, beside the slide opening and landing on the right. The existing layout offers two play activities in one themed unit. Its 4.5 m listed width and 3.5 m height should be considered with the full installation envelope rather than treated as the whole event area.',
+      applications: [
+        { title: 'A measured option for regular delivery venues', text: 'Check the 5 × 4.5 × 3.5 m model against the venues your team commonly serves. Review gate or doorway access, ceiling obstructions, unloading, and space at both the entry step and slide landing.' },
+        { title: 'Character combo bookings with clear activity rules', text: 'Show the actual photos when explaining the jumping and sliding layout. Confirm the permitted participant group and play sequence from the instructions, then position the queue so it does not block the slide exit.' },
+        { title: 'Commercial setups on approved surfaces', text: 'Review each venue’s surface and anchoring plan before accepting a booking. Hard-standing and indoor locations require the model’s approved installation method; a factory-floor photograph does not establish an anchoring arrangement for your site.' },
+      ],
+      planningPoints: [
+        'Use the listed 5 × 4.5 × 3.5 m dimensions and installation drawing to locate the structure, clearance zones, entry, landing, blowers, anchors, staff, and queue.',
+        'Check the climb-to-slide transition and staff visibility as part of the operating layout. Do not infer participant ages, capacity, slide height, or speed from the overall dimensions.',
+        'Confirm permitted use, cleaning and drying instructions, the existing accessories, packed dimensions, and shipment weight. A slide and PVC material do not by themselves establish approval for water play.',
+      ],
+      customization: ['Use the existing pictured character artwork, bounce-and-slide layout, listed 5 × 4.5 × 3.5 m dimensions, PVC specification, and accessory package when confirming the order.'],
+      operationNote: 'Use the model-specific installation, anchoring, participant, and supervision instructions. Verify surface suitability and weather limits for each event, keep the entrance and landing clear, and follow cleaning and complete drying requirements before packing.',
+      quoteItems: ['This product URL, quantity, destination, and delivery date', 'Venue dimensions, 3.5 m height reference plus instructed clearance, access route, surface, power, and landing space', 'Confirmation of the unchanged listed model and accessory package, installation documents, packed dimensions, shipment weight, and service terms'],
+    },
+    faqs: [
+      { question: 'What dimensions should I use for this inflatable Stitch jumping house?', answer: 'This listing specifies 5 × 4.5 × 3.5 m. Use the dimensions and photos for this exact product when measuring a venue. Include the additional installation clearances, entry approach, slide landing, anchors, blower, and queue specified for the model.' },
+      { question: 'Where are the entrance and slide on this model?', answer: 'The front photograph shows the entry below the illustrated panel on the left and the slide on the right, with a blue landing extending forward. Plan the waiting group beside the entrance and keep the landing available for exiting participants.' },
+      { question: 'Can this jumping house be installed on a concrete surface?', answer: 'Confirm the approved surface and anchoring method for this model before booking a hard-standing venue. Use its specified anchoring plan and ground protection; generic ballast weights or another inflatable’s setup instructions do not establish a suitable installation.' },
+      { question: 'Is this a wet-and-dry combo because it has a slide?', answer: 'Confirm the permitted operating mode in the product documentation. The pictured slide and listed PVC material alone do not establish water-play approval. Follow the supplied use, weather, electrical, cleaning, and drying instructions.' },
+      { question: 'What should staff check around the climb and slide?', answer: 'Check the complete play route, access to the climb, visibility of the slide approach, and the clear landing area against the operating instructions. Brief participants on turns and keep waiting users away from the exit. Use this model’s participant limits.' },
+      { question: 'How should a buyer compare the full purchase cost?', answer: 'Request an itemized quotation for this existing model and accessories, including packing, shipment weight, destination, delivery timing, and service terms. Local jumper hire prices and retail home-bouncer offers describe different transactions and equipment.' },
+    ],
+  },
+  'human-foosball-game-for-sale': {
+    keyword: 'human foosball game for sale',
+    topics: ['human-sized inflatable foosball', 'Inflatable Sports Balls', 'Inflatable and Interactive Party Games', 'Inflatable Soccer and Sports Rentals', 'Inflatable Soccer Fields and Sports Domes'],
+    summary: 'This human foosball game for sale is a red-and-black inflatable court with a 10 × 5.6 m catalog footprint. Tall netted end frames and raised side sections give it a distinct event-arena layout. Rental companies can evaluate the complete player-row arrangement, supervised team rotations, venue access, and packing requirements before adding a life-size soccer challenge to their inventory.',
+    detail: {
+      productType: 'red-and-black inflatable human foosball court',
+      primaryBuyer: 'team-building event companies, interactive-game rental businesses, school-event suppliers, and sports-event operators',
+      purpose: 'Human foosball adapts the idea of tabletop soccer to a player-sized event court. Participants coordinate passing and shooting while following the movement arrangement specified for the model. This product’s reference photos show a red upper perimeter, black lower walls, raised player-row positions, and tall netted end frames. Confirm the complete row equipment and instructions from the existing package before planning sessions.',
+      applications: [
+        { title: 'Team-building sessions with coordinated roles', text: 'Brief each team on movement, passing, scoring, and stopping play. Use the approved player arrangement to encourage communication, with an attendant managing the match and participant changeover.' },
+        { title: 'School and community sports rotations', text: 'Set match length and team rotation before the event. Leave an external briefing area and a clear route for the next group, with spectators outside the court and operating clearances.' },
+        { title: 'A life-size game in an interactive rental package', text: 'Compare the 10 × 5.6 m court with your usual venues, delivery vehicles, handling equipment, and storage. Assess the time needed to inspect and assemble the full game configuration when planning repeat bookings.' },
+      ],
+      planningPoints: [
+        'The catalog states a 10 × 5.6 m footprint. Request the complete installation drawing to check end-frame height, operating clearances, player access, anchoring, blower placement, and surrounding circulation.',
+        'Confirm the existing row system and its assembly instructions. Human foosball products can use different movement arrangements; another supplier’s poles, ropes, harnesses, or player count do not establish this model’s specification.',
+        'Check the approved ball specification, participant limits, and match instructions. Keep the supplied accessories unchanged and verify how staff will stop play, manage changeovers, and inspect the equipment.',
+      ],
+      customization: ['Use the photographed red-and-black court, listed 10 × 5.6 m footprint, commercial grade 0.55mm (1000D, 18 OZ) PVC, and existing game accessories as the reference.'],
+      operationNote: 'Follow the complete model’s installation and operating instructions, including the player-row assembly, participant limits, ball compatibility, supervision, stopping procedure, and weather limits. Confirm whether a proposed activity is permitted before offering it to customers.',
+      quoteItems: ['Product URL, required quantity, destination, and delivery schedule', 'Venue plan with the 10 × 5.6 m court, height clearance, player access, briefing area, and spectator positions', 'Confirmation of the existing row and ball equipment, accessory package, electrical requirements, packed dimensions, shipment weight, and assembly instructions'],
+    },
+    faqs: [
+      { question: 'How is human foosball different from an ordinary inflatable soccer field?', answer: 'Human foosball uses a specified player-row arrangement that limits movement and makes coordination part of the game. An open-play soccer field lets players move around the pitch. Confirm this model’s complete arrangement and match instructions before advertising an activity format.' },
+      { question: 'What size is this human foosball game?', answer: 'The catalog footprint is 10 × 5.6 m. It does not state a height in that dimension string. Use the installation drawing to confirm the tall end-frame clearance and add the required operating space, access, queue, and spectator area.' },
+      { question: 'Are the players attached to poles, ropes, or harnesses?', answer: 'The photo shows raised player-row positions but does not fully establish the supplied movement system. Ask YIC to confirm the existing row components, assembly method, and operating instructions for this exact model. Do not substitute another manufacturer’s arrangement.' },
+      { question: 'How many players can use this court at once?', answer: 'Use the participant capacity and individual limits supplied for this model. The 10 × 5.6 m footprint and general descriptions of five-a-side human foosball do not establish the approved player count. Plan team sizes and rotations after confirming those limits.' },
+      { question: 'What should a team-building organizer plan before a match?', answer: 'Prepare a briefing, permitted movement rules, match length, scoring, stopping signal, and supervised changeover. Keep the waiting team and spectators clear of the court and installation area. Use the model’s approved participant and ball specifications.' },
+      { question: 'Does a human foosball rental price online show the cost of buying this model?', answer: 'Local event rental prices cover a different service and may include transport, staffing, or a short hire period. This page is for equipment procurement. Request a quotation for the listed model, quantity, unchanged accessories, shipping destination, and delivery timing.' },
+    ],
+  },
+  'stitch-inflatable-bounce-house': {
+    keyword: 'Stitch inflatable bounce house',
+    topics: ['Mini Bounce Houses and Inflatable Play Equipment', 'Bounce House Materials and Setup', 'Inflatable Bounce House Rentals', 'Inflatable Bounce House Accessories', 'Inflatable Bounce Houses and Jumpoline Equipment'],
+    summary: 'This blue Stitch inflatable bounce house combines a character-printed jumping enclosure with a side slide. A front entry step, tall illustrated panels, round character signs, and the blue slide landing distinguish the pictured model. Rental buyers can evaluate the theme alongside venue clearance, supervision of both play sections, and the practical work of cleaning and transporting a combo unit.',
+    detail: {
+      productType: 'blue character-themed commercial bounce house combo with a side slide',
+      primaryBuyer: 'themed inflatable rental businesses, family entertainment venues, and event equipment buyers',
+      purpose: 'Large character illustrations form the front of the jumping section and the slide entrance. The layout combines bouncing and sliding within one attraction, giving rental companies a themed alternative to a plain castle combo. Review how the existing entrance and slide landing fit the venues you serve, rather than choosing on artwork alone.',
+      applications: [
+        { title: 'Character-led birthday packages', text: 'Use the actual product photographs to show customers the blue artwork and bounce-and-slide layout. Match bookings to the model’s approved participant group, capacity, and venue requirements.' },
+        { title: 'A themed addition to a rental fleet', text: 'Compare demand for this character design with the general-theme units already in your fleet. Include packed dimensions, handling weight, cleaning access, drying space, and storage in the purchasing decision.' },
+        { title: 'Family venues with a supervised slide route', text: 'Plan the queue at the front entrance, keep the slide landing clear, and position supervision to cover both the jumping section and the slide approach. The illustrated front panels make a site-specific sightline check useful.' },
+      ],
+      planningPoints: [
+        'Use this listing’s original dimensions and approved installation drawing to assess footprint and overhead clearance. Add the entry approach, slide landing, anchor and blower positions, staff access, and queue.',
+        'The catalog specifies commercial grade 0.55mm (1000D, 18 OZ) PVC. Compare that listed specification and the actual play layout when reviewing offers for commercial and household products.',
+        'Confirm the existing accessory list, electrical requirements, care instructions, and packed size. Distinguish packing straps from operational anchoring equipment and follow the supplied instructions for each.',
+      ],
+      customization: ['Reference the existing blue character design, bounce-and-side-slide configuration, listed dimensions and material, and original accessory package.'],
+      operationNote: 'Follow the model-specific participant limits, installation and anchoring instructions, weather restrictions, and supervision requirements. Keep the landing and entry clear, inspect before use, and clean and dry the enclosure and slide before storage.',
+      quoteItems: ['Product URL or reference image, quantity, destination, and required delivery timing', 'Venue plan with overhead clearance, front entry, side slide landing, surrounding access, and available power', 'Confirmation of the listed configuration and existing accessories, packed dimensions, shipment weight, operating instructions, and service terms'],
+    },
+    faqs: [
+      { question: 'What play features are shown on this Stitch inflatable bounce house?', answer: 'The reference image shows a character-printed jumping enclosure, front entry step, and a side slide with a blue landing. Tall illustrated panels and round character signs carry the theme across the front of the attraction.' },
+      { question: 'Can I choose this commercial combo using a mini home-bouncer space guide?', answer: 'Use this product’s own listed dimensions and installation drawing. Household mini-bouncer footprints and participant ratings describe other equipment. Check the complete commercial setup, including overhead clearance, entry, slide landing, anchoring, blower position, and queue.' },
+      { question: 'How can staff supervise the jumping area and side slide?', answer: 'Review the actual layout and sightlines around the illustrated panels, entrance, and slide. Keep the landing free of waiting participants, brief users on the permitted play sequence, and follow this model’s supervision and participant limits.' },
+      { question: 'What material is listed for the Stitch combo?', answer: 'The catalog specifies commercial grade 0.55mm (1000D, 18 OZ) PVC. Keep that existing material specification when comparing the pictured model with quotations; residential nylon or Oxford-cloth products in general buying guides are different equipment.' },
+      { question: 'Are storage straps the same as the anchoring equipment used during play?', answer: 'Packing straps secure a deflated unit for handling or storage. Operational anchoring equipment secures the installed attraction according to its instructions. Confirm the existing accessories supplied with this model and use each item for its specified purpose.' },
+      { question: 'What should a rental buyer check beyond the character artwork?', answer: 'Check venue fit, participant limits, access for delivery, staff visibility, slide-exit circulation, electrical requirements, and the existing accessory package. Request packed dimensions, shipment weight, cleaning and drying instructions, and service terms to assess repeated commercial use.' },
+    ],
+  },
+  'commercial-inflatable-carnival-games': {
+    keyword: 'commercial inflatable carnival games',
+    topics: ['Inflatable Carnival Games', 'Inflatable Games and Carnival Inflatables', 'Carnival and Fairground Games', 'Inflatable and Interactive Party Games', 'Carnival and Party Rental Equipment'],
+    summary: 'Commercial inflatable carnival games add target-based activities to rental packages and school fairs. This listing shows upright game stations with basketball, numbered pencil-style targets, a shootout panel, and a circular target face. The catalog reference is 1.5 × 1.5 × 2 m; confirm the selected station and quantity rather than treating the full photographed lineup as one supplied unit.',
+    detail: {
+      productType: 'upright inflatable carnival target-game station',
+      primaryBuyer: 'party rental businesses, school-fair suppliers, community-event organizers, and carnival equipment buyers',
+      purpose: 'The upright target format offers a short-turn activity alongside larger jumping and sliding attractions. The reference photograph shows several distinct game faces, each with a different aiming or scoring task. Buyers should identify the pictured station required and check its play area, game implements, and reset process against the existing product specification.',
+      applications: [
+        { title: 'A midway built around separate skills', text: 'Arrange the selected target stations so players can move between aiming tasks. Identify each game, explain its scoring, and leave space in front for play and retrieval without directing throws across a neighboring station.' },
+        { title: 'School-fair activity rotations', text: 'Give attendants a clear turn sequence, a defined number of attempts, and a reset procedure. Keep the waiting group outside the playing area and position any prize table beside the queue rather than in the throw path.' },
+        { title: 'Rental packages with compact target games', text: 'Compare the selected station’s handling and storage requirements with larger fleet attractions. Assess the complete activity space, existing game accessories, and staff workflow before adding it to a repeat-booking package.' },
+      ],
+      planningPoints: [
+        'The catalog reference is 1.5 × 1.5 × 2 m. Add the playing position, retrieval space, attendant access, installation clearances, and queue to the event drawing.',
+        'Specify which station or stations are being purchased. Several games appear together in the photo; the image does not establish the ordered quantity or a shared inflation system.',
+        'Check the existing game implements and instructions for each selected target. Do not assume balls, rings, throwing pieces, prizes, or scoreboards are interchangeable between games.',
+      ],
+      customization: ['Reference the selected photographed game face, listed dimensions, commercial grade 0.55mm (1000D, 18 OZ) PVC, and existing accessory package.'],
+      operationNote: 'Use the selected game’s installation and play instructions, including compatible implements, participant limits, staff positions, anchoring, inflation, weather restrictions, and inspections. Keep spectators and other games outside the playing and retrieval area.',
+      quoteItems: ['Selected station image or product URL, quantity of each game, destination, and delivery timing', 'Venue layout with activity space, queue, neighboring games, access, and available power', 'Itemized confirmation of the existing game accessories, inflation equipment, packed dimensions, shipment weight, care instructions, and service terms'],
+    },
+    faqs: [
+      { question: 'Does the listing include every carnival game in the photograph?', answer: 'The photo displays several upright game stations together. Identify the exact game face and quantity in your enquiry, then check the quotation’s itemized scope. The catalog’s 1.5 × 1.5 × 2 m reference does not establish the size or contents of a complete multi-station package.' },
+      { question: 'What game styles are visible in this product reference?', answer: 'The photograph shows a basketball target, numbered pencil-style targets, a shootout panel, and a circular target face. Match the selected station to its own instructions and existing game implements when planning your activity lineup.' },
+      { question: 'How much event space does a carnival target station need?', answer: 'Start with the listed 1.5 × 1.5 × 2 m product dimensions, then allow for the instructed playing position, retrieval, installation clearances, an attendant, and the queue. Adjacent stations need separate play paths so participants do not cross another game’s throws.' },
+      { question: 'How can rental companies organize turns at a school carnival?', answer: 'Explain the game’s objective, attempts per turn, and scoring before play. Have the attendant manage retrieval and resetting, keep the next player outside the activity area, and place prize collection away from the throw path. Base participant selection on the selected model’s instructions.' },
+      { question: 'Can different game stations share the same balls or blower?', answer: 'Check each selected station’s existing accessory and inflation specification. The reference photograph does not establish compatible ball sizes, interchangeable throwing pieces, or a shared blower connection. Ask the quotation to confirm the supplied package without changing it.' },
+      { question: 'What matters when comparing commercial carnival-game offers?', answer: 'Compare the exact game format, complete activity space, listed material, handling requirements, game-reset workflow, and itemized accessories. This model lists commercial grade 0.55mm (1000D, 18 OZ) PVC. Use a quotation for the selected station and quantity when comparing purchase and shipping costs.' },
+    ],
+  },
+  'commercial-grade-bounce-house-and-slide': {
+    keyword: 'commercial bounce house with slide',
+    topics: ['Bounce House Materials and Setup', 'Inflatable Bounce Houses and Events', "Children's Bounce Houses and Play Equipment", 'Inflatable Bounce Houses and Combos', 'Bounce House and Party Rentals'],
+    summary: 'This commercial bounce house with slide pairs a castle-style jumping enclosure with a raised side slide and front landing. Red, yellow, green, and blue panels give rental companies a general party theme that can suit different event packages. The catalog lists 6 × 6 × 4.4 m and commercial grade 0.55mm (1000D, 18 OZ) PVC for this model.',
+    detail: {
+      productType: 'commercial castle bounce house with a raised side slide',
+      primaryBuyer: 'party rental businesses, school-event suppliers, family entertainment venues, and inflatable equipment distributors',
+      purpose: 'The lower castle section provides an enclosed jumping area beside a taller climbing-and-sliding section. The photographs show pointed red turrets, mesh panels, a padded entry step, a mesh-screened upper slide section, and a front landing. Buyers can assess this combination for customers who want bouncing and sliding within one attraction.',
+      applications: [
+        { title: 'A general-theme bounce-and-slide fleet option', text: 'The primary-color castle design can serve several party themes. Compare the combination of jumping space and a raised slide with your fleet’s bounce-only units and the venues your delivery team regularly serves.' },
+        { title: 'School celebrations with organized turns', text: 'Brief participants on the jump area, climb, and slide sequence. Position staff to monitor both the enclosed section and the slide exit, with the waiting group clear of the landing.' },
+        { title: 'Family venues with sufficient height clearance', text: 'Use the listed 4.4 m overall height when reviewing indoor spaces and overhead obstructions. Plan the bounce entrance and slide-exit circulation together with the venue’s walkways.' },
+      ],
+      planningPoints: [
+        'Draw the 6 × 6 × 4.4 m model on the proposed site plan. Add the installation clearances, blower and anchor locations, queue, and access to the slide landing required by the operating instructions.',
+        'Review visibility through the mesh panels and around the tall slide. Confirm how staff will manage the jumping group, climbing turns, and the next participant approaching the slide.',
+        'Compare the complete purchase scope, packed dimensions and weight, cleaning access, drying space, and storage requirements when assessing the model for repeated deliveries.',
+      ],
+      customization: ['Use the pictured castle-and-side-slide configuration, catalog dimensions, listed PVC, and existing accessory package as the enquiry reference.'],
+      operationNote: 'Follow the instructions for the ordered model, including participant limits, supervision, installation, weather restrictions, inspection, cleaning, and drying. Obtain confirmation of the permitted operating mode before advertising any water-play use.',
+      quoteItems: ['Product URL, quantity, delivery destination, and required date', 'Venue drawing with height clearance, entry route, jumping-area access, and slide-exit space', 'Itemized confirmation of the existing accessories, electrical requirements, packing, shipment weight, operating instructions, and service terms'],
+    },
+    faqs: [
+      { question: 'What play areas does this commercial bounce house with slide include?', answer: 'The reference photos show a castle-style enclosed jumping area alongside a raised climbing-and-sliding section. Mesh panels, a front entry step, and a padded landing at the slide exit are visible. Use these photographs when matching the model to an event package.' },
+      { question: 'How should I measure a venue for this 6 × 6 m combo?', answer: 'Start with the listed 6 × 6 × 4.4 m dimensions, then include installation clearances, anchoring and blower positions, the queue, the entrance approach, and the slide landing. Check overhead obstructions and delivery access as part of the same venue plan.' },
+      { question: 'What does commercial grade mean for this model’s material?', answer: 'Its catalog material is commercial grade 0.55mm (1000D, 18 OZ) PVC. When comparing offers, match that specification and the pictured layout to the order documents, included equipment, operating instructions, and service terms.' },
+      { question: 'How can an operator organize the bounce area and slide exit?', answer: 'Plan the queue beside the entry, keep the slide landing clear, and assign supervision that covers both the enclosed jumping section and the climb-and-slide sequence. Use the model’s participant limits and instructions to set group sizes and turns.' },
+      { question: 'Can I advertise this model as a water-slide combo?', answer: 'Confirm the permitted use in this model’s operating documentation first. The photographs show a bounce-and-slide layout, while permission for water play depends on the specific product specification and instructions.' },
+      { question: 'What should a rental company include in a purchase enquiry?', answer: 'Send the product URL, quantity, destination, required date, and a venue plan showing the 4.4 m height clearance and slide-exit area. Ask for confirmation of the existing accessory package, packed dimensions, shipment weight, operating instructions, and service terms so you can evaluate the complete purchase.' },
+    ],
+  },
+  'inflatable-connect-4-basketball': {
+    keyword: 'inflatable connect 4 basketball',
+    topics: ['Inflatable Basketball Games and Accessories', 'Basketball Connect 4 Games', 'Basketball Arcade Games and Hoops', 'Inflatable Games and Carnival Inflatables', 'Inflatable Carnival Games'],
+    summary: 'Inflatable Connect 4 basketball combines a shooting challenge with four-in-a-row strategy for rental fleets, school sports days, and carnival game areas. This outdoor-event model has seven overhead targets, a visible vertical grid, and a red-and-blue front collection area. The listed dimensions are 3.6 × 3 × 3.6 m, with commercial grade 0.55mm (1000D, 18 OZ) PVC construction.',
+    detail: {
+      productType: 'inflatable basketball Connect Four game shown at an outdoor event',
+      primaryBuyer: 'interactive-game rental businesses, school-event suppliers, carnival operators, and family entertainment venues',
+      purpose: 'Players aim at the overhead targets to build a line in the vertical grid, combining shot placement with decisions about where to play next. The open front lets the operator and spectators follow the developing game. Yellow side columns and the red-and-blue target and collection sections give this model a recognizable sports-event presentation.',
+      applications: [
+        { title: 'A strategy station at school sports days', text: 'Explain the four-in-a-row objective before each round and mark a shooting position appropriate to the approved participant group. Give waiting teams room to watch the grid without entering the shooting area.' },
+        { title: 'Head-to-head carnival games', text: 'Organize alternating turns and agree on the winning line, missed-shot rule, and round reset before play. A visible grid helps an attendant explain the result and prepare the game for the next pair or team.' },
+        { title: 'Outdoor rental packages', text: 'The reference photograph shows this model on grass during an outdoor event. Review the surface, installation instructions, weather limits, power supply, and surrounding circulation for each booked venue.' },
+      ],
+      planningPoints: [
+        'Allow for the 3.6 × 3 × 3.6 m structure plus the shooting position, ball retrieval, operator access, spectators, and queue. The product footprint alone does not define the full activity area.',
+        'Confirm the ball specification and the existing accessory package for this model. Compatible balls must pass through the pictured targets and grid as intended.',
+        'Plan how staff will check the winning line, reset the grid, collect balls, and brief the next players. Base participant selection and turn-taking on the supplied operating instructions.',
+      ],
+      customization: ['Reference this product’s pictured seven-target layout, listed dimensions and PVC material, and existing accessory specification in the quotation.'],
+      operationNote: 'Use the model-specific installation and operating instructions. Keep the shooting and retrieval areas clear, supervise turn-taking, and inspect inflation and anchoring before opening the game and during operation.',
+      quoteItems: ['Product URL, required quantity, destination, and delivery timing', 'Venue layout showing the structure, shooting area, overhead clearance, queue, and access route', 'Confirmation of the existing ball and accessory package, electrical requirements, packed dimensions, shipment weight, and game-reset instructions'],
+    },
+    faqs: [
+      { question: 'How do you play inflatable Connect 4 basketball?', answer: 'Two players or teams take turns aiming at the overhead targets to form a line of four in the grid. The usual objective is four horizontally, vertically, or diagonally. Before an event, confirm the rules, missed-shot treatment, and reset procedure supplied for this model.' },
+      { question: 'What features are shown on this outdoor-event model?', answer: 'The photographs show seven overhead shooting targets, a vertical four-in-a-row grid, yellow outer columns, and a red-and-blue collection area at the front. The reference image shows the game being used on grass at an organized event.' },
+      { question: 'Does the 3.6 × 3 m footprint include the players’ shooting space?', answer: 'The catalog dimensions of 3.6 × 3 × 3.6 m describe the product. Your event plan also needs shooting distance, ball retrieval, operator access, a queue, and spectator space. Confirm those clearances with the product instructions and venue plan.' },
+      { question: 'What should I check about the balls before ordering?', answer: 'Confirm the ball size, type, quantity, and their compatibility with the seven-target grid against this model’s existing accessory specification. Ask the quotation to itemize the package so your team can plan ball handling, round resets, and storage.' },
+      { question: 'How should a carnival operator organize players and spectators?', answer: 'Mark the shooting position, explain alternating turns and the winning line, and place the queue beside the activity area. Keep ball retrieval under the attendant’s control, then reset the game before inviting the next players forward.' },
+      { question: 'What should I compare when buying a basketball four-in-a-row game?', answer: 'Match the photographed game format, complete activity space, ball compatibility, and operating workflow to your venues. This YIC model is listed at 3.6 × 3 × 3.6 m in commercial grade 0.55mm (1000D, 18 OZ) PVC. Request an itemized quotation for the existing configuration, accessories, shipping, and delivery timing.' },
+    ],
+  },
+  'army-inflatable-obstacle-course': {
+    keyword: 'army inflatable obstacle course',
+    topics: ['Military and Civilian Obstacle Courses', 'Inflatable Obstacle Course Rentals', 'Inflatable 5K Races and Events', 'Portable Obstacle Course', 'Obstacle Course Activities and Ideas'],
+    summary: 'An army inflatable obstacle course with camouflage walls, yellow arches, and a prominent climb-and-slide section gives rental businesses a recognizable boot-camp theme for field days and team events. This model measures 25 × 4 × 5 m and uses commercial grade 0.55mm (1000D, 18 OZ) PVC. Its long route needs an event plan that accounts for both the challenge sequence and circulation around the attraction.',
+    detail: {
+      productType: 'camouflage army inflatable obstacle course with a climb-and-slide section',
+      primaryBuyer: 'inflatable rental businesses, school-event suppliers, team-building organizers, and festival operators',
+      purpose: 'Camouflage panels carry the army theme along the obstacle route, while yellow arches and the raised slide create visible landmarks for participants and supervisors. The 25 m length offers a distinct option for buyers building a fleet around school field days, boot-camp parties, and organized team challenges. Review the approach to the climb and the slide exit when fitting this model into an event layout.',
+      applications: [
+        { title: 'School field-day rotations', text: 'Place the waiting group where staff can brief participants before entry. Schedule turns around the approved participant limits and leave a clear route from the slide exit back to the gathering area.' },
+        { title: 'Boot-camp parties and team challenges', text: 'Use the camouflage presentation to give an activity a consistent theme. Organizers can build a relay or timed-turn format around the approved play sequence, with a separate briefing and scorekeeping area beside the course.' },
+        { title: 'Festival and fun-run activity zones', text: 'Evaluate this model as a supervised attraction within the wider event plan. Coordinate the course entrance and exit with walkways, spectators, and adjacent attractions so that arriving and finishing groups have room to circulate.' },
+      ],
+      planningPoints: [
+        'Plot the listed 25 × 4 × 5 m dimensions on the venue drawing, then account for installation clearances, anchoring, blower positions, queuing, and staff access using the model-specific instructions.',
+        'Check sightlines along the long obstacle route and around the raised climb-and-slide section. Assign supervision for the actual layout and participant group.',
+        'For a traveling rental fleet, confirm packed dimensions, shipment weight, handling arrangements, and available drying and storage space before planning delivery routes.',
+      ],
+      customization: ['Use the catalog dimensions, pictured camouflage layout, listed PVC material, and existing accessory specification as the reference for your enquiry.'],
+      operationNote: 'Obtain the operating instructions for this model and confirm participant limits, installation requirements, supervision, inspection, and weather restrictions before scheduling an event. Organize team activities around those instructions.',
+      quoteItems: ['Product URL and quantity, destination, and required delivery date', 'Venue drawing showing the 25 × 4 × 5 m course, access route, surrounding circulation, and proposed participant group', 'Itemized confirmation of the existing accessory package, electrical requirements, packed dimensions, shipment weight, and operating documentation'],
+    },
+    faqs: [
+      { question: 'What features give this obstacle course its army theme?', answer: 'The product photographs show camouflage walls and arches, contrasting yellow sections, and a raised climb-and-slide feature along a long inflatable route. These details suit boot-camp parties, school field days, and themed team activities.' },
+      { question: 'How much space should I plan for the 25 m army obstacle course?', answer: 'The listed product dimensions are 25 × 4 × 5 m. Allow additional space for the installation clearances specified in the instructions, anchoring, blowers, the waiting group, supervisors, and circulation at the exit. Send a venue drawing so the complete setup can be reviewed before purchase.' },
+      { question: 'How can an event organizer use this course for a team relay?', answer: 'Plan a briefing area, a defined start and finish, a waiting position for the next participant, and a clear return route beside the attraction. Agree on scoring and rotation in advance, and base the format on the model’s approved participant limits and play instructions.' },
+      { question: 'What should I check before buying it for adult team events?', answer: 'Ask for this model’s participant height, weight, capacity, and operating limits, then compare them with your intended group. The army theme and overall dimensions alone do not establish suitability for every adult activity.' },
+      { question: 'What transport details matter for a rental company?', answer: 'Confirm packed dimensions, shipment weight, the handling team and equipment needed, and the access route at your usual venues. Also plan where the long course can be inspected, cleaned, dried, and stored between events.' },
+      { question: 'What is the difference between the army theme and military training equipment?', answer: 'This product is a commercial inflatable obstacle attraction with army-style camouflage graphics. Its listing describes event and rental equipment. Any specialized training application needs a separate assessment against the program’s requirements and this model’s operating documentation.' },
+    ],
+  },
+  'inflatable-foam-party-pit-rental': {
+    keyword: 'inflatable foam party pit rental',
+    topics: ['Inflatable Foam Pits and Air Play Equipment', 'Foam Party Equipment and Rentals', 'Big Bubble and Foam Party Events', 'Foam Party Locations and Events', 'Foam Party Attire and Ideas'],
+    summary: 'This white rectangular inflatable foam-party pit gives mobile event operators a defined foam-play area. The photographed model has a low inflatable perimeter and a flat liner, with catalog dimensions of 7 × 5 × 0.64 m. Rental businesses can assess its venue footprint, entry arrangements, foam-equipment placement, and cleaning workflow before adding it to a fleet.',
+    detail: {
+      productType: 'low-sided rectangular inflatable foam-party enclosure',
+      primaryBuyer: 'mobile foam-party businesses, party rental companies, school-event suppliers, and family-event operators',
+      purpose: 'The plain white perimeter defines the activity area while keeping the surrounding event in view. This is a foam-party enclosure; it is not a gymnastics landing pit filled with foam blocks. Its 7 × 5 m footprint provides a starting point for planning the play zone, with the foam-delivery equipment and event circulation assessed separately.',
+      applications: [
+        { title: 'Mobile foam-party bookings', text: 'Check the delivery route and usable site area before accepting a booking. Position the foam equipment, hoses, power connections, participant approach, and staff station around the actual enclosure and the supplied installation requirements.' },
+        { title: 'School and community foam sessions', text: 'Organize a briefing point and supervised turns. Give participants a clear route to leave the activity and reach a towel or changing area without crossing the waiting group or equipment lines.' },
+        { title: 'Resort and family-event activity zones', text: 'Review the surface, water supply, permitted runoff or wastewater arrangements, and nearby pedestrian routes with the venue. Keep the surrounding access paths usable during the session and cleanup.' },
+      ],
+      planningPoints: [
+        'The listed 7 × 5 × 0.64 m describes the product, not the complete event area or a permitted foam depth. Use the operating instructions to establish clearances, participant limits, and supervision.',
+        'Review the existing accessory list alongside the foam cannon or generator, solution, water supply, hoses, and power needed for the activity. The pit photograph alone does not define the supplied equipment package.',
+        'Plan controlled entry and exit, staff sightlines, participant briefing, towels and dry belongings, then allow time to rinse, inspect, and fully dry the liner and perimeter before packing.',
+      ],
+      customization: ['Use the listed white rectangular design, 7 × 5 × 0.64 m dimensions, commercial grade 0.55mm (1000D, 18 OZ) PVC, and existing accessories as the product reference.'],
+      operationNote: 'Follow this model’s instructions and the foam-equipment and solution instructions together. Confirm participant suitability, surface conditions, water and electrical arrangements, supervision, cleaning, and disposal requirements for each venue.',
+      quoteItems: ['Product URL, quantity, destination, and delivery timing', 'Venue plan with the 7 × 5 m enclosure, participant circulation, water and power locations, and cleanup arrangements', 'Confirmation of the existing accessory package, foam-equipment compatibility, packed dimensions, shipment weight, and care instructions'],
+    },
+    faqs: [
+      { question: 'Is this inflatable foam pit intended for gymnastics landings?', answer: 'This model is a low-sided foam-party enclosure with a flat liner. A gymnastics landing pit uses a different design and purpose. Do not infer impact protection, diving suitability, or landing performance from the foam-party product name.' },
+      { question: 'Does the 7 × 5 m size cover the entire foam-event setup?', answer: 'The catalog lists the inflatable at 7 × 5 × 0.64 m. The venue also needs space for installation clearances, foam equipment, staff, participant entry and exit, the queue, and nearby walkways. Review these together on a site plan.' },
+      { question: 'Does buying the enclosure also provide everything needed to produce foam?', answer: 'Compare the itemized existing accessory package with the requirements of your foam generator or cannon, solution, water supply, hoses, and electrical supply. Ask YIC to confirm what the listed package contains and its equipment compatibility before ordering.' },
+      { question: 'What should an operator tell guests before a foam session?', answer: 'Explain the venue’s participation rules, supervised entry and exit, suitable clothing and footwear, and where guests can leave dry belongings and use towels afterward. Follow the model and solution instructions when setting the briefing; the enclosure dimensions do not establish participant limits.' },
+      { question: 'What cleanup should a rental company plan between bookings?', answer: 'Agree on wastewater and runoff arrangements with the venue before the event. Follow the care instructions to remove foam residue, rinse as directed, inspect the liner and perimeter, and dry the unit fully before packing. Include cleanup time in delivery and collection schedules.' },
+      { question: 'Is YIC offering a local foam-party booking on this page?', answer: 'This page offers inflatable equipment for commercial purchase. Rental operators can use it to assess the enclosure for their own event service. Send the product URL, quantity, destination, and venue requirements for an equipment quotation.' },
+    ],
+  },
+  'inflatable-jousting-arena': {
+    keyword: 'inflatable jousting arena',
+    topics: ['Inflatable Jousting and Arena Rentals', 'Jousting and Gladiator Arena Equipment', 'Carnival and Party Rental Equipment', 'Inflatable and Interactive Party Games', 'Inflatable Carnival Games'],
+    summary: 'This inflatable jousting arena is a square padded challenge zone with two opposing raised pedestals and an inflatable landing floor. Commercial buyers can plan it for supervised jousting activities, rental packages, team events, and carnival programs. The catalog lists commercial grade 0.55mm (1000D, 18 OZ) PVC. The product’s listed dimensions, design, material, and existing accessory package remain as specified.',
+    detail: {
+      productType: 'inflatable jousting arena with opposing raised pedestals', primaryBuyer: 'inflatable rental companies, carnival and party operators, team-building providers, schools, and family entertainment centers', purpose: 'The square enclosure organizes a two-player balance challenge around opposing raised pedestals, a padded floor, and perimeter rails. It gives commercial operators a dedicated jousting-game footprint. Refer to the listed model dimensions, design, material, and existing accessory package as specified.',
+      applications: [
+        { title: 'Jousting and gladiator arena rentals', text: 'Plan the two opposing pedestals, player approach, access, and staff position as one supervised activity zone. Use the product’s existing accessory package and listed play format when describing the game.' },
+        { title: 'Carnival and party rental equipment', text: 'Evaluate the arena for event packages by mapping its made-to-order footprint, queue, spectators, setup route, transport, storage, and session changeover against the operator’s venues.' },
+        { title: 'Team-building and school events', text: 'Build a timed or team challenge only after the event organizer confirms participant groups, rotation, scoring, supervision, and the exact included play equipment.' },
+      ],
+      planningPoints: ['Use the product’s listed dimensions as specified and check the full setup envelope, access route, player approach, queue, spectators, and operator position against the venue plan.', 'Retain the listed arena design, material, and existing accessory package. Plan player approach, game rules, participant group, rotation, and supervision around the product’s existing configuration.', 'Plan setup access, surface, blower and anchoring details, queue, operator position, spectator separation, transport, inspection, and storage for the selected model.'],
+      customization: ['Fixed listed model: retain the specified dimensions, arena design, material, and existing accessory package.'],
+      operationNote: 'Use only the accessories, player rules, installation method, and operating instructions confirmed for the ordered model. The venue operator should review site conditions, participant flow, supervision, and local requirements before each event.',
+      quoteItems: ['Site plan, usable footprint, ceiling clearance, access route, and indoor or outdoor setting', 'Product name or URL, participant group, intended activity, and operating plan for the listed model', 'Quantity, destination, target date, and confirmation of the listed specifications and existing accessory package in the quotation'],
+    },
+    faqs: [
+      { question: 'What is included in this inflatable jousting arena?', answer: 'The product reference shows a square padded arena with two opposing raised pedestals and a padded floor. The standard accessory package remains the one specified for this product; check the existing listing and quotation for its itemized contents.' },
+      { question: 'How is this commercial jousting arena different from a pool jousting toy?', answer: 'This listing is a commercial inflatable arena with opposing raised pedestals, a padded landing floor, and perimeter rails for supervised event play. It is not a pool-log or water-jousting toy; use the listed product design and standard accessory package when reviewing the operating plan.' },
+      { question: 'What dimensions are listed for the inflatable gladiator arena?', answer: 'Use the dimensions listed for this product as specified. Plan the venue clearance, access route, queue, and spectator area around that product footprint.' },
+      { question: 'Which material is listed for this jousting inflatable?', answer: 'The catalog lists commercial grade 0.55mm (1000D, 18 OZ) PVC. Confirm the final specification and construction details in the order documents.' },
+      { question: 'How should a rental company plan this arena for events?', answer: 'Plan the full footprint, player approach, entry and exit, queue, operator position, spectators, setup route, transport, and storage. Confirm player rules, rotation, and supervision with the event venue before adding it to a rental package. Local event-rental prices do not establish a factory purchase price; request a YIC quotation for the selected dimensions and destination.' },
+      { question: 'What should I send for an inflatable jousting arena quote?', answer: 'Send the product name or URL, participant group, intended activity, quantity, destination, target delivery date, and site plan. Ask the quotation to confirm the product’s listed dimensions, design, material, existing accessory package, and packing.' },
+    ],
+  },
+  'baseball-inflatable-batting-cage': {
+    keyword: 'baseball inflatable batting cage',
+    topics: [
+      'Inflatable Baseball and Batting Cages',
+      'Inflatable Batting Cages',
+      'Baseball Practice Equipment',
+      'Batting Cages and Accessories',
+      'Inflatable Baseball and Sports Inflatables',
+    ],
+    summary: 'YIC lists this commercial inflatable baseball batting cage at 12 × 3.6 × 3.2 m in commercial grade 0.55mm (1000D, 18 OZ) PVC. The black enclosed lane and side openings suit planned baseball or softball practice and supervised sports activities. Buyers can assess venue clearance, entry and exit, equipment placement, staffing, and what the quotation includes against the existing product listing.',
+    detail: {
+      productType: 'commercial inflatable baseball batting cage',
+      primaryBuyer: 'baseball and softball programs, sports facilities, event operators, and commercial inflatable equipment buyers',
+      purpose: 'This listed model provides a black enclosed hitting lane with side openings and an end-net zone. Its catalog reference is 12 × 3.6 × 3.2 m in commercial grade 0.55mm (1000D, 18 OZ) PVC. Commercial buyers can evaluate the fixed listed setup for a practice space or supervised sports activity.',
+      applications: [
+        { title: 'Baseball and softball practice areas', text: 'Review the 12 × 3.6 × 3.2 m lane, player approach, pitching and batting positions, end clearance, and surrounding space against the facility plan.' },
+        { title: 'Sports programs and training venues', text: 'Coordinate the practice schedule, equipment placement, operator sightlines, participant flow, and supervision for the actual venue.' },
+        { title: 'Supervised event challenges', text: 'Plan entry, turns, waiting participants, spectators, and staff positions around the enclosed lane and its existing side openings.' },
+      ],
+      planningPoints: [
+        'The catalog lists 12 × 3.6 × 3.2 m; check ceiling height, access, and clearance around the complete setup before placing an order.',
+        'Keep the listed black enclosure design, commercial grade 0.55mm (1000D, 18 OZ) PVC, and existing accessory package as specified for this product.',
+        'Ask the quotation to identify the included equipment and operating requirements; do not assume batting nets, balls, pitching machines, or training accessories are included unless itemized.',
+      ],
+      customization: ['Use the listed 12 × 3.6 × 3.2 m product configuration, design, material, and accessory package when reviewing the purchase scope.'],
+      operationNote: 'Use the product-specific operating instructions and approved site plan. Confirm equipment compatibility, clearances, participant flow, supervision, inspection, cleaning, and storage for the actual venue.',
+      quoteItems: [
+        'Product URL or name, quantity, destination, and required delivery timing.',
+        'Venue plan showing the listed 12 × 3.6 × 3.2 m footprint, access, ceiling clearance, and participant flow.',
+        'Itemized confirmation of the existing product design, commercial grade 0.55mm (1000D, 18 OZ) PVC, accessory package, and any separately supplied batting equipment.',
+      ],
+    },
+    faqs: [
+      { question: 'What are the listed size and material of this inflatable baseball batting cage?', answer: 'The catalog lists 12 × 3.6 × 3.2 m and commercial grade 0.55mm (1000D, 18 OZ) PVC for this model. Use those listed specifications when checking the venue plan and quotation.' },
+      { question: 'What is this inflatable batting cage designed for?', answer: 'The product is an enclosed hitting lane for baseball or softball practice and supervised sports activities. Confirm the training equipment, activity rules, and operating plan for the intended venue.' },
+      { question: 'What should a facility check before buying this batting cage?', answer: 'Check that the full 12 × 3.6 × 3.2 m setup fits through the access route and within the available floor area and ceiling clearance. Also plan player entry and exit, equipment placement, staff visibility, and surrounding circulation.' },
+      { question: 'Are balls or a pitching machine included with the cage?', answer: 'The product listing does not establish that baseballs, softballs, or a pitching machine are included. Ask YIC to itemize the existing accessory package and list any training equipment separately in the quotation.' },
+      { question: 'What should I verify when comparing inflatable batting cage suppliers?', answer: 'Compare the full operating configuration, venue fit, equipment compatibility, service terms, and the itemized accessory package. Other suppliers may list different frame types, net grades, modular lengths, and prices; those are not specifications for this YIC model. Its catalog reference is 12 × 3.6 × 3.2 m in commercial grade 0.55mm (1000D, 18 OZ) PVC.' },
+      { question: 'What should I send to request a quotation?', answer: 'Send the product URL, quantity, destination, delivery timing, and a venue plan that shows access, ceiling clearance, and available space. Ask the quotation to confirm the listed configuration and itemize any training equipment separately.' },
+    ],
+  },
+  'hello-kitty-inflatable-bounce-house': {
+    keyword: 'hello kitty bounce house for sale',
+    // Semrush returned one directly relevant high-relevance topic. Its other
+    // visible topics concerned toys, swings, or unrelated character rentals.
+    topics: ['Hello Kitty Bounce House and Rental Services'],
+    summary: 'This Hello Kitty bounce house is a factory-supplied model for commercial buyers, not a local party-rental booking. The listed 6.5 × 4 × 4 m dimensions, printed character design, integrated slide, front play area, and commercial grade 0.55mm (1000D, 18 OZ) PVC describe the existing product configuration; the SEO copy does not offer changes to its size, design, material, or included accessories.',
+    detail: {
+      productType: 'character-themed commercial bounce house combo with an integrated slide and front play area',
+      primaryBuyer: 'inflatable rental businesses, family entertainment centers, event operators, and commercial equipment distributors',
+      purpose: 'The reference images show a large character graphic above an enclosed bounce section, an integrated side slide, and a front play area. The catalog lists 6.5 × 4 × 4 m and commercial grade 0.55mm (1000D, 18 OZ) PVC. These are fixed details of this listed model; the design, material, and existing accessory package stay as specified.',
+      applications: [
+        { title: 'Commercial rental-fleet procurement', text: 'Evaluate the pictured character combo as one model in a themed rental fleet. Plan customer demand, transport, storage, cleaning, setup time, and repeat-use workflow around this model’s existing configuration.' },
+        { title: 'Family entertainment and event venues', text: 'Review the listed 6.5 × 4 × 4 m footprint, entry, bounce area, slide run-out, front play area, queue, and staff sightlines against the venue plan.' },
+        { title: 'Character-themed product selection', text: 'Compare the exact product photographs and listed features with other fleet models. The product title and images do not establish official character licensing; buyers must confirm their rights for the intended market and use.' },
+      ],
+      planningPoints: [
+        'Use the listed 6.5 × 4 × 4 m dimensions to plan the setup footprint, height clearance, access route, entry, slide run-out, queue, and spectator separation.',
+        'The existing product reference shows the character graphic, enclosed bounce section, integrated slide, and front play area; keep the design and existing accessory package as listed.',
+        'The catalog lists commercial grade 0.55mm (1000D, 18 OZ) PVC. Confirm that the purchase order matches this product’s listed material and configuration.',
+      ],
+      customization: [
+        'Fixed listed model: retain the 6.5 × 4 × 4 m dimensions, pictured design and play layout, listed PVC material, and existing accessory package.',
+      ],
+      operationNote: 'Use the product-specific operating instructions and approved site plan. Check access, clearance, slide run-out, anchoring and blower requirements, supervision, inspection, cleaning, and storage for the actual venue.',
+      quoteItems: [
+        'Product name or URL and the required quantity; YIC lists a minimum order quantity of 1 unit.',
+        'Destination, required delivery timing, and the venue plan for the listed 6.5 × 4 × 4 m configuration.',
+        'Confirm the listed design, commercial grade 0.55mm (1000D, 18 OZ) PVC, and existing accessory package in the quotation; separately confirm rights to use the character artwork in the intended market.',
+      ],
+    },
+    faqs: [
+      { question: 'Is this listing for a local Hello Kitty bounce-house rental?', answer: 'No. YIC supplies commercial inflatable equipment for purchase. Local rental prices and availability in Semrush answers describe party-rental providers and do not represent YIC factory pricing or local rental service.' },
+      { question: 'What configuration does this Hello Kitty bounce house have?', answer: 'The product reference shows a character graphic, an enclosed bounce section, an integrated side slide, and a front play area. Refer to the product photos and listed model when comparing its existing configuration.' },
+      { question: 'What size and material are listed for this Hello Kitty bounce house?', answer: 'The catalog lists 6.5 × 4 × 4 m and commercial grade 0.55mm (1000D, 18 OZ) PVC. Use the listed size to plan site access, clearance, queue space, and slide run-out.' },
+      { question: 'Can the size, design, material, or existing accessories be changed?', answer: 'This page describes the listed product as configured: 6.5 × 4 × 4 m, with its pictured design, listed PVC material, and existing accessory package. It does not offer changes to those product details.' },
+      { question: 'Does the product listing establish official character licensing?', answer: 'The product name and images identify the character-themed design but do not, by themselves, establish official licensing. Buyers should confirm they have the rights required for their intended market and use.' },
+      { question: 'What should a commercial buyer send for a quotation?', answer: 'Send the product URL or name, quantity, destination, delivery timing, and venue plan. Ask the quotation to confirm the listed dimensions, design, material, and existing accessory package.' },
+    ],
+  },
+};
+
 const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch> = {
   'christmas-inflatable-gingerbread-house': {
     keyword: 'Christmas inflatable gingerbread house',
@@ -8140,8 +8870,28 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
   },
 };
 
+
+// Keep new page copy out of the shared fallback caches. Otherwise editing one
+// product changes duplicate qualifiers and fallback FAQs on untouched pages.
+let buildingCatalogFallback = false;
+
+function findProductResearch(product: Product) {
+  return (!buildingCatalogFallback ? priorityProductResearch[product.productSlug] : undefined)
+    ?? searchConsoleProductResearch[product.productSlug];
+}
+
+function withCatalogFallback<T>(build: () => T): T {
+  const previous = buildingCatalogFallback;
+  buildingCatalogFallback = true;
+  try {
+    return build();
+  } finally {
+    buildingCatalogFallback = previous;
+  }
+}
+
 export function productSemrushResearchTopics(product: Product) {
-  return searchConsoleProductResearch[product.productSlug]?.topics
+  return findProductResearch(product)?.topics
     ?? bounceHouseSemrushTopics[product.productSlug]
     ?? foodServiceProfiles[product.productSlug]?.researchTopics
     ?? advertisingDisplayProfiles[product.productSlug]?.researchTopics
@@ -8213,30 +8963,32 @@ let uniquePrimaryKeywordMap: Map<string, string> | undefined;
 
 function initializeUniquePrimaryKeywords() {
   if (uniquePrimaryKeywordMap) return;
-  const baseKeywords = new Map(products.map((item) => [item.slug, baseProductPrimaryKeyword(item)]));
-  const groups = new Map<string, Product[]>();
-  for (const item of products) {
-    const key = normalizedKeywordKey(baseKeywords.get(item.slug) ?? '');
-    groups.set(key, [...(groups.get(key) ?? []), item]);
-  }
-  uniquePrimaryKeywordMap = new Map();
-  for (const group of groups.values()) {
-    for (const [index, item] of group.entries()) {
-      const base = baseKeywords.get(item.slug) ?? productDisplayTitle(item);
-      if (index === 0 || group.length < 2) {
-        uniquePrimaryKeywordMap.set(item.slug, base);
-        continue;
-      }
-      const qualifier = keywordVariantForDuplicate(item, group, base);
-      uniquePrimaryKeywordMap.set(item.slug, normalizeCoreKeyword(`${base} ${qualifier}`));
+  return withCatalogFallback(() => {
+    const baseKeywords = new Map(products.map((item) => [item.slug, baseProductPrimaryKeyword(item)]));
+    const groups = new Map<string, Product[]>();
+    for (const item of products) {
+      const key = normalizedKeywordKey(baseKeywords.get(item.slug) ?? '');
+      groups.set(key, [...(groups.get(key) ?? []), item]);
     }
-  }
+    uniquePrimaryKeywordMap = new Map();
+    for (const group of groups.values()) {
+      for (const [index, item] of group.entries()) {
+        const base = baseKeywords.get(item.slug) ?? productDisplayTitle(item);
+        if (index === 0 || group.length < 2) {
+          uniquePrimaryKeywordMap.set(item.slug, base);
+          continue;
+        }
+        const qualifier = keywordVariantForDuplicate(item, group, base);
+        uniquePrimaryKeywordMap.set(item.slug, normalizeCoreKeyword(`${base} ${qualifier}`));
+      }
+    }
+  });
 }
 
 // Keep the canonical phrase consistent across visible headings and image labels.
 export function productPrimaryKeyword(product: Product) {
   if (product.productSlug === 'inflatable-connect-4-basketball') return 'outdoor inflatable basketball Connect Four game';
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   if (researched) return researched.keyword;
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return 'commercial water slide manufacturer';
   if (product.productSlug === 'human-foosball-inflatable-rental') return 'large human foosball inflatable';
@@ -8245,7 +8997,7 @@ export function productPrimaryKeyword(product: Product) {
 }
 
 export function productKeywordVariants(product: Product) {
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   if (product.productSlug === 'inflatable-basketball-connect-4-game') return [
     'inflatable basketball Connect Four game for outdoor events',
     'inflatable basketball Connect Four game for indoor events',
@@ -10624,9 +11376,12 @@ function buildProductDetailContent(product: Product): DetailContent {
 }
 
 export function productDetailContent(product: Product): DetailContent {
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   const detail = researched
-    ? { ...researched.detail, template: 'custom-project' as const }
+    ? {
+      ...researched.detail,
+      template: 'custom-project' as const,
+    }
     : buildProductDetailContent(product);
   return {
     ...detail,
@@ -10645,7 +11400,7 @@ export function productDetailContent(product: Product): DetailContent {
 export function productSeoKeywords(product: Product) {
   const content = productDetailContent(product);
   const name = productDisplayTitle(product);
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   if (researched) {
     const related = researched.topics.slice(0, 4).map((topic) => topic.toLowerCase());
     return [...new Set([researched.keyword, `${researched.keyword} manufacturer`, `commercial ${researched.keyword}`, ...related, 'YIC Inflatable Sports'])].join(', ');
@@ -12076,51 +12831,52 @@ let productFaqCache: Map<string, Array<{ question: string; answer: string }>> | 
 
 function initializeProductFaqs() {
   if (productFaqCache) return;
-
-  const baseFaqs = new Map(products.map((product) => [product.slug, buildProductFaqs(product)]));
-  const questionCounts = new Map<string, number>();
-  for (const faqs of baseFaqs.values()) {
-    for (const faq of faqs) {
-      const key = normalizedProductText(faq.question);
-      questionCounts.set(key, (questionCounts.get(key) ?? 0) + 1);
+  return withCatalogFallback(() => {
+    const baseFaqs = new Map(products.map((product) => [product.slug, buildProductFaqs(product)]));
+    const questionCounts = new Map<string, number>();
+    for (const faqs of baseFaqs.values()) {
+      for (const faq of faqs) {
+        const key = normalizedProductText(faq.question);
+        questionCounts.set(key, (questionCounts.get(key) ?? 0) + 1);
+      }
     }
-  }
 
-  const faqDrafts = new Map(products.map((product) => {
-    const label = productHeadingTitle(product);
-    const faqs = (baseFaqs.get(product.slug) ?? []).map((faq) => {
-      const key = normalizedProductText(faq.question);
-      if ((questionCounts.get(key) ?? 0) < 2) return faq;
-      return {
-        ...faq,
-        question: `${faq.question} (${label})`,
-      };
-    });
-    return [product.slug, faqs];
-  }));
+    const faqDrafts = new Map(products.map((product) => {
+      const label = productHeadingTitle(product);
+      const faqs = (baseFaqs.get(product.slug) ?? []).map((faq) => {
+        const key = normalizedProductText(faq.question);
+        if ((questionCounts.get(key) ?? 0) < 2) return faq;
+        return {
+          ...faq,
+          question: `${faq.question} (${label})`,
+        };
+      });
+      return [product.slug, faqs];
+    }));
 
-  const answerCounts = new Map<string, number>();
-  for (const faqs of faqDrafts.values()) {
-    for (const faq of faqs) {
-      const key = normalizedProductText(faq.answer);
-      answerCounts.set(key, (answerCounts.get(key) ?? 0) + 1);
+    const answerCounts = new Map<string, number>();
+    for (const faqs of faqDrafts.values()) {
+      for (const faq of faqs) {
+        const key = normalizedProductText(faq.answer);
+        answerCounts.set(key, (answerCounts.get(key) ?? 0) + 1);
+      }
     }
-  }
 
-  productFaqCache = new Map(products.map((product) => {
-    const faqs = (faqDrafts.get(product.slug) ?? []).map((faq) => {
-      const key = normalizedProductText(faq.answer);
-      if ((answerCounts.get(key) ?? 0) < 2 || /material|TPU|thickness|certificate|compliance/i.test(faq.question)) return faq;
-      const context = productFaqPlanningContext(product, faq.question, faq.answer);
-      if (!context) return faq;
-      return { ...faq, answer: `${faq.answer.replace(/[.\s]+$/g, '')}. Model-specific planning: ${context.replace(/[.\s]+$/g, '').charAt(0).toUpperCase()}${context.replace(/[.\s]+$/g, '').slice(1)}.` };
-    });
-    return [product.slug, faqs];
-  }));
+    productFaqCache = new Map(products.map((product) => {
+      const faqs = (faqDrafts.get(product.slug) ?? []).map((faq) => {
+        const key = normalizedProductText(faq.answer);
+        if ((answerCounts.get(key) ?? 0) < 2 || /material|TPU|thickness|certificate|compliance/i.test(faq.question)) return faq;
+        const context = productFaqPlanningContext(product, faq.question, faq.answer);
+        if (!context) return faq;
+        return { ...faq, answer: `${faq.answer.replace(/[.\s]+$/g, '')}. Model-specific planning: ${context.replace(/[.\s]+$/g, '').charAt(0).toUpperCase()}${context.replace(/[.\s]+$/g, '').slice(1)}.` };
+      });
+      return [product.slug, faqs];
+    }));
+  });
 }
 
 export function productFaqs(product: Product) {
-  const researched = searchConsoleProductResearch[product.productSlug];
+  const researched = findProductResearch(product);
   if (researched) return researched.faqs.map((faq, index) => index === researched.faqs.length - 1
     ? { ...faq, answer: /minimum order quantity.{0,40}1 unit/i.test(faq.answer) ? faq.answer : `YIC’s minimum order quantity is 1 unit. ${faq.answer}` }
     : faq);
