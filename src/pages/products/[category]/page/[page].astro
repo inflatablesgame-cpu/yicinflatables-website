@@ -18,6 +18,7 @@ const profile = categorySeoProfile(category.name);
 const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
 const totalPages = Math.ceil(categoryProducts.length / pageSize);
 const pageProducts = categoryProducts.slice((page - 1) * pageSize, page * pageSize);
+const waterParkComparisonPage = category.slug === 'inflatable-water-park' && page === 2;
 const pageUrl = `https://${company.domain}${categoryPath(category)}page/${page}/`;
 const collectionSchema = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${pageUrl}#collection`, name: `${profile.h1} | Page ${page}`, url: pageUrl,
@@ -39,6 +40,8 @@ const breadcrumbSchema = {
   <section class="page-hero category-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href={categoryPath(category)}>{category.name}</a> / Page {page}</div><p class="eyebrow">{category.name} catalog · Page {page}</p><h1>More {category.name} Models</h1><p>Use this catalog page to compare additional models. For the full category buying guide, OEM overview, and category FAQs, visit the main {category.name} page.</p><div class="hero-actions"><a class="button button-secondary" href={categoryPath(category)}>View category overview</a><a class="button button-secondary" href="#catalog">Browse models</a></div></div></section>
 
   <section class="section section-muted" id="catalog"><div class="container"><div class="category-intro"><div><p class="eyebrow">Factory catalog · {category.name} · Page {page}</p><h2>More {category.name} models for your next order</h2></div><p>Open any model for specifications, applications, product-level FAQs, and a direct quotation request. The catalog uses 16 products per page for easier comparison.</p></div><div class="product-grid">{pageProducts.map((product) => <ProductCard product={product} />)}</div><Pagination currentPage={page} totalPages={totalPages} basePath={categoryPath(category)} label={`${category.name} product pages`} /></div></section>
+
+  {waterParkComparisonPage && <section class="section"><div class="container"><div class="section-heading"><h2>Compare these additional water-park models by function</h2></div><p>Open each shortlisted model to establish whether it is a floating module, a water-containing unit or another documented water-play format. Compare the actual dimensions, intended use and original connection or accessory arrangement before combining products. Similar appearance does not establish compatibility.</p><p>Keep a shortlist of model URLs and quantities, then send it with the verified site and water-area information. For the complete project-planning discussion, return to the <a class="text-link" href={categoryPath(category)}>inflatable water park buying guide</a>.</p></div></section>}
 
   <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Factory quotation</p><h2>Need help comparing these models?</h2><p>Send YIC the models, quantity, destination, artwork, dimensions, or custom requirements you want quoted.</p></div><a class="button button-secondary" href="/contact/">Request a factory quote</a></div></section>
 

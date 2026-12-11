@@ -2,6 +2,7 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Pagination from '../../../components/Pagination.astro';
+import { categoryBuyerSupplements } from '../../../data/priority-followup';
 import { categories, products, categoryImageAlt, categoryPath, publicCategorySlug, categorySeoProfile, categoryBuyingGuide, categoryCustomization, categoryOptionDescription, company, productAbsoluteUrl, productDisplayTitle } from '../../../data/site';
 
 export function getStaticPaths() {
@@ -10,6 +11,8 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const profile = categorySeoProfile(category.name);
+const buyerSupplement = categoryBuyerSupplements[category.slug];
+const categoryFaqs = [...profile.faq, ...(buyerSupplement?.faqs ?? [])];
 // Category profiles already distinguish product procurement from local rental
 // services. Preserve their approved wording, including rental-business buyers.
 const categoryCopy = profile;
@@ -125,7 +128,9 @@ const collectionSchema = {
 
   <section class="section section-muted category-oem-section"><div class="container"><div class="category-oem-grid"><div><p class="eyebrow">Custom {category.name} OEM / ODM</p><h2>{headings.oem}</h2><p>{categoryCopy.oem}</p><a class="button" href="/contact/">Discuss a custom project</a></div><div class="category-order-flow"><div><strong>01</strong><span>Share model, application, size, quantity, and destination</span></div><div><strong>02</strong><span>Confirm artwork, construction, accessories, and packing</span></div><div><strong>03</strong><span>Approve the production specification before manufacturing</span></div><div><strong>04</strong><span>Complete inspection, export preparation, and shipment coordination</span></div></div></div><div class="category-customization"><div><p class="eyebrow">Customization scope</p><h3>What YIC can customize</h3></div><ul>{customizationOptions.map((item) => <li>{item}</li>)}</ul></div></div></section>
 
-  <section class="section category-faq-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Buyer questions</p><h2>Questions about {category.name.toLowerCase()} procurement</h2></div><p>Practical answers for product selection, customization, site planning, and factory quotations.</p></div><div class="faq-list">{categoryCopy.faq.map((faq) => <article class="faq-item"><h3>{faq.question}</h3><p>{faq.answer}</p></article>)}</div></div></section>
+  {buyerSupplement && <section class="section category-buyer-supplement"><div class="container"><div class="section-heading"><h2>{buyerSupplement.heading}</h2></div><div class="category-guide-grid">{buyerSupplement.sections.map((section) => <article><h3>{section.heading}</h3><p>{section.text}</p></article>)}</div></div></section>}
+
+  <section class="section category-faq-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Buyer questions</p><h2>Questions about {category.name.toLowerCase()} procurement</h2></div><p>Practical answers for product selection, customization, site planning, and factory quotations.</p></div><div class="faq-list">{categoryFaqs.map((faq) => <article class="faq-item"><h3>{faq.question}</h3><p>{faq.answer}</p></article>)}</div></div></section>
 
   <section class="section section-muted related-category-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Continue browsing</p><h2>{headings.related}</h2></div><p>Review the linked categories when they complement the site plan, event program, or equipment range for this product line.</p></div><div class="related-category-grid">{relatedCategories.map((related) => related && <a href={categoryPath(related)}><strong>{related.name}</strong><span>View {related.name.toLowerCase()} products →</span></a>)}</div></div></section>
 

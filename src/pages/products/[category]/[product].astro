@@ -4,6 +4,7 @@ import ProductCard from '../../../components/ProductCard.astro';
 import { caseStudyCards } from '../../../data/case-studies';
 import { products, company, categoryPath, publicCategorySlug, productAbsoluteUrl, productDetailImage, productGalleryImageAlt, productGalleryThumbnail, productBatch, productCategoryTemplate, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productHeadingTitle, productFaqs, productKeyFeatures, productKeywordVariants, productLeadTimeProfile, productManufacturerSupplyNote, productOrderConfirmation, productPrimaryKeyword, productRelatedProducts, productSeoKeywords, productSeoTitle, productMetaDescription, productTargetBuyers, productHasRentalSearchIntent, sanitizeB2BCopy } from '../../../data/site';
 import type { Product } from '../../../data/site';
+import { productBuyerSupplements } from '../../../data/priority-followup';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { category: publicCategorySlug(product.categorySlug), product: product.productSlug }, props: { product } }));
@@ -52,7 +53,8 @@ const categoryTemplate = productCategoryTemplate(product);
 const batchTemplate = productBatch(product);
 const description = clean(productDescription(product));
 const metaDescription = clean(productMetaDescription(product));
-const faqs = productFaqs(product).map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
+const buyerSupplement = productBuyerSupplements[product.productSlug];
+const faqs = [...productFaqs(product), ...(buyerSupplement?.faqs ?? [])].map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
 const hasProjectSpecificDimensions = /custom dimensions available/i.test(product.dimensions);
 const customerFacingDimensions = hasProjectSpecificDimensions
   ? 'Confirm against the venue plan and final order specification'
@@ -213,7 +215,9 @@ const breadcrumbSchema = {
 
     {relatedProjectReferences.length > 0 && <section class="detail-section product-project-references"><div class="container"><div class="detail-template-heading"><p class="eyebrow">Related project references</p><h2>See this product type in a buyer project context</h2><p>These project references show visible configurations and buyer-planning points. Final dimensions, accessories, artwork and documentation remain subject to each approved order specification.</p></div><div class="product-project-reference-grid">{relatedProjectReferences.map((caseStudy) => <a class="product-project-reference" href={`/case-studies/${caseStudy.id}/`}><img src={caseStudy.image} alt={caseStudy.alt} loading="lazy" width="720" height="540" /><span>{caseStudy.country}</span><strong>{caseStudy.title}</strong><small>{caseStudy.application}</small></a>)}</div></div></section>}
 
-    <section class="detail-section section-muted"><div class="container"><div class="detail-template-heading"><p class="eyebrow">Buyer questions</p><h2>{displayTitle} FAQ</h2><p>Six product-specific questions covering specifications, applications, customization, order planning, delivery, and commercial use.</p></div><div class="faq-list product-faq-list">{faqs.map((faq) => <details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></div></section>
+    {buyerSupplement && <section class="detail-section product-buyer-supplement"><div class="container"><div class="detail-template-heading"><h2>{buyerSupplement.heading}</h2></div><div class="product-planning-grid">{buyerSupplement.sections.map((section) => <article><h3>{section.heading}</h3><p>{section.text}</p></article>)}</div></div></section>}
+
+    <section class="detail-section section-muted"><div class="container"><div class="detail-template-heading"><p class="eyebrow">Buyer questions</p><h2>{displayTitle} FAQ</h2><p>{buyerSupplement ? 'Product-specific answers for equipment buyers and rental operators.' : 'Six product-specific questions covering specifications, applications, customization, order planning, delivery, and commercial use.'}</p></div><div class="faq-list product-faq-list">{faqs.map((faq) => <details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></div></section>
     {relatedProducts.length > 0 && <section class="section related-products"><div class="container"><div class="section-heading"><div><p class="eyebrow">More from this category</p><h2>Compare related {product.category} models</h2></div><a class="text-link" href={categoryPath(product.categorySlug)}>View all {product.category} →</a></div><div class="product-grid">{relatedProducts.map((item) => <ProductCard product={item} />)}</div></div></section>}
     <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Factory quotation</p><h2>Need {displayTitle} for your market?</h2><p>Send YIC your quantity, destination, product requirements, and branding brief for a practical factory quotation.</p></div><a class="button button-secondary" href="/contact/" data-contact-product={displayTitle} data-contact-source={pageUrl}>Talk to the factory</a></div></section>
   </article>
