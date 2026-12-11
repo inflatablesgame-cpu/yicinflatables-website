@@ -4738,6 +4738,7 @@ function newInflatableTentProfile(product: Product) {
 // booth, and concession keywords from collapsing into duplicate pages.
 type FoodServiceProfile = {
   keywords: string[];
+  researchTopics?: string[];
   visual: string;
   purpose: string;
   buyer: string;
@@ -4747,8 +4748,29 @@ type FoodServiceProfile = {
 };
 
 const foodServiceProfiles: Record<string, FoodServiceProfile> = {
+  'inflatable-tiki-bar-for-sale': {
+    keywords: ['inflatable tiki bar for sale', 'inflatable tiki bar rental', 'commercial inflatable poolside bar', 'portable inflatable event bar'],
+    researchTopics: ['Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Portable and Mobile Tiki Bar Rentals', 'Inflatable Pub and Bar Rentals', 'Outdoor Tiki Bar and Hut Ideas', 'Tiki Bar and Signage Decor'],
+    visual: 'a tiki-themed inflatable bar display with a tropical hospitality presentation for poolside and event settings',
+    purpose: 'This inflatable tiki bar is a portable event bar or hospitality display, not a floating boat or a complete licensed bar installation. Rental operators, resorts, and event teams can plan it as a branded poolside or tropical-party service point; confirm counter layout, access, utilities, anchoring, and included accessories in the approved order specification.',
+    buyer: 'party-rental companies, resorts, pool venues, hospitality operators, beverage brands, and event producers',
+    application: 'poolside hospitality, tropical-themed parties, resort events, branded beverage activations, and rental event packages',
+    options: 'tropical artwork, palm or thatch-style visual details where shown, counter arrangement, colors, logo panels, service opening, anchoring, accessories, and export packing',
+    faqQuestions: ['What is this inflatable tiki bar supplied as, and is it a floating tiki bar boat?', 'How can rental businesses position a portable tiki bar for poolside events?', 'What venue access and service layout should a resort plan around the 4 x 3 x 3 m unit?', 'Can tiki signage, artwork, and branding be tailored for a rental fleet or event?', 'Does the inflatable tiki bar include a working bar, beverages, or service equipment?', 'What details should a buyer provide when requesting a tiki bar rental-equipment quote?'],
+  },
+  'pop-up-tent-food-truck': {
+    keywords: ['pop up tent food truck', 'inflatable food truck display', 'food truck event display', 'inflatable vendor booth'],
+    researchTopics: ['Food Truck and Culinary Entertainment', 'Food Truck and Mobile Food Services (event-display use only)', 'Food Trucks and Mobile Food Vendors', 'Food Truck and Vendor Tent Solutions', 'Pop-up Party Tents'],
+    visual: 'a pop-up tent and food-truck themed inflatable display for event branding and visitor-facing promotion',
+    purpose: 'This inflatable food-truck display is a branded event structure, not a road vehicle or a complete mobile kitchen. It can give a food brand, festival, or rental operator a recognizable frontage for promotions, sampling, guest wayfinding, or a vendor-themed activation; confirm the actual service-window and interior layout from the approved product drawing.',
+    buyer: 'food and beverage brands, festival producers, event-rental companies, pop-up market organizers, and promotional agencies',
+    application: 'food-truck themed brand activations, festival displays, vendor-market promotions, product sampling, and temporary event wayfinding',
+    options: 'truck-themed artwork, logo and sponsor panels, color palette, service-window treatment where shown, display orientation, anchoring, blower arrangement, accessories, and export packing',
+    faqQuestions: ['Is this pop-up tent food truck a road vehicle or an inflatable vendor display?', 'How can food-truck and vendor-tent businesses use this display at events?', 'What site footprint and queue layout should buyers plan around the 4.5 x 3 x 3.6 m unit?', 'Can the truck graphics and vendor-tent branding be customized?', 'Does the inflatable include a commercial kitchen, cooking equipment, or mobile food-service utilities?', 'What details should I provide for a pop-up food truck display quote?'],
+  },
   'inflatable-concession-stand': {
     keywords: ['inflatable concession stand', 'inflatable food truck', 'inflatable vendor booth', 'commercial food service inflatable'],
+    researchTopics: ['Inflatable Concession Stands', 'Concession Stand and Food Service', 'Inflatable Lemonade Stands', 'Party Concession Stand Ideas', 'Inflatable Food and Advertising'],
     visual: 'a compact blue-and-white service-truck facade with a striped serving awning, open counter, and a clearly defined front customer zone',
     purpose: 'The compact truck-style frontage gives event operators a recognizable serving, sampling, registration, or branded hospitality point without presenting it as a certified food-preparation facility.',
     buyer: 'event-rental companies, food and beverage brands, festival organizers, catering teams, malls, and promotional agencies',
@@ -4758,69 +4780,87 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   },
   'inflatable-christmas-taco-truck': {
     keywords: ['inflatable christmas taco truck', 'christmas taco truck inflatable', 'inflatable taco truck', 'seasonal inflatable concession stand'],
-    visual: 'a green-and-white truck-shaped service booth with a large pizza-style roof sign, striped awning, and front-facing serving counter',
-    purpose: 'The truck-shaped display creates a themed seasonal food-service or promotional focal point; final Christmas, taco, pizza, or other campaign artwork should be confirmed from the approved production drawing.',
+    researchTopics: ['inflatable Christmas trucks and Santas', 'Inflatable Christmas Decorations', 'Christmas Vacation Inflatable Decorations', 'Inflatable Christmas Trains', 'Inflatable Concession Stands'],
+    visual: 'a green-and-white inflatable concession truck with a large triangular PIZZA roof sign, striped serving awning, visible front counter, and wheel graphics',
+    purpose: 'The supplied reference image is a green-and-white pizza-truck-style inflatable concession display, despite the catalog title containing “Christmas Taco Truck.” Buyers should approve the intended food theme, seasonal artwork, roof sign, service opening, and final graphics in the production drawing rather than assuming the pictured design already shows a taco or Christmas treatment.',
     buyer: 'Christmas market organizers, seasonal event producers, food-promotion teams, rental businesses, shopping centers, and hospitality agencies',
     application: 'holiday markets, taco or pizza promotions, seasonal sampling, branded food-service counters, and festival activations',
     options: 'seasonal roof sign, taco or pizza artwork, serving-window treatment, colors, printed holiday graphics, logo panels, counter arrangement, and packing',
-    faqQuestions: ['What is an inflatable Christmas taco truck intended for?', 'How should I plan the 4.5 x 3 x 3.6 m reference footprint?', 'Can the roof sign and food-service artwork be changed for a Christmas promotion?', 'Which details can be customized for a taco truck inflatable?', 'What should a holiday market operator prepare before installation?', 'What information is needed for an inflatable Christmas taco truck factory quote?'],
+    faqQuestions: ['What does the current inflatable Christmas taco truck reference image actually show?', 'How should I plan the 4.5 x 3 x 3.6 m event footprint?', 'Can the pictured pizza roof sign be changed to approved taco or holiday artwork?', 'Does this inflatable truck include cooking equipment or a complete mobile kitchen?', 'What should a seasonal-market or event operator confirm before setup?', 'What information is needed for an inflatable Christmas taco truck factory quote?'],
   },
   'inflatable-concession-booth': {
     keywords: ['inflatable concession booth', 'inflatable vendor booth', 'inflatable candy shop', 'commercial concession stand'],
+    researchTopics: ['Inflatable Concession Stands', 'Concession Stand and Food Service', 'Party Concession Equipment Rentals', 'Concession Equipment and Supplies', 'Inflatable Food and Advertising', 'Party Concession Stand Ideas'],
     visual: 'a chocolate-and-white candy-shop truck facade with a striped awning, raised themed sign, and broad front service window',
-    purpose: 'The confectionery-style visual is suited to creating a memorable service, sampling, or product-display point at family events and branded activations, with the final operating scope matched to the approved layout.',
+    purpose: 'The confectionery-style inflatable concession booth is a branded service, sampling, or product-display structure for family events, vendor settings, and commercial activations. It is the inflatable booth only: food preparation, vending approvals, utilities, and service equipment must be confirmed separately against the approved layout and order specification.',
     buyer: 'candy brands, dessert vendors, party-rental companies, family entertainment venues, malls, and experiential marketing teams',
     application: 'candy sampling, dessert displays, pop-up sales counters, family events, retail promotions, and branded hospitality zones',
     options: 'candy or dessert sign, color palette, striped awning, menu panel, logo graphics, service opening, counter treatment, and export packing',
-    faqQuestions: ['What is this inflatable concession booth designed for?', 'How much space should I allow for this 4.5 x 3 x 3.6 m booth?', 'Can the candy-shop artwork be replaced with my brand theme?', 'How can an inflatable vendor booth support sampling or display activity?', 'What repeat-event checks should be included in the operating plan?', 'What should buyers send for an inflatable concession booth quotation?'],
+    faqQuestions: ['Where can rental and event buyers source a high-quality inflatable concession booth?', 'What material and product details should I compare when buying this inflatable concession booth?', 'How should I plan this booth for a party, food-service, or vendor event?', 'Can a rental business use the candy-shop booth for repeat event packages?', 'Which concession-booth details can be customized for a food or advertising campaign?', 'What should buyers include when requesting an inflatable concession booth quote?'],
+  },
+  'inflatable-candy-shop': {
+    keywords: ['inflatable candy shop', 'inflatable candy shop for sale', 'candy shop inflatable booth', 'inflatable confectionery display'],
+    researchTopics: ['inflatable lollipop', 'Candyland Inflatables and Party Rentals', 'Inflatable Decorations and Accessories', 'Inflatable and Themed Party Decorations', 'Candy Display Stands for Parties'],
+    visual: 'a brown-and-white candy-shop truck facade with a raised Candy Shop sign, striped awning, and broad customer-facing service counter',
+    purpose: 'This confectionery-themed inflatable booth gives candy brands, event-rental businesses, and family venues a recognizable frontage for supervised product displays, sampling, themed packages, and promotional events. It is the inflatable booth only, not a fitted shop or food-preparation unit.',
+    buyer: 'confectionery brands, family entertainment venues, party-rental operators, shopping centers, festival vendors, and promotional agencies',
+    application: 'candy and dessert displays, sampling, Candyland-themed events, family festivals, retail promotions, and rental packages',
+    options: 'Candy Shop roof sign, confectionery artwork, brown-and-white color treatment, striped awning, service opening, counter presentation, menu or message panel, logo graphics, and packing',
+    faqQuestions: ['What is this inflatable candy shop designed to present at an event?', 'How should I plan its candy-shop counter, queue, and booth footprint?', 'Can this candy-shop inflatable support sampling or a rental package?', 'Which Candy Shop sign and storefront details can be customized?', 'What food-service equipment and operating approvals are not included by default?', 'What should I send when requesting an inflatable candy shop quotation?'],
   },
   'blow-up-concession-stand': {
     keywords: ['blow up concession stand', 'inflatable pizza truck', 'blow up food stand', 'inflatable concession booth'],
+    researchTopics: ['Concession Stand and Food Service', 'Inflatable Concession Stands', 'Party Concession Stand Ideas', 'Concession Stand Signage and Banners', 'Pizza Food Truck Industry', 'Pizza Food Trucks and Mobile Pizzerias'],
     visual: 'a green-and-white pizza-truck style counter with a large pizza roof feature, striped serving awning, and an open customer-facing window',
-    purpose: 'The pizza-truck visual helps operators create a high-visibility branded serving or promotion station for supervised event use; it does not by itself establish food-safety, electrical, or cooking-equipment approvals.',
+    purpose: 'This blow-up concession stand uses a pizza-truck visual to create a recognizable counter frontage for supervised events, promotions, sampling, or a rental package. It is an inflatable event display rather than a road vehicle or complete mobile pizzeria; cooking equipment, utilities, food-safety approvals, and vending permissions must be confirmed separately.',
     buyer: 'pizza promotions, food-event organizers, rental fleets, shopping centers, festival vendors, and brand-activation agencies',
     application: 'pizza promotions, food festivals, sampling campaigns, outdoor markets, sponsor activations, and temporary service counters',
     options: 'pizza sign or alternative roof feature, artwork, window placement, counter details, menu board area, colors, sponsor logos, and packing',
-    faqQuestions: ['What is a blow up concession stand used for?', 'How should I plan space around this pizza-truck style stand?', 'Can the pizza roof feature be changed to another product theme?', 'Which branded elements can be customized on an inflatable concession booth?', 'Does the image confirm cooking or food-safety equipment is included?', 'What should I include when requesting a blow up concession stand quote?'],
+    faqQuestions: ['What is this pizza-truck-style blow-up concession stand intended for?', 'How should I plan an event layout around the listed concession-stand footprint?', 'Can the pizza roof feature and signage be adapted for a different campaign?', 'What material and product details should I compare before buying this inflatable concession stand?', 'How can a party-rental business package the concession display for repeat events?', 'What should I include when requesting a blow up concession stand quote?'],
   },
   'inflatable-concession-stand-for-sale': {
     keywords: ['inflatable concession stand for sale', 'inflatable snack corner', 'inflatable concession stand rental', 'commercial inflatable food truck'],
+    researchTopics: ['Inflatable Concession Stands', 'Inflatable Lemonade Stands', 'Concession Stand and Food Service', 'Party Concession Stand Ideas', 'Concession Equipment and Supplies', 'Party Concession Equipment Rentals'],
     visual: 'a pink-and-white Snack Corner truck booth with a striped service awning, open counter, and bright family-event presentation',
-    purpose: 'The snack-counter format provides a recognizable selling, sampling, registration, or hospitality point for commercial events and rental programs, while final equipment and service procedures remain project-specific.',
+    purpose: 'This pink Snack Corner inflatable concession stand gives rental operators, snack brands, and event teams a recognizable frontage for supervised snack displays, sampling, promotions, and family-event packages. It is the themed inflatable structure only; food equipment, utilities, permits, and the operating workflow must be confirmed separately.',
     buyer: 'party-rental businesses, snack brands, school-event suppliers, family entertainment centers, festival organizers, and event agencies',
     application: 'snack service, family days, school fairs, branded sampling, pop-up hospitality, and commercial rental packages',
     options: 'Snack Corner signage, colors, logo artwork, counter opening, menu-board area, entry layout, accessories, and export packing',
-    faqQuestions: ['What is this inflatable concession stand for sale designed for?', 'How much site clearance should I reserve for the Snack Corner format?', 'Can this inflatable concession stand be supplied for a rental program?', 'Can YIC customize the signage, colors, and counter layout?', 'What should a party-rental operator check before each event?', 'What details should I send for a commercial inflatable food truck quote?'],
+    faqQuestions: ['What event and rental uses suit this pink Snack Corner inflatable concession stand?', 'How should I plan the Snack Corner booth footprint and guest flow?', 'Can this concession stand support lemonade, snack, or vendor-themed promotions?', 'What equipment and supplies are separate from the inflatable structure?', 'Can YIC customize the Snack Corner signage and service-window presentation?', 'What should I send when requesting an inflatable concession stand quotation?'],
   },
   'inflatable-kiosk-booth-for-sale': {
     keywords: ['inflatable kiosk booth for sale', 'inflatable kiosk', 'inflatable ice cream truck', 'inflatable vendor booth'],
+    researchTopics: ['Portable Kiosk Booths', 'Kiosk Stands and Desks', 'Mall Kiosks and Retail Booths', 'Ticket Booths and Kiosks', 'Kiosk Advertising and Marketing', 'Inflatable Concession Stands'],
     visual: 'a white-and-pink ice-cream-truck kiosk with a large ice-cream roof sign, striped serving awning, and open retail counter',
-    purpose: 'The ice-cream-truck concept creates a photogenic kiosk and serving focal point for seasonal retail, sampling, and hospitality programs, subject to the approved operating and equipment specification.',
+    purpose: 'This inflatable kiosk booth uses an ice-cream-truck design to create a portable retail-style frontage for seasonal promotions, sampling, guest service, or event display. It is a themed inflatable kiosk, not a road vehicle or complete retail/food-service fit-out; counter equipment and utilities are subject to the approved order specification.',
     buyer: 'ice cream brands, resort operators, mall-promotion teams, party-rental companies, food-event producers, and family venues',
     application: 'ice cream promotions, resort kiosks, mall activations, sweet-treat sampling, outdoor events, and branded retail displays',
     options: 'ice-cream roof sign, product graphics, color treatment, service window, menu-board area, brand logos, internal counter plan, and packing',
-    faqQuestions: ['What is this inflatable kiosk booth for sale designed for?', 'How should I plan the 4.5 x 3 x 3.6 m ice-cream kiosk footprint?', 'Can the ice-cream-truck theme be adapted for another retail product?', 'What can be customized on an inflatable kiosk?', 'Which site and supervision details should be reviewed before an event?', 'What should buyers provide for an inflatable kiosk booth factory quotation?'],
+    faqQuestions: ['What commercial uses suit this ice-cream-truck inflatable kiosk booth?', 'How should I plan the kiosk footprint, counter access, and customer queue?', 'Can this portable kiosk be adapted for mall, ticketing, or retail promotions?', 'What is included in the inflatable kiosk booth and what must be quoted separately?', 'Which signage and advertising details can be customized on this kiosk?', 'What should buyers provide for an inflatable kiosk booth factory quotation?'],
   },
   'inflatable-vendor-booth': {
     keywords: ['inflatable vendor booth', 'inflatable concession booth', 'inflatable candy shop', 'inflatable food truck display'],
+    researchTopics: ['Vendor Booths and Art Show Tents', 'Inflatable Concession Stands', 'Inflatable Tents and Canopies', 'Inflatable Tents and Structures', 'Concession Stand and Food Service', 'Party Concession Equipment Rentals'],
     visual: 'a chocolate-and-white vendor truck with a candy-shop roof sign, striped awning, and a wide serving or display counter',
-    purpose: 'The dessert-themed vendor format gives brands and rental operators a visible counter-based display point for supervised customer interaction, sampling, and event hospitality.',
+    purpose: 'This dessert-themed inflatable vendor booth gives brands and rental operators a truck-shaped, counter-facing display point for supervised sampling, market promotion, and event hospitality. It is an inflatable booth rather than a conventional framed art-show tent or a complete concession fit-out; confirm the actual counter, service opening, anchoring, and supplied accessories from the approved drawing.',
     buyer: 'vendor-market operators, confectionery brands, event-rental companies, retail promoters, hospitality teams, and festival organizers',
     application: 'vendor markets, candy displays, sampling counters, dessert promotions, brand launches, and event hospitality',
     options: 'vendor signage, candy or dessert graphics, awning colors, logo panels, menu display, service opening, counter setup, and packing',
-    faqQuestions: ['What is an inflatable vendor booth designed for?', 'How should I plan the 4.5 x 3 x 3.6 m vendor-booth footprint?', 'Can this inflatable candy shop be branded for a different product line?', 'What service or display uses can an inflatable food truck display support?', 'What cleaning, storage, and inspection routine is needed for repeat events?', 'What information is needed for an inflatable vendor booth quotation?'],
+    faqQuestions: ['How can an inflatable vendor booth serve a market or art-show event?', 'How should I plan the vendor booth footprint, entry, and customer approach?', 'How does this inflatable concession booth differ from a standard vendor tent?', 'Can the candy-shop display be branded for another vendor or product line?', 'What booth details should rental operators verify for repeat events?', 'What information is needed for an inflatable vendor booth quotation?'],
   },
   'inflatable-food-truck-for-sale': {
     keywords: ['inflatable food truck for sale', 'inflatable food truck', 'inflatable concession stand', 'commercial inflatable food truck'],
+    researchTopics: ['Food Trucks and Trailers Market', 'Food Trucks for Sale and Rental', 'Food Trucks and Vans for Sale', 'Inflatable Food and Advertising', 'Food Trucks and Truck Rentals', 'Food Trucks for Sale in Florida'],
     visual: 'a blue-and-white truck-style event facade with a striped serving awning, front service counter, and a compact, recognizable mobile-food silhouette',
     purpose: 'This purchase-focused inflatable food truck creates a portable branded frontage for supervised promotions, rentals, sampling, ticketing, merchandise, and hospitality, while food preparation equipment and regulatory requirements remain outside the inflatable structure specification.',
     buyer: 'event-rental fleets, experiential marketing agencies, food and beverage brands, festival suppliers, shopping centers, hospitality teams, and commercial event operators',
     application: 'brand sampling, festival service counters, retail launches, registration desks, ticketing, merchandise, sponsor activations, and food-themed promotional displays',
     options: 'food-truck graphics, striped awning colors, logo panels, counter opening, menu or message boards, entrance position, internal layout, lighting provision, and export packing',
-    faqQuestions: ['What is this inflatable food truck for sale designed to support?', 'How should buyers plan the 3.73 x 2.5 m reference footprint?', 'Can the blue-and-white inflatable food truck be branded for my campaign?', 'Is food-preparation or cooking equipment included with an inflatable concession stand?', 'What should rental and event teams inspect before each use?', 'What project information helps YIC quote a commercial inflatable food truck?'],
+    faqQuestions: ['What is this inflatable food truck for sale, and how does it differ from a road vehicle?', 'How should buyers plan the inflatable food-truck footprint and customer flow?', 'Can this display support food-truck rental or promotional packages?', 'What food-truck artwork and branding can be customized?', 'Which equipment, utilities, and approvals are not established by the inflatable listing?', 'What project information helps YIC quote a commercial inflatable food truck?'],
   },
   'inflatable-tiki-bar': {
     keywords: ['inflatable tiki bar', 'inflatable cocktail bar', 'tiki inflatable bar', 'commercial tropical bar'],
+    researchTopics: ['Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Portable and Mobile Tiki Bar Rentals', 'Tiki Bar Decor and Accessories', 'Inflatable Pub and Bar Rentals', 'Inflatable and Poolside Bars'],
     visual: 'a yellow tropical counter with two palm-tree columns, a striped front bar, and an open service window designed around a lively island-party look',
     purpose: 'The palm-and-tropical design creates a recognizable hospitality, drinks-display, sampling, or sponsor counter for supervised resort, pool-party, festival, and event use; included equipment is defined only in the approved order specification.',
     buyer: 'resorts, beach clubs, event-rental fleets, beverage brands, festival organizers, hospitality agencies, and pool-party operators',
@@ -4830,6 +4870,7 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   },
   'inflatable-cocktail-bar': {
     keywords: ['inflatable cocktail bar', 'tiki inflatable bar', 'inflatable tiki bar', 'commercial cocktail counter'],
+    researchTopics: ['Inflatable Pub and Bar Rentals', 'Inflatable Nightclub and Party Rentals', 'Mobile Cocktail Bars', 'Inflatable and Poolside Bars', 'Inflatable Nightlife and Party Rentals'],
     visual: 'a brown bamboo-look cocktail counter with a thatched canopy, three palm-tree features, colorful tiki-mask panels, and a wide front serving area',
     purpose: 'The thatched tropical-bar format gives event teams a polished focal point for a non-cooking hospitality counter, drinks presentation, sampling, reception, or branded guest interaction.',
     buyer: 'cocktail-event planners, resorts, beach venues, promotional agencies, wedding and party-rental companies, beverage brands, and festival operators',
@@ -4838,25 +4879,28 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     faqQuestions: ['What is an inflatable cocktail bar used for?', 'How much event space should I reserve for this 4 x 3 x 3 m bar?', 'Can the canopy, tiki masks, and front graphics carry my campaign branding?', 'Does this tiki inflatable bar include drink-making or electrical equipment?', 'How should an event team manage setup and guest flow around the counter?', 'What details are needed for an inflatable cocktail bar quote?'],
   },
   'blow-up-tiki-bar': {
-    keywords: ['blow up tiki bar', 'inflatable tiki bar', 'inflatable cocktail bar', 'Commercial TPU tiki bar'],
+    keywords: ['blow up tiki bar', 'inflatable tiki bar', 'inflatable cocktail bar', 'Oxford fabric inflatable tiki bar'],
+    researchTopics: ['Tiki Bars and Breweries', 'Tiki Bars and Restaurants', 'Tipsy Tiki Bars and Events', 'Tropical Beach and Tiki Bars', 'Tiki Brewing and Bars'],
     visual: 'an orange-canopy tropical bar with palm columns, a bamboo-look front counter, and a printed island-style front emblem',
-    purpose: 'The commercial TPU blow up tiki bar is positioned as a lightweight visual hospitality and promotional backdrop for temporary events, provided the final specification confirms the intended weather exposure, blower, accessories, and operating setup.',
+    purpose: 'This Oxford-fabric blow up tiki bar is a tropical visual hospitality and promotional backdrop for temporary events; confirm the intended installation, weather exposure, blower, accessories, and operating setup from the approved product documentation.',
     buyer: 'party-rental businesses, beach-event organizers, pop-up hospitality teams, resorts, beverage promoters, and event-production companies',
     application: 'temporary tiki bars, beach parties, indoor tropical events, sampling counters, sponsor hospitality, and promotional displays',
-    options: 'commercial TPU colors, canopy artwork, palm details, printed front emblem, logo panels, counter arrangement, blower interface, accessories, and carry packing',
-    faqQuestions: ['What is a blow up tiki bar designed for?', 'How should I use the 4 x 3 x 3 m reference size in an event layout?', 'What is the listed material for this Commercial TPU tiki bar?', 'Can the orange canopy and island-style graphics be changed?', 'Which weather, setup, and storage points should operators confirm?', 'What is needed for a blow up tiki bar factory quotation?'],
+    options: 'Oxford-fabric colorways, canopy artwork, palm details, printed front emblem, logo panels, counter arrangement, blower interface, accessories, and carry packing',
+    faqQuestions: ['What is a blow up tiki bar designed for?', 'How should I use the 4 x 3 x 3 m reference size in an event layout?', 'What material is listed for this Oxford-fabric inflatable tiki bar?', 'Can the orange canopy and island-style graphics be changed?', 'Which weather, setup, and storage points should operators confirm?', 'What is needed for a blow up tiki bar factory quotation?'],
   },
   'inflatable-air-dancer-for-sale': {
-    keywords: ['inflatable air dancer for sale', 'yellow inflatable air dancer', 'custom air dancer', 'Commercial TPU advertising inflatables'],
-    visual: 'a tall yellow commercial TPU inflatable air dancer with two arms, a friendly printed face, and a blower-mounted base for high-visibility movement',
-    purpose: 'This 5 m promotional air dancer is designed to attract attention to a storefront, roadside event, exhibition, opening, or campaign location; its motion depends on the compatible blower and actual site conditions.',
+    keywords: ['inflatable air dancer for sale', 'yellow inflatable air dancers', 'inflatable tube man', 'Oxford fabric advertising air dancer'],
+    researchTopics: ['Inflatable Air Dancers and Blowers', 'Inflatable Tube Man and Air Dancers', 'Inflatable Sky Dancer and Air Puppet Rentals', 'air dancer advertising', 'Outdoor Advertising Dancers'],
+    visual: 'two tall yellow fabric tube-dancer figures with simple smiling faces, long flexible bodies, outstretched arms, and separate blower bases, shown side by side in a factory',
+    purpose: 'The reference shows a pair of 5 m-high yellow fabric air dancers rather than a tiki bar. Their moving tube-man form is intended to draw attention to a storefront, roadside promotion, opening, or event; confirm whether the quoted package includes one or both figures, the compatible blower for each, and the approved operating arrangement.',
     buyer: 'retail stores, car dealerships, event-rental businesses, opening-event organizers, roadside promoters, exhibition teams, and advertising agencies',
     application: 'store openings, roadside promotions, retail attention-getters, car-lot advertising, outdoor events, exhibition entrances, and rental inventory',
-    options: 'character colors, face artwork, logo printing, height, arm style, tube shape, blower compatibility, carry bag, replacement fabric, and export packing',
-    faqQuestions: ['What is this inflatable air dancer for sale designed to do?', 'How should I plan a 5 m air dancer at a retail or event site?', 'What material is listed for this yellow inflatable air dancer?', 'Can the face, colors, logo, and character artwork be customized?', 'Does the air dancer include a blower and what operating checks are needed?', 'What information is required for an inflatable air dancer factory quote?'],
+    options: 'figure quantity, character colors, face artwork, logo printing, 5 m height, arm style, tube shape, compatible blower specification, carry bag, replacement fabric, and export packing',
+    faqQuestions: ['What does the current 5 m inflatable air dancer product image actually show?', 'How should a buyer plan two 5 m tube dancers at a retail or event site?', 'What material is listed for the yellow inflatable air dancers?', 'Can the figures, faces, colors, and branding be customized?', 'Are both blowers included, and what operating checks should the site prepare?', 'What information is required for an inflatable air dancer factory quote?'],
   },
   'blow-up-cocktail-bar': {
     keywords: ['blow up cocktail bar', 'inflatable cocktail bar', 'custom inflatable bar', 'tiki inflatable bar'],
+    researchTopics: ['Cocktail Lounge and Bar Scene', 'Cocktail Bars and Companies', 'Bars and Cocktails', 'Mobile Cocktail Bars', 'Inflatable Nightclub and Party Rentals'],
     visual: 'a bamboo-look tropical cocktail counter with a thatched roof, large palm-tree columns, colorful tiki-mask panels, and a broad front service zone',
     purpose: 'The custom-size blow up cocktail bar provides a themed event counter for hospitality, beverage display, sponsor service, and guest interaction, with dimensions and operational details confirmed through the final project brief.',
     buyer: 'custom-event producers, resorts, beach clubs, beverage brands, experiential agencies, rental fleets, and festival hospitality teams',
@@ -4866,6 +4910,7 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   },
   'inflatable-pool-tiki-bar': {
     keywords: ['inflatable pool tiki bar', 'inflatable tiki bar for pool', 'inflatable pool bar', 'poolside tiki bar'],
+    researchTopics: ['Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Inflatable and Poolside Bars', 'Above Ground Pool Bar Ideas', 'Inflatable Pool Party Ideas and Tips', 'Pool Bars and Swim-Up Bars'],
     visual: 'a yellow-and-white classical pavilion-style bar with red curtains, a raised roof sign, front steps, and a broad covered serving or hospitality counter positioned beside a pool',
     purpose: 'The poolside pavilion format creates a prominent tropical or resort hospitality point for supervised beverage display, guest reception, sponsor service, and themed event use; the product is shown poolside rather than as a floating water unit.',
     buyer: 'resorts, pool clubs, hotel event teams, beach venues, luxury-party planners, beverage brands, and commercial rental operators',
@@ -4875,6 +4920,7 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   },
   'blow-up-pool-bar': {
     keywords: ['blow up pool bar', 'inflatable pool bar', 'inflatable swim up bar', 'poolside inflatable bar'],
+    researchTopics: ['Inflatable and Poolside Bars', 'Pool Bars and Swim-Up Bars', 'Above Ground Pool Bar Ideas', 'Pool House and Cabana Bar Ideas', 'Inflatable Pub and Bar Rentals'],
     visual: 'a pink-and-white open pavilion counter with a large BAR roof sign, red curtains, front steps, and a wide service frontage beside a swimming pool',
     purpose: 'The pink poolside bar visual gives venues and event teams a recognizable hospitality, beverage-display, or sponsor-counter focal point without representing the unit as a floating pool float or confirming any included drink-making equipment.',
     buyer: 'pool-party organizers, resorts, event-rental businesses, beverage promoters, hotel venues, birthday-event planners, and activation agencies',
@@ -4882,8 +4928,19 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     options: 'BAR roof lettering, color scheme, curtain treatment, sponsor artwork, service counter, logo panels, entry layout, accessories, and export packing',
     faqQuestions: ['What is a blow up pool bar used for?', 'How should I plan this 6 x 6 m inflatable pool bar at an event?', 'Is this inflatable swim up bar image a floating bar or a poolside structure?', 'Can the pink BAR roof sign and counter branding be changed?', 'What setup, weather, and service-flow checks should a pool-party team make?', 'What details should I send for a blow up pool bar quotation?'],
   },
+  'inflatable-pool-bar': {
+    keywords: ['inflatable pool bar', 'commercial inflatable pool bar', 'poolside inflatable bar', 'inflatable bar for poolside events'],
+    researchTopics: ['Inflatable and Poolside Bars', 'Inflatable Pub and Bar Rentals', 'Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Pool Bars and Swim-Up Bars', 'Pool House and Cabana Bar Ideas'],
+    visual: 'a red-and-white pavilion-style inflatable bar with a broad open service counter and canopy, presented as a poolside event display',
+    purpose: 'This inflatable pool bar is a commercial poolside hospitality display for rental programs, resort events, and branded activations. The listed 6 x 6 x 4.5 m size and commercial-grade 0.55 mm (1000D, 18 oz) PVC are catalog specifications; the name and image do not establish flotation, water use, or included beverage equipment.',
+    buyer: 'event-rental operators, resorts, pool venues, hospitality teams, beverage brands, and corporate event producers',
+    application: 'poolside hospitality displays, resort events, rental packages, beverage promotions, and branded event counters',
+    options: 'canopy fascia artwork, red-and-white color treatment, counter opening, logo panels, service layout, blower and anchoring arrangement, accessories, and export packing',
+    faqQuestions: ['What is the inflatable pool bar designed for?', 'How should an event team plan around the 6 x 6 x 4.5 m pool-bar footprint?', 'Does the product image mean this inflatable bar floats or is installed in the pool?', 'Can the canopy, counter presentation, and branding be customized?', 'What site and service-flow checks should poolside rental operators make?', 'What should a buyer include in an inflatable pool bar quotation request?'],
+  },
   'inflatable-pool-bar-commercial': {
     keywords: ['commercial inflatable pool bar', 'inflatable pool bar', 'poolside inflatable bar', 'inflatable cocktail bar for pool parties'],
+    researchTopics: ['Inflatable and Poolside Bars', 'Inflatable Pub and Bar Rentals', 'Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Pool Bars and Swim-Up Bars', 'Pool House and Cabana Bar Ideas'],
     visual: 'a white-and-red pavilion-style hospitality bar with a branded roof fascia, red curtains, an open counter, and a 6 x 6 m poolside event footprint',
     purpose: 'This commercial inflatable pool bar provides a clean, architectural backdrop for hotel hospitality, sponsor service, beverage display, and controlled event reception beside a pool; it should not be described as a floating bar unless the final specification says so.',
     buyer: 'hotel and resort operators, corporate-event teams, premium rental fleets, beverage brands, real-estate marketing teams, and destination venues',
@@ -4895,15 +4952,29 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
 
 type AdvertisingDisplayProfile = FoodServiceProfile & {
   displayTitle: string;
-  kind: 'mascot' | 'tunnel';
+  kind: 'mascot' | 'tunnel' | 'logo-display';
   cardSummary: string;
 };
 
 const advertisingDisplayProfiles: Record<string, AdvertisingDisplayProfile> = {
+  'inflatable-logo-display': {
+    displayTitle: 'Inflatable Logo Display',
+    kind: 'logo-display',
+    keywords: ['inflatable logo display', 'custom inflatable logo display', 'inflatable advertising structure', 'inflatable branded display'],
+    researchTopics: ['Custom and Advertising Inflatables', 'Inflatable Pillars and Advertising Structures', 'Inflatable product replicas', 'Logo Display and Presentation', 'Inflatable Party Props and Accessories'],
+    visual: 'a freestanding illuminated oval logo panel on a broad red inflatable plinth, shown with a blue central graphic and a customer brand mark',
+    purpose: 'This 3 x 3 x 4 m inflatable logo display presents a brand mark as a freestanding event focal point. The supplied image shows an illuminated oval panel over a red base; lighting effects, artwork, power, blower and anchoring details must be confirmed in the approved specification.',
+    buyer: 'brand activation agencies, exhibition teams, event-rental companies, retailers, venue marketers, and sports or hospitality sponsors',
+    application: 'exhibition branding, retail launches, sponsor visibility, event entrances, photo points, and indoor or outdoor promotional displays subject to site approval',
+    options: 'oval or alternate display silhouette, logo scale and placement, print colors, base proportions, lighting treatment where specified, viewing direction, blower interface, anchoring, accessories, and export packing',
+    faqQuestions: ['What does this inflatable logo display show in the supplied product image?', 'How should I plan the 3 x 3 x 4 m logo display at a venue?', 'Can the oval graphic and red base be customized for a sponsor or brand?', 'Does the illuminated appearance mean lighting and electrical equipment are included?', 'What display, blower, anchoring, and site details should an event team confirm?', 'What should I include in an inflatable logo display factory quotation request?'],
+    cardSummary: '3 x 3 x 4 m inflatable logo display with an oval branded panel and red base for exhibitions, launches, sponsor visibility, and event photo points.',
+  },
   'inflatable-dog-mascot': {
     displayTitle: 'Inflatable Dog Mascot',
     kind: 'mascot',
     keywords: ['inflatable dog mascot', 'giant inflatable dog', 'custom dog mascot inflatable', 'pet event inflatable display'],
+    researchTopics: ['Giant Inflatable Dogs', 'inflatable sports mascots', 'inflatable dog costumes', 'Inflatable Animal Party Decorations', 'Inflatable Mascots and Costumes'],
     visual: 'a friendly tan-and-white dog mascot with oversized features, sitting paws, a printed collar, and a 3 m event-scale silhouette',
     purpose: 'The dog character creates a memorable photo point, campaign landmark, or family-event display for pet adoption days, veterinary promotions, community events, and branded activations.',
     buyer: 'animal shelters, veterinary brands, pet retailers, event agencies, shopping centers, family venues, and promotional rental companies',
@@ -4916,6 +4987,7 @@ const advertisingDisplayProfiles: Record<string, AdvertisingDisplayProfile> = {
     displayTitle: 'Inflatable Cat Mascot Manufacturer',
     kind: 'mascot',
     keywords: ['inflatable cat mascot manufacturer', 'inflatable cat mascot', 'giant inflatable cat', 'custom cat mascot inflatable'],
+    researchTopics: ['inflatable cat costume', 'cat mascot costumes and mascots', 'Inflatable Mascots and Costumes', 'inflatable sports mascots', 'Inflatable Cartoon Characters'],
     visual: 'a large white-and-pink cartoon cat with bright eyes, a sitting pose, oversized paws, printed whiskers, and a 3 m family-event display scale',
     purpose: 'The friendly cat character helps pet brands, retailers, charities, and event teams create an approachable landmark for photo traffic, awareness campaigns, launches, and themed public events.',
     buyer: 'pet-product brands, cat shelters, veterinary groups, mall promoters, event agencies, retailers, and commercial display buyers',
@@ -4928,6 +5000,7 @@ const advertisingDisplayProfiles: Record<string, AdvertisingDisplayProfile> = {
     displayTitle: 'Football Team Spirit Inflatable Tunnel',
     kind: 'tunnel',
     keywords: ['football team spirit inflatable tunnel', 'bulldog inflatable tunnel', 'football team entrance tunnel', 'custom sports inflatable tunnel'],
+    researchTopics: ['Inflatable Football Tunnels and Sports Inflatables', 'Inflatable Football Helmets and Tunnels', 'Inflatable Football Costumes', 'Inflatable Football Targets'],
     visual: 'a blue team-entry tunnel with a large bulldog head, striped football jersey styling, a visible walk-through entrance, and sponsor-ready side panels',
     purpose: 'The bulldog-themed walk-through structure gives teams, schools, stadium events, and sponsors a high-energy player entrance and fan photo landmark built around approved branding and venue access conditions.',
     buyer: 'school athletic departments, football clubs, stadium-event teams, sports marketers, booster organizations, rental companies, and sponsor activation agencies',
@@ -6852,12 +6925,9 @@ function buildProductSeoTitle(product: Product) {
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return seoTitle(`${obstacleCourse.keywords[0]} | Commercial Course`);
   const advertisingDisplay = advertisingDisplayProfile(product);
-  if (advertisingDisplay) {
-    const suffix = advertisingDisplay.kind === 'tunnel' ? 'Custom Sports Tunnel' : 'Custom Mascot Display';
-    return seoTitle(`${advertisingDisplay.keywords[0]} | ${suffix}`);
-  }
+  if (advertisingDisplay) return seoTitle(advertisingDisplay.keywords[0]);
   const foodService = foodServiceProfile(product);
-  if (foodService && !isAirDancerProfile(product)) return seoTitle(`${foodService.keywords[0]} | Commercial Event Bar`);
+  if (foodService && !isAirDancerProfile(product)) return seoTitle(foodService.keywords[0]);
   if (isAirDancerProfile(product)) return seoTitle('Inflatable Air Dancer for Sale | Event Display');
   const waterSlide = waterSlideProfile(product);
   if (waterSlide) {
@@ -6947,7 +7017,7 @@ function buildProductMetaDescription(product: Product) {
   const advertisingDisplay = advertisingDisplayProfile(product);
   if (advertisingDisplay) return truncateMeta(`YIC manufactures ${advertisingDisplay.keywords[0]} for commercial events. ${product.dimensions.trim()}. Custom artwork, branding, and factory quotation.`, 158);
   const foodService = foodServiceProfile(product);
-  if (foodService && !isAirDancerProfile(product)) return truncateMeta(`YIC manufactures ${foodService.keywords[0]} for commercial poolside events. ${product.dimensions.trim()}. Custom branding and factory quotation.`, 158);
+  if (foodService && !isAirDancerProfile(product)) return truncateMeta(`YIC makes ${foodService.keywords[0]} for ${foodService.application}. ${product.dimensions.trim()} reference. Custom artwork and factory quote.`, 158);
   if (isAirDancerProfile(product)) {
     const profile = foodServiceProfiles[product.productSlug];
     return truncateMeta('YIC makes ' + profile.keywords[0] + ' for ' + profile.application + '. ' + product.dimensions.trim() + ', ' + product.material + '. Custom artwork and factory quote.', 158);
@@ -8425,6 +8495,36 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
       ],
     };
   }
+  if (product.productSlug === 'inflatable-pool-bar') {
+    const purpose = 'This inflatable pool bar is a commercial event display for poolside hospitality themes, rental packages, and branded activations. It is an inflatable structure, not a floating bar or a complete beverage-service installation; buyers should confirm counter layout, access, anchoring, and included equipment against the approved drawing.';
+    return {
+      ...base,
+      productType: 'commercial inflatable poolside bar display',
+      primaryBuyer: 'party-rental companies, pool venues, resorts, event producers, and brand activation teams',
+      purpose,
+      applications: [
+        { title: 'Poolside and resort event programs', text: 'Use the bar-themed display as a visual service point for a poolside event or resort activation after confirming the actual counter and equipment scope.' },
+        { title: 'Commercial rental and branded activations', text: 'Rental operators and campaign teams can assess the model for repeat event use, logo visibility, audience approach, and loading or storage requirements.' },
+        { title: 'Factory procurement', text: `Compare the listed ${product.dimensions.trim()} reference and ${product.material} with the venue plan, artwork, anchoring, blower, accessories, and destination requirements before requesting a quotation.` },
+      ],
+      planningPoints: [
+        `Plan around the ${product.dimensions.trim()} reference, then allow space for the service-facing side, staff, guest queue, blower access, anchoring, and spectator separation`,
+        'Confirm whether the intended placement is beside a pool or in a dry event area; the listing does not establish that this inflatable floats or is designed for water use',
+        'Approve the counter or opening layout, artwork, blower and anchoring arrangement, accessories, packing, and material in the final production drawing',
+      ],
+      customization: [
+        'Review the bar profile, counter opening, color palette, logo placement, and sponsor artwork against the event brief',
+        'Plan the approach, service-side access, guest queue, and display orientation for the actual venue',
+        'Confirm blower interface, anchoring, repair kit, accessories, storage, and export packing',
+      ],
+      operationNote: 'Before installation, review the approved site plan, secure anchoring, blower and cable position, guest separation, and weather exposure. Do not infer a wind rating or water-use capability from the product name or image.',
+      quoteItems: [
+        `Intended poolside or event use, venue type, and the listed ${product.dimensions.trim()} reference`,
+        'Service-facing layout, guest access, artwork, blower, anchoring, accessories, and any beverage-equipment interfaces that must be quoted separately',
+        'Quantity, destination, packing needs, and requested delivery schedule',
+      ],
+    };
+  }
   return {
     ...base,
     productType: isAdvertising ? `custom ${title} promotional display` : isThemePark ? `${title} themed play attraction` : isSlide ? `${isWetSlide ? 'commercial water' : 'commercial'} inflatable slide` : isTent ? 'commercial inflatable event shelter' : `${title} commercial inflatable game`,
@@ -8555,7 +8655,9 @@ function buildProductDetailContent(product: Product): DetailContent {
     const isTunnel = advertisingDisplay.kind === 'tunnel';
     const planningLead = isTunnel
       ? 'Confirm the player entrance route, venue access, overhead clearance, spectator separation, blower position, anchoring surface, and emergency egress around the actual stadium or school site'
-      : 'Confirm the listed display footprint, viewing direction, access route, overhead clearance, blower position, anchoring surface, visitor separation, and photo-queue area';
+      : advertisingDisplay.kind === 'logo-display'
+        ? 'Confirm the 3 x 3 m base footprint and 4 m height, logo viewing direction, access route, overhead clearance, blower and any specified lighting or power position, anchoring surface, visitor separation, and photo-queue area'
+        : 'Confirm the listed display footprint, viewing direction, access route, overhead clearance, blower position, anchoring surface, visitor separation, and photo-queue area';
     return {
       template,
       productType: advertisingDisplay.keywords[0],
@@ -8563,7 +8665,7 @@ function buildProductDetailContent(product: Product): DetailContent {
       purpose: advertisingDisplay.purpose,
       applications: [
         { title: advertisingDisplay.application, text: 'Match the final installation to the venue plan, approved artwork, and supervised guest or player flow.' },
-        { title: isTunnel ? 'Team entrances and sponsor activations' : 'Campaign visibility and photo traffic', text: isTunnel ? 'Plan the entry orientation, tunnel length, team timing, venue clearance, sponsor visibility, and controlled athlete and spectator access before each use.' : 'Use the character silhouette as an approachable landmark for photo traffic, retail visibility, campaigns, and family events after reviewing the actual site conditions.' },
+        { title: isTunnel ? 'Team entrances and sponsor activations' : advertisingDisplay.kind === 'logo-display' ? 'Logo visibility and sponsor presentation' : 'Campaign visibility and photo traffic', text: isTunnel ? 'Plan the entry orientation, tunnel length, team timing, venue clearance, sponsor visibility, and controlled athlete and spectator access before each use.' : advertisingDisplay.kind === 'logo-display' ? 'Plan the logo hierarchy, reading distance, viewing direction, surrounding event graphics, and visitor/photo traffic around the oval panel and base.' : 'Use the character silhouette as an approachable landmark for photo traffic, retail visibility, campaigns, and family events after reviewing the actual site conditions.' },
         { title: 'Commercial rental and repeat-event operations', text: `Review inflation, anchoring, inspection, cleaning, drying, transport, storage, artwork approval, and repeat-event handover before adding this ${advertisingDisplay.keywords[0]} to an operating fleet.` },
       ],
       planningPoints: [
@@ -8573,7 +8675,7 @@ function buildProductDetailContent(product: Product): DetailContent {
       ],
       customization: [
         advertisingDisplay.options,
-        isTunnel ? 'Team-specific colors, mascot artwork, jersey or crest graphics, sponsor panels, entry orientation, and coordinated stadium-event graphics' : 'Campaign-specific colors, character details, printed logos, sponsor panels, photo-backdrop graphics, and coordinated promotional-display artwork',
+        isTunnel ? 'Team-specific colors, mascot artwork, jersey or crest graphics, sponsor panels, entry orientation, and coordinated stadium-event graphics' : advertisingDisplay.kind === 'logo-display' ? 'Oval panel proportions, logo size and placement, base color, print contrast, viewing direction, and lighting treatment if included in the final specification' : 'Campaign-specific colors, character details, printed logos, sponsor panels, photo-backdrop graphics, and coordinated promotional-display artwork',
         'Approved blower or inflation equipment, anchoring, repair kit, carry or storage bags, accessories, and export packing',
       ],
       operationNote: isTunnel
@@ -10144,7 +10246,14 @@ export function productCardLabel(product: Product) {
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return `${material} · ${obstacleCourse.keywords[0]} · Custom artwork`;
   const advertisingDisplay = advertisingDisplayProfile(product);
-  if (advertisingDisplay) return `${material} · ${advertisingDisplay.kind === 'tunnel' ? 'Team entrance tunnel' : 'Custom event mascot'} · OEM artwork`;
+  if (advertisingDisplay) {
+    const format = advertisingDisplay.kind === 'tunnel'
+      ? 'Team entrance tunnel'
+      : advertisingDisplay.kind === 'logo-display'
+        ? 'Brand logo display'
+        : 'Character mascot display';
+    return `${material} · ${format} · OEM artwork`;
+  }
   const foodService = foodServiceProfile(product);
   if (foodService) return `${material} · ${foodService.keywords[0]} · Custom branding`;
   const interactiveProfile = interactiveGameProfile(product);
@@ -10211,6 +10320,16 @@ function buildProductFaqs(product: Product) {
       { question: 'Which market documents can I request for this jungle slide?', answer: 'Give YIC the destination country and intended use. Request the applicable product and material records and confirm which documents cover the selected configuration and blower before purchase.' },
     ];
   }
+  if (product.productSlug === 'inflatable-pool-bar') {
+    return [
+      { question: 'What is an inflatable pool bar used for in commercial event programs?', answer: `It is a bar-themed inflatable display for poolside hospitality themes, rental packages, and branded activations—not a floating structure. The catalog lists ${product.dimensions.trim()} and ${product.material}; confirm the counter, opening, blower, and included accessories in the approved specification.` },
+      { question: `How should a buyer plan the ${product.dimensions.trim()} poolside-bar footprint?`, answer: 'Allow extra space beyond the listed reference for the service-facing side, staff, guest queue, blower access, anchoring, entry and exit, and spectator separation. Check the venue plan and delivery route before selecting the final placement.' },
+      { question: 'Does the inflatable pool bar float or include a complete beverage station?', answer: 'The product name and image do not establish flotation or a complete operating bar. Confirm separately whether counters, refrigeration, plumbing, power, beverage equipment, or other service accessories are included; do not plan water use unless the factory confirms it in writing.' },
+      { question: 'Can the poolside bar display be customized for a rental fleet or brand activation?', answer: 'YIC can review the bar profile, opening layout, color palette, logo placement, and sponsor artwork against the project brief. Send brand files, venue plan, viewing direction, quantity, destination, and delivery timing so the final options can be confirmed.' },
+      { question: 'What site details should resort and event buyers confirm before setup?', answer: 'Confirm whether the placement is beside a pool or in a dry event area, then review the surface, anchoring, blower and cable position, service-side access, queue, guest separation, weather exposure, and venue rules. The listing does not state a water-use or wind rating.' },
+      { question: 'What should a commercial buyer include in a pool bar equipment quotation request?', answer: `Provide the venue and rental or activation use, site plan, service-facing layout, artwork, anchoring and blower requirements, equipment interfaces, quantity, destination, packing needs, and delivery date. Use ${product.dimensions.trim()} and ${product.material} as catalog references and have the factory confirm final scope.` },
+    ];
+  }
   const name = productDisplayTitle(product);
   const content = productDetailContent(product);
   const dimensions = /custom dimensions available/i.test(product.dimensions)
@@ -10271,9 +10390,19 @@ function buildProductFaqs(product: Product) {
     const terms = advertisingDisplay.keywords;
     const questions = advertisingDisplay.faqQuestions;
     const isTunnel = advertisingDisplay.kind === 'tunnel';
+    if (advertisingDisplay.kind === 'logo-display') {
+      return [
+        { question: questions[0], answer: `The supplied image shows a freestanding oval logo panel with a blue central graphic and red inflatable base. The catalog reference is ${product.dimensions.trim()} and the listed material is ${product.material}. Treat the displayed brand artwork as a visual reference; approve your own logo files and final print layout before production.` },
+        { question: questions[1], answer: `The catalog lists ${product.dimensions.trim()}. Reserve clearance for the 4 m height, viewing distance, visitor approach and photo queue, staff access, blower position, anchoring, and any power route required by the approved lighting configuration. Verify doors, ceilings, loading access, and venue rules from the actual site plan.` },
+        { question: questions[2], answer: `YIC can review the oval panel shape, logo scale, color contrast, base color, and viewing direction for an exhibition, sponsor, retail, or event brief. Provide vector artwork, brand colors, the required reading distance, venue plan, quantity, and destination so the final print areas and structure can be confirmed in the production drawing.` },
+        { question: questions[3], answer: 'The reference image appears illuminated, but it does not establish whether lights, wiring, a power supply, or installation service are part of the product. Ask the quotation to list each lighting and electrical component separately, including its interface and operating requirements; do not assume illumination is included from the image alone.' },
+        { question: questions[4], answer: `Confirm whether the display is for indoor or outdoor use, the 4 m overhead clearance, surface and anchoring plan, compatible blower, any lighting or power arrangement, weather exposure, viewing direction, and visitor separation. The catalog lists ${product.material}; obtain the final material, anchoring, blower, accessory, and operating details in the approved specification.` },
+        { question: questions[5], answer: `Share the intended campaign and venue, the ${product.dimensions.trim()} reference, logo vector files, color references, panel and base preferences, reading distance, lighting requirements, blower and anchoring needs, quantity, destination, packing, and delivery target. Request a written scope identifying whether lighting, power components, blower, anchors, and accessories are included.` },
+      ];
+    }
     return [
       { question: questions[0], answer: `${advertisingDisplay.purpose} The reference imagery shows ${advertisingDisplay.visual}. Related buyer searches include ${terms.slice(1).join(', ')}; confirm the approved artwork, accessories, and final operating scope in the production specification.` },
-      { question: questions[1], answer: `${/custom dimensions available/i.test(product.dimensions) ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} Reserve practical clearance for ${isTunnel ? 'the entry and exit route, athletes, spectators, blower, anchoring, and emergency access' : 'viewing, visitor photos, the blower, anchoring, staff access, and visitor separation'}. Confirm the final layout from the actual site plan.` },
+      { question: questions[1], answer: `${/custom dimensions available/i.test(product.dimensions) ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} Reserve practical clearance for ${isTunnel ? 'the entry and exit route, athletes, spectators, blower, anchoring, and emergency access' : advertisingDisplay.kind === 'logo-display' ? 'the 4 m overall height, viewing distance, visitor photos, blower and any specified power access, anchoring, staff access, and visitor separation' : 'viewing, visitor photos, the blower, anchoring, staff access, and visitor separation'}. Confirm the final layout from the actual site plan.` },
       { question: questions[2], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(advertisingDisplay.options)}. Send reference artwork, preferred colors, logo files, target height or footprint, venue conditions, quantity, destination, and delivery timing for a project-specific proposal.` },
       { question: questions[3], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final fabric grade, seams, printed graphics, base treatment, blower interface, accessories, and included equipment in the approved order specification.` },
       { question: questions[4], answer: `${content.operationNote} Include pre-use inflation, anchoring, seams, blower and cable checks, ${isTunnel ? 'entry-route and spectator-flow checks, ' : 'access and photo-zone checks, '}weather monitoring, cleaning, drying, repair-kit access, transport, and dry storage in the operating routine.` },
@@ -10294,6 +10423,193 @@ function buildProductFaqs(product: Product) {
     ];
   }
   if (foodService) {
+    if (product.productSlug === 'inflatable-christmas-taco-truck') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `The catalog title says “Christmas Taco Truck,” while the supplied reference image actually shows a green-and-white concession truck with a large triangular PIZZA roof sign, striped awning, serving counter, and wheel graphics. The listed reference is ${product.dimensions.trim()} in ${product.material}. Approve the intended theme and final artwork rather than assuming the current image is already a taco or Christmas design.` },
+        { question: q[1], answer: `Use ${product.dimensions.trim()} as the structure reference, then add clearance for the roof sign, front counter and customer queue, staff, entrance and exit, blower access, anchoring, delivery route, and spectator separation. Check overhead clearance and the approved placement against the actual event plan.` },
+        { question: q[2], answer: 'The pictured triangular pizza sign can be reviewed for replacement with approved taco, Christmas, or campaign artwork. Provide the exact wording, logo files, color references, and viewing direction; confirm final artwork, opening position, and counter layout in the approved production drawing.' },
+        { question: q[3], answer: `This is a themed inflatable event display. The listing and image do not confirm a road vehicle, commercial kitchen, cooking appliances, refrigeration, plumbing, electrical service, food-contact surfaces, or permits. Request any equipment interfaces and accessories as separate line items and confirm venue and local operating requirements.` },
+        { question: q[4], answer: 'Before installation, confirm the approved theme and artwork, venue height and access, counter-side workflow, queue, blower and cable position, anchoring, weather exposure, guest separation, and setup instructions. Do not infer food-preparation capability or an operating rating from the truck styling.' },
+        { question: q[5], answer: `Send the seasonal or food-brand brief, site plan, the ${product.dimensions.trim()} reference, intended roof-sign artwork, service-opening needs, logo files, blower and anchoring requirements, accessories, quantity, destination, packing, and target delivery date. Ask the quotation to confirm the final printed theme and every included component.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-food-truck-for-sale') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This listing is for a blue-and-white inflatable food-truck-themed event facade with a striped awning and front counter. It supports branded promotions, sampling, merchandise, ticketing, and supervised hospitality; it is not a drivable vehicle, trailer, or complete mobile kitchen. The catalog reference is ${product.dimensions.trim()}.` },
+        { question: q[1], answer: `Plan around the listed ${product.dimensions.trim()} reference, then reserve space for the front counter, staff, visitor queue, entry and exit, blower access, anchoring, delivery route, and spectator separation. Confirm the actual opening and counter orientation in the approved drawing and venue plan before setting the event flow.` },
+        { question: q[2], answer: 'A rental operator can package the inflatable food-truck facade for brand activations, festival frontage, sampling, merchandise, registration, or food-themed event programs. Treat “rental” as the buyer’s event-package use of the supplied display, not as a local consumer food-truck rental service; confirm transport, storage, setup, supervision, and any separate service equipment.' },
+        { question: q[3], answer: 'YIC can review food-truck graphics, awning colors, logo panels, menu or message boards, counter opening, entrance position, interior presentation, and sponsor artwork. Provide the campaign files, viewing direction, venue plan, target audience, quantity, destination, and timing so the feasible options are recorded in the approved production drawing.' },
+        { question: q[4], answer: `The listing specifies an inflatable structure in ${product.material}; it does not establish a commercial kitchen, cooking appliances, refrigeration, plumbing, electrical service, road-vehicle compliance, food-safety approval, or vending permits. Request the blower, anchors, counter furniture, accessories, equipment interfaces, and documentation as separate line items and confirm local venue or authority requirements.` },
+        { question: q[5], answer: `Share the intended promotional or rental-package use, venue and site plan, the ${product.dimensions.trim()} catalog reference, customer approach and counter layout, branding files, blower and anchoring needs, accessories, quantity, destination, packing requirements, and delivery target. The factory quotation should state exactly which display components and equipment interfaces are included.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-vendor-booth') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This candy-shop-style inflatable vendor booth can create a high-visibility frontage for vendor markets, art-show promotions, dessert displays, sampling, brand launches, and event hospitality. Its truck-shaped appearance and customer-facing counter distinguish it from a plain tent; confirm the exact opening and counter function in the approved drawing before assigning a sales or service workflow.` },
+        { question: q[1], answer: `The catalog reference is ${product.dimensions.trim()}. Add operating clearance for the customer approach and queue, staff, any planned entry, blower access, anchoring, neighboring booths, and venue circulation. Review the delivery path and approved layout because the listing dimensions describe the product, not the full event footprint.` },
+        { question: q[2], answer: `A conventional art-show or vendor tent typically uses a frame or canopy with open display sides; this product is an inflatable truck-style booth with themed surfaces and a counter-facing presentation. Compare the actual structure, opening, setup method, anchoring plan, packing needs, and approved drawing rather than assuming it provides the same open-sided layout as a standard canopy.` },
+        { question: q[3], answer: `The candy-shop sign, dessert graphics, colors, logo panels, menu display, service opening, and counter arrangement can be reviewed for another product line or event brand. Send brand files, viewing direction, venue plan, target audience, and the intended display or service flow so the factory can confirm model-specific options.` },
+        { question: q[4], answer: `For this ${product.dimensions.trim()} model, verify the approved setup and anchoring instructions, blower and cable placement, seams and openings, included accessories, cleaning and drying routine, transport, and dry storage. Confirm weather limits and any operating or venue restrictions from the applicable product documentation; do not infer a rating from its inflatable construction.` },
+        { question: q[5], answer: `Provide the vendor-market or event plan, product-display or sampling workflow, footprint and access requirements, artwork, service-opening and counter preferences, anchoring and blower needs, quantity, destination, packing needs, and delivery target. The listing uses ${product.material}; ask the quotation to confirm the final included accessories and structure scope.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-kiosk-booth-for-sale') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This ice-cream-truck-style inflatable kiosk creates a recognizable frontage for seasonal retail, brand advertising, sampling, guest information, or a supervised event display. Retail and mall operators can assess it as a portable themed kiosk; the listing does not describe a road vehicle or a complete fitted shop.` },
+        { question: q[1], answer: `Plan around the listed ${product.dimensions.trim()} reference, then add space for the service counter, staff, visitor queue, entry and exit, blower access, anchoring, and any nearby retail or event circulation. Check delivery access and the actual counter/opening layout against the approved drawing and mall or venue rules.` },
+        { question: q[2], answer: 'The ice-cream roof sign and themed artwork can be considered for a retail campaign, ticketing point, or another product promotion while retaining the booth’s actual inflatable-kiosk format. Provide logo files, message hierarchy, viewing direction, opening and counter needs, and venue guidelines for factory review.' },
+        { question: q[3], answer: `The catalog identifies ${product.material} and ${product.dimensions.trim()} for this model. Confirm from the approved order specification whether the blower, anchoring, counter furniture, shelves, lighting, electrical interfaces, and packing are included. The image alone does not establish refrigeration, food equipment, utility connections, mall approval, or retail permits.` },
+        { question: q[4], answer: 'Customization can be discussed for the ice-cream roof sign, color palette, logo and advertising panels, service opening, menu-board area, and counter presentation. Share the campaign artwork, venue requirements, customer approach, quantity, destination, and delivery timing so YIC can confirm which details are feasible for this kiosk.' },
+        { question: q[5], answer: `Send the intended retail, advertising, or hospitality use; venue plan and access route; the ${product.dimensions.trim()} catalog reference; required service opening and counter layout; artwork; blower and anchoring needs; accessories; quantity; destination; packing; and delivery target. List refrigeration, power, or other equipment separately and request written confirmation of the supplied scope.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-concession-stand-for-sale') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `The pink Snack Corner truck-style booth is a themed inflatable frontage for family days, school fairs, snack promotions, sampling, and supervised event-rental packages. Buyers can use the listed ${product.dimensions.trim()} reference when planning the display and service area; this is not a road vehicle or a complete food truck.` },
+        { question: q[1], answer: `Start with the catalog ${product.dimensions.trim()} footprint, then reserve space for the service window, counter approach, staff, customer queue, entrance and exit, blower, anchoring, and separation from other event activities. Verify the actual window and interior arrangement against the approved drawing and the venue access route.` },
+        { question: q[2], answer: 'The Snack Corner theme can be considered for snack, lemonade, or vendor-style promotions when the actual counter and service workflow fit the event. The product name or artwork does not establish that drink dispensers, refrigeration, food-preparation surfaces, plumbing, power, or permits are included; confirm those needs separately before using it as a service station.' },
+        { question: q[3], answer: `The listed structure uses ${product.material}; equipment and operating supplies are not established by that material description. Ask the quotation to specify the blower, anchoring, counter furniture, menu/sign panels, electrical or plumbing interfaces, repair kit, and packing individually. Confirm food-contact requirements, event rules, and any local vending or health approvals with the relevant authority.` },
+        { question: q[4], answer: 'YIC can review the Snack Corner sign, brand colors, logo artwork, menu-board area, service-window presentation, and counter layout for a rental fleet or campaign. Provide the artwork, expected viewing direction, intended products or display workflow, venue plan, quantity, destination, and timing so the factory can confirm feasible changes in the approved drawing.' },
+        { question: q[5], answer: `Include intended snack, sampling, or display use; venue plan; the ${product.dimensions.trim()} catalog reference; required service-window and queue layout; artwork; blower and anchoring needs; accessories; quantity; destination; packing; and delivery target. List any food equipment or utility connection as a separate requirement and request written confirmation of what the order includes.` },
+      ];
+    }
+    if (product.productSlug === 'blow-up-concession-stand') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This model is a green-and-white, pizza-truck-style inflatable concession display with a roof feature, striped awning, and customer-facing opening. It can provide branded frontage for pizza promotions, supervised sampling, festival counters, or event-rental packages; it is not a road vehicle or a complete mobile pizzeria.` },
+        { question: q[1], answer: `Use the catalog reference ${product.dimensions.trim()} to plan the structure footprint, then add clearance for the customer-facing window, staff position, queue, entry and exit, blower access, anchoring, nearby vendors, and spectator separation. Confirm the actual opening and counter arrangement from the approved drawing and venue plan before assigning the service flow.` },
+        { question: q[2], answer: 'The pizza roof feature, menu-board area, printed graphics, colors, sponsor logos, and counter-facing presentation can be reviewed for another pizza brand or campaign theme. Send the artwork, viewing direction, service-window preference, and venue layout so the factory can confirm model-specific changes in the production drawing.' },
+        { question: q[3], answer: `The catalog lists ${product.material} and a ${product.dimensions.trim()} reference. Compare those stated specifications, the approved drawing, seams and construction details, blower and anchoring requirements, printed artwork, packing, and order scope. Do not infer a wind rating, food-contact suitability, cooking capability, or regulatory approval from the material description alone; request applicable documentation for the ordered model.` },
+        { question: q[4], answer: 'A party-rental operator can assess this pizza-truck format as a themed frontage for food events, sponsor activations, sampling, or a concession-style package. Before adding it to a fleet, confirm setup and anchoring instructions, included accessories, loading and storage needs, cleaning and inspection routines, service workflow, and whether separate counter equipment or local event approvals are required.' },
+        { question: q[5], answer: 'Include the intended promotion or event use, site plan, customer approach and queue, artwork, requested opening or counter arrangement, blower and anchoring needs, accessories, quantity, destination, packing, and delivery target. The listing does not establish cooking appliances, refrigeration, electrical or plumbing connections, food-service permits, or a complete mobile kitchen, so list any such requirements separately for written confirmation.' },
+      ];
+    }
+    if (product.productSlug === 'inflatable-concession-stand') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This compact blue-and-white ${product.dimensions.trim()} inflatable concession stand has a truck-style facade, striped serving awning, and customer-facing counter opening. It gives event teams and rental operators a branded point for sampling, registration, ticketing, merchandise, or supervised food-service presentation; it is not a certified kitchen or road vehicle.` },
+        { question: q[1], answer: `Treat ${product.dimensions.trim()} as the structure reference only. Add space for the front counter approach, staff, customer queue, entry and exit, blower and anchoring access, neighboring vendors, and the event circulation route. Confirm the exact opening direction and counter setup in the approved drawing before laying out the stand.` },
+        { question: q[2], answer: 'The truck-style frontage can support supervised sampling or an event-service display when the actual opening and counter arrangement fit the workflow. A food-service theme does not establish food-contact surfaces, cooking equipment, refrigeration, plumbing, electrical service, health approval, or vending permits; confirm each requirement separately.' },
+        { question: q[3], answer: 'YIC can review the striped awning, truck graphics, colors, service-window presentation, counter layout, and logo panels for a food brand, lemonade campaign, party package, or advertising activation. Provide the artwork, service approach, venue plan, viewing direction, quantity, destination, and schedule for factory confirmation.' },
+        { question: q[4], answer: `For repeat rental or party use, verify the approved setup and anchoring instructions, blower placement, customer flow, counter and accessory scope, cleaning and drying routine, packing, transport, and storage. Confirm weather and venue restrictions from the actual product documentation; the inflatable construction alone does not set a rating.` },
+        { question: q[5], answer: `Include the event or rental use, ${product.dimensions.trim()} catalog reference, service or display workflow, opening and queue layout, branding files, blower and anchoring requirements, any separate food or beverage equipment interfaces, quantity, destination, packing, and delivery date. Ask the quotation to state all included and excluded components.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-concession-booth') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `YIC manufactures this candy-shop-style inflatable concession booth for event, vendor-display, sampling, and rental-program use. Buyers comparing suppliers should review the actual product images and drawing, the listed ${product.dimensions.trim()} reference, ${product.material}, branding scope, blower and anchoring requirements, packing, destination, and quotation terms. The booth is an inflatable structure, not a complete food-service installation.` },
+        { question: q[1], answer: `The catalog specification for this model is ${product.dimensions.trim()} and ${product.material}. Keep those listed product details as the comparison baseline; do not substitute a generic PVC thickness or assume that material alone establishes a wind rating, weather resistance, food-contact suitability, or regulatory approval. Ask YIC for the applicable material and product documentation for the ordered configuration.` },
+        { question: q[2], answer: `Plan the ${product.dimensions.trim()} reference footprint plus room for the front service/display opening, staff, visitor queue, entry and exit, blower access, anchoring, and separation from nearby activities. Confirm the serving-window and counter layout from the approved drawing, then check the venue route, surface, utilities, and local event or food-service requirements before assigning an operating role.` },
+        { question: q[3], answer: 'A party-rental operator can assess this candy-shop format as a themed frontage for family events, dessert displays, sampling, or a vendor-style rental package. Before adding it to a fleet, confirm the actual included components, setup and anchoring instructions, transport and storage needs, cleaning method, inspection routine, and whether the intended service activity requires separate equipment or approvals.' },
+        { question: q[4], answer: `The candy-shop sign, color palette, striped awning, menu panel, logo artwork, service opening, and counter treatment can be reviewed for a specific food brand or advertising campaign. Send the artwork, viewing direction, intended service/display workflow, and venue plan so the factory can confirm which changes fit this ${product.dimensions.trim()} model and document them in the final drawing.` },
+        { question: q[5], answer: 'The listing describes the inflatable booth; it does not by itself confirm a blower, anchors, counter furniture, cooking or refrigeration equipment, electrical or plumbing connections, food-safety approval, or vending permits. Ask for each required item and interface to be listed in the quotation and approved order specification, and have the venue or relevant authority confirm operating requirements.' },
+      ];
+    }
+    if (product.productSlug === 'inflatable-candy-shop') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This ${product.dimensions.trim()} brown-and-white inflatable candy shop is styled as a small confectionery truck, with a raised Candy Shop sign, striped awning, and broad counter opening. It can give a candy brand or rental operator a distinctive event frontage for supervised display, sampling, or Candyland-themed programming; the inflatable is not a fitted retail shop.` },
+        { question: q[1], answer: `Use ${product.dimensions.trim()} as the structure reference, then allow service-side working room, customer queue space, staff access, entry and exit, blower placement, anchoring, nearby booth circulation, and the event's delivery route. Confirm counter orientation and the actual opening arrangement in the approved drawing before assigning the workflow.` },
+        { question: q[2], answer: 'The candy-store presentation can support a branded sampling or display package, and candy-themed event décor can help shape the surrounding activation. Confirm the actual counter, service opening, accessory list, storage and setup requirements before adding it to a rental fleet; do not assume the booth supplies food-contact equipment or a retail fit-out.' },
+        { question: q[3], answer: 'YIC can review the Candy Shop roof sign, confectionery graphics, brown-and-white palette, striped awning, logo panels, service opening, and message-board area for a brand or event. Send the artwork, wording, viewing direction, target audience, venue plan, quantity, destination, and schedule for factory confirmation.' },
+        { question: q[4], answer: `The catalog lists ${product.material} and the ${product.dimensions.trim()} reference. These describe the inflatable product only; the listing does not establish candy stock, shelving, refrigeration, cooking or food-preparation equipment, power or plumbing, food-contact suitability, permits, or health approval. Specify any needed equipment and local operating requirements separately.` },
+        { question: q[5], answer: `Provide the candy display or sampling workflow, venue plan, ${product.dimensions.trim()} footprint reference, counter and queue layout, Candy Shop sign copy, logo and artwork files, blower and anchoring needs, accessories, quantity, destination, packing, and delivery target. Ask the quotation to confirm which booth components are included.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-tiki-bar-for-sale') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This is an inflatable tiki-themed bar display for event or poolside presentation, not a floating tiki boat. The listed model is ${product.dimensions.trim()} and uses ${product.material}; confirm counter openings, anchoring, and supplied accessories in the approved drawing and order specification.` },
+        { question: q[1], answer: 'Rental businesses can position it as a tropical focal point or hospitality display for poolside parties, resorts, and branded activations. It may fit a portable tiki-bar rental or inflatable pub-and-bar event package when the buyer rents the display as specified; it is not equipment intended to float or function as a complete bar.' },
+        { question: q[2], answer: `For outdoor tiki-bar or hut-style event planning, start with the ${product.dimensions.trim()} reference footprint, then add clear space for the service-facing side, staff, guest queue, entry and exit, blower, anchoring, and spectator separation. Confirm actual access and counter arrangement against the venue plan and approved drawing; the listing does not establish a weather rating.` },
+        { question: q[3], answer: 'Tiki artwork and event branding can be discussed for a rental fleet or campaign. Share the sign concept, logo files, colors, service-opening preference, target placement, quantity, and delivery destination so the factory can confirm which details fit this model.' },
+        { question: q[4], answer: 'The product listing establishes an inflatable display structure, not a complete operating bar. Do not assume that beverages, counters, refrigeration, plumbing, power, or service equipment are included; request each required item and utility interface in writing for confirmation.' },
+        { question: q[5], answer: `For a project-specific quote, provide the event or rental use, site plan, service-side access, artwork, any equipment or utility interfaces, quantity, destination, packing needs, and required delivery date. Use ${product.dimensions.trim()} and ${product.material} as the catalog reference while asking the factory to confirm the final specification.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-pool-tiki-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This 6 x 6 m yellow-and-white pavilion-style inflatable is a poolside tiki-bar display for resort hospitality, guest reception, sponsor service, and themed event packages. It is shown beside a pool, not as a floating bar or a complete beverage-service installation; confirm the service counter, equipment, and accessories in the approved drawing.` },
+        { question: q[1], answer: `Use the listed ${product.dimensions.trim()} reference for the structure, then allow extra clearance for the service side, staff, queue, entry steps, blower and anchoring access, delivery route, and separation from the pool edge. Match the layout to the actual site plan and the venue's poolside operating rules.` },
+        { question: q[2], answer: '“Pool use” here means a poolside event or hospitality setting. The listing does not establish flotation, water contact, or use in the pool; do not install it on or in the water unless YIC confirms that exact use in the approved specification.' },
+        { question: q[3], answer: 'The roof sign, red-curtain presentation, column treatment, front steps, counter-facing layout, and printed graphics can be reviewed for a resort, pool-club, or sponsor identity. Send logo files, sign wording, colors, service-side preference, venue plan, quantity, and timing so feasible changes can be recorded in the production drawing.' },
+        { question: q[4], answer: `For poolside tiki-bar rentals or pool-party packages, operators should confirm the venue footprint, guest circulation, pool-edge separation, anchoring and blower placement, power routing, setup and supervision procedures, cleaning and drying routine, and local venue rules. The product listing does not establish a weather rating or permission for wet-area installation; verify both from the approved documentation.` },
+        { question: q[5], answer: `Provide the resort or event plan, the ${product.dimensions.trim()} catalog reference, service counter and queue layout, pool-edge clearance, roof-sign and branding artwork, blower and anchoring requirements, accessories, quantity, destination, packing needs, and delivery date. Ask the quotation to state whether any counter furniture or beverage equipment is included.` },
+      ];
+    }
+    if (product.productSlug === 'blow-up-pool-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This pink-and-white ${product.dimensions.trim()} pavilion-style inflatable pool bar is a poolside event display with a large BAR roof sign, red curtains, front steps, and an open service frontage. Pool-bar and swim-up-bar themes can inform the event package, but the listing shows a poolside structure, not a floating bar or a complete beverage station.` },
+        { question: q[1], answer: `Plan around the ${product.dimensions.trim()} product footprint and add clearance for the service side, staff, guest queue, front steps, blower access, anchoring, cable routing, and safe separation from the pool edge. Confirm site access and the approved counter orientation before building a pool-party layout.` },
+        { question: q[2], answer: '“Swim-up bar” may describe a hospitality concept in pool-bar searches, but it does not verify that this inflatable can float, sit in water, or be used as a waterside platform. Treat it as a poolside event display unless YIC approves another installation method in writing.' },
+        { question: q[3], answer: 'The pink-and-white palette, BAR roof lettering, red-curtain treatment, front steps, and printed sponsor graphics can be reviewed for a resort, party-rental package, or beverage campaign. Share the artwork, sign wording, viewing direction, venue plan, quantity, and timing for model-specific confirmation.' },
+        { question: q[4], answer: `For pool-house, cabana, or pool-party applications, check guest circulation, pool-edge separation, anchoring, blower placement, protected power routing, setup supervision, and the venue's rules. Confirm weather limits and cleaning/drying requirements in the product documentation; do not infer wet-area suitability from the poolside theme.` },
+        { question: q[5], answer: `Include the ${product.dimensions.trim()} catalog reference, event or rental-package use, poolside site plan, access route, queue and service layout, branding, blower and anchoring needs, accessories, quantity, destination, packing, and delivery date. List refrigeration, plumbing, power, or beverage equipment separately for written scope confirmation.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-pool-bar-commercial') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This commercial inflatable pool bar is a white-and-red pavilion-style event structure with a branded roof fascia, red curtains, an open counter, and a ${product.dimensions.trim()} reference footprint. It is intended as a poolside hospitality and sponsor-service backdrop, not a floating bar; confirm its final role and included components in the order specification.` },
+        { question: q[1], answer: `Use ${product.dimensions.trim()} as the product reference, then add guest approach and queue space, staff working clearance, counter access, blower and anchoring zones, delivery access, and separation from the pool edge. Hotel and corporate teams should check the roof-fascia viewing angle and circulation plan against the actual venue drawing.` },
+        { question: q[2], answer: 'YIC can review the roof fascia, red-curtain pavilion look, column treatment, counter opening, and sponsor panels for a hotel, resort, or corporate activation. Provide brand files, sign copy, venue plan, service-flow requirements, quantity, destination, and target date so the approved production drawing records the final presentation.' },
+        { question: q[3], answer: 'No. The listing identifies a poolside inflatable bar display; it does not establish flotation or water installation. Keep it on a venue-approved poolside surface unless the manufacturer confirms a different use for this exact model in writing.' },
+        { question: q[4], answer: `For hotel, corporate, and rental use, verify the service layout, guest flow, pool-edge clearance, anchoring and blower placement, power routing, supervision, cleaning, drying, storage, and venue-specific rules. The listing does not specify a weather rating or authorize wet-area use; obtain those details from the approved documentation.` },
+        { question: q[5], answer: `Send the hotel or event plan, ${product.dimensions.trim()} product reference, roof-fascia artwork, counter and service layout, guest-flow requirements, pool-edge clearance, blower and anchoring needs, accessories, quantity, destination, packing, and delivery date. Ask the factory to list counter furniture, utilities, and beverage equipment as included or excluded items.` },
+      ];
+    }
+    if (product.productSlug === 'blow-up-tiki-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This orange-canopy, palm-column blow up tiki bar is a ${product.dimensions.trim()} tropical event counter for resort hospitality, branded beverage presentations, sampling, and rental packages. Tiki-bar, restaurant, and brewery themes help frame its visual setting; the product is an inflatable display, not a road-ready bar or complete beverage installation.` },
+        { question: q[1], answer: `Plan with the ${product.dimensions.trim()} catalog reference, then add working room for the counter-facing side, staff, visitor queue, blower, anchoring, cable routing, delivery access, and spectator separation. Check the approved drawing and venue rules before assigning it to an indoor, beach, or other event location.` },
+        { question: q[2], answer: `The catalog lists ${product.material} for this model. That material entry should be used as the comparison reference; it does not by itself establish a weather rating, flotation, fire classification, or approval for a particular site. Request the applicable product documentation and final order specification for the intended installation.` },
+        { question: q[3], answer: 'The orange canopy, palm details, bamboo-look counter, island-style emblem, colors, and logo panels can be reviewed for a tropical event, brewery promotion, or beverage-brand activation. Send artwork, sign wording, viewing direction, venue plan, quantity, and timeline to confirm which changes fit this model.' },
+        { question: q[4], answer: `For tiki-themed event or rental packages, set the customer approach and service workflow around the actual counter opening, and confirm setup, anchoring, blower placement, supervision, cleaning, drying, and storage procedures. Restaurant and brewery references describe possible event contexts only; the listing does not include alcohol, beverage equipment, utilities, permits, or a complete operating bar.` },
+        { question: q[5], answer: `Share the event or rental use, ${product.dimensions.trim()} footprint reference, service-side layout, tropical or campaign artwork, blower and anchoring needs, any equipment interfaces, quantity, destination, packing requirements, and delivery date. Ask the quotation to identify included counter components and accessories in writing.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-cocktail-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This brown bamboo-look cocktail counter has a thatched-style canopy, three palm features, colorful tiki-mask panels, and a wide front serving area. It creates a themed focal point for cocktail receptions, resort hospitality, beverage launches, and mobile-bar or event-rental packages; it is an inflatable display, not a complete fitted cocktail bar.` },
+        { question: q[1], answer: `Plan around the ${product.dimensions.trim()} reference, then provide clear space for the front counter, staff movement, guest queue, entry and exit, blower and anchoring, and the venue's delivery route. For a mobile cocktail-bar package, confirm how the structure will be transported, stored, and positioned at each event.` },
+        { question: q[2], answer: 'The thatched canopy, tiki-mask graphics, bamboo-look front panels, palm details, colors, and logo placement can be reviewed against a resort, wedding, or beverage-brand brief. Send the campaign artwork, preferred viewing direction, counter-opening needs, venue plan, quantity, destination, and schedule for factory confirmation.' },
+        { question: q[3], answer: 'No drink-making, refrigeration, plumbing, electrical, glassware, or bar equipment is established by the inflatable product listing. If the event plan needs those items or utility interfaces, list them separately and ask the quotation to identify what is included in the inflatable order.' },
+        { question: q[4], answer: `For cocktail receptions and repeat rental events, check the service-side layout, guest flow, setup and anchoring instructions, blower placement, power routing, cleaning and drying, packing, and storage. Confirm weather exposure and venue permissions from the applicable documentation rather than inferring them from the tropical canopy design.` },
+        { question: q[5], answer: `Include the ${product.dimensions.trim()} catalog reference, venue and event type, cocktail-service workflow, counter access and queue plan, canopy and tiki artwork, logo files, blower and anchoring needs, any separate equipment interfaces, quantity, destination, packing, and delivery date. Have the final scope recorded in the approved drawing and quotation.` },
+      ];
+    }
+    if (product.productSlug === 'blow-up-cocktail-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This custom-size tropical inflatable cocktail bar has a bamboo-look counter, thatched-style roof, palm columns, and tiki-mask artwork. It creates a defined hospitality focal point for resort events, beach-club activations, cocktail receptions, and branded rental packages; final dimensions and service layout are set for the project rather than assumed from a fixed catalog size.` },
+        { question: q[1], answer: 'Provide the site plan, target overall footprint and height, counter length, staff working side, visitor queue, entrance and exit, blower and anchoring zones, and the delivery route. Confirm whether the proposed layout leaves enough circulation for the venue’s event brief before the factory prepares a final drawing.' },
+        { question: q[2], answer: 'The thatched roof, bamboo-look counter, palm and tiki-mask details, color palette, sponsor logos, and service-opening positions can be reviewed around a resort or campaign identity. Send the artwork, venue elevation or layout, viewing direction, dimensions, and service-flow requirements so YIC can confirm a manufacturable configuration.' },
+        { question: q[3], answer: 'It can provide a themed visual counter for beverage display, sampling, reception, or guest interaction, but the listing does not confirm a working bar, drink-making equipment, refrigeration, plumbing, electrical supply, or bar furniture. List each required item or utility interface separately and request written confirmation.' },
+        { question: q[4], answer: 'For a custom event bar, plan staff and guest circulation, service access, anchoring, blower and cable placement, setup supervision, cleaning and drying, storage, and venue-specific restrictions. Confirm material, exposure limits, and operating instructions for the final configuration from the approved product documentation.' },
+        { question: q[5], answer: 'Share the event type and site plan, desired overall dimensions, counter and opening layout, guest-flow plan, roof and tropical artwork, logo files, blower and anchoring needs, equipment interfaces, quantity, destination, packing, and delivery target. Request a final drawing and quotation that itemize the confirmed specification.' },
+      ];
+    }
+    if (product.productSlug === 'pop-up-tent-food-truck') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: `This listing is for an inflatable food-truck-themed event display, not a road vehicle. The catalog reference is ${product.dimensions.trim()} in ${product.material}; confirm the actual opening, interior layout, and included accessories in the approved drawing and order specification.` },
+        { question: q[1], answer: 'For culinary-entertainment events, food brands, vendor-market organizers, and rental businesses can use the truck-themed structure as recognizable event frontage for promotion or a planned display. “Food truck” describes the visual theme here; it does not establish a complete mobile vending or food-preparation unit.' },
+        { question: q[2], answer: `Food-truck and mobile-food-service businesses may consider it as a vendor-tent or pop-up party-tent-style display, not as a road vehicle or kitchen. Start with the ${product.dimensions.trim()} reference footprint, then plan room for the display-facing side, staff, visitor queue, entry and exit, blower, anchoring, and neighboring vendor flow. Confirm the actual opening and interior layout from the approved drawing before assigning a service role.` },
+        { question: q[3], answer: 'Truck graphics and vendor-tent presentation can be discussed for event or rental use. Send logo and sponsor files, preferred colors, sign or menu-display concept, required opening layout, target venue, quantity, and destination so the factory can confirm model-specific options.' },
+        { question: q[4], answer: 'The listing does not establish a commercial kitchen, cooking appliances, plumbing, electrical service, food-safety approval, or mobile vending capability. Treat those as unconfirmed unless they are explicitly included and documented in the approved specification.' },
+        { question: q[5], answer: `Include the intended display or event use, venue plan, required access and queue layout, artwork, any equipment interfaces, quantity, destination, packing needs, and delivery date. Use ${product.dimensions.trim()} and ${product.material} as the catalog reference and have the factory confirm the final configuration.` },
+      ];
+    }
     const terms = foodService.keywords;
     const questions = foodService.faqQuestions;
     return [
