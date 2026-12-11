@@ -3484,12 +3484,13 @@ const productGalleryImageAltOverrides: Record<string, string[]> = {
     'Interior close view of the white padded floor and wall panels',
     'Product rendering of the white wedding jumper with its front entry',
   ],
+  // The mixed pink water-slide topic was reviewed, but this pictured model is bounce-only.
   'pink-castle-bouncer': [
-    'Pink castle bouncer with pointed turrets and a square front entrance',
-    'Angled view of the pale pink castle walls and entry step',
-    'Front view showing the open doorway and pink padded floor',
-    'Side view of the castle jumper and its raised corner posts',
-    'Interior view of the pink bounce area and padded wall seams',
+    'Pale pink square bounce house with four rounded corner columns and padded front step',
+    'Side angle showing the pale pink bounce walls and open overhead frame',
+    'Front view into the pink bounce area beneath its open square frame',
+    'Angled view of the pale pink bounce house and raised padded perimeter base',
+    'Rear corner view of the pink bounce house with blower tube and anchor points',
   ],
   'commercial-white-bounce-house-for-sale': [
     'White commercial bounce house with raised turret corners and a front step',
@@ -4437,6 +4438,32 @@ const categorySixthFaqs: Record<string, { question: string; answer: string }> = 
   'Inflatable Theme Park': { question: 'What should a custom inflatable park project brief contain?', answer: 'Include the venue plan, ceiling and access limits, target age groups, activity zones, desired modules, guest flow, installation phases, theme references, destination, quantity, and target opening date. The factory and venue team can then review a layout and order scope against the real project.' },
 };
 
+const categorySemrushResearchTopics: Record<string, string[]> = {
+  'Bounce House': ['Inflatable Bounce Houses and Events', 'Bounce House and Party Rentals', 'Bounce House Materials and Setup', 'Indoor Bouncy Castle and Party Rentals', 'Bounce House Events and Attractions'],
+  'Bounce House Combo': ['5-in-1 Bounce House Combos', 'Inflatable Bounce Houses and Combos', 'Inflatable Bounce Houses and Events', 'Bounce House Materials and Setup', 'Bounce House and Party Rentals'],
+  'Bumper Ball': ['Bumper Ball Game', 'Inflatable Bumper Balls and Body Bumpers', 'Bubble Football and Rental Services', 'zorb ball rental', 'Carnival and Party Rental Equipment'],
+  'Inflatable Water Park': ['Inflatable Water Slides and Parks', 'Inflatable Entertainment and Parks', 'Water Park Attractions and Rides', 'Inflatable Parks and Family Entertainment Centers', 'Waterpark and Splash Attractions'],
+  'Inflatable Games': ['Inflatable and Interactive Party Games', 'Inflatable Carnival Games', 'Inflatable Games and Carnival Inflatables', 'Inflatable Basketball Games and Accessories', 'Leisure Inflatables'],
+  'Advertising Inflatable': ['Custom and Advertising Inflatables', 'Inflatable Food and Advertising', 'Inflatable Party Props and Accessories', 'Inflatable Decorations and Accessories', 'Inflatable Pillars and Advertising Structures'],
+  'Inflatable Slide': ['Inflatable Water Slides for Outdoor Fun', 'Inflatable Water Slides and Parks', 'Water Slides and Inflatable Play Areas', 'Inflatable Water Slides and Bouncers', 'Water Slides and Inflatable Pools'],
+  'Inflatable Theme Park': ['Inflatable Entertainment and Parks', 'Inflatable Parks and Family Entertainment Centers', 'Inflatable Play Zones and Parks', 'Inflatable Water Slides and Parks', 'Inflatable Playspaces'],
+};
+
+const categorySemrushFaqs: Record<string, { question: string; answer: string }> = {
+  'Bounce House': { question: 'How should a rental company compare bounce-house styles for its fleet?', answer: 'Compare classic jump houses, themed castles, white event styles, and sport designs by the actual model footprint, user group, entry, listed features, transport, storage, and customer packages. A style label does not establish a slide or other feature.' },
+  'Bounce House Combo': { question: 'What should I compare when a bounce-house combo is described as multi-in-one?', answer: 'Verify each play feature in the product photographs, dimensions, and approved drawing. Compare the bounce area, any slide, ball pit or hoop, direction of entry and exit, and whether a water-use configuration is actually specified.' },
+  'Bumper Ball': { question: 'How should a rental company distinguish bumper balls from zorb balls when sourcing equipment?', answer: 'Searches for bumper-ball games, bubble-football rentals, and zorb-ball rentals can refer to different activity formats. Identify the exact product design and intended use, then compare the listed diameter, participant group, set quantity, material specification, carrying and inflation equipment, repair items, packed dimensions, and storage plan. Confirm the playing surface, run-off, and supervision plan with the venue before building a rental set.' },
+  'Inflatable Water Park': { question: 'How does a commercial inflatable water park differ from a consumer pool inflatable?', answer: 'A commercial water park is a connected project layout planned around a verified water area, depth, access, anchoring, modules, capacity, and supervision. Individual consumer pool inflatables do not establish a suitable commercial park configuration.' },
+  'Inflatable Games': { question: 'How can a rental business compare inflatable games with different play rules?', answer: 'Compare the actual objective, target or player layout, scoring, ball or accessory scope, round and reset time, staffing, queue, footprint, transport, and storage. Similar search phrases can describe unrelated toy, pool, or arcade equipment.' },
+  'Advertising Inflatable': { question: 'What should a buyer confirm when selecting an inflatable advertising display?', answer: 'Define whether the model is a kiosk, service counter, bar, mascot, air dancer, tunnel, or logo display. Then verify viewing direction, function, counter or access layout, artwork panels, lighting or power if required, anchoring, and included accessories in the selected product specification.' },
+  'Inflatable Slide': { question: 'How should buyers distinguish commercial water slides from pool or dry-slide products?', answer: 'Check the exact listing and drawing for wet-use approval, water delivery, landing or pool layout, drainage, anchoring, and operating instructions. A nearby pool or a slide in a combo does not by itself confirm a water-slide configuration.' },
+  'Inflatable Theme Park': { question: 'What turns a set of inflatable attractions into a theme-park project?', answer: 'A project brief coordinates the site plan, activity zones, target users, module sequence, guest circulation, access and exits, supervision positions, artwork, installation, and expansion plan. Confirm each attraction against its own specification.' },
+};
+
+export function categorySemrushTopics(category: string) {
+  return categorySemrushResearchTopics[category] ?? [];
+}
+
 export function categorySeoProfile(category: string): CategorySeoProfile {
   const profile = categorySeoProfiles[category] ?? {
     title: `Commercial ${category} | OEM Manufacturer | YIC`,
@@ -4456,7 +4483,9 @@ export function categorySeoProfile(category: string): CategorySeoProfile {
   return {
     ...profile,
     buyers,
-    faq: categoryFaqs,
+    faq: categorySemrushFaqs[category]
+      ? [...categoryFaqs.slice(0, 5).filter((faq) => faq.question !== categorySemrushFaqs[category].question), categorySemrushFaqs[category]]
+      : categoryFaqs,
   };
 }
 
@@ -4683,6 +4712,8 @@ function initializeProductDescriptions() {
 }
 
 export function productDescription(product: Product) {
+  const researched = searchConsoleProductResearch[product.productSlug];
+  if (researched) return normalizeCustomDimensionWording(researched.summary);
   initializeProductDescriptions();
   return normalizeCustomDimensionWording(productDescriptionCache!.get(product.slug) ?? buildProductDescriptionSummary(product));
 }
@@ -7097,11 +7128,36 @@ function buildProductMetaDescription(product: Product) {
 }
 
 function buildProductKeyFeatures(product: Product) {
+  const researched = searchConsoleProductResearch[product.productSlug];
+  if (researched) return [
+    researched.summary,
+    ...researched.detail.planningPoints.slice(0, 2),
+    `Listed construction: ${product.material}`,
+    'Confirm the approved configuration, included accessories, and site requirements before ordering',
+  ];
   const detail = productDetailContent(product);
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
   const referenceDimensions = /custom dimensions available/i.test(product.dimensions)
     ? 'Project dimensions: confirm against the approved venue plan and order specification'
     : `Reference dimensions: ${product.dimensions.trim()}`;
+  if (product.productSlug === 'backyard-jump-house') return [
+    'Red-and-yellow castle face with blue corner towers and a front padded entry step',
+    `Enclosed bounce area with mesh windows · ${referenceDimensions}`,
+    `Listed construction: ${product.material}`,
+    'Confirm anchoring, blower interface, accessories, and event-site clearance before ordering',
+  ];
+  if (product.productSlug === 'commercial-grade-white-bounce-house') return [
+    'All-white castle profile with four pointed corner turrets and enclosed bounce space',
+    `Compact 3 × 3 × 2.4 m commercial reference size · ${product.material}`,
+    'White visual presentation for wedding, reception, and event-rental menus',
+    'Confirm entrance, access, anchoring, blower, and final configuration from the approved drawing',
+  ];
+  if (product.productSlug === 'palm-tree-bouncy-castle') return [
+    'Tropical bounce-only castle with palm-tree columns, brown walls, and a green front entry step',
+    `Reference dimensions: ${product.dimensions.trim()} · Listed material: ${product.material}`,
+    'Palm-leaf details and tropical printed panels create a recognizable theme for seasonal rental menus',
+    'Plan the 4.5 m square footprint, entry approach, anchoring, blower access, and supervised guest flow',
+  ];
   if (product.productSlug === 'blow-up-rock-climbing-wall') return [
     'Gray climbing face with colorful holds and a red-and-white padded base',
     `${referenceDimensions} · ${product.material}`,
@@ -7672,6 +7728,426 @@ const bounceHouseCoreKeywords: Record<string, string> = {
   'tropical-rainforest-water-slide-combo': 'tropical bouncy castle',
 };
 
+// Semrush US Prompt Research topics reviewed individually for these products.
+// Topic labels are recorded alongside each product so later copy reviews can
+// trace the page changes to actual query research rather than a shared template.
+const bounceHouseSemrushTopics: Record<string, string[]> = {
+  'modern-white-bounce-houses': [
+    'White Bounce Houses and Rentals',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+    'White Wedding Theme',
+  ],
+  'backyard-jump-house': [
+    'Backyard Bouncers and Inflatables',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+    'Bounce House Business Insights',
+  ],
+  'commercial-grade-white-bounce-house': [
+    'White Bounce Houses and Rentals',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+    'Bounce House Business Insights',
+  ],
+  // Semrush US Prompt Research, checked 2026-12-10 for "white bounce house for sale"
+  // and the adjacent query "commercial white bounce house". Only four relevant
+  // themes surfaced; unrelated holiday, brand, location, auction, and oversized-unit
+  // themes were excluded instead of forcing a fifth topic onto this 4 m model.
+  'commercial-white-bounce-house-for-sale': [
+    'White Bounce Houses and Rentals',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+  ],
+  // Semrush US Prompt Research, checked 2026-12-10 for "shell bounce house".
+  // Four themes fit this commercial 4 m shell-front jumper. Toy/mini topics do not:
+  // the results skew to consumer products and this catalog model is not mini-sized.
+  'shell-bounce-house': [
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+    'Inflatable Bounce Houses for Kids and Toddlers',
+  ],
+  'solid-blue-bounce-house': [
+    'Blue Bounce House',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+    'Bounce House Business Insights',
+  ],
+  'palm-tree-bouncy-castle': [
+    'Tropical Bounce House Rentals',
+    'Inflatable Palm Trees for Parties and Decor',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House Materials and Setup',
+    'Bounce House and Party Rentals',
+  ],
+  'bounce-house-with-basketball-hoop-inside': [
+    'Bounce House Materials and Setup',
+    'Indoor Basketball Hoop',
+    'Kids Indoor Basketball Hoops',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+    'Basketball Hoop Rental & Party Equipment',
+  ],
+  'disco-dome-bounce-house-for-sale': [
+    'Disco Dome Party Rentals',
+    'Bounce House Locations and Events',
+    'Bounce House and Party Rentals',
+    'Inflatable Bounce Houses and Events',
+    'Indoor Bounce House Rentals in Forney and Mesquite',
+  ],
+  'heavy-duty-inflatable-bounce-house': [
+    'Inflatable Bounce House Rentals',
+    'Inflatable Bounce House Equipment',
+    'Inflatable Bounce Houses and Jumpoline Equipment',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House and Party Rentals',
+  ],
+  'white-wedding-bounce-house': [
+    'White Bounce Houses and Rentals',
+    'Wedding Inflatables and Bounce Houses',
+    'White Wedding Theme',
+    'Bounce House and Party Rentals',
+    'Bounce House Materials and Setup',
+    'Inflatable Bounce Houses and Events',
+  ],
+  'pink-castle-bouncer': [
+    'Pink and Purple Bounce House Rentals',
+    'Pink Inflatable Water Slides and Bounce Houses',
+    'Princess Bounce House Rentals',
+    'Inflatable Bounce Houses and Events',
+    'Bounce House Materials and Setup',
+  ],
+};
+
+type SearchConsoleProductResearch = {
+  keyword: string;
+  topics: string[];
+  summary: string;
+  detail: Omit<DetailContent, 'template'>;
+  faqs: Array<{ question: string; answer: string }>;
+};
+
+// Product-specific research from the Search Console priority URLs and Semrush
+// US Prompt Research (2026-12-11). Topic choices and copy follow each pictured
+// model; no shared FAQ or product-content template is applied here.
+const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch> = {
+  'christmas-inflatable-gingerbread-house': {
+    keyword: 'Christmas inflatable gingerbread house',
+    topics: ['Inflatable Gingerbread Decorations and Costumes', 'Giant Gingerbread Man Inflatables', 'Christmas Inflatable Decorations', 'Inflatable Christmas Decorations', 'Inflatable and Themed Party Decorations'],
+    summary: 'The gingerbread-house artwork makes this inflatable a seasonal event landmark for Christmas markets, mall activations, and family photo zones. Confirm whether the order includes only the pictured structure or any adjacent play pieces, plus the final artwork, access, anchoring, and venue footprint.',
+    detail: {
+      productType: 'gingerbread-house themed Christmas event inflatable', primaryBuyer: 'seasonal event producers, shopping centers, family attractions, and holiday rental operators', purpose: 'The house-shaped confectionery artwork gives a holiday installation a recognizable photo point or themed event entrance. The catalog lists project-specific dimensions, so the footprint and use must be set against the actual venue plan.',
+      applications: [
+        { title: 'Christmas markets and winter festivals', text: 'Use the gingerbread-house theme as a seasonal landmark after checking visitor circulation, entry clearance, weather exposure, anchoring, and the approved installation plan.' },
+        { title: 'Mall and retail activations', text: 'Plan a branded holiday photo point around sightlines, queue space, surrounding displays, and accessible visitor routes.' },
+        { title: 'Seasonal rental programs', text: 'Compare packed dimensions, artwork durability, setup access, storage, and whether any adjacent play elements are included in the selected order.' },
+      ],
+      planningPoints: ['Confirm project dimensions and full setup envelope with the approved drawing; the catalog does not state a fixed size.', 'Separate the house structure from any neighboring play feature and ask for each included item to be listed in the quotation.', 'Plan visitor queues, photo angles, access, anchoring, blower placement, weather exposure, and venue operating rules.'],
+      customization: ['Gingerbread house artwork, roof and candy details, color palette, and sponsor graphics', 'Entrance position, visitor/photo use, and any separately specified play-zone connection', 'Project dimensions, anchoring, blower and accessories, packing, and seasonal storage'],
+      operationNote: 'Use the approved site plan and operating documentation for installation, visitor access, anchoring, weather limits, supervision, inspection, and storage.',
+      quoteItems: ['Venue plan, seasonal use, project dimensions, visitor flow, and indoor or outdoor conditions', 'Approved gingerbread artwork, entrance layout, and clear list of any included adjacent equipment', 'Quantity, destination, target delivery date, anchoring, blower, accessories, and packing'],
+    },
+    faqs: [
+      { question: 'What does the Christmas inflatable gingerbread house add to a seasonal event?', answer: 'Its confectionery house theme creates a recognizable holiday photo point or event landmark for Christmas markets, malls, and family attractions. The final use should be matched to the venue plan and approved artwork.' },
+      { question: 'Does the gingerbread house include the play area shown nearby?', answer: 'The adjacent imagery does not by itself define the supplied scope. Ask the quotation to list the gingerbread structure and any separate play equipment as distinct items before ordering.' },
+      { question: 'What dimensions should I plan for this gingerbread-house inflatable?', answer: 'The catalog lists project-specific dimensions rather than a fixed reference size. Send the venue plan and required envelope so YIC can confirm the proposed footprint and height in the approved drawing.' },
+      { question: 'Which seasonal decoration topics are relevant to this product?', answer: 'The closest Semrush themes include inflatable gingerbread decorations, giant gingerbread inflatables, Christmas inflatable decorations, and themed party decorations. This product is an event-scale house structure, so toy sets and unrelated yard ornaments do not describe its procurement use.' },
+      { question: 'What should a seasonal rental operator confirm before adding it to a fleet?', answer: 'Confirm the packaged contents, setup time and access, artwork, anchoring, blower, weather plan, storage volume, cleaning, inspection, and the venue rules for visitor queues and photo areas.' },
+      { question: 'What information should I send for a gingerbread-house quotation?', answer: 'Share the site plan, indoor or outdoor setting, desired project dimensions, quantity, destination, target event date, artwork, visitor use, and a clear list of accessories or adjacent equipment to quote.' },
+    ],
+  },
+  'inflatable-bumper-balls-for-adults-rental': {
+    keyword: 'inflatable bumper balls for adults rental',
+    topics: ['Inflatable Bumper Balls and Body Bumpers', 'Inflatable Push Bumpers', 'Inflatable and Interactive Party Games', 'Adult Inflatable Bouncy Castles and Jump Houses', 'Bumper Ball Game'],
+    summary: 'This 1.55 m diameter commercial TPU bumper ball is listed for adult group-play and rental use. Operators can plan set quantity, participant fit, playing surface, carrying and storage, and session turnover without conflating the product with children’s inflatable toys or ride-on bumper cars.',
+    detail: {
+      productType: 'adult inflatable bumper ball for supervised group play', primaryBuyer: 'bumper-ball rental operators, bubble-soccer providers, event companies, and sports activity businesses', purpose: 'The 1.55 m diameter TPU ball is a wearable body-bumper format for organized group sessions. The listed size and material are catalog facts; participant compatibility, included accessories, and operating instructions must be confirmed for the ordered model.',
+      applications: [
+        { title: 'Adult bumper-ball rental sessions', text: 'Build a session set around the intended participant group, rotation size, playing surface, run-off, staff position, and practical ball-handling workflow.' },
+        { title: 'Bubble soccer and team games', text: 'Use the body-bumper format for supervised group play after confirming activity rules, participant fit, boundaries, and session flow.' },
+        { title: 'Corporate and community events', text: 'Plan the number of balls, queue, changeover, transport, inspection, and dry storage around the event schedule.' },
+      ],
+      planningPoints: ['Catalog reference: 1.55 m diameter and Commercial TPU; confirm user fit and material details against the approved order.', 'Set quantity, participant rotation, playing surface, run-off, boundary, staff visibility, and venue rules.', 'Confirm inflation method, closures, repair items, cleaning, drying, carry bags, and packed dimensions in the quotation.'],
+      customization: ['Ball diameter and set quantity for the intended participant group', 'Team colors, logos, numbering, and other approved graphics', 'Inflation equipment, repair items, carrying bags, care instructions, and packing'],
+      operationNote: 'Operate only with the supplied model instructions, participant-fit guidance, suitable surface and run-off, inspection routine, and trained event supervision.',
+      quoteItems: ['Adult participant group, activity format, surface, number of simultaneous players, and session schedule', 'Required ball quantity, color or logo brief, inflation equipment, repair items, and carry bags', 'Destination, target date, packing, and any market-specific operating documentation'],
+    },
+    faqs: [
+      { question: 'What size and material are listed for this adult bumper ball?', answer: `The catalog lists a 1.55 m diameter and ${'Commercial TPU'}. Confirm participant fit, construction details, and the final material specification for the ordered unit.` },
+      { question: 'How should a rental operator choose a set quantity?', answer: 'Base the quantity on simultaneous players, participant rotation, session size, spare-unit policy, storage capacity, and the format of the planned bubble-soccer or bumper-ball activity.' },
+      { question: 'Which Semrush topics match adult inflatable bumper balls?', answer: 'The closest themes include inflatable bumper balls and body bumpers, inflatable push bumpers, and inflatable interactive party games. Children’s bouncing toys and bumper-car rides describe different equipment.' },
+      { question: 'What playing-area information matters for a bumper-ball session?', answer: 'Confirm the participant group, surface, boundaries, run-off, staff position, queue, and venue operating rules. Follow the instructions for the selected ball and the activity rather than assuming all formats share the same requirements.' },
+      { question: 'What should I check between rental bookings?', answer: 'Follow the care instructions and inspect the shell, handles, closure or valve, inflation condition, and visible damage. Clean, dry, repair, and store the ball as directed before returning it to service.' },
+      { question: 'What needs to be listed in a bumper-ball quote?', answer: 'YIC’s minimum order quantity is 1 unit. Ask the quotation to itemize diameter, TPU specification, inflation equipment, carry bags, repair items, packing dimensions, care instructions, destination, and delivery timing.' },
+    ],
+  },
+  'inflatable-wipeout-obstacle-course-rental': {
+    keyword: 'inflatable Wipeout obstacle course rental',
+    topics: ['Inflatable Obstacle Course Rentals', 'Inflatable Wipeout and Water Slide Rentals', 'Wipeout Ride at Amusement Parks', 'Inflatable Race Track Rentals and Attractions', 'Carnival and Party Rental Equipment'],
+    summary: 'This 8 m diameter Wipeout attraction is a circular inflatable mechanical game with a central rotating obstacle. Rental operators should plan the full round footprint, operator and participant zones, queue, power and control scope, and supervision; it is not a linear obstacle-course race lane.',
+    detail: {
+      productType: 'circular inflatable Wipeout mechanical challenge game', primaryBuyer: 'event rental companies, amusement operators, family entertainment centers, and festival producers', purpose: 'The 8 m diameter layout is a circular challenge arena with a central rotating obstacle. It is an operator-led Wipeout game rather than a linear race course; confirm the drive and control equipment, power, operating procedure, and included accessories against the order specification.',
+      applications: [
+        { title: 'Amusement and family entertainment venues', text: 'Plan the round attraction as a staffed challenge zone with clear entry, exit, viewing, and participant rotation.' },
+        { title: 'Rental and festival programs', text: 'Allow for the 8 m diameter footprint, setup access, queue, spectator buffer, operator station, anchoring, and any control or power equipment.' },
+        { title: 'Team and competitive events', text: 'Set participant rules, session timing, changeover, visibility, and supervision around the mechanical obstacle and venue operating plan.' },
+      ],
+      planningPoints: ['Catalog reference: 8 m diameter; reserve additional space for access, queue, spectators, anchoring, and operating staff.', 'Confirm the rotating obstacle drive, control station, power specification, included operator equipment, and emergency procedure in writing.', 'Use the approved layout to plan participant entry and exit, boundaries, supervision, surface, transport, and storage.'],
+      customization: ['Arena graphics, color palette, obstacle appearance, and event branding', 'Control and operator position, access layout, and site-specific equipment scope', 'Power details, blower and anchoring, packing, transport, and destination requirements'],
+      operationNote: 'This is an operator-led mechanical attraction. Use only its approved controls, power specification, operating instructions, supervision plan, and site layout.',
+      quoteItems: ['Venue plan, 8 m diameter reference, access route, surface, queue, and spectator area', 'Control and drive equipment, power voltage/frequency/plug, operator station, and included components', 'Quantity, event date, destination, artwork, anchoring, packing, and operating documentation'],
+    },
+    faqs: [
+      { question: 'Is this Wipeout product a linear inflatable obstacle course?', answer: 'No. The catalog and product imagery identify an 8 m diameter circular challenge arena with a central rotating obstacle. Plan it as a Wipeout mechanical game, not as a straight obstacle-course race lane.' },
+      { question: 'What footprint should an operator reserve?', answer: 'The listed reference is 8 m in diameter. Add space for access, participant entry and exit, queueing, spectators, operator controls, anchoring, and any venue-required clear zone.' },
+      { question: 'Which Wipeout equipment details should the quotation confirm?', answer: 'Ask YIC to identify the rotating obstacle drive and controls, power voltage and frequency, plug, operator station, included accessories, and any excluded venue or operator equipment.' },
+      { question: 'Which Semrush topics are relevant to this attraction?', answer: 'The closest topics include inflatable obstacle-course rentals, Wipeout and water-slide rentals, amusement-park Wipeout rides, and inflatable race-track attractions. The page should explain the circular mechanical challenge shown by this model.' },
+      { question: 'How can a rental company plan participant flow?', answer: 'Use the approved layout to separate entry, exit, waiting participants, spectators, and the operator. Confirm activity rules, session changeover, sightlines, and supervision for the actual equipment.' },
+      { question: 'What should I send when requesting a Wipeout quote?', answer: 'YIC’s minimum order quantity is 1 unit. Send the site plan, 8 m reference footprint, event schedule, intended participant group, destination, power details, artwork, and a list of controls and accessories that must be included.' },
+    ],
+  },
+  'inflatable-basketball-connect-4-game': {
+    keyword: 'indoor inflatable basketball Connect Four game',
+    topics: ['Basketball Connect 4 Games', 'Inflatable Basketball Games and Accessories', 'Basketball Arcade Games and Hoops', 'Inflatable and Interactive Party Games', 'Inflatable Games and Carnival Inflatables'],
+    summary: 'This Connect Four basketball attraction is a 3.6 × 3 × 3.6 m inflatable target game. Buyers should specify the ball supply, target-grid and scoring rules, shooting line, player turns, and event flow; unrelated pool hoops and toy-sized Connect Four sets do not represent this commercial game.',
+    detail: {
+      productType: 'inflatable basketball Connect Four target game', primaryBuyer: 'event rental businesses, family entertainment centers, schools, and interactive-game operators', purpose: 'The catalog describes a 3.6 × 3 × 3.6 m inflatable basketball Connect Four game. Its commercial value is the combined target-and-shooting activity; confirm grid layout, ball compatibility, scoring rules, and included basketballs rather than assuming accessories from the product name.',
+      applications: [
+        { title: 'Rental and party-game packages', text: 'Offer a turn-based shooting challenge with a marked approach, queue, clear spectator area, and an agreed reset or scoring process.' },
+        { title: 'FEC and carnival stations', text: 'Position the target so staff can see the grid, shooting line, players, and waiting guests during short repeat-play rounds.' },
+        { title: 'School and team events', text: 'Set team rotation, ball collection, round timing, and player boundaries around the actual target arrangement.' },
+      ],
+      planningPoints: ['Catalog reference: 3.6 × 3 × 3.6 m; check target height, approach, shooting line, access, and queue on the site plan.', 'Specify ball size and quantity, target grid, scoring and winning rules, reset process, and whether basketballs are included.', 'Confirm anchoring, blower, operator sightlines, spectator spacing, and indoor or outdoor venue requirements.'],
+      customization: ['Grid and hoop positions, target colors, scoring layout, and game instructions', 'Compatible basketball quantity, storage, and reset workflow', 'Printed event or sponsor graphics, dimensions, blower, anchoring, and packing'],
+      operationNote: 'Define a suitable shooting line, supervised turns, ball retrieval, reset rules, anchoring, and spectator separation for the approved model.',
+      quoteItems: ['Site plan and 3.6 × 3 × 3.6 m reference, shooting distance, queue, and operator position', 'Grid layout, rules, compatible ball specification and quantity, and included accessories', 'Quantity, destination, event schedule, graphics, blower, anchoring, and packing'],
+    },
+    faqs: [
+      { question: 'What is the listed size of this inflatable basketball Connect Four game?', answer: 'The catalog lists 3.6 × 3 × 3.6 m. Check the height, shooting approach, access, target view, queue, and spectator clearance against the venue plan.' },
+      { question: 'Does the product include basketballs?', answer: 'The listing does not confirm a basketball quantity. Ask the quotation to state ball size, number, storage, and whether the balls are included.' },
+      { question: 'What game rules should a buyer decide before ordering?', answer: 'Specify the target grid, how a successful shot registers, team or player turns, winning sequence, ball retrieval, and reset process so the activity matches the intended event.' },
+      { question: 'Which Semrush themes fit an inflatable Connect Four basketball game?', answer: 'Relevant topics include basketball Connect 4 games, inflatable basketball games, basketball arcade games, and interactive party games. Pool hoops and miniature table versions describe different products.' },
+      { question: 'How should an operator arrange the shooting and queue areas?', answer: 'Mark a shooting line, ball-return path, waiting queue, operator position, and spectator boundary on the site plan. Keep the target visible and follow the approved operating instructions.' },
+      { question: 'What should I include in a quotation request?', answer: 'YIC’s minimum order quantity is 1 unit. Share the intended event, 3.6 × 3 × 3.6 m reference, target rules and grid, ball requirements, artwork, destination, event date, blower, anchoring, and packing needs.' },
+    ],
+  },
+  'connect-four-basketball-inflatable': {
+    keyword: 'custom-size inflatable Connect Four basketball game',
+    topics: ['Basketball Connect 4 Games', 'Inflatable Basketball Games and Accessories', 'Inflatable and Interactive Party Games', 'Basketball Arcade Games and Hoops', 'Inflatable Games and Carnival Inflatables'],
+    summary: 'This custom-size Connect Four basketball game supports a made-to-order model for FEC programs, events, and rentals. Confirm the target grid, hoops, ball compatibility, game rules, shooting lane, and site dimensions in the drawing; Semrush Connect Four themes fit when interpreted as this full-size inflatable target game.',
+    detail: {
+      productType: 'custom-size inflatable basketball Connect Four game', primaryBuyer: 'event rental companies, family entertainment centers, schools, and custom attraction buyers', purpose: 'This made-to-order model is sized around the approved venue plan. It combines basketball shooting with a Connect Four-style objective; target layout, game rules, ball scope, and accessory details need written approval.',
+      applications: [
+        { title: 'Custom event attractions', text: 'Adapt the target arrangement and footprint to the event brief, shooting distance, player flow, and venue access.' },
+        { title: 'FEC and rental inventory', text: 'Specify a repeatable round format, ball return, queue position, storage, and operator sightlines before production.' },
+        { title: 'Branded team challenges', text: 'Coordinate team graphics, sponsor surfaces, target visibility, scoring explanation, and turn-taking for a staffed activity.' },
+      ],
+      planningPoints: ['No fixed catalog size is listed; provide the usable site dimensions, height clearance, access, and required shooting distance.', 'Approve the number and position of hoops, target-grid arrangement, ball specification, scoring rules, and reset method.', 'Confirm whether balls and other accessories are included, and plan anchoring, blower, queue, staff, spectators, and packing.'],
+      customization: ['Project footprint, target grid, hoop locations, shooting orientation, and access', 'Scoring rules, ball specification, quantity, return or storage arrangement, and instructions', 'Branding, colors, sponsor graphics, blower, anchoring, accessories, and packing'],
+      operationNote: 'Operate with the approved layout and rules, suitable basketballs, marked shooting distance, clear ball-return path, and supervised participant flow.',
+      quoteItems: ['Venue drawing, ceiling height, target area, shooting distance, access, and expected throughput', 'Target-grid configuration, hoop placement, rules, compatible balls, and included equipment', 'Quantity, event date, destination, artwork, blower, anchoring, accessories, and packing'],
+    },
+    faqs: [
+      { question: 'How does the custom-size basketball Connect Four game work?', answer: 'The made-to-order inflatable combines basketball shooting with a Connect Four-style target objective. Send the venue plan, required height, access route, shooting distance, and target footprint so YIC can prepare a project-specific drawing.' },
+      { question: 'How does the basketball version use the Connect Four objective?', answer: 'The design combines basketball shooting with a Connect Four-style target objective. Confirm how shots register, the target-grid arrangement, and the winning rule in the approved game specification.' },
+      { question: 'What basketball and target details must be specified?', answer: 'Agree on hoop positions, grid layout, compatible ball size and quantity, ball return, scoring explanation, turn-taking, and whether balls are part of the supply.' },
+      { question: 'Which research topics can inform this custom game page?', answer: 'Semrush shows basketball Connect 4 games, inflatable basketball games, interactive party games, and basketball arcade games. They support coverage of the game objective and player flow; miniature games and pool hoops do not match this product.' },
+      { question: 'What venue information helps the factory design the layout?', answer: 'Provide usable width and length, height clearance, shooting distance, access, target audience, session format, queue, operator position, and the planned indoor or outdoor setting.' },
+      { question: 'What should the quotation and drawing confirm?', answer: 'YIC’s minimum order quantity is 1 unit. The drawing and quotation should identify the project dimensions, target and hoop layout, rules, ball scope, graphics, blower, anchoring, accessories, packing, and destination.' },
+    ],
+  },
+  'inflatable-foam-pit-for-sale': {
+    keyword: 'inflatable foam pit for sale',
+    topics: ['Inflatable Foam Pits and Air Play Equipment', 'Gymnastics Foam Pit Equipment', 'Adult Inflatable Ball Pits', 'Inflatable Party Supplies', 'Inflatable Nightlife and Party Rentals'],
+    summary: 'The listed 10 × 10 m inflatable foam pit is a commercial contained activity area, not a filled foam pit supplied with cubes by default. Buyers should confirm the intended fill media, pit depth and wall layout, venue footprint, access, and the scope of any blower or accessories.',
+    detail: {
+      productType: 'commercial inflatable foam pit enclosure', primaryBuyer: 'family entertainment centers, gymnastics venues, event operators, and rental businesses', purpose: 'The catalog lists a 10 × 10 m inflatable foam-pit enclosure made from commercial-grade 0.55 mm PVC. That size and material describe the listed unit; foam cubes, padding, and fill are not confirmed as included and must be itemized separately.',
+      applications: [
+        { title: 'Gymnastics and training venues', text: 'Review the enclosure footprint, wall arrangement, access, landing plan, supervision, and compatibility with the venue’s approved training setup.' },
+        { title: 'FEC and adventure-play zones', text: 'Plan circulation, participant access, fill material, staff visibility, cleaning, inspection, and the full occupied play area.' },
+        { title: 'Commercial event installations', text: 'Confirm the packed volume, transport route, floor surface, anchoring, blower position, setup time, and any separately supplied fill or padding.' },
+      ],
+      planningPoints: ['Catalog reference: 10 × 10 m; verify wall height, interior area, access, and the complete surrounding clearance.', 'Specify the intended foam or other fill material and whether it is buyer-supplied or quoted as a separate line item.', 'Review venue use, participant flow, supervision, inspection, cleaning, anchoring, blower, transport, and storage.'],
+      customization: ['Pit footprint, wall height, entry locations, and internal layout', 'Color, logos, and facility or sponsor artwork', 'Blower, anchoring, repair items, carry bags, packing, and separately listed fill options'],
+      operationNote: 'Follow the venue-approved activity plan and the product instructions for fill, access, supervision, inspection, cleaning, and storage.',
+      quoteItems: ['Facility plan, clear height, intended activity, dimensions, and access route', 'Pit walls, entry layout, fill type and responsibility, and any separately supplied accessories', 'Quantity, destination, delivery target, blower, anchoring, packing, and installation constraints'],
+    },
+    faqs: [
+      { question: 'What size and material are listed for this inflatable foam pit?', answer: `The catalog lists 10 × 10 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm wall height, internal layout, seams, reinforcement, and final specification in the approved drawing.` },
+      { question: 'Are foam cubes included with the inflatable pit?', answer: 'The product listing does not confirm foam cubes or other fill as included. Ask the quotation to state the fill material, quantity, sourcing responsibility, and whether it is a separate supply item.' },
+      { question: 'Which foam-pit research topics match this commercial product?', answer: 'The closest topics include inflatable foam pits and air-play equipment, gymnastics foam-pit equipment, and adult inflatable pits. Children’s ball pits and decorative inflatables are separate intents.' },
+      { question: 'What should a gymnastics venue check before selecting the pit?', answer: 'Review the intended training activity, enclosure dimensions and wall layout, access, landing plan, fill, supervision, inspection, and compatibility with venue-approved procedures.' },
+      { question: 'How should a rental or event operator plan transport?', answer: 'Request packed dimensions and gross weight, then check vehicle capacity, crew handling, loading route, storage space, setup access, floor surface, blower, anchoring, and drying or cleaning workflow.' },
+      { question: 'What details should I send for a foam-pit quotation?', answer: 'YIC’s minimum order quantity is 1 unit. Send the venue drawing, 10 × 10 m reference, required wall layout, intended activity and fill type, destination, target date, and a list of blower, anchoring, accessories, and packing requirements.' },
+    ],
+  },
+  'inflatable-foam-pit-rental': {
+    keyword: 'inflatable foam pit rental',
+    topics: ['Inflatable Foam Pits and Air Play Equipment', 'Gymnastics Foam Pit Equipment', 'Foam Party Equipment and Rentals', 'Inflatable Nightlife and Party Rentals', 'Inflatable Rentals and Bounce Houses'],
+    summary: 'This project-size inflatable foam pit is listed with custom dimensions available. Rental businesses should plan the enclosure and fill as separate scope items, then quote by venue footprint, transport, setup, cleaning, staffing, and event duration; Semrush foam-party rental topics should not imply that foam machines are included.',
+    detail: {
+      productType: 'custom-size inflatable foam pit enclosure for event and venue programs', primaryBuyer: 'event rental companies, gymnastics facilities, FECs, and foam-play operators', purpose: 'The catalog leaves the dimensions project-specific. The page supports commercial purchase and rental-fleet planning for an inflatable enclosure; it does not establish that foam cubes, a foam machine, or event staffing are included.',
+      applications: [
+        { title: 'Rental-fleet planning', text: 'Estimate service area, packed transport, crew, setup and strike time, cleaning, inspection, storage, and event scheduling before accepting a booking.' },
+        { title: 'Gymnastics and activity programs', text: 'Define the enclosure layout, access, intended fill, supervised activity, and facility procedures with the venue operator.' },
+        { title: 'Foam-themed events', text: 'Clarify whether the event uses foam cubes, a foam machine, or another medium; these are distinct operating scopes and should not be assumed from the pit name.' },
+      ],
+      planningPoints: ['No fixed dimensions are listed; size the enclosure against the site plan, access, clear zones, and packed transport.', 'Separate the inflatable enclosure, foam cubes or fill, foam machine, staffing, and event services in the quote.', 'Plan setup, anchoring, blower, guest flow, cleaning, drying, storage, inspection, and event duration.'],
+      customization: ['Project-size footprint, wall height, entry points, and operator access', 'Brand graphics, colors, and activity layout', 'Enclosure, fill, machines, staffing, blower, anchoring, transport, and packing as clearly scoped quote items'],
+      operationNote: 'Confirm what is supplied and follow the responsible operator’s procedures for fill, equipment, guest access, supervision, cleaning, and storage.',
+      quoteItems: ['Event date and duration, venue plan, project footprint, access, and intended activity', 'Whether the scope is enclosure only or separately includes foam fill, a foam machine, accessories, or staffing', 'Quantity, destination, transport, setup, cleaning, anchoring, blower, and packing requirements'],
+    },
+    faqs: [
+      { question: 'Does the inflatable foam pit rental listing include foam or a foam machine?', answer: 'The product listing describes an inflatable foam-pit enclosure and does not establish that foam cubes, a foam machine, or event staffing are included. Request an itemized scope before booking or purchasing.' },
+      { question: 'How do rental businesses determine the pit size?', answer: 'The catalog lists project-specific dimensions. Share the venue footprint, access route, surrounding clearance, activity format, fill, and packed transport limits to establish a workable proposal.' },
+      { question: 'Which rental topics are relevant to this foam pit?', answer: 'Semrush surfaces inflatable foam-pit equipment, gymnastics foam pits, foam-party rentals, nightlife party rentals, and general inflatable rentals. Only the enclosure and separately confirmed equipment belong in this product’s scope.' },
+      { question: 'What costs and logistics should a rental operator account for?', answer: 'Confirm transport, crew, setup and strike, anchoring, blower, fill or machine scope, cleaning, drying, inspection, storage, staffing, and the duration and location of each event.' },
+      { question: 'Can the enclosure be customized for a venue or rental package?', answer: 'The project-specific dimensions allow the buyer to discuss footprint, wall height, access, colors, graphics, and operating layout. Approve the final drawing and equipment list before production.' },
+      { question: 'What should I provide for an inflatable foam-pit quotation?', answer: 'YIC’s minimum order quantity is 1 unit. Send the site plan, event schedule, desired footprint, intended fill and activity, whether equipment or staffing is needed, destination, and transport, setup, cleaning, and packing details.' },
+    ],
+  },
+  'pokemon-theme-bounce-house': {
+    keyword: 'Pokémon theme bounce house',
+    topics: ['Pokemon-themed Inflatable Bouncers', 'Pokemon Party Accessories', 'Inflatable Bounce Houses and Events', 'Bounce House and Party Rentals', 'Ball Pit Bounce Houses and Party Rentals'],
+    summary: 'This 5 × 5.5 × 4 m Pokémon-themed bounce house is listed in the Bounce House Combo category; verify the specific pictured features before describing it as a slide or ball-pit combo. The useful themes concern licensed character artwork, party/rental use, and model-level site planning.',
+    detail: {
+      productType: 'Pokémon-themed inflatable bounce house', primaryBuyer: 'party rental businesses, family entertainment centers, event operators, and themed-attraction buyers', purpose: 'The catalog reference is 5 × 5.5 × 4 m and specifies commercial-grade 0.55 mm PVC. The character theme provides visual differentiation; the exact play features and artwork rights must be confirmed from the product drawing and order scope.',
+      applications: [
+        { title: 'Character-themed rental packages', text: 'Assess the theme against customer demand, booking mix, site footprint, transport, cleaning, storage, and the graphic rights available for the intended market.' },
+        { title: 'Family events and FEC programs', text: 'Plan entry, guest flow, supervision, and the listed play layout for the venue rather than assuming features from the combo category label.' },
+        { title: 'Licensed or custom character projects', text: 'Confirm approved artwork files and the buyer’s right to use the requested characters before production begins.' },
+      ],
+      planningPoints: ['Catalog reference: 5 × 5.5 × 4 m and commercial-grade 0.55 mm PVC; verify the exact product features in the listing and drawing.', 'Confirm whether the chosen model includes a slide, ball pit, or other play feature; do not infer these from the category name.', 'Review access, clearance, anchoring, blower, supervision, transport, storage, and approved character-artwork rights.'],
+      customization: ['Approved character artwork, color palette, printed panels, and branding', 'Only the play features and layout shown in the approved drawing', 'Dimensions, blower, anchoring, accessories, packing, and destination-market requirements'],
+      operationNote: 'Use the confirmed product configuration and approved artwork. Follow the product instructions for setup, anchoring, supervision, inspection, and storage.',
+      quoteItems: ['Intended venue, 5 × 5.5 × 4 m reference, site plan, user group, and requested play features', 'Approved character graphics and documentation confirming rights for the intended use', 'Quantity, destination, target date, blower, anchoring, accessories, and packing'],
+    },
+    faqs: [
+      { question: 'What dimensions and material are listed for this Pokémon bounce house?', answer: `The catalog lists 5 × 5.5 × 4 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm these references and construction details against the approved drawing.` },
+      { question: 'Does this Pokémon-themed model include a slide or ball pit?', answer: 'The catalog category alone does not confirm those features. Check the product photographs and approved drawing, and ask the quote to list every included play section.' },
+      { question: 'Which Semrush themes are useful for this product page?', answer: 'Relevant themes include Pokémon-themed inflatable bouncers, party accessories, inflatable bounce houses and events, rentals, and ball-pit bounce houses. Toy products and unrelated licensed decor do not establish this model’s configuration.' },
+      { question: 'Can a rental operator use Pokémon character artwork?', answer: 'Confirm the right to use the requested character artwork in the intended territory and obtain approval before production. YIC should work from approved files and a confirmed rights brief.' },
+      { question: 'How should a rental company assess the model for its fleet?', answer: 'Compare the 5 × 5.5 × 4 m reference, actual play layout, venue access, transport, setup, cleaning, storage, anchoring, blower, and customer demand for character-themed bookings.' },
+      { question: 'What information belongs in the quotation request?', answer: 'YIC’s minimum order quantity is 1 unit. Send the site plan, intended use, confirmed play features, destination, delivery date, approved artwork and rights status, plus blower, anchoring, accessories, and packing requirements.' },
+    ],
+  },
+  'inflatable-foam-pit': {
+    keyword: 'inflatable foam pit',
+    topics: ['Inflatable Foam Pits and Air Play Equipment', 'Gymnastics Foam Pit Equipment', 'Adult Inflatable Ball Pits', 'Inflatable Party Supplies', 'Inflatable Dome Bubbles'],
+    summary: 'This inflatable foam pit is listed as a 5 × 5 m commercial PVC enclosure. Distinguish it from children’s ball pits and specify whether foam, padding, or other fill is supplied; buyers should evaluate the intended activity, enclosure access, fill depth, supervision, and facility fit.',
+    detail: {
+      productType: '5 × 5 m inflatable foam-pit enclosure', primaryBuyer: 'gymnastics and activity facilities, FECs, commercial event operators, and rental businesses', purpose: 'The catalog lists a 5 × 5 m enclosure in commercial-grade 0.55 mm PVC. The listing does not confirm foam fill or a gymnastics landing system, so the planned activity and any fill must be agreed separately.',
+      applications: [
+        { title: 'Gymnastics training facilities', text: 'Check intended training use, entry and landing arrangement, fill type and depth, supervision, and facility-approved procedures.' },
+        { title: 'Family entertainment venues', text: 'Plan an accessible contained activity area with a clear perimeter, guest circulation, staff visibility, and an inspection and cleaning routine.' },
+        { title: 'Event rental programs', text: 'Compare the 5 × 5 m footprint, packed transport, crew handling, setup, fill responsibility, storage, and repeated-event workflow.' },
+      ],
+      planningPoints: ['Catalog reference: 5 × 5 m; confirm wall height, interior dimensions, entry, and surrounding clear zones.', 'Specify whether the use is foam fill, another activity, or a pit shell only; list fill and padding responsibility in the order.', 'Review access, supervision, cleaning, inspection, anchoring, blower, transport, and storage.'],
+      customization: ['5 × 5 m reference layout, wall height, entry, and internal arrangement', 'Colors, facility graphics, and sponsor branding', 'Fill scope, blower, anchoring, repair items, packing, and any separately quoted accessories'],
+      operationNote: 'The activity, fill, access, supervision, cleaning, and inspection procedure must be approved for the intended venue and the actual supplied configuration.',
+      quoteItems: ['Facility plan, intended activity, 5 × 5 m reference, wall and entry requirements', 'Fill type and responsibility, supervision plan, blower, anchoring, and accessories', 'Quantity, destination, delivery target, packed dimensions, and storage or transport limits'],
+    },
+    faqs: [
+      { question: 'What size is listed for this inflatable foam pit?', answer: `The catalog lists 5 × 5 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm wall height, internal area, and entry layout in the approved drawing.` },
+      { question: 'Does the product include foam blocks or gymnastics padding?', answer: 'The listing confirms the inflatable pit structure but does not specify foam blocks, padding, or a landing system as included. Ask for each fill or accessory to be listed separately.' },
+      { question: 'How does this product differ from an inflatable ball pit?', answer: 'The catalog identifies it as a foam-pit enclosure. Children’s ball-pit search themes do not establish the fill, user group, or activity for this model; specify the intended use and supplied contents.' },
+      { question: 'Which research themes help buyers evaluate an inflatable foam pit?', answer: 'The closest Semrush themes include inflatable foam pits, gymnastics foam-pit equipment, adult inflatable pits, and inflatable party supplies. The page should explain enclosure, fill scope, facility use, and operating logistics.' },
+      { question: 'What should a venue verify before installation?', answer: 'Check the footprint, wall height, entry, access, activity and fill, supervision, clear zones, anchoring, blower, cleaning, inspection, and the venue’s approved operating procedures.' },
+      { question: 'What should I send for a 5 × 5 m foam-pit quote?', answer: 'YIC’s minimum order quantity is 1 unit. Provide the venue plan, activity, fill type and supply responsibility, required wall and entry layout, destination, date, blower, anchoring, accessories, and packing needs.' },
+    ],
+  },
+  'inflatable-foam-party-pit': {
+    keyword: 'inflatable foam party pit',
+    topics: ['Inflatable Foam Pits and Air Play Equipment', 'Foam Party Equipment and Rentals', 'Big Bubble and Foam Party Events', 'Inflatable Ball Pits for Kids', 'Gymnastics Foam Pit Equipment'],
+    summary: 'This 5 × 5 × 2.3 m inflatable foam-party pit is an enclosure for a defined play area. Foam-party machines, foam solution, and staffing are separate unless explicitly itemized; the venue plan should cover fill/media, access, drainage or cleanup needs, supervision, and rental turnover.',
+    detail: {
+      productType: '5 × 5 × 2.3 m inflatable foam-party pit enclosure', primaryBuyer: 'foam-party rental operators, event companies, family venues, and activity providers', purpose: 'The 5 × 5 × 2.3 m enclosure defines a contained activity area. Its name does not confirm a foam machine, foam solution, foam cubes, or event service; the buyer should identify the desired medium and quote scope.',
+      applications: [
+        { title: 'Foam-party rental packages', text: 'Specify whether the event uses foam from a machine or another fill medium, then plan the enclosure, equipment, operator, cleanup, and event duration as separate scope items.' },
+        { title: 'Family and activity venues', text: 'Set guest capacity and movement around the 5 × 5 m footprint, 2.3 m listed height, access, supervision, and venue cleaning procedures.' },
+        { title: 'School and seasonal events', text: 'Coordinate queue, participant turns, setup access, surface, weather exposure, cleanup, storage, and operator responsibilities.' },
+      ],
+      planningPoints: ['Catalog reference: 5 × 5 × 2.3 m; confirm opening, interior layout, and full installation envelope.', 'Identify foam machine, solution, cubes or other fill, water or drainage needs, staffing, and cleanup scope separately.', 'Plan access, queue, supervision, anchoring, blower, weather, cleaning, drying, and packed storage.'],
+      customization: ['Enclosure dimensions, wall height, opening and activity layout', 'Event colors, sponsor artwork, and branded panels', 'Separate equipment and service list for foam machine, fill, blower, anchoring, cleanup, and packing'],
+      operationNote: 'Follow the venue-approved procedures for the chosen foam or fill medium, equipment, participant access, supervision, cleanup, and storage.',
+      quoteItems: ['Site plan and 5 × 5 × 2.3 m reference, surface, access, event duration, and participant flow', 'Enclosure-only or separately listed foam machine, solution, fill, staffing, water, and cleanup scope', 'Quantity, destination, date, blower, anchoring, graphics, transport, and packing'],
+    },
+    faqs: [
+      { question: 'What dimensions are listed for this inflatable foam-party pit?', answer: `The catalog lists 5 × 5 × 2.3 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Check the opening, full footprint, access, and surrounding guest area in the site plan.` },
+      { question: 'Does this inflatable enclosure include a foam-party machine?', answer: 'The product listing does not establish that a machine, foam solution, staffing, or cleanup service is included. Ask the quotation to itemize the enclosure and any event equipment or services separately.' },
+      { question: 'Which Semrush topics are relevant to a foam-party pit?', answer: 'Relevant themes include inflatable foam pits, foam-party equipment and rentals, big bubble and foam events, and inflatable pits. Those themes support planning the enclosure and event scope without implying that machines or consumables are supplied.' },
+      { question: 'How should event operators plan cleanup and site use?', answer: 'Confirm the medium and equipment first, then review the surface, water or drainage needs if applicable, access, supervision, venue cleanup procedures, weather exposure, drying, and storage.' },
+      { question: 'Can the 5 × 5 m enclosure work in a rental package?', answer: 'It can be evaluated for a rental package by checking the 5 × 5 m reference footprint, 2.3 m height, packing, transport, crew, setup, event duration, cleaning, drying, and the operator’s service scope.' },
+      { question: 'What information helps YIC quote this product?', answer: 'YIC’s minimum order quantity is 1 unit. Share the site plan, intended foam or fill format, whether equipment or staffing is needed, event duration, participant flow, destination, date, and blower, anchoring, cleanup, and packing requirements.' },
+    ],
+  },
+  'commercial-inflatable-pools-for-sale': {
+    keyword: 'commercial inflatable pools for sale',
+    topics: ['Inflatable Pools for Summer', 'Inflatable Pools and Hot Tubs', 'Inflatable Pool Sets', 'Inflatable and Above Ground Swimming Pools', 'Pool and Inflatable Pool Products'],
+    summary: 'This listed commercial inflatable pool is a 1.5 × 1.5 × 0.4 m compact pool component for an inflatable water-slide category. Confirm its actual role, liner and wall specification, water inlet and drainage, and slide compatibility; broad consumer pool topics do not make it a full-size swimming pool.',
+    detail: {
+      productType: 'compact commercial inflatable pool component', primaryBuyer: 'water-slide manufacturers and operators, event rental companies, and commercial aquatic-equipment buyers', purpose: 'The catalog lists a 1.5 × 1.5 × 0.4 m pool in commercial-grade 0.55 mm PVC. Treat it as the pictured compact pool component and confirm its intended interface, water handling, and included fittings; it is not represented as a full-size swimming pool.',
+      applications: [
+        { title: 'Water-slide landing or splash layouts', text: 'Confirm compatibility with the selected slide, connection or interface, water depth, safe exit, and site drainage in the approved drawing.' },
+        { title: 'Event and rental equipment sets', text: 'Plan the pool footprint, water supply, fill and drain workflow, surface, access, anchoring, transport, and drying between uses.' },
+        { title: 'Compact aquatic activity zones', text: 'Match the 0.4 m listed height and project scope to venue rules, participant group, supervision, and the intended activity.' },
+      ],
+      planningPoints: ['Catalog reference: 1.5 × 1.5 × 0.4 m and commercial-grade 0.55 mm PVC; confirm wall, floor, seams, and reinforcement.', 'Specify whether it is a stand-alone pool component or paired with a specific slide, along with interface and inlet/drain details.', 'Plan water source, drainage, surface, anchoring, supervision, exit, transport, cleaning, and storage.'],
+      customization: ['Pool footprint, wall height, color, and approved graphic treatment', 'Water inlet, drain, slide interface, and landing arrangement if part of the order', 'Blower or accessories, anchoring, packing, and destination requirements'],
+      operationNote: 'Use only with the approved water, drainage, anchoring, supervision, and product instructions for the confirmed site and activity.',
+      quoteItems: ['Water-site plan, intended pool role, 1.5 × 1.5 × 0.4 m reference, and user group', 'Slide compatibility, connection, water inlet, drain, surface, and included fittings', 'Quantity, destination, target date, anchoring, accessories, packing, and supervision requirements'],
+    },
+    faqs: [
+      { question: 'What dimensions are listed for this commercial inflatable pool?', answer: `The catalog lists 1.5 × 1.5 × 0.4 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm the interior dimensions, wall height, seams, and final construction in the approved specification.` },
+      { question: 'Is this a full-size swimming pool?', answer: 'The listed 1.5 × 1.5 × 0.4 m model is a compact pool component, not a full-size swimming pool. Confirm the intended activity and site fit before ordering.' },
+      { question: 'Can it connect to an inflatable water slide?', answer: 'Compatibility is not established by the category alone. Identify the slide model and confirm the landing interface, pool position, water depth, inlet, drainage, and connection in the approved drawing.' },
+      { question: 'Which Semrush pool themes help buyers compare it?', answer: 'The tool shows inflatable pools, pool sets, and above-ground pool topics. These are broad consumer-intent matches; this listing should clarify its compact commercial role and any specific slide or event application.' },
+      { question: 'What water and site details should operators plan?', answer: 'Confirm water supply, filling time, drain route, surface, anchoring, access, exit, supervision, cleaning, drying, and local venue rules for the planned use.' },
+      { question: 'What information should I send for a pool quotation?', answer: 'Share the site plan, intended pool role, 1.5 × 1.5 × 0.4 m reference, slide model if relevant, water inlet and drain needs, quantity, destination, date, accessories, anchoring, and packing.' },
+    ],
+  },
+  'inflatable-hungry-hippo-game-for-sale': {
+    keyword: 'inflatable Hungry Hippo game for sale',
+    topics: ['Hungry Hungry Hippos Game', 'Hungry Hungry Hippos Game and Launchers', 'Inflatable and Interactive Party Games', 'Inflatable Games and Carnival Inflatables', 'Carnival and Party Rental Equipment'],
+    summary: 'The catalog lists this four-player Hungry Hippo attraction at 12 m. Position it as a large inflatable group game inspired by the familiar game concept, and clarify the player bays, center play area, ball or launcher supply, rules, staffing, and footprint in the order scope.',
+    detail: {
+      productType: '12 m inflatable four-player Hungry Hippo group game', primaryBuyer: 'family entertainment centers, carnival and party rental businesses, event operators, and team-activity providers', purpose: 'The 12 m inflatable game organizes four colored player bays around a central play area. Its large-scale event format differs from the tabletop toy; confirm how players collect or launch game pieces, what accessories are supplied, and how rounds are run.',
+      applications: [
+        { title: 'Carnival and party rental events', text: 'Use the four-player arrangement to plan round length, player changes, queue, staff, spectator zones, transport, and storage.' },
+        { title: 'FEC and interactive play programs', text: 'Position the central play area for visibility and define how participants access their colored bays and retrieve or launch game pieces.' },
+        { title: 'Team and group challenges', text: 'Set team rotation, scoring, rules, supervision, and reset procedures for the actual supplied configuration.' },
+      ],
+      planningPoints: ['Catalog reference: 12 m; confirm whether this is the overall diameter, route, or another dimension in the approved drawing.', 'Specify the four player bays, center layout, ball or game-piece method, launchers, scoring, rules, and included accessories.', 'Allow for queue, spectators, operator position, access, setup, anchoring, blower, transport, and storage.'],
+      customization: ['Player-bay colors, center layout, dimensions, and game-piece mechanism', 'Rules, scoring, team branding, event graphics, and instructions', 'Blower, anchoring, accessories, packing, and transport format'],
+      operationNote: 'Run the attraction with the approved game rules, supplied equipment, participant rotation, staff supervision, anchoring, and operating documentation.',
+      quoteItems: ['Venue plan and clarification of the 12 m reference, access, queue, and spectator area', 'Four-player configuration, game-piece or launcher method, rules, scoring, and included equipment', 'Quantity, event date, destination, artwork, blower, anchoring, transport, and packing'],
+    },
+    faqs: [
+      { question: 'What size and layout are listed for the inflatable Hungry Hippo game?', answer: 'The catalog lists 12 m and the product reference shows four colored player bays around a central play area. Ask YIC to clarify exactly what the 12 m measurement represents in the approved drawing.' },
+      { question: 'How many players does the layout appear to support?', answer: 'The supplied reference shows four player positions. Confirm the intended player count, simultaneous use, round rules, and changeover procedure before planning event throughput.' },
+      { question: 'Are balls or launchers included?', answer: 'The listing does not state the included game-piece or launcher scope. Ask the quote to identify the balls or pieces, launcher mechanism, quantities, storage, scoring, and reset process.' },
+      { question: 'Which Semrush topics should this product page address?', answer: 'The closest themes include the Hungry Hungry Hippos game, game launchers, inflatable interactive party games, and carnival rental equipment. This large inflatable event format should be distinguished from tabletop toy versions.' },
+      { question: 'How should a rental operator plan the event footprint?', answer: 'Confirm what the 12 m figure measures, then add entry and exit, access, queue, spectators, staff visibility, anchoring, blower, and transport handling to the site plan.' },
+      { question: 'What should I send for a Hungry Hippo attraction quote?', answer: 'YIC’s minimum order quantity is 1 unit. Share the venue drawing, intended player format, rules, ball or launcher needs, destination, event date, color or sponsor artwork, blower, anchoring, accessories, and packing requirements.' },
+    ],
+  },
+};
+
+export function productSemrushResearchTopics(product: Product) {
+  return searchConsoleProductResearch[product.productSlug]?.topics
+    ?? bounceHouseSemrushTopics[product.productSlug]
+    ?? foodServiceProfiles[product.productSlug]?.researchTopics
+    ?? advertisingDisplayProfiles[product.productSlug]?.researchTopics
+    ?? [];
+}
+
 function bounceHouseCoreKeyword(product: Product) {
   const mapped = bounceHouseCoreKeywords[product.productSlug];
   if (mapped) return mapped;
@@ -7759,6 +8235,9 @@ function initializeUniquePrimaryKeywords() {
 
 // Keep the canonical phrase consistent across visible headings and image labels.
 export function productPrimaryKeyword(product: Product) {
+  if (product.productSlug === 'inflatable-connect-4-basketball') return 'outdoor inflatable basketball Connect Four game';
+  const researched = searchConsoleProductResearch[product.productSlug];
+  if (researched) return researched.keyword;
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return 'commercial water slide manufacturer';
   if (product.productSlug === 'human-foosball-inflatable-rental') return 'large human foosball inflatable';
   initializeUniquePrimaryKeywords();
@@ -7766,6 +8245,18 @@ export function productPrimaryKeyword(product: Product) {
 }
 
 export function productKeywordVariants(product: Product) {
+  const researched = searchConsoleProductResearch[product.productSlug];
+  if (product.productSlug === 'inflatable-basketball-connect-4-game') return [
+    'inflatable basketball Connect Four game for outdoor events',
+    'inflatable basketball Connect Four game for indoor events',
+    'commercial basketball Connect Four game for rental businesses',
+  ];
+  if (product.productSlug === 'connect-four-basketball-inflatable') return [
+    'custom-size inflatable Connect Four basketball game',
+    'made-to-order basketball Connect Four attraction for FEC programs',
+    'custom inflatable basketball target game for events',
+  ];
+  if (researched) return [...new Set([researched.keyword, ...researched.topics.slice(0, 4)])];
   const name = productDisplayTitle(product);
   if (product.productSlug === 'human-foosball-inflatable-rental') {
     return ['large human foosball inflatable', 'commercial human foosball game', 'human foosball equipment for rental businesses', 'human foosball game for events'];
@@ -8344,6 +8835,267 @@ function productCategoryPosition(product: Product) {
 function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'template'> | undefined {
   if (!['Bounce House', 'Bounce House Combo'].includes(product.category)) return undefined;
   const searchable = `${product.title} ${product.sourceName} ${product.productSlug}`.toLowerCase();
+  if (product.productSlug === 'pink-castle-bouncer') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'pale-pink open-frame commercial bounce house',
+      primaryBuyer: 'party-rental businesses, family entertainment venues, school event operators, and inflatable distributors',
+      purpose: `The supplied photos show a pale-pink, square bounce house with four rounded corner columns joined by open overhead rails, padded perimeter walls, and a raised front approach. No roof, slide, princess artwork, or mesh panels are visible. The catalog reference is ${product.dimensions.trim()}, and the listed material is ${product.material}; buyers can compare its 3.2 m height, open-top frame, and soft-pink colorway with venue clearance and fleet requirements.`,
+      applications: [
+        { title: 'Pink-color rental inventory', text: 'Offer the solid pale-pink colorway as a visually distinct option in a rental fleet. The reference images show a simple open-frame bounce unit rather than a printed princess or character theme.' },
+        { title: 'Event and venue fit review', text: `Check the ${product.dimensions.trim()} reference and the open overhead frame against door access, ceiling clearance, setup space, and the venue's operating plan before accepting a booking.` },
+        { title: 'Commercial product comparison', text: `Compare the listed ${product.material}, square footprint, 3.2 m height, wall layout, blower connection, anchoring points, and packing details against the buyer's documented fleet specification.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference size, especially its 3.2 m frame height, against access routes, overhead clearance, setup space, blower position, anchoring surface, and guest circulation`,
+        'Confirm the pale-pink color, four rounded corner columns, open overhead rails, padded perimeter walls, and raised front approach against the supplied images and approved drawing; do not assume a roof, slide, mesh wall, or princess graphics',
+        `Verify the listed ${product.material}, seams, reinforcement, blower interface, anchoring, accessories, and packing in the final production specification`,
+      ],
+      customization: [
+        'Confirm the solid pale-pink color and any requested logo or event artwork; the supplied product photos do not show princess or character printing',
+        `Review the ${product.dimensions.trim()} proportions, open overhead frame, perimeter-wall arrangement, and front approach against the reference model`,
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing in the quotation',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable placement, entry control, participant rules, supervision, inspection, weather exposure, cleaning, and dry storage. Confirm whether the open-frame configuration is suitable for the intended venue and operating conditions; the listing does not establish capacity or a wind rating.',
+      quoteItems: [
+        `Intended rental or venue use and a site plan checked against the ${product.dimensions.trim()} reference dimensions and 3.2 m frame height`,
+        'Confirmation of the pale-pink color, open-frame bounce-only layout, front approach, requested artwork, blower, and anchoring requirements',
+        'Quantity, destination, accessories, packing needs, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'white-wedding-bounce-house') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'white castle-style commercial bounce house',
+      primaryBuyer: 'wedding and event rental companies, premium party-rental fleets, family venues, and inflatable distributors',
+      purpose: `This all-white castle-style bounce house uses four pointed turrets and an enclosed bounce area for a neutral event presentation. The catalog lists ${product.dimensions.trim()} and ${product.material}; its 2.4 m reference height and square footprint are useful comparison points for wedding venues, access routes, and premium rental inventory.`,
+      applications: [
+        { title: 'Wedding and reception rentals', text: 'Offer the white castle silhouette as a play option that can coordinate with light or neutral event decor. Confirm the venue access route, ceiling height, surface, and guest flow for the listed footprint.' },
+        { title: 'Styled celebrations and photo-conscious events', text: 'Use the all-white colorway as a less visually busy alternative to character or multicolor themes. The supplied reference shows a bounce-only layout, not an integrated slide or ball pit.' },
+        { title: 'Premium rental-fleet selection', text: `Compare the ${product.dimensions.trim()} size, pointed turrets, entry arrangement, white panels, and ${product.material} specification with storage, cleaning, transport, setup, and customer venue requirements.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference against venue access, ceiling clearance, full setup space, entry approach, blower position, anchoring, guest circulation, and spectator separation`,
+        'Confirm the all-white castle shape, four pointed corner turrets, enclosed bounce area, front entry, and bounce-only configuration against the supplied images and production drawing',
+        `Verify the listed ${product.material}, white panels, seams, reinforcement, blower interface, anchoring, included accessories, cleaning requirements, and packing in the approved specification`,
+      ],
+      customization: [
+        'Review the all-white color treatment, turret profile, subtle accent details, and any approved wedding, venue, or rental-brand artwork',
+        `Confirm the ${product.dimensions.trim()} proportions, entry opening, wall treatment, and enclosed bounce layout against the reference model`,
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing for the rental fleet or destination',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable placement, entry control, participant rules, supervision, inspection, weather exposure, cleaning, and dry storage. White surfaces may require a venue-specific cleaning and handling plan. Product images do not establish certified capacity or a wind rating.',
+      quoteItems: [
+        `Wedding, event, or rental application and venue plan for the ${product.dimensions.trim()} reference dimensions`,
+        'Confirmation of the all-white castle silhouette, bounce-only layout, entry details, and any approved event branding',
+        'Quantity, destination, cleaning or packing considerations, blower and anchoring requirements, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'heavy-duty-inflatable-bounce-house') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial castle bounce house with an integrated front slide',
+      primaryBuyer: 'party-rental businesses, family entertainment centers, school event operators, and inflatable distributors',
+      purpose: `Despite its catalog title, the supplied product image shows a red-and-blue castle-style bounce house with yellow turrets and an integrated front slide with yellow side rails. The listed reference is ${product.dimensions.trim()} and the material is ${product.material}; buyers should review its bounce-to-slide layout and actual site footprint before classifying it in a rental fleet.`,
+      applications: [
+        { title: 'Bounce-and-slide rental packages', text: 'Present the pictured unit as a castle combo with an enclosed bounce area and one front slide, rather than as a bounce-only model. Plan the slide landing and approach as part of the event layout.' },
+        { title: 'Family events and community programs', text: 'Coordinate the entry, bounce zone, slide exit, queue, staff position, and participant flow for the venue. The supplied reference shows a single slide, not a dual-lane configuration.' },
+        { title: 'Commercial fleet procurement', text: `Compare the ${product.dimensions.trim()} catalog dimensions and ${product.material} specification with the installation space, access, transport, storage, blower, anchoring, and accessory list before purchase.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference footprint and slide run-out against the full setup area, overhead clearance, access route, queue, blower position, anchoring surface, and spectator separation`,
+        'Confirm the red base, blue side panels, yellow turrets and slide rails, mesh-enclosed bounce area, arched front entry, and single integrated slide against the images and final drawing',
+        `Verify the listed ${product.material}, slide and bounce-area construction, seams, blower interface, anchoring, accessories, and packing in the approved production specification`,
+      ],
+      customization: [
+        'Review red, blue, and yellow color blocking, castle turrets, and approved event or rental-brand graphics',
+        `Confirm the ${product.dimensions.trim()} proportions, single-slide orientation, landing zone, entry, mesh wall treatment, and bounce-area configuration against the supplied model`,
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing in the quotation',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable placement, clear slide landing, entry control, participant rules, supervision, inspection, weather exposure, cleaning, and dry storage. The listing does not establish certified capacity or a wind rating.',
+      quoteItems: [
+        `Intended event or rental use and venue plan for the ${product.dimensions.trim()} reference footprint, including the slide landing area`,
+        'Confirmation of the pictured single-slide castle-combo layout, colors, mesh and entry details, artwork, blower, and anchoring requirements',
+        'Quantity, destination, accessories, packing needs, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'disco-dome-bounce-house-for-sale') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial disco-dome bounce house',
+      primaryBuyer: 'party-rental businesses, indoor family entertainment venues, school event operators, and inflatable distributors',
+      purpose: `This disco-dome bounce house pairs a rounded, striped dome canopy with printed disco lettering, starbursts, music notes, and dancing silhouettes around an enclosed bounce area. Its catalog reference is ${product.dimensions.trim()} and the listed construction is ${product.material}; buyers can assess its taller dome profile, door access, and visual theme against venue clearance and fleet requirements.`,
+      applications: [
+        { title: 'Disco-themed party rental packages', text: 'Use the dome and dance-themed panels as the visual centerpiece of a supervised party package. Check the 3.6 m listed height, guest approach, and event-room clearance before confirming a booking.' },
+        { title: 'Indoor entertainment venues', text: 'Review the rounded roof, entry opening, bounce space, and any planned interior lighting against ceiling height, access, blower placement, ventilation, and venue operating procedures.' },
+        { title: 'Seasonal and event fleet selection', text: `Compare the disco artwork, ${product.dimensions.trim()} reference, listed ${product.material}, storage volume, and setup route with the operator's party calendar and transport plan.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference dimensions, especially dome height, against the setup area, ceiling and overhead clearance, access route, entry approach, queue, blower position, and anchoring surface`,
+        'Confirm the rounded striped dome, disco lettering, music and star graphics, dancing silhouettes, enclosed bounce area, front opening, and black entry step against the reference images',
+        `Verify the listed ${product.material}, seams, dome and wall panels, blower interface, anchoring, lighting scope if required, and included accessories in the approved production specification`,
+      ],
+      customization: [
+        'Review the dome stripe colors, disco lettering, music notes, starbursts, dancing figures, and approved event or rental-brand artwork',
+        `Confirm the ${product.dimensions.trim()} profile, entry opening, bounce-area layout, and any requested lighting arrangement in the final drawing; do not assume lighting is included from a pictured glow`,
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, any lighting/electrical components, and export packing in the quotation',
+      ],
+      operationNote: 'Before use, follow the approved layout and instructions for height clearance, anchoring, blower and cable placement, entry control, participant rules, supervision, inspection, weather exposure, cleaning, and dry storage. Confirm the scope and safe arrangement of any lighting or electrical equipment separately; the images do not establish capacity or a wind rating.',
+      quoteItems: [
+        `Intended rental or venue use and site plan for the ${product.dimensions.trim()} reference, including dome-height clearance`,
+        'Requested disco graphics and colors, entry and bounce layout, and written confirmation of whether any lighting or electrical equipment is included',
+        'Quantity, destination, packing needs, blower and anchoring requirements, and delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'bounce-house-with-basketball-hoop-inside') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial bounce house with an interior basketball hoop',
+      primaryBuyer: 'party-rental businesses, family entertainment centers, school event operators, and inflatable distributors',
+      purpose: `This ${product.dimensions.trim()} enclosed bounce house adds an interior basketball hoop to its red-and-blue castle-style frame. The supplied images show mesh side walls, a green lower base, and a yellow padded front entry; the listed ${product.material} specification gives rental buyers a concrete material reference for procurement and setup planning.`,
+      applications: [
+        { title: 'Basketball-themed rental packages', text: 'Offer the interior hoop as a visible play detail for supervised birthday and event packages. The reference shows a bounce area with a hoop, not a slide or a separate basketball arcade game.' },
+        { title: 'Family entertainment and school events', text: 'Plan the hoop-equipped bounce area as one activity station, with a clear approach, operator sightlines, participant flow, and rules suitable for the venue and user group.' },
+        { title: 'Rental fleet specification review', text: `Compare the ${product.dimensions.trim()} reference size, interior-hoop layout, mesh enclosure, color panels, and listed ${product.material} with access, transport, storage, blower, anchoring, and accessory requirements.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference dimensions against the full setup area, overhead clearance, access route, entry approach, queue, blower position, anchoring surface, and spectator separation`,
+        'Confirm the interior hoop position, enclosed bounce layout, mesh walls, red-and-blue castle frame, green base, and yellow front step against the supplied images and approved production drawing',
+        `Verify the listed ${product.material}, hoop attachment, seams, reinforcement, blower interface, anchoring, and included accessories in the final order specification; confirm separately whether a basketball is supplied`,
+      ],
+      customization: [
+        'Review the red-and-blue castle color blocking, green lower panels, yellow entry detail, and approved rental-brand or event artwork',
+        `Confirm the ${product.dimensions.trim()} proportions, mesh treatment, hoop position and attachment, and front-entry layout against the reference model`,
+        'Specify blower interface, anchoring, repair kit, any ball or other play accessories, carry or storage bags, and export packing in the quotation',
+      ],
+      operationNote: 'Before use, follow the approved product layout and operating instructions for anchoring, blower and cable placement, participant rules around the hoop, supervision, inspection, weather exposure, cleaning, and dry storage. The product imagery does not establish certified capacity or a wind rating.',
+      quoteItems: [
+        `Intended rental, school, or venue use and site plan for the ${product.dimensions.trim()} reference dimensions`,
+        'Confirmation of the hoop position, bounce-only configuration, mesh and entry details, artwork, and whether any ball or accessories are required',
+        'Quantity, destination, packing needs, blower and anchoring requirements, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'backyard-jump-house') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial backyard jump house',
+      primaryBuyer: 'party-rental businesses, family entertainment centers, school event operators, and inflatable distributors',
+      purpose: 'This 3 × 3 m backyard jump house uses a red-and-yellow castle face, blue corner towers, mesh windows, and a front padded entry step around an enclosed bounce area. Its familiar color-blocked silhouette is easy for rental buyers to merchandise while the compact square footprint can be checked against event access and storage plans.',
+      applications: [
+        { title: 'Backyard-themed rental packages', text: 'Offer the bright castle-style bounce unit as a clearly defined activity for supervised birthdays and family events; check the 3 × 3 m footprint and site access before accepting a booking.' },
+        { title: 'School and community events', text: 'Use the enclosed bounce layout as one staffed play station. The front step and mesh windows are visible in the reference imagery; no slide, ball pit, or game feature is shown.' },
+        { title: 'Rental fleet and distributor selection', text: 'Compare the square footprint, red-yellow-blue palette, mesh-window presentation, and listed PVC construction with fleet storage, transport, and customer venue requirements.' },
+      ],
+      planningPoints: [
+        'Check the 3 × 3 m catalog footprint against access route, overhead clearance, entry approach, blower position, anchoring surface, queue, and spectator separation',
+        'Plan the enclosed bounce-only layout with its front padded step and mesh windows; the supplied images do not show a slide or ball pit',
+        'Confirm the listed commercial-grade 0.55 mm (1000D, 18 oz) PVC, color panels, seams, blower interface, anchoring, and included accessories in the approved production drawing',
+      ],
+      customization: [
+        'Review the red, yellow, and blue color blocking, turret treatment, and approved event or fleet artwork',
+        'Confirm the 3 × 3 m bounce-area proportions, front entry step, mesh-window treatment, and panel layout from the supplied reference',
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable arrangement, entry control, participant rules, inspection, supervision, weather exposure, cleaning, and dry storage. Product imagery does not establish certified capacity or wind rating.',
+      quoteItems: [
+        'Intended rental, school, or event use and venue plan for the 3 × 3 m reference footprint',
+        'Preferred castle color blocking, artwork, and confirmation of the enclosed bounce-only layout',
+        'Quantity, destination, packing needs, blower and anchoring requirements, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'commercial-grade-white-bounce-house') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial all-white castle bounce house',
+      primaryBuyer: 'wedding-rental companies, premium party-rental fleets, family venues, and inflatable distributors',
+      purpose: 'This 3 × 3 × 2.4 m all-white castle-style bounce house uses four pointed corner turrets and an enclosed jumping area to create a more formal visual option than a bright themed jumper. The 0.55 mm (1000D, 18 oz) PVC specification and low 2.4 m listed height help buyers compare it with venue access and ceiling constraints.',
+      applications: [
+        { title: 'Wedding and reception rental menus', text: 'The all-white castle outline offers a neutral option for reception styling and photo-friendly event packages. Check the 3 m square footprint, 2.4 m height, access route, and guest flow against the venue plan.' },
+        { title: 'Premium event inventory', text: 'Differentiate a plain white enclosed bounce unit from white combos by the supplied reference: pointed turrets and a bounce area, without an indicated slide or ball-pit section.' },
+        { title: 'Distributor specification review', text: 'Compare the listed PVC grade, compact 3 × 3 × 2.4 m dimensions, entrance arrangement, and packing requirements with local event-venue needs before confirming the order.' },
+      ],
+      planningPoints: [
+        'Check the listed 3 × 3 × 2.4 m size against door access, overhead clearance, installation surface, anchoring, blower position, and event circulation',
+        'Review the all-white castle silhouette, four pointed corner turrets, enclosed bounce area, and entrance from the product images; confirm the final arrangement in the production drawing',
+        'Confirm the catalog-listed commercial-grade 0.55 mm (1000D, 18 oz) PVC, seams, white panels, blower interface, anchoring, and supplied accessories',
+      ],
+      customization: [
+        'Review the white castle profile, turret details, restrained accent colors, and approved event branding',
+        'Confirm the 3 × 3 × 2.4 m proportions, entry arrangement, wall treatment, and bounce-area layout against the supplied model',
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing',
+      ],
+      operationNote: 'Before use, follow the approved product layout and operating instructions for anchoring, blower and cable placement, entry control, participant rules, inspection, supervision, weather exposure, cleaning, and dry storage. The images do not establish certified capacity or wind rating.',
+      quoteItems: [
+        'Intended event or rental use and venue plan, including the listed 3 × 3 × 2.4 m reference dimensions',
+        'All-white color treatment, any approved event artwork, and confirmation of the final bounce-area and entrance configuration',
+        'Quantity, destination, packing needs, blower and anchoring requirements, and required delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'solid-blue-bounce-house') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'solid-blue commercial bounce house',
+      primaryBuyer: 'party-rental fleets, indoor family venues, school event operators, and inflatable distributors',
+      purpose: `This solid-blue bounce house pairs an enclosed jumping area and mesh-window openings with a wide square front entrance and raised corner turrets. The catalog lists ${product.dimensions.trim()} and ${product.material}; buyers can compare the color-neutral look, footprint, and material specification with their venue access and fleet plans.`,
+      applications: [
+        { title: 'Rental-fleet color selection', text: 'Use the solid-blue presentation as a simple alternative to character or multicolor themes. The reference shows a bounce-only layout, so merchandise it separately from slide or ball-pit combos.' },
+        { title: 'School and community programs', text: 'Plan the enclosed bounce area as one supervised activity station. Check the listed dimensions, entrance approach, mesh openings, queue, and spectator separation against the event plan.' },
+        { title: 'Distributor specification review', text: `Compare the catalog ${product.dimensions.trim()} size and ${product.material} specification with access, storage, blower, anchoring, and local operating requirements before placing an order.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference size against the full setup area, overhead clearance, access route, anchoring surface, blower position, entry approach, and queue`,
+        'Confirm the solid-blue panels, raised corner turrets, mesh-window openings, wide front entrance, and bounce-only configuration against the supplied images and final production drawing',
+        `Verify the listed ${product.material}, seams, reinforcement, blower interface, anchoring, repair items, and included accessories in the approved order specification`,
+      ],
+      customization: [
+        'Review the solid-blue color treatment, optional approved accent panels, and logo or event artwork without changing the pictured bounce-only product type',
+        `Confirm the ${product.dimensions.trim()} proportions, corner-turret profile, mesh-window treatment, entrance width, and enclosed bounce layout in the drawing`,
+        'Specify blower interface, anchoring, repair kit, storage or carry bags, accessories, and export packing for the fleet or destination',
+      ],
+      operationNote: 'Follow the approved layout and operating instructions for anchoring, blower and cable placement, entry control, participant rules, inspection, supervision, weather exposure, cleaning, and dry storage. The product listing does not establish certified capacity or a wind rating.',
+      quoteItems: [
+        `Intended rental, school, or venue use and site plan for the ${product.dimensions.trim()} reference size`,
+        'Confirmation of the solid-blue bounce-only layout, mesh-window and entrance details, and any approved artwork',
+        'Quantity, destination, packing needs, blower and anchoring requirements, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'palm-tree-bouncy-castle') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'tropical palm-tree bounce house',
+      primaryBuyer: 'party-rental companies, resort event teams, family entertainment venues, and inflatable distributors',
+      purpose: `This tropical bounce-only castle combines brown exterior walls, green-and-yellow palm-leaf canopies on tall columns, printed tropical panels, mesh sides, and a green front entry step. The catalog reference is ${product.dimensions.trim()} with ${product.material}; buyers can assess its themed appearance and square footprint for seasonal rental programs and event venues.`,
+      applications: [
+        { title: 'Tropical and luau rental packages', text: 'Position the palm-column silhouette as a themed bounce attraction for luau, beach-style, and summer event menus. The supplied reference shows enclosed bouncing, not a water feature or slide.' },
+        { title: 'Resort and family-event programs', text: 'Use the tropical artwork to create a distinct supervised play station for resort events and family celebrations. Confirm guest circulation, queue placement, and the approach to the front entry.' },
+        { title: 'Seasonal fleet selection', text: `Compare the ${product.dimensions.trim()} reference footprint, palm details, color panels, and listed ${product.material} construction with storage, transport, setup access, and the season's event mix.` },
+      ],
+      planningPoints: [
+        `Check the ${product.dimensions.trim()} reference footprint against the complete setup area, overhead clearance, access route, queue, blower position, anchoring surface, and entry approach`,
+        'Review the brown walls, palm-tree columns and canopies, tropical printed panels, mesh sides, green entry step, and enclosed bounce-only layout in the supplied images',
+        `Confirm the catalog-listed ${product.material}, panel and seam details, blower interface, anchoring, included accessories, and packing in the approved production specification`,
+      ],
+      customization: [
+        'Review palm-leaf colors, trunk and column treatment, tropical print panels, and approved resort or rental-brand artwork',
+        `Confirm the ${product.dimensions.trim()} proportions, palm-column placement, mesh-side treatment, front step, and enclosed bounce configuration against the reference`,
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, included accessories, and export packing for seasonal fleet turnover',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable placement, entry control, participant rules, inspection, supervision, weather exposure, cleaning, and dry storage. The listing and images do not establish participant capacity, a water-use configuration, or a wind rating.',
+      quoteItems: [
+        `Intended tropical-event or rental use and venue plan for the ${product.dimensions.trim()} reference footprint`,
+        'Preferred palm, trunk, tropical-print, and brand-artwork treatment, with confirmation of the pictured bounce-only layout',
+        'Quantity, destination, seasonal delivery schedule, packing needs, blower and anchoring requirements, and included accessories',
+      ],
+    };
+  }
   const features = product.productSlug === 'white-bounce-house-with-double-slide'
     ? ['two slide lanes', 'central climbing section', 'built-in ball-pit play area']
     : [
@@ -8387,6 +9139,93 @@ function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'templ
     ? 'two slide lanes, a central climbing section, and a built-in ball pit'
     : playFeatures.replace(/^(?:a|an|the)\s+/i, '');
   const coreKeyword = bounceHouseCoreKeyword(product);
+  if (product.productSlug === 'modern-white-bounce-houses') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial white bounce house',
+      primaryBuyer: 'party-rental businesses, wedding and event rental operators, family venues, and inflatable distributors',
+      purpose: 'This all-white, enclosed, bounce-only house has a clean event look. Its listed 3 × 2.5 × 2.5 m footprint and commercial-grade 0.55 mm (1000D, 18 oz) PVC construction give rental buyers concrete details for comparing a compact white unit with venue access, ceiling clearance, and fleet requirements.',
+      applications: [
+        { title: 'White-theme event rentals', text: 'Position the all-white enclosed jumper as a neutral visual option for weddings, receptions, and styled events where a colorful castle print would compete with the decor. Confirm the site footprint and access route before booking.' },
+        { title: 'Rental fleet selection', text: 'Compare its 3 × 2.5 × 2.5 m reference footprint, enclosed bounce-only layout, and listed PVC specification against the available storage, transport, setup crew, and customer venues. The reference does not show a slide or ball pit.' },
+        { title: 'Distributor product planning', text: 'Use the white colorway and compact reference size to distinguish this model from larger white castle combos. Confirm final artwork, seams, blower, anchoring, and accessories from the approved production specification.' },
+      ],
+      planningPoints: [
+        'Check the listed 3 × 2.5 × 2.5 m footprint against venue access, ceiling clearance, entry approach, blower position, anchoring surface, and spectator separation',
+        'Plan for the enclosed bounce-only layout shown in the product images; no slide or ball pit is shown',
+        'Confirm the listed commercial-grade 0.55 mm (1000D, 18 oz) PVC, white panels, seams, blower interface, anchoring, and included accessories in the final production drawing',
+      ],
+      customization: [
+        'Review white panel layout, color accents, logo placement, and approved event artwork',
+        'Confirm the bounce-area footprint, entrance position, wall or mesh treatment, and proportions shown in the supplied reference',
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable arrangement, entry control, participant rules, inspection, supervision, weather exposure, cleaning, and dry storage. The images do not establish certified capacity or wind rating.',
+      quoteItems: [
+        'Intended rental or event use and venue plan for the listed 3 × 2.5 × 2.5 m reference footprint',
+        'White colorway, any approved logo or artwork, and confirmation that the requested configuration is bounce-only',
+        'Quantity, destination, packing needs, blower and anchoring requirements, and requested delivery schedule',
+      ],
+    };
+  }
+  if (product.productSlug === 'commercial-white-bounce-house-for-sale') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial white castle-style bounce house',
+      primaryBuyer: 'party-rental businesses, wedding and event rental operators, family entertainment venues, and inflatable distributors',
+      purpose: `This white bounce house for sale is a 4 × 4 × 3.4 m castle-style jumper with four raised corner turrets, mesh-window panels, a wide front entrance, and padded entry step. The catalog specifies commercial grade 0.55 mm (1000D, 18 oz) PVC. Its larger 3.4 m profile distinguishes it from the smaller white bounce-only models; use the listed footprint and height to check delivery access, venue clearance, and rental-fleet fit.`,
+      applications: [
+        { title: 'White-theme event rentals', text: 'Offer the all-white castle silhouette for weddings, receptions, and styled family events where buyers want a neutral visual treatment. Confirm the site plan and event rules before booking; the pictured model is a bounce house, not a slide combo.' },
+        { title: 'Commercial fleet specification', text: 'Compare the 4 × 4 m footprint, 3.4 m height, turret profile, mesh-window panels, wide entry, and listed PVC grade with venue access, ceiling clearance, transport, storage, and cleaning plans.' },
+        { title: 'Wholesale and distributor sourcing', text: 'Use the product images and final drawing to confirm the white panel arrangement, entry step, blower interface, anchoring points, accessories, and packing before approving a production order.' },
+      ],
+      planningPoints: [
+        'Check the 4 × 4 × 3.4 m reference against the complete installation area, access route, ceiling and overhead clearance, entry approach, blower position, anchoring surface, and guest circulation',
+        'Verify the all-white castle form, four raised corner turrets, mesh-window panels, wide front opening, and padded entry step against the product photos and approved drawing; no slide or ball pit is shown',
+        `Confirm the catalog-listed ${product.material}, seams, reinforcement, blower interface, anchoring, accessories, and export packing in the final production specification`,
+      ],
+      customization: [
+        'Review the all-white colorway, turret details, mesh-window treatment, entrance, and any approved rental-brand or event artwork',
+        'Confirm the 4 × 4 × 3.4 m proportions, front-entry orientation, and bounce-only layout against the final drawing',
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, and export packing in the quotation',
+      ],
+      operationNote: 'Before use, follow the approved site plan and operating instructions for anchoring, blower and cable placement, entry control, participant rules, supervision, inspection, weather exposure, cleaning, and dry storage. The listed dimensions and photos do not establish participant capacity or a wind rating; confirm operating limits and venue suitability separately.',
+      quoteItems: [
+        'Intended rental or event application and a venue plan checked against the 4 × 4 × 3.4 m reference size',
+        'Confirmation of the all-white castle layout, four turrets, mesh-window panels, front entrance, and any approved artwork',
+        'Quantity, destination, delivery target, blower and anchoring requirements, accessories, and packing details',
+      ],
+    };
+  }
+  if (product.productSlug === 'shell-bounce-house') {
+    return {
+      ...categoryDetailProfiles['Bounce House'],
+      productType: 'commercial shell-front bounce house',
+      primaryBuyer: 'party-rental businesses, family entertainment venues, event operators, and inflatable distributors',
+      purpose: `This shell bounce house pairs a large pink-to-aqua shell-shaped front feature with white side panels and an enclosed bounce area. The catalog reference is ${product.dimensions.trim()}, built from ${product.material}. Buyers can evaluate its 3.7 m overall height, sculpted front silhouette, entry approach, and 4 m square footprint against delivery access, venue clearance, cleaning, and fleet-storage requirements.`,
+      applications: [
+        { title: 'Ocean and mermaid-themed event inventory', text: 'Use the shell silhouette and pink-to-aqua color treatment as a themed visual anchor for supervised party and family-event rentals. The photo shows a bounce house with a shell facade, not a water slide or pool.' },
+        { title: 'Rental-site and venue planning', text: 'Plan around the 4 × 4 × 3.7 m reference, the protruding shell feature, side entry, and padded approach. Check full setup clearance, guest approach, operator sightlines, and storage access before committing to a venue.' },
+        { title: 'Commercial sourcing and fleet comparison', text: `Compare the sculpted shell-front layout, white side walls, listed ${product.material}, blower access, anchoring, packing, and cleaning needs against other themed bounce units in the fleet.` },
+      ],
+      planningPoints: [
+        'Check the 4 × 4 × 3.7 m reference dimensions and protruding shell facade against the complete setup envelope, access route, overhead clearance, entry, blower position, anchoring surface, and guest flow',
+        'Confirm the pink-and-aqua scalloped shell front, white outer panels, side entry, padded approach, and bounce-only configuration against the supplied product photos and approved drawing',
+        `Verify the catalog-listed ${product.material}, shell and wall panels, seams, reinforcement, blower interface, anchoring, accessories, and packing in the final specification`,
+      ],
+      customization: [
+        'Review shell colors, scalloped panel proportions, white outer walls, logo placement, and any approved ocean or event artwork',
+        'Confirm the 4 × 4 × 3.7 m proportions, shell projection, entry side, and bounce-area layout against the final drawing',
+        'Specify blower interface, anchoring, repair kit, carry or storage bags, accessories, cleaning considerations, and export packing',
+      ],
+      operationNote: 'Before use, follow the approved layout and operating instructions for anchoring, blower and cable placement, entry control, participant rules, supervision, inspection, weather exposure, cleaning, and dry storage. The shell facade affects the overall setup envelope; confirm site clearance and operating limits from the final drawing and documentation. Photos do not establish certified capacity or a wind rating.',
+      quoteItems: [
+        `Intended rental or event use and a site plan checked against the ${product.dimensions.trim()} reference, including the shell-front projection`,
+        'Confirmation of the pink-and-aqua shell, white outer walls, entry orientation, bounce-only layout, and requested approved artwork',
+        'Quantity, destination, delivery target, blower and anchoring requirements, accessories, cleaning plan, and packing details',
+      ],
+    };
+  }
   const purpose = product.productSlug === 'white-bounce-house-with-double-slide'
     ? 'This white double-slide bounce house includes an enclosed bounce area, central climbing wall, two side slides, and a built-in ball pit for weddings, receptions, and styled events. Confirm whether play balls are included in the quotation.'
     : /white|wedding|luxury/.test(searchable) && !features.length
@@ -9785,7 +10624,10 @@ function buildProductDetailContent(product: Product): DetailContent {
 }
 
 export function productDetailContent(product: Product): DetailContent {
-  const detail = buildProductDetailContent(product);
+  const researched = searchConsoleProductResearch[product.productSlug];
+  const detail = researched
+    ? { ...researched.detail, template: 'custom-project' as const }
+    : buildProductDetailContent(product);
   return {
     ...detail,
     purpose: normalizeCustomDimensionWording(detail.purpose),
@@ -9803,6 +10645,11 @@ export function productDetailContent(product: Product): DetailContent {
 export function productSeoKeywords(product: Product) {
   const content = productDetailContent(product);
   const name = productDisplayTitle(product);
+  const researched = searchConsoleProductResearch[product.productSlug];
+  if (researched) {
+    const related = researched.topics.slice(0, 4).map((topic) => topic.toLowerCase());
+    return [...new Set([researched.keyword, `${researched.keyword} manufacturer`, `commercial ${researched.keyword}`, ...related, 'YIC Inflatable Sports'])].join(', ');
+  }
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return [...obstacleCourse.keywords, `${obstacleCourse.keywords[0]} manufacturer`, `custom ${obstacleCourse.keywords[0]}`, `${obstacleCourse.keywords[0]} for rental`, 'YIC Inflatable Sports'].join(', ');
   const advertisingDisplay = advertisingDisplayProfile(product);
@@ -9908,6 +10755,9 @@ export function productRelatedProducts(product: Product, limit = 4) {
 }
 
 function productCardDescriptionSource(product: Product) {
+  if (product.productSlug === 'connect-four-basketball-inflatable') {
+    return 'Custom-size basketball Connect Four inflatable, made to order for FEC programs, rental events, and interactive venues. Confirm the target grid, compatible balls, scoring rules, and project footprint in the approved drawing.';
+  }
   const name = cardNameVariant(product);
   const lowerName = name.replace(/^The /, 'the ');
   const application = productApplication(product);
@@ -9917,6 +10767,12 @@ function productCardDescriptionSource(product: Product) {
   const searchable = `${product.title} ${product.sourceName}`.toLowerCase();
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') {
     return `Commercial jungle bounce house with a central climb, two side slides and mesh panels. ${product.dimensions.trim()} reference size.`;
+  }
+  if (product.productSlug === 'backyard-jump-house') {
+    return 'Red-and-yellow castle-style backyard jump house with blue corner towers, mesh windows, an enclosed bounce area, and front padded entry step. Review the 3 × 3 m footprint, listed PVC construction, access, anchoring, and fleet storage before ordering.';
+  }
+  if (product.productSlug === 'commercial-grade-white-bounce-house') {
+    return 'All-white commercial castle bounce house with four pointed corner turrets and an enclosed jumping area. Its 3 × 3 × 2.4 m reference size and listed PVC construction help wedding and event-rental buyers check venue access, clearance, and fleet requirements.';
   }
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return `${obstacleCourse.cardSummary} ${reference}`;
@@ -10311,6 +11167,56 @@ export function productCardLabel(product: Product) {
 }
 
 function buildProductFaqs(product: Product) {
+  if (product.productSlug === 'backyard-jump-house') {
+    return [
+      { question: 'What is shown on this backyard jump house?', answer: 'The supplied images show a red-and-yellow castle-style enclosed bounce area, blue corner towers, mesh windows, and a front padded entry step. No slide, ball pit, or additional game is shown in this reference.' },
+      { question: 'How much event space should I allow for the 3 × 3 m backyard bouncer?', answer: `Use the catalog ${product.dimensions.trim()} reference to check site access, overhead clearance, entry approach, anchoring area, blower position, queue, and spectator separation. Confirm the final layout against the venue plan and operating instructions.` },
+      { question: 'Which material is listed for this commercial backyard jump house?', answer: `The catalog lists ${product.material}. Confirm the exact fabric specification, seams, reinforcement, blower interface, anchoring, and included accessories in the approved production specification.` },
+      { question: 'Can the castle colors and artwork be customized for a rental fleet?', answer: 'YIC can review the red, yellow, and blue color blocking, turret treatment, logo placement, and approved event artwork. Provide brand files and intended viewing context, then confirm the final panel layout in the production drawing.' },
+      { question: 'What operating details should a rental company check before an event?', answer: 'Confirm the approved bounce-only layout, anchoring method, blower and cable placement, entry control, participant rules, supervision, inspection routine, weather exposure, cleaning, and dry storage. The product imagery does not establish participant capacity or a wind rating.' },
+      { question: 'What details should I send for a backyard bounce house quotation?', answer: `Send the intended rental or event use, venue plan, ${product.dimensions.trim()} reference, preferred colors or artwork, quantity, destination, packing needs, and blower or anchoring requirements. Ask the quotation to state the final configuration and included accessories.` },
+    ];
+  }
+  if (product.productSlug === 'modern-white-bounce-houses') {
+    return [
+      { question: 'What makes this white bounce house different from a white combo?', answer: 'The supplied images show an all-white enclosed bounce area with a front entrance. They do not show a slide, ball pit, or additional game feature, so buyers should treat it as a bounce-only model unless the approved drawing specifies otherwise.' },
+      { question: 'How should I plan the footprint for a white wedding bounce house?', answer: `Use the catalog reference of ${product.dimensions.trim()} when checking room access, overhead clearance, setup area, anchoring, blower position, entry approach, and guest flow. The venue plan and final operating instructions determine the usable installation area.` },
+      { question: 'Which material is listed for this commercial white bounce house?', answer: `The catalog lists ${product.material}. Confirm the exact material, seams, reinforcement, blower interface, anchoring, and included accessories in the approved production specification; do not infer a certification or operating rating from the listing.` },
+      { question: 'Can this white bounce house be customized for a wedding or rental brand?', answer: 'YIC can review white panel treatment, color accents, logo placement, and approved event artwork. Share the venue brief and artwork files, then confirm the final print areas and bounce-only layout in the production drawing.' },
+      { question: 'What setup details should a rental operator confirm?', answer: 'Confirm the approved model layout, anchoring method, blower and cable placement, entry control, participant rules, supervision, inspection routine, weather exposure, cleaning, and dry storage. The product images do not establish participant capacity or a wind rating.' },
+      { question: 'What should I include in a white bounce house quotation request?', answer: `Send the venue plan, intended event or fleet use, ${product.dimensions.trim()} catalog reference, white color and artwork brief, quantity, destination, packing needs, and blower or anchoring requirements. Ask the quotation to state the final configuration and included accessories.` },
+    ];
+  }
+  if (product.productSlug === 'commercial-grade-white-bounce-house') {
+    return [
+      { question: 'How does this commercial white bounce house differ from a wedding-style white jumper?', answer: 'This reference is a compact white castle form with four pointed corner turrets and an enclosed bounce area. Its listed 2.4 m height and square 3 × 3 m footprint distinguish its venue-planning profile; the images do not show a slide, ball pit, or other combo feature.' },
+      { question: 'What venue clearance should I check for the 3 × 3 × 2.4 m model?', answer: `Use the catalog size ${product.dimensions.trim()} as a reference, then verify the full setup footprint, ceiling or overhead clearance, delivery route, entry access, anchoring area, blower placement, and guest flow against the venue plan and final drawing.` },
+      { question: 'Which material is specified for this all-white castle bounce house?', answer: `The catalog lists ${product.material}. Confirm the material grade, seams, reinforcement, white panel construction, blower interface, anchoring, and included accessories in the approved production specification before ordering.` },
+      { question: 'Can rental businesses customize the turret styling or branding?', answer: 'YIC can review the white color treatment, pointed turret profile, approved accent colors, and event or fleet branding. Provide the artwork and use case, then confirm print locations and the final bounce-only layout in the production drawing.' },
+      { question: 'Is this white castle configured with a slide or ball pit?', answer: 'No slide or ball pit is visible in the supplied product images, and the listing presents an enclosed bounce unit. Treat it as bounce-only unless YIC confirms a different configuration in the written quotation and approved drawing.' },
+      { question: 'What should I send when requesting a commercial quotation?', answer: `Share your intended rental or venue use, the ${product.dimensions.trim()} reference, access and clearance details, white finish or artwork brief, order quantity, destination, packing needs, and blower or anchoring requirements. Ask the quotation to confirm final dimensions, configuration, material, and included accessories.` },
+    ];
+  }
+  if (product.productSlug === 'solid-blue-bounce-house') {
+    return [
+      { question: 'What features are shown on this solid-blue bounce house?', answer: 'The supplied images show blue exterior panels, raised corner turrets, mesh-window openings, a wide front entrance, and an enclosed jumping area. No slide, ball pit, or separate game is shown, so this is presented as a bounce-only model.' },
+      { question: 'What space should I plan around the listed blue bounce house dimensions?', answer: `Use ${product.dimensions.trim()} as the catalog reference, then check the full operating footprint, overhead clearance, delivery route, entrance approach, anchoring area, blower position, queue, and spectator separation against the venue plan.` },
+      { question: 'Which material is listed for this blue commercial bounce house?', answer: `The product catalog lists ${product.material}. Confirm grade, seams, reinforcement, mesh panels, blower interface, anchoring, and included accessories in the final approved production specification.` },
+      { question: 'Can the blue color or branding be changed for a rental company?', answer: 'YIC can review the solid-blue panel treatment, approved accent colors, and logo or event artwork. Provide brand files and intended viewing direction, then confirm print locations and the bounce-only configuration in the production drawing.' },
+      { question: 'Is this blue bounce house a slide combo?', answer: 'The supplied product imagery shows an enclosed bounce area and front entrance, not a slide or ball pit. Buyers needing additional play features should request a separately specified combo model rather than assume those features are included here.' },
+      { question: 'What should I include in a blue bounce house purchase inquiry?', answer: `Send the intended fleet or venue use, ${product.dimensions.trim()} site reference, access and clearance details, color or artwork brief, quantity, destination, packing needs, and blower or anchoring requirements. Ask the quote to confirm the final drawing and accessory list.` },
+    ];
+  }
+  if (product.productSlug === 'palm-tree-bouncy-castle') {
+    return [
+      { question: 'What tropical details are shown on this palm-tree bounce house?', answer: 'The supplied images show tall brown palm-style columns with green-and-yellow leaf canopies, tropical printed panels, mesh sides, a green front step, and an enclosed bounce area. They do not show a slide or water-play feature.' },
+      { question: 'How much space should I allow for this tropical bounce house?', answer: `Use the catalog reference ${product.dimensions.trim()} to review the full operating footprint, access route, overhead clearance, anchoring area, blower position, front-entry approach, queue, and guest circulation with the venue plan.` },
+      { question: 'Which material is listed for the palm-tree bouncy castle?', answer: `The catalog lists ${product.material}. Confirm the exact material grade, printed panels, seams, reinforcement, blower interface, anchoring, and included accessories in the approved production specification.` },
+      { question: 'Can the palm-tree graphics be adapted for a resort or luau rental package?', answer: 'YIC can review the palm-leaf colors, column treatment, tropical panel artwork, and approved resort or rental-brand graphics. Share the artwork and intended viewing direction, then approve the final layout in the production drawing.' },
+      { question: 'Is this palm-tree castle designed for water play?', answer: 'The supplied product images show a bounce-only castle with palm-themed decoration; they do not establish a water-slide, pool, or wet-use configuration. Request a separately specified water product if the program requires water play.' },
+      { question: 'What should I include in a quotation request for a tropical bounce house?', answer: `Send the event or rental use, ${product.dimensions.trim()} venue reference, access and anchoring details, preferred tropical artwork, quantity, destination, season or delivery date, packing needs, and blower requirements. Ask the written quote to confirm the final configuration, material, and accessories.` },
+    ];
+  }
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') {
     return [
       { question: 'How are the slides arranged on this jungle bounce house?', answer: 'A central orange climbing ladder sits between two side slides. The reference also shows a raised front entry and mesh side panels. Review the approved drawing to check access and supervision at both exits.' },
@@ -11214,8 +12120,82 @@ function initializeProductFaqs() {
 }
 
 export function productFaqs(product: Product) {
+  const researched = searchConsoleProductResearch[product.productSlug];
+  if (researched) return researched.faqs.map((faq, index) => index === researched.faqs.length - 1
+    ? { ...faq, answer: /minimum order quantity.{0,40}1 unit/i.test(faq.answer) ? faq.answer : `YIC’s minimum order quantity is 1 unit. ${faq.answer}` }
+    : faq);
   initializeProductFaqs();
   const faqs = normalizeProductFaqWording(productFaqCache!.get(product.slug) ?? buildProductFaqs(product));
+  if (product.productSlug === 'shell-bounce-house') {
+    return [
+      { question: 'What shell details are shown on this bounce house?', answer: 'The reference photos show a large scalloped shell-shaped front feature in pink and aqua, white outer walls, a side entry, and a padded approach. The pictured configuration is a bounce house; no water slide or pool is shown.' },
+      { question: 'What size should a rental company allow for setup?', answer: `The catalog lists ${product.dimensions.trim()}. Include the full shell-front projection, access route, overhead clearance, blower position, anchoring area, and guest circulation in the site plan.` },
+      { question: 'Which material is specified for the shell bounce house?', answer: `The catalog lists ${product.material}. Confirm the final shell panels, wall construction, seams, reinforcement, blower, anchoring, and included accessories in the production specification.` },
+      { question: 'Is this shell bounce house designed for water play?', answer: 'The supplied images show a shell-themed bounce unit, not a water slide, splash pool, or floating product. Confirm any different use or configuration with YIC and the approved operating documentation before ordering.' },
+      { question: 'What should operators check before adding it to a rental fleet?', answer: 'Review the 4 × 4 × 3.7 m reference, shell projection, entry position, storage and transport needs, cleaning plan, blower access, anchoring, supervision, and site-specific operating requirements.' },
+      { question: 'What details should I send with a quote request?', answer: `YIC’s minimum order quantity is 1 unit. Share the intended event or rental use, ${product.dimensions.trim()} reference, quantity, destination, delivery target, preferred shell colors or approved artwork, and blower, anchoring, accessory, and packing requirements.` },
+    ];
+  }
+  if (product.productSlug === 'commercial-white-bounce-house-for-sale') {
+    return [
+      { question: 'What is different about this white bounce house for sale?', answer: 'The product reference shows an all-white castle-style bounce house with four raised corner turrets, mesh-window panels, a wide front entrance, and a padded entry step. It is a bounce-only model; no slide or ball pit is shown.' },
+      { question: 'What dimensions should a rental company plan around?', answer: `The catalog lists ${product.dimensions.trim()}. Check the full footprint, 3.4 m height, delivery route, overhead clearance, setup area, blower location, and anchoring surface against the planned venue.` },
+      { question: 'Which material is specified for this commercial white jumper?', answer: `The catalog lists ${product.material}. Confirm panel, seam, reinforcement, blower, anchoring, and accessory details in the approved production specification.` },
+      { question: 'Is this white castle bounce house a combo with a slide?', answer: 'No slide or ball-pit feature appears in the supplied product reference. The shown configuration is a castle-style bounce house with a front entry; request and approve a separate drawing if a different layout is required.' },
+      { question: 'How can operators assess this white unit for a rental fleet?', answer: 'Compare its 4 × 4 × 3.4 m reference size, all-white finish, turret profile, mesh-window panels, and listed PVC material with venue access, ceiling height, transport, storage, cleaning, setup, anchoring, and operating requirements.' },
+      { question: 'What information should I include in a quote request?', answer: `YIC’s minimum order quantity is 1 unit. Share the intended rental or event use, ${product.dimensions.trim()} reference, quantity, destination, and delivery target. Ask the quotation to specify the final layout, blower, anchoring, accessories, and packing.` },
+    ];
+  }
+  if (product.productSlug === 'pink-castle-bouncer') {
+    return [
+      { question: 'What style of pink bounce house is shown in the product photos?', answer: 'The reference photos show a pale-pink square bounce house with four rounded corner columns, open overhead rails, padded perimeter walls, and a raised front approach. No roof, slide, mesh panel, or printed character theme is visible.' },
+      { question: 'What are the listed dimensions for this pink bounce house?', answer: `The catalog lists ${product.dimensions.trim()}. Check the 3.2 m frame height, access route, ceiling clearance, full setup area, blower position, and anchoring plan against the venue before ordering.` },
+      { question: 'Which material is specified for the pink bounce house?', answer: `The catalog lists ${product.material}. Confirm the final panel, seam, reinforcement, blower, anchoring, and accessory details in the approved production specification.` },
+      { question: 'Is this a princess-themed combo or a pink bounce-only model?', answer: 'The supplied images show a solid pale-pink bounce house without visible princess or character graphics, and no slide is shown. Buyers seeking a printed theme or a different layout should request a separate proposal and approve the final drawing before production.' },
+      { question: 'What should a rental company check before adding this model to its fleet?', answer: `Compare the ${product.dimensions.trim()} reference and 3.2 m open-frame height with customer venue access and clearance. Confirm the listed ${product.material}, operating instructions, anchoring, blower requirements, packing, and any approved color or artwork changes before accepting bookings.` },
+      { question: 'What information should I provide for a quote?', answer: `YIC’s minimum order quantity is 1 unit. Share the intended rental or venue use, ${product.dimensions.trim()} reference, quantity, destination, delivery target, and any requested logo or artwork. Ask the quotation to specify the final layout, blower, anchoring, accessories, and packing.` },
+    ];
+  }
+  if (product.productSlug === 'white-wedding-bounce-house') {
+    return [
+      { question: 'What style of bounce house is this white wedding model?', answer: 'The supplied images show an all-white castle-style bounce house with four pointed corner turrets, an enclosed jumping area, and a front entry. No slide or ball-pit section is shown.' },
+      { question: 'What are the listed dimensions for the white wedding bounce house?', answer: `The catalog lists ${product.dimensions.trim()}. Check venue access, ceiling clearance, the full installation area, guest circulation, anchoring, and blower placement before ordering.` },
+      { question: 'Which material is specified for this white castle bounce house?', answer: `The listed material is ${product.material}. Confirm the final panel, seam, reinforcement, accessory, and packing specification with YIC before production.` },
+      { question: 'Can a white bounce house fit a wedding or reception setting?', answer: 'Its neutral all-white castle appearance can be considered for weddings, receptions, and styled events. The buyer should confirm the venue dimensions, surface, access, guest-flow plan, and operating arrangements.' },
+      { question: 'Is this white wedding model a bounce-and-slide combo?', answer: 'No slide is shown in the supplied reference. The visible configuration is an enclosed bounce area with a front entry; verify any requested changes in the approved product drawing.' },
+      { question: 'What should I include in a quote request for this white bounce house?', answer: `YIC’s minimum order quantity is 1 unit. Send the venue or rental use, ${product.dimensions.trim()} reference size, quantity, destination, delivery target, artwork, and blower, anchoring, accessory, and packing requirements.` },
+    ];
+  }
+  if (product.productSlug === 'heavy-duty-inflatable-bounce-house') {
+    return [
+      { question: 'Is this heavy-duty inflatable bounce house a bounce-only model?', answer: 'No. The supplied reference image shows a castle-style enclosed bounce area with one integrated front slide, yellow slide rails, and a front landing. Confirm the final configuration against the approved product drawing.' },
+      { question: 'What are the catalog dimensions for this bounce-and-slide unit?', answer: `The catalog lists ${product.dimensions.trim()}. Include the slide landing and approach, access route, overhead clearance, anchoring, blower position, and queue when checking the site.` },
+      { question: 'What material is listed for this product?', answer: `The catalog specification is ${product.material}. Confirm the final material and the construction details for the bounce area and slide in the production documentation.` },
+      { question: 'How many slides does the pictured model have?', answer: 'The supplied image shows one integrated front slide with yellow side rails. It does not show two slide lanes; request a revised drawing if a different configuration is needed.' },
+      { question: 'What should a rental operator plan for a bounce-and-slide event setup?', answer: 'Plan separate entry and slide-exit flow, a clear landing area, queue and spectator separation, blower and anchor positions, operator sightlines, supervision, and site-specific rules. Follow the final operating instructions.' },
+      { question: 'What should I send when requesting a quote for this inflatable?', answer: `YIC’s minimum order quantity is 1 unit. Share the intended use, ${product.dimensions.trim()} reference, site or venue plan, quantity, destination, and delivery target. Confirm the single-slide layout, artwork, blower and anchoring, accessories, and packing before production.` },
+    ];
+  }
+  if (product.productSlug === 'disco-dome-bounce-house-for-sale') {
+    return [
+      { question: 'What does the disco-dome bounce house look like?', answer: 'The reference shows a rounded dome with alternating bright stripes, disco lettering, music notes, stars, dancing silhouettes, an enclosed bounce area, a front opening, and a black padded entry step.' },
+      { question: 'What are the listed dimensions and clearance needs for this disco dome?', answer: `The catalog reference is ${product.dimensions.trim()}. Check the dome height and full setup envelope against door access, ceiling clearance, blower placement, anchoring, queue space, and the venue layout before ordering.` },
+      { question: 'Which material is listed for this model?', answer: `The catalog lists ${product.material}. Confirm the final panel, seam, reinforcement, and accessory specification with the approved production drawing.` },
+      { question: 'Does the disco dome include a disco light or sound equipment?', answer: 'The listing imagery shows a disco theme and includes a lit-looking interior view, but that does not confirm lighting, speakers, or sound equipment are part of the supply. Ask YIC to itemize any lighting or electrical equipment in the quotation.' },
+      { question: 'How can a rental business plan the disco dome for indoor events?', answer: 'Plan for its rounded roof and listed 3.6 m height, entry access, setup route, blower position, anchoring, guest queue, supervision, and any venue rules for lights or cables. Confirm the final operating instructions and equipment scope before booking.' },
+      { question: 'What should I provide when requesting a disco-dome bounce house quote?', answer: `YIC’s minimum order quantity is 1 unit. Share the intended rental or venue use, ${product.dimensions.trim()} reference, quantity, destination, and delivery target. Confirm artwork, dome and entry layout, blower and anchoring needs, packing, and whether lighting or other accessories must be quoted separately.` },
+    ];
+  }
+  if (product.productSlug === 'bounce-house-with-basketball-hoop-inside') {
+    return [
+      { question: 'What play layout does this bounce house with an interior basketball hoop have?', answer: 'The reference shows an enclosed bounce area with mesh side walls, an interior basketball hoop, a red-and-blue castle-style upper frame, a green lower base, and a yellow padded front entry. It is not shown with a slide.' },
+      { question: 'What are the listed dimensions for the basketball-hoop bounce house?', answer: `The catalog lists ${product.dimensions.trim()} as the reference dimensions. Check access, overhead clearance, setup space, anchoring, blower position, and queue space against the venue before ordering.` },
+      { question: 'Which material is specified for this model?', answer: `The catalog lists ${product.material}. Confirm the final material, hoop attachment, seam and reinforcement details, and accessories against the approved production specification.` },
+      { question: 'Does the product include a basketball?', answer: 'The current product listing and images show an interior hoop but do not confirm that a basketball is included. Ask YIC to state explicitly whether a ball or other play accessories are part of the quoted supply.' },
+      { question: 'How can a rental operator plan this hoop-equipped bounce house for an event?', answer: 'Treat it as an enclosed bounce activity with an interior hoop. Plan the approach, participant flow, operator sightlines, queue, supervision, and site-specific rules; confirm the hoop layout and any ball-handling rules in the approved operating instructions.' },
+      { question: 'What should I confirm when requesting a quote for this rental-fleet bounce house?', answer: `YIC’s minimum order quantity is 1 unit. Share the intended venue or rental use, ${product.dimensions.trim()} reference size, quantity, destination, and delivery target. Confirm the pictured bounce-and-hoop layout, hoop attachment, blower and anchoring requirements, included accessories, packing, and any requested artwork before production.` },
+    ];
+  }
   if (product.productSlug === 'shark-inflatable-water-slide-with-pool') {
     const customizationIndex = faqs.findIndex((faq) => /customize this shark water slide/i.test(faq.question));
     if (customizationIndex > 0) {
