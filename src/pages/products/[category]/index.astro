@@ -17,6 +17,21 @@ const categoryFaqs = [...profile.faq, ...(buyerSupplement?.faqs ?? [])];
 // Category profiles already distinguish product procurement from local rental
 // services. Preserve their approved wording, including rental-business buyers.
 const categoryCopy = profile;
+const catalogIntroductions: Record<string, string> = {
+  'bounce-house': 'Buy commercial bounce houses directly from YIC’s Guangzhou factory. Compare classic, themed and white-event models by reference size, material and layout. MOQ 1 unit; send your model, quantity and destination for a quote.',
+  'bounce-house-combo': 'Compare bounce-and-slide combos for your rental fleet or venue. Browse each model’s reference size, material and play layout, then ask YIC about the selected configuration. Factory-direct supply from one unit.',
+  'bumper-ball': 'Compare commercial bumper balls by listed size, material and intended activity. Choose model references for your event or fleet, then ask YIC about quantities, sizing and the supply package.',
+  'inflatable-games': 'Find sports, target and carnival inflatables for your event lineup or venue. Compare model photos, reference sizes and materials, then send YIC your shortlist, quantity and destination for a factory quote.',
+  'inflatable-mechanical-games': 'Compare mechanical inflatable attractions and their listed configurations. Open a model to review its arena and equipment scope, then discuss power, controls, operating space and delivery with YIC.',
+  'inflatable-obstacle-course': 'Compare obstacle courses by theme, reference dimensions and route layout. Shortlist models for your fleet or venue, or share a site plan for a custom project. Ask YIC for an itemized factory quote.',
+  'inflatable-slide': 'Browse dry slides, themed slides and bounce-and-slide formats. Compare each model’s dimensions, material and stated use; choose the dedicated water-slide category for wet-use models.',
+  'inflatable-water-slide': 'Compare commercial water slides by lane layout, landing design, reference size and material. Send YIC your model choice, quantity and delivery country, with your water and site requirements, for a factory quote.',
+  'inflatable-tent': 'Explore inflatable domes, event shelters and branded structures. Compare listed dimensions and materials, then share your event use, site plan and artwork for a model or custom-project quotation.',
+  'inflatable-theme-park': 'Explore themed inflatable play environments and modules for your venue. Start with the pictured layouts, then share your available footprint, ceiling height and activity brief for a project discussion.',
+  'inflatable-water-park': 'Explore floating modules, connected aqua-park layouts and other listed water attractions. Compare each product’s format, dimensions and material, then share verified water-area and site details for a project quotation.',
+  'advertising-inflatable': 'Find branded displays, mascots, kiosks and event structures. Choose a reference format, then send your artwork, dimensions, quantity and destination to discuss a factory quotation with YIC.',
+};
+const catalogIntroduction = catalogIntroductions[category.slug] ?? categoryCopy.intro;
 const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
 const pageSize = 16;
 const totalPages = Math.ceil(categoryProducts.length / pageSize);
@@ -110,7 +125,7 @@ const collectionSchema = {
 ---
 
 <SiteLayout title={categoryCopy.title} description={categoryCopy.description} image={category.heroImage} imageAlt={categoryImageAlt(category)} keywords={profile.keywords ?? `${category.name.toLowerCase()}, commercial ${category.name.toLowerCase()}, ${category.name.toLowerCase()} manufacturer, custom ${category.name.toLowerCase()}, OEM inflatables`}>
-  <section class="page-hero category-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / {category.name}</div><p class="eyebrow">Commercial {category.name} · OEM factory</p><h1>{categoryCopy.h1}</h1><p>{categoryCopy.intro}</p><div class="hero-actions"><a class="button button-secondary" href="#catalog">Browse {category.name} models</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a ${category.name.toLowerCase()} quotation. Page URL: ${pageUrl}`)}`} target="_blank" rel="noopener">WhatsApp for a quote</a></div></div></section>
+  <section class="page-hero category-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / {category.name}</div><p class="eyebrow">Commercial {category.name} · OEM factory</p><h1>{categoryCopy.h1}</h1><p>{catalogIntroduction}</p><div class="hero-actions"><a class="button button-secondary" href="#catalog">Browse {category.name} models</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a ${category.name.toLowerCase()} quotation. Page URL: ${pageUrl}`)}`} target="_blank" rel="noopener">WhatsApp for a quote</a></div></div></section>
 
   {category.name === 'Inflatable Slide' && <section class="section section-muted"><div class="container"><p>Looking specifically for wet-use slides? <a class="text-link" href="/products/inflatable-water-slide/">Browse commercial inflatable water slides</a> for water parks, resorts, pool venues, and seasonal recreation.</p></div></section>}
 
