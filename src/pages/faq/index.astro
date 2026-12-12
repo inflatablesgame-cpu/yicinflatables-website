@@ -1,11 +1,21 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { faqItems } from '../../data/faq';
+import { company } from '../../data/site';
 
+const groups = [
+  { name: 'Company', title: 'Factory identity and experience' },
+  { name: 'Products', title: 'Product selection, materials and customization' },
+  { name: 'Quality', title: 'Quality checks and product documents' },
+  { name: 'Quotation', title: 'Prices, MOQ and production timing' },
+  { name: 'Shipping', title: 'Shipping, blowers and accessories' },
+  { name: 'Operations', title: 'Rental fleet planning and maintenance' },
+  { name: 'Ordering', title: 'Design approval and placing an order' },
+];
 ---
 
-<SiteLayout title="Inflatable Manufacturer FAQ | OEM, Quotes & Shipping | YIC" description="Factory answers for B2B buyers sourcing commercial inflatable products, OEM/ODM production, materials, quality checks, quotations, export packing and shipping." image="/assets/commercial-inflatable-manufacturer-workshop-interior.webp" imageAlt="YIC commercial inflatable factory and workshop" keywords="inflatable manufacturer FAQ, OEM inflatable products factory, commercial inflatable FAQ, bounce house manufacturer FAQ, inflatable quotation questions">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / FAQ</div><p class="eyebrow">Buyer questions</p><h1>Commercial inflatable questions, answered clearly</h1><p>Find practical answers about products, customization, quality, documents, quotations, shipping, and rental operations.</p></div></section>
-  <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Frequently asked questions</p><h2>What B2B buyers ask before placing an order</h2></div><p>Every project is different. Use these answers as a starting point, then send your model list and market requirements to the factory for confirmation.</p></div><div class="faq-directory">{faqItems.map((item, index) => <article class="faq-directory-item"><span class="faq-category">{item.category} · {String(index + 1).padStart(2, '0')}</span><h3>{item.question}</h3><p>{item.answer}</p></article>)}</div></div></section>
-  <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Still deciding?</p><h2>Send your requirements to the factory</h2><p>We can confirm the product, customization, documents, packing, and delivery details for your market.</p></div><div class="hero-actions"><a class="button button-secondary" href="/contact/">Ask the factory</a><a class="button button-secondary" href="/products/">Browse products</a></div></div></section>
+<SiteLayout title="Commercial Inflatable FAQ | Buying, Quotes & Shipping | YIC" description="Answers for commercial inflatable buyers: rental fleet selection, materials, blowers, MOQ, custom designs, factory checks, documents, total cost and shipping." image="/assets/commercial-inflatable-manufacturer-workshop-interior.webp" imageAlt="YIC commercial inflatable factory and workshop">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / FAQ</div><p class="eyebrow">Commercial equipment buying questions</p><h1>Commercial Inflatable Buying FAQ</h1><p>Choose equipment for your rental fleet or B2B order with clearer answers about product fit, materials, customization, prices, documents, and delivery. Confirm the final details for your model in the written quotation.</p></div></section>
+  <section class="section"><div class="container"><nav class="faq-jump" aria-label="FAQ topics">{groups.map(group => <a href={`#${group.name.toLowerCase()}`}>{group.name}</a>)}</nav><div class="faq-groups">{groups.map(group => <section id={group.name.toLowerCase()} class="faq-group" aria-labelledby={`heading-${group.name.toLowerCase()}`}><h2 id={`heading-${group.name.toLowerCase()}`}>{group.title}</h2><div class="faq-directory">{faqItems.filter(item => item.category === group.name).map(item => <article class="faq-directory-item"><h3>{item.question}</h3><p>{item.answer}</p>{item.resource && <a class="text-link" href={item.resource.href}>{item.resource.label} →</a>}</article>)}</div></section>)}</div></div></section>
+  <section class="cta-band"><div class="container cta-band-inner"><div><p class="eyebrow">Ask about your order</p><h2>Get answers for your selected models</h2><p>Send product links, quantity, delivery country, and customization needs so we can confirm the configuration and quotation.</p></div><div class="hero-actions"><a class="button button-secondary" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I have a question about buying commercial inflatables. Page URL: https://${company.domain}/faq/`)}`} target="_blank" rel="noopener">Ask on WhatsApp</a><a class="button button-secondary" href="/contact/">Send an RFQ</a></div></div></section>
 </SiteLayout>
