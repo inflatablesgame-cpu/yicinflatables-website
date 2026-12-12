@@ -571,6 +571,8 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
 .certificate-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
 .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+.contact-grid > * { min-width: 0; }
+.contact-list-group > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .contact-copy p { max-width: 430px; color: var(--muted); }
 .contact-list { display: grid; gap: 0; margin-top: 30px; border-top: 1px solid var(--line); }
 .contact-list a, .contact-list div { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--line); }
@@ -896,6 +898,8 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
 }
 
 @media (max-width: 540px) {
+  .contact-list-group > span:first-child { flex-basis: 62px; }
+  .contact-list a, .contact-list div { gap: 12px; }
   .hero h1 span { white-space: normal; }
 }
 
