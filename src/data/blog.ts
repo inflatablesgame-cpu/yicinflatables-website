@@ -37,6 +37,8 @@ export type BlogArticle = {
   sources?: { label: string; href: string; note: string }[];
   editorialNote?: string;
   collection?: 'rental-business';
+  /** The authored sections already cover the decision, checks and next steps. */
+  standaloneGuide?: boolean;
 };
 
 const existingBlogArticles: BlogArticle[] = [

@@ -11842,7 +11842,7 @@ export function productCatalogSearchText(product: Product) {
   const title = product.productSlug === 'white-bounce-house-with-double-slide'
     ? productHeadingTitle(product)
     : product.title;
-  return normalizeCustomDimensionWording(sanitizeB2BCopy(product, `${title} ${product.category} ${product.material} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase());
+  return normalizeCustomDimensionWording(sanitizeB2BCopy(product, `${title} ${productHeadingTitle(product)} ${product.category} ${product.material} ${product.dimensions} MOQ 1 unit ${productCardDescription(product)}`).toLowerCase());
 }
 
 export function productCardLabel(product: Product) {

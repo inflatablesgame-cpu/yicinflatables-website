@@ -306,8 +306,11 @@ const websiteSchema = {
       const trackingWindow = window as TrackingWindow;
       const trackingSessionKey = 'yic-tracking-session';
       const trackingAttributionKey = 'yic-first-attribution';
-      const trackingSessionId = window.sessionStorage.getItem(trackingSessionKey) || crypto.randomUUID();
-      window.sessionStorage.setItem(trackingSessionKey, trackingSessionId);
+      let trackingSessionId = crypto.randomUUID();
+      try {
+        trackingSessionId = window.sessionStorage.getItem(trackingSessionKey) || trackingSessionId;
+        window.sessionStorage.setItem(trackingSessionKey, trackingSessionId);
+      } catch { /* Links and event handlers must work when storage is unavailable. */ }
       const cleanTrackingUrl = (value: string) => {
         try {
           const url = new URL(value, window.location.origin);
@@ -342,7 +345,7 @@ const websiteSchema = {
       const hasCampaignData = Object.entries(currentAttribution).some(([key, value]) => key !== 'initialLandingPage' && Boolean(value));
       const trackingAttribution = readStoredAttribution() ?? currentAttribution;
       if (!readStoredAttribution() || hasCampaignData) {
-        window.sessionStorage.setItem(trackingAttributionKey, JSON.stringify(trackingAttribution));
+        try { window.sessionStorage.setItem(trackingAttributionKey, JSON.stringify(trackingAttribution)); } catch { /* Use in-memory attribution. */ }
       }
       trackingWindow.yicTrackingAttribution = trackingAttribution;
       const sourcePage = cleanTrackingUrl(new URLSearchParams(window.location.search).get('source') || '');
@@ -389,7 +392,9 @@ const websiteSchema = {
         const rawHref = link.getAttribute('href') || '';
         const linkUrl = new URL(rawHref, window.location.origin);
         const linkLabel = (link.getAttribute('aria-label') || link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 160);
-        const product = new URLSearchParams(window.location.search).get('product') || '';
+        const product = link.getAttribute('data-contact-product')
+          || new URLSearchParams(window.location.search).get('product')
+          || (document.querySelector('.product-detail-page h1')?.textContent ?? '').trim();
         if (linkUrl.hostname === 'wa.me' || linkUrl.hostname.endsWith('whatsapp.com')) {
           sendAnalyticsEvent('whatsapp_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product });
         } else if (linkUrl.pathname === '/contact/' || linkUrl.href.includes('#quote-form')) {

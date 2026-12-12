@@ -1,6 +1,7 @@
 ---
 import { company, productCardDescription, productCardImage, productDetailContent, productHeadingTitle, productImageAlt, productPath, sanitizeB2BCopy } from '../data/site';
 import type { Product } from '../data/site';
+import { catalogReferenceSize, catalogMaterial } from '../data/catalog-presentation';
 
 interface Props {
   product: Product;
@@ -14,6 +15,8 @@ const url = productPath(product);
 const detail = productDetailContent(product);
 const applications = sanitizeB2BCopy(product, detail.applications[0]?.title || detail.primaryBuyer);
 const cardDescription = sanitizeB2BCopy(product, productCardDescription(product));
+const size = catalogReferenceSize(product);
+const quoteUrl = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I am interested in ${displayTitle}. Product URL: https://${company.domain}${url}\nPlease quote this model. Quantity: __. Delivery country/city: __.`)}`;
 // The quote should identify the page where the buyer clicked the card
 // (home, product hub, category, or related-products section), not silently
 // replace it with the destination product URL.
@@ -28,13 +31,14 @@ const sourcePageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).h
   <div class="product-card-body">
     <p class="eyebrow">{product.category}</p>
     <h3><a href={url}>{displayTitle}</a></h3>
-    {variant === 'selector' ? (
-      <dl class="product-selector-meta">
-        <div><dt>Application</dt><dd>{applications}</dd></div>
-      </dl>
-    ) : (
+    <dl class="product-selector-meta">
+      <div><dt>{size.label}</dt><dd>{size.value}</dd></div>
+      <div><dt>Material</dt><dd>{catalogMaterial(product)}</dd></div>
+      {variant === 'selector' && <div><dt>Application</dt><dd>{applications}</dd></div>}
+    </dl>
+    {variant !== 'selector' && (
       <p class="product-card-description">{cardDescription}</p>
     )}
-    <div class="card-actions"><a href={url}>View details</a><a href="/contact/" data-contact-product={displayTitle} data-contact-source={sourcePageUrl}>Get quote</a></div>
+    <div class="card-actions"><a href={url} aria-label={`View ${displayTitle} details`}>View details</a><a href={quoteUrl} data-contact-product={displayTitle} data-contact-source={sourcePageUrl} target="_blank" rel="noopener" aria-label={`Ask for a ${displayTitle} quote on WhatsApp`}>WhatsApp quote</a></div>
   </div>
 </article>
