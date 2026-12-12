@@ -799,8 +799,8 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
   .product-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-@media (max-width: 700px) {
-  .container { width: min(100% - 32px, 1360px); }
+/* Switch navigation before the full desktop row outgrows a tablet. */
+@media (max-width: 1200px) {
   .header-inner { min-height: 68px; }
   .brand img { width: 50px; height: 50px; }
   .brand strong { font-size: 1.2rem; }
@@ -822,6 +822,10 @@ thead th { color: var(--muted); font-size: .82rem; letter-spacing: .05em; text-t
   .nav-search-form.is-open { display: flex; }
   .main-nav a.active::after { right: auto; bottom: 5px; width: 35px; }
   .nav-cta { margin-top: 9px; }
+}
+
+@media (max-width: 700px) {
+  .container { width: min(100% - 32px, 1360px); }
   .hero, .hero-content { min-height: 680px; }
   .hero-content { padding: 84px 0 96px; }
   .hero h1, .page-hero h1, .article-hero h1 { max-width: 100%; font-size: clamp(2rem, 6vw, 2.4rem); }

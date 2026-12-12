@@ -3955,7 +3955,7 @@ export function productEvidenceProfile(product: Product): ProductEvidenceProfile
     specification: /custom dimensions available/i.test(product.dimensions)
       ? `Project dimensions: ${dimensions} · ${product.material}`
       : `${dimensions} reference size · ${product.material}`,
-    procurement: `Factory-direct supply for ${productTargetBuyers(product).join(', ')}. For ${primaryKeyword}, the final quotation confirms layout, accessories, artwork, packing, destination requirements and the ${leadTime.range} production window. Confirm ${detail.quoteItems[0] ?? planningFocus}.`,
+    procurement: `Factory-direct supply for ${productTargetBuyers(product).join(', ')}. For ${primaryKeyword}, the final quotation confirms layout, accessories, artwork, packing, destination requirements and the production schedule. Confirm ${detail.quoteItems[0] ?? planningFocus}.`,
     productionRecord: `${leadTime.basis} The production file for ${primaryKeyword} records the approved drawing, artwork, materials, dimensions, in-process checks, inflation or operation review, final inspection and export packing.`,
   };
 }
@@ -3988,7 +3988,9 @@ export function sanitizeB2BCopy(product: Product, value: string) {
       .replace(/\bCommercial\s+TPU\b/gi, product.material)
       .replace(/\bTPU\s+(construction|options|colors|panels)\b/gi, `${product.material} $1`)
       .replace(/\bTPU\b/gi, product.material);
-  return normalizeCustomDimensionWording(materialAwareCopy).replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
+  return normalizeCustomDimensionWording(materialAwareCopy)
+    .replace(/\s*Related buyer searches include [^.;]+[.;]\s*/gi, ' ')
+    .replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
 }
 
 export function sanitizeNonRentalB2BCopy(value: string) {
