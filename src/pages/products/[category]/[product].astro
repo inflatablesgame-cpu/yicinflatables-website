@@ -5,12 +5,30 @@ import { caseStudyCards } from '../../../data/case-studies';
 import { products, company, categoryPath, publicCategorySlug, productAbsoluteUrl, productDetailImage, productGalleryImageAlt, productGalleryThumbnail, productBatch, productCategoryTemplate, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productHeadingTitle, productFaqs, productKeyFeatures, productKeywordVariants, productLeadTimeProfile, productManufacturerSupplyNote, productOrderConfirmation, productPrimaryKeyword, productRelatedProducts, productSeoKeywords, productSeoTitle, productMetaDescription, productTargetBuyers, productHasRentalSearchIntent, sanitizeB2BCopy } from '../../../data/site';
 import type { Product } from '../../../data/site';
 import { productBuyerSupplements } from '../../../data/priority-followup';
+import secondBatchBuyerContent from '../../../data/gsc-second-50.json';
+import type { BuyerSupplement } from '../../../data/priority-followup';
+type ResearchedBuyerSupplement = BuyerSupplement & {
+  copyCorrections?: {
+    description: string;
+    metaDescription: string;
+    keyFeatures: string[];
+    customization: string[];
+    quoteItems: string[];
+    applications?: { title: string; text: string }[];
+    planningPoints?: string[];
+    purpose?: string;
+    operationNote?: string;
+    faqReplacements: Record<string, { question?: string; answer: string }>;
+  };
+};
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { category: publicCategorySlug(product.categorySlug), product: product.productSlug }, props: { product } }));
 }
 
 const { product } = Astro.props as { product: Product };
+const secondBatchSupplement = (secondBatchBuyerContent as Record<string, ResearchedBuyerSupplement>)[product.productSlug];
+const copyCorrections = secondBatchSupplement?.copyCorrections;
 const hasFixedListedConfiguration = [
   'hello-kitty-inflatable-bounce-house',
   'army-inflatable-obstacle-course',
@@ -33,7 +51,7 @@ const hasFixedListedConfiguration = [
   'inflatable-mechanical-bull-for-sale',
   'commercial-inflatable-foam-pit',
   'floating-island-inflatable-water-park',
-].includes(product.productSlug);
+].includes(product.productSlug) || Boolean(secondBatchSupplement);
 const displayTitle = productHeadingTitle(product);
 const headingTitle = displayTitle;
 const clean = (value: string) => sanitizeB2BCopy(product, value);
@@ -42,26 +60,27 @@ const detail = {
   ...rawDetail,
   productType: clean(rawDetail.productType),
   primaryBuyer: clean(rawDetail.primaryBuyer),
-  purpose: clean(rawDetail.purpose),
-  applications: rawDetail.applications.map((item) => ({ title: clean(item.title), text: clean(item.text) })),
-  planningPoints: rawDetail.planningPoints.map(clean),
-  customization: rawDetail.customization.map(clean),
-  operationNote: clean(rawDetail.operationNote),
-  quoteItems: rawDetail.quoteItems.map(clean),
+  purpose: clean(copyCorrections?.purpose ?? rawDetail.purpose),
+  applications: (copyCorrections?.applications ?? rawDetail.applications).map((item) => ({ title: clean(item.title), text: clean(item.text) })),
+  planningPoints: (copyCorrections?.planningPoints ?? rawDetail.planningPoints).map(clean),
+  customization: (copyCorrections?.customization ?? rawDetail.customization).map(clean),
+  operationNote: clean(copyCorrections?.operationNote ?? rawDetail.operationNote),
+  quoteItems: (copyCorrections?.quoteItems ?? rawDetail.quoteItems).map(clean),
 };
 const categoryTemplate = productCategoryTemplate(product);
 const batchTemplate = productBatch(product);
-const description = clean(productDescription(product));
-const metaDescription = clean(productMetaDescription(product));
-const buyerSupplement = productBuyerSupplements[product.productSlug];
-const faqs = [...productFaqs(product), ...(buyerSupplement?.faqs ?? [])].map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
+const description = clean(copyCorrections?.description ?? productDescription(product));
+const metaDescription = clean(copyCorrections?.metaDescription ?? productMetaDescription(product));
+const buyerSupplement = secondBatchSupplement ?? productBuyerSupplements[product.productSlug];
+const originalFaqs = productFaqs(product).map((faq, index) => ({ ...faq, ...copyCorrections?.faqReplacements[index] }));
+const faqs = [...originalFaqs, ...(buyerSupplement?.faqs ?? [])].map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
 const hasProjectSpecificDimensions = /custom dimensions available/i.test(product.dimensions);
 const customerFacingDimensions = hasProjectSpecificDimensions
   ? 'Confirm against the venue plan and final order specification'
   : product.dimensions || 'Confirm in quotation';
 const normalizedDimensions = product.dimensions.replace(/[×\s]/g, '').toLowerCase();
 const normalizedDescription = description.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const keyFeatureCandidates = productKeyFeatures(product)
+const keyFeatureCandidates = (copyCorrections?.keyFeatures ?? productKeyFeatures(product))
   .map(clean)
   .filter((feature) => {
     const normalizedFeature = feature.replace(/[×\s]/g, '').toLowerCase();
