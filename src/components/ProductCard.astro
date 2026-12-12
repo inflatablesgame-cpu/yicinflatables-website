@@ -1,5 +1,5 @@
 ---
-import { company, productCardDescription, productCardImage, productDetailContent, productHeadingTitle, productImageAlt, productPath, sanitizeB2BCopy } from '../data/site';
+import { company, productCardImage, productDetailContent, productHeadingTitle, productImageAlt, productPath, sanitizeB2BCopy } from '../data/site';
 import type { Product } from '../data/site';
 import { catalogReferenceSize, catalogMaterial } from '../data/catalog-presentation';
 
@@ -14,7 +14,6 @@ const imageLabel = productImageAlt(product);
 const url = productPath(product);
 const detail = productDetailContent(product);
 const applications = sanitizeB2BCopy(product, detail.applications[0]?.title || detail.primaryBuyer);
-const cardDescription = sanitizeB2BCopy(product, productCardDescription(product));
 const size = catalogReferenceSize(product);
 const quoteUrl = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I am interested in ${displayTitle}. Product URL: https://${company.domain}${url}\nPlease quote this model. Quantity: __. Delivery country/city: __.`)}`;
 // The quote should identify the page where the buyer clicked the card
@@ -23,7 +22,7 @@ const quoteUrl = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`H
 const sourcePageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).href;
 ---
 
-<article class="product-card" data-product-card data-product-url={url}>
+<article class="product-card" data-product-card data-card-variant={variant} data-product-url={url}>
   <a class="product-card-image" href={url}>
     <img src={productCardImage(product)} alt={imageLabel} loading="lazy" decoding="async" width="720" height="540" />
     <span class="image-label">View product</span>
@@ -34,11 +33,8 @@ const sourcePageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).h
     <dl class="product-selector-meta">
       <div><dt>{size.label}</dt><dd>{size.value}</dd></div>
       <div><dt>Material</dt><dd>{catalogMaterial(product)}</dd></div>
-      {variant === 'selector' && <div><dt>Application</dt><dd>{applications}</dd></div>}
+      <div><dt>Application</dt><dd>{applications}</dd></div>
     </dl>
-    {variant !== 'selector' && (
-      <p class="product-card-description">{cardDescription}</p>
-    )}
     <div class="card-actions"><a href={url} aria-label={`View ${displayTitle} details`}>View details</a><a href={quoteUrl} data-contact-product={displayTitle} data-contact-source={sourcePageUrl} target="_blank" rel="noopener" aria-label={`Ask for a ${displayTitle} quote on WhatsApp`}>WhatsApp quote</a></div>
   </div>
 </article>
