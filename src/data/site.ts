@@ -6939,6 +6939,8 @@ function productIntentKeyword(product: Product) {
 }
 
 function buildProductSeoTitle(product: Product) {
+  if (product.productSlug === 'human-bubble-ball-rental') return seoTitle('Zorb Bumper Balls for Event Operators');
+  if (product.productSlug === 'commercial-castle-bounce-house-with-slide') return seoTitle('Commercial Castle Bounce House with Slide');
   const name = productDisplayTitle(product);
   if (product.productSlug === 'blow-up-rock-climbing-wall') return seoTitle('Blow-Up Rock Climbing Wall | Commercial Model');
   if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return seoTitle('Inflatable Rock Climbing Wall for Sale');
@@ -9289,6 +9291,8 @@ export function productDisplayTitle(product: Product) {
  * intent suffix so the visible title remains useful and unambiguous.
  */
 function productHeadingBase(product: Product) {
+  if (product.productSlug === 'human-bubble-ball-rental') return 'Zorb Bumper Balls for Event Operators';
+  if (product.productSlug === 'commercial-castle-bounce-house-with-slide') return 'Commercial Castle Bounce House with Slide';
   if (product.productSlug === 'blow-up-rock-climbing-wall') return 'Blow-Up Rock Climbing Wall';
   if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return 'Inflatable Rock Climbing Wall for Sale';
   if (product.productSlug === 'human-foosball-inflatable-rental') return 'Large Human Foosball Inflatable for Event Operators';
@@ -9368,7 +9372,9 @@ function initializeProductSeoTitles() {
 
 export function productSeoTitle(product: Product) {
   initializeProductSeoTitles();
-  if (connectFourBasketballKeywordSet(product).length
+  if (product.productSlug === 'human-bubble-ball-rental'
+    || product.productSlug === 'commercial-castle-bounce-house-with-slide'
+    || connectFourBasketballKeywordSet(product).length
     || product.productSlug === 'commercial-inflatable-pools-for-sale'
     || product.productSlug === 'commercial-inflatable-water-slide-manufacturer'
     || product.productSlug === 'commercial-grade-white-bounce-house'

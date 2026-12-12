@@ -34,7 +34,8 @@ const currentPath = Astro.url.pathname;
 const canonicalUrl = new URL(currentPath, `https://${company.domain}`).href;
 const socialImage = new URL(image, `https://${company.domain}`).href;
 const quickWhatsAppMessage = `Hello YIC, I would like to discuss a commercial inflatable. Page URL: ${canonicalUrl}`;
-const compactTitle = title.length > 62 ? `${title.slice(0, 61).replace(/\s+\S*$/, '').trim()}` : title;
+// Preserve the editor's complete title; search engines choose their own display width.
+const compactTitle = title.trim().replace(/[\s|:;–—-]+$/, '');
 const compactDescription = description.length > 158
   ? `${description.slice(0, 157)
     .replace(/\s+\S*$/, '')
@@ -216,6 +217,7 @@ const websiteSchema = {
       <a class="rail-quote" href="/contact/" aria-label="Request a quotation"><span>Get a quote</span><strong>RFQ</strong></a>
       <a class="rail-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp"><span>WhatsApp</span><strong>WA</strong></a>
     </div>
+    <a class="mobile-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp about this page"><span aria-hidden="true">↗</span> WhatsApp</a>
     <script>
       const menuButton = document.querySelector('.menu-toggle');
       const navigation = document.querySelector('#main-nav');
