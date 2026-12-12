@@ -86,7 +86,7 @@ const categoryLinksByTopic: Record<string, string[]> = {
   'Operations': ['bounce-house', 'inflatable-slide', 'inflatable-games'],
   'Advertising': ['advertising-inflatable', 'inflatable-tent'],
 };
-const relatedCategorySlugs = categoryLinksByTopic[article.category] ?? ['bounce-house-combo', 'inflatable-slide', 'inflatable-games'];
+const relatedCategorySlugs = article.categorySlugs ?? categoryLinksByTopic[article.category] ?? ['bounce-house-combo', 'inflatable-slide', 'inflatable-games'];
 const relatedCategories = relatedCategorySlugs
   .map((slug) => categories.find((category) => category.slug === slug))
   .filter((category): category is (typeof categories)[number] => Boolean(category));
@@ -127,7 +127,7 @@ const breadcrumbSchema = {
 ---
 
 <SiteLayout title={seoTitle(article.metaTitle ?? displayTitle, 'YIC')} description={article.description} image={image} imageAlt={imageAlt} ogType="article" publishedTime={article.published} modifiedTime={article.updated ?? article.published} keywords={article.keywords} lang={article.language ?? 'en'}>
-  <article class="article-page">
+  <article class:list={['article-page', article.collection === 'rental-business' && 'article-rental-guide']}>
     <header class="article-hero">
       <div class="container">
         <div class="breadcrumbs"><a href="/">{labels.home}</a> / <a href="/blog/">{labels.blog}</a> / {displayTitle}</div>
@@ -144,11 +144,12 @@ const breadcrumbSchema = {
         {article.answer && <section class="article-direct-answer"><p class="eyebrow">{labels.quickAnswer}</p><p>{article.answer}</p></section>}
         <figure class:list={['article-feature-image', article.image?.fit === 'contain' && 'is-contained']}><img src={image} alt={imageAlt} width="1200" height="800" fetchpriority="high" />{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>
         {article.sections.length >= 4 && <nav class="article-toc" aria-label={labels.contents}><strong>{labels.contents}</strong><ol>{article.sections.map((section) => <li><a href={`#${sectionId(section.heading)}`}>{section.heading}</a></li>)}</ol></nav>}
-        {article.sections.map((section) => <section id={sectionId(section.heading)}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
-        <section class="buyer-guide-module article-decision"><p class="eyebrow">{labels.decisionEyebrow}</p><h2>{labels.decisionTitle}</h2><p>{buyerFramework.decision}</p></section>
+        {article.sections.map((section) => <section id={sectionId(section.heading)}><h2>{section.heading}</h2>{section.body && <p>{section.body}</p>}{section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}{section.table && <div style="overflow-x:auto"><table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
+        {article.sources?.length && <section class="article-resource-links"><h2>Sources and product references</h2><ul>{article.sources.map((source) => <li><a href={source.href} target={source.href.startsWith('https:') ? '_blank' : undefined} rel={source.href.startsWith('https:') ? 'noopener noreferrer' : undefined}>{source.label}</a><p>{source.note}</p></li>)}</ul>{article.editorialNote && <p>{article.editorialNote}</p>}</section>}
+        {article.collection !== 'rental-business' && <><section class="buyer-guide-module article-decision"><p class="eyebrow">{labels.decisionEyebrow}</p><h2>{labels.decisionTitle}</h2><p>{buyerFramework.decision}</p></section>
         <section class="buyer-guide-module"><p class="eyebrow">{labels.checklistEyebrow}</p><h2>{labels.checklistTitle}</h2><ul class="article-checklist">{buyerFramework.checklist.map((item) => <li>{item}</li>)}</ul></section>
         <section class="buyer-guide-module"><p class="eyebrow">{labels.risksEyebrow}</p><h2>{labels.risksTitle}</h2><div class="article-risk-grid">{buyerFramework.risks.map((risk, index) => <article><span>0{index + 1}</span><p>{risk}</p></article>)}</div></section>
-        <section class="buyer-guide-module"><p class="eyebrow">{labels.questionsEyebrow}</p><h2>{labels.questionsTitle}</h2><ol class="article-question-list">{buyerFramework.factoryQuestions.map((question) => <li>{question}</li>)}</ol></section>
+        <section class="buyer-guide-module"><p class="eyebrow">{labels.questionsEyebrow}</p><h2>{labels.questionsTitle}</h2><ol class="article-question-list">{buyerFramework.factoryQuestions.map((question) => <li>{question}</li>)}</ol></section></>}
         <section class="article-faq-section"><p class="eyebrow">{labels.faqEyebrow}</p><h2>{displayTitle} FAQ</h2><div class="faq-list">{articleFaqs.map((faq) => <details class="faq-item"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
         <section><h2>{labels.exploreTitle}</h2><p>{labels.exploreBody}</p><div class="article-category-links">{relatedCategories.map((category) => <a href={categoryPath(category)}>{labels.categoryNames[category.name] ?? category.name} <span aria-hidden="true">→</span></a>)}</div></section>
         {relatedProducts.length > 0 && <section class="article-related-products"><h2>{labels.specsTitle}</h2><p>{labels.specsBody}</p><div>{relatedProducts.map((product) => <a href={productPath(product)}><strong>{product.title}</strong><span>{product.category} · {product.dimensions}</span><em>{labels.viewDetails}</em></a>)}</div></section>}
@@ -161,3 +162,14 @@ const breadcrumbSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 </SiteLayout>
+
+<style is:global>
+  .article-rental-guide .article-content section > p + p { margin-top: 16px; }
+  .article-rental-guide .article-content section > ul { padding-left: 24px; color: var(--muted); line-height: 1.8; }
+  .article-rental-guide .article-content section > ul li + li { margin-top: 8px; }
+  .article-rental-guide .article-content table { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: .94rem; line-height: 1.6; }
+  .article-rental-guide .article-content caption { margin-bottom: 12px; text-align: left; font-weight: 700; }
+  .article-rental-guide .article-content th, .article-rental-guide .article-content td { min-width: 150px; padding: 14px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .article-rental-guide .article-content thead th { background: var(--surface); }
+  .article-rental-guide .article-content tbody th { font-weight: 700; }
+</style>

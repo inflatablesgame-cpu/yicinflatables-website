@@ -1,6 +1,7 @@
 import { buyerQuestionArticles } from './buyer-question-articles.ts';
+import rentalBusinessArticlesData from './rental-business-articles.json' with { type: 'json' };
 
-export type BlogSection = { heading: string; body: string };
+export type BlogSection = { heading: string; body: string; paragraphs?: string[]; bullets?: string[]; table?: { caption: string; columns: string[]; rows: string[][] } };
 export type BlogFaq = { question: string; answer: string };
 export type BlogInternalLink = { label: string; href: string };
 export type BlogBuyerFramework = {
@@ -32,6 +33,10 @@ export type BlogArticle = {
   buyerFramework?: BlogBuyerFramework;
   internalLinks?: BlogInternalLink[];
   relatedProductSlugs?: string[];
+  categorySlugs?: string[];
+  sources?: { label: string; href: string; note: string }[];
+  editorialNote?: string;
+  collection?: 'rental-business';
 };
 
 const existingBlogArticles: BlogArticle[] = [
@@ -779,6 +784,7 @@ const shortTitles: Record<string, string> = {
 };
 
 export const blogArticles: BlogArticle[] = [
+  ...(rentalBusinessArticlesData as BlogArticle[]),
   ...buyerQuestionArticles,
   ...existingBlogArticles.filter((article) => !buyerQuestionSlugs.has(article.slug)),
 ].map((article) => ({
@@ -791,6 +797,7 @@ export const blogArticles: BlogArticle[] = [
 // item is the current hub; remaining articles are spokes. Groups are based on
 // topic and buyer task, not on unverified volume or SERP-overlap assumptions.
 export const blogTopicClusters: Record<string, string[]> = {
+  ...Object.fromEntries(['equipment-comparisons', 'rental-customer-programs', 'sports-and-event-stations', 'fleet-operations-and-investment'].map((cluster) => [cluster, rentalBusinessArticlesData.filter((article) => article.cluster === cluster).map((article) => article.slug)])),
   'rental-fleet-planning': [
     'how-to-start-a-bounce-house-rental-business',
     'planning-a-party-rental-inflatable-fleet',
