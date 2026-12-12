@@ -81,6 +81,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
   if (!event) return Response.json({ ok: false, error: 'Unsupported event.' }, { status: 400 });
 
+  // The inquiry endpoint records the verified lead and sends notifications.
+  // The browser also emits this event for its funnel, but forwarding it would
+  // create a second, empty lead and send a duplicate notification email.
+  if (event.eventType === 'form_submit_success') return new Response(null, { status: 204 });
+
   let response: Response;
   try {
     response = await fetch(context.env.GOOGLE_SHEETS_WEBHOOK_URL, {

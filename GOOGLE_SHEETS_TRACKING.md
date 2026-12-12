@@ -1,57 +1,34 @@
-# Google Sheets inquiry and click tracking
+# Production inquiry tracking
 
-The site records these event streams through Cloudflare Pages:
+The production Apps Script receiver was upgraded to version 15 on 2026-12-12.
 
-- `Page Views`: one entry per page view, with first landing page and paid/UTM attribution when present.
-- `WhatsApp Clicks`: WhatsApp clicks, including the buyer's original campaign context.
-- `Quote Clicks`: clicks on quote/request buttons before the form is opened.
-- `Email Clicks`: clicks on visible email links.
-- `Form Submissions`: confirmed quote-form submissions only (`form_submit_success`), with buyer type, quantity, destination, timeline, and attribution fields.
+- The existing 工作表2 tab is retained. It records page_view, whatsapp_click, quote_click, email_click, form_start, form_blocked, form_submit_attempt, form_submit_error, and form_submit_success.
+- The source/button field includes error status and reason for diagnostic events.
+- Verified inquiries are also stored with their full details in Form Submissions.
+- Existing notification recipients remain inflatablesgame@gmail.com and lanna@yicinflatables.com.
+- Email notification failure is returned as notificationSent:false after the inquiry is stored. The Pages endpoint can try an optional Resend backup without repeating the saved row.
+- Browser form_submit_success events are acknowledged by /api/analytics but are not forwarded as a second inquiry. Only /api/inquiry records a verified lead and sends notifications.
 
-## 1. Deploy the Google Apps Script
+## Updating the existing Apps Script
 
-1. Open the **YIC Inquiry Events** Google Sheet.
-2. Select **Extensions > Apps Script**.
-3. Replace the editor contents with `google-apps-script/YICInquiryEvents.gs`.
-4. Replace `REPLACE_WITH_A_LONG_RANDOM_SECRET` with a long random value.
-5. If required, change `NOTIFICATION_EMAILS` to the email address that should receive new inquiries.
-6. Click **Deploy > New deployment > Web app**.
-7. Set **Execute as** to **Me** and **Who has access** to **Anyone**.
-8. Authorize the script, then copy the Web app URL.
-9. Append the secret to the copied URL. Example:
+Open the bound script from the YIC Inquiry Events sheet. Update the code, save, and use Deploy > Manage deployments > Edit > New version > Deploy. Preserve the existing execution identity and access settings. Saving code alone does not update a published version.
 
-   `https://script.google.com/macros/s/DEPLOYMENT_ID/exec?key=YOUR_LONG_RANDOM_SECRET`
+The production receiver uses the existing Web App access model. Its URL is stored as the encrypted GOOGLE_SHEETS_WEBHOOK_URL variable in Cloudflare Pages. No new Web App credentials or extra query key are required for this compatible receiver.
 
-After changing `YICInquiryEvents.gs`, create a new version under **Deploy > Manage deployments > Edit > New version**. The existing deployed version does not update automatically.
+## Cloudflare
 
-## 2. Add the Cloudflare secret
+The production project is yicinflatables-website; main deploys automatically with npm run build and output dist.
 
-In **Cloudflare Pages > yicinflatables-website > Settings > Environment variables** add a secret:
+Existing production variables:
+- GOOGLE_SHEETS_WEBHOOK_URL: encrypted receiver URL
+- TURNSTILE_SECRET_KEY: encrypted server-side Turnstile key
 
-```
-GOOGLE_SHEETS_WEBHOOK_URL = full Google Apps Script URL including ?key=...
-RESEND_API_KEY = Resend API key, used only as the email fallback when the
-  Google Sheets webhook fails, so an inquiry is never silently lost.
-INQUIRY_FROM_EMAIL = verified sender address in Resend, e.g. quotes@yicinflatables.com
-INQUIRY_BACKUP_EMAIL = mailbox that receives the fallback copy, e.g. lanna@yicinflatables.com
-```
+Optional email fallback requires all three variables: RESEND_API_KEY, INQUIRY_FROM_EMAIL (verified Resend sender), and INQUIRY_BACKUP_EMAIL. These were not configured when inspected on 2026-12-12; do not invent values.
 
-Save it, then use **Deployments > Retry deployment** (or push a new Git commit).
+After changing a runtime variable, deploy again so the new deployment uses it.
 
-The Google endpoint stays server-side. Visitors never receive the secret or the Apps Script URL.
+## Validation
 
-## 3. Verify Google Sheets access
+Open a product and click Request a quote. Check 工作表2 for quote_click and focus a form field to check form_start. These actions do not submit a lead or send notification emails. Distinguish manually generated diagnostic events from prospects.
 
-In the Apps Script editor, select `testTracking` from the function picker and
-click **Run**. Authorize it if requested. It must create a `Page Views` tab
-and one `manual-test` row. If it does not, resolve the Apps Script
-authorization before testing the website.
-
-## 4. Test the website
-
-1. Open a page of the live site: a row should appear in `Page Views`.
-2. Click a WhatsApp button: a row should appear in `WhatsApp Clicks`.
-3. Submit a test quote form using an email or WhatsApp number: a row should appear in `Form Submissions` and an email should be sent to `NOTIFICATION_EMAILS`.
-4. Open a tagged URL such as `?utm_source=test&utm_medium=referral&utm_campaign=tracking-check`, then submit a test quote. Confirm the first landing page and UTM fields appear in the Sheet.
-
-Do not treat a `mailto:` draft as a submitted inquiry. The site records form submissions only after the Cloudflare endpoint receives and forwards the form successfully.
+A real delivery test requires explicit authorization and designated synthetic contact details; it sends email to the existing notification recipients. A mailto draft is not a delivered inquiry.

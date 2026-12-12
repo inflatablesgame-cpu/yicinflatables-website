@@ -30,7 +30,9 @@ async function verifyTurnstile(token: string, secret: string, remoteIp: string) 
   }
 }
 
-async function deliverToSheet(payload: Record<string, unknown>, webhookUrl: string) {
+type SheetDelivery = { recorded: boolean; notificationSent: boolean };
+
+async function deliverToSheet(payload: Record<string, unknown>, webhookUrl: string): Promise<SheetDelivery> {
   const body = JSON.stringify(payload);
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
@@ -43,13 +45,15 @@ async function deliverToSheet(payload: Record<string, unknown>, webhookUrl: stri
         signal: controller.signal,
       });
       clearTimeout(timeout);
-      const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
-      if (response.ok && result?.ok === true) return true;
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; notificationSent?: boolean } | null;
+      if (response.ok && result?.ok === true) {
+        return { recorded: true, notificationSent: result.notificationSent !== false };
+      }
     } catch {
       // Retry once, then fall through to the graceful fallback below.
     }
   }
-  return false;
+  return { recorded: false, notificationSent: false };
 }
 
 async function deliverToBackupEmail(payload: Record<string, unknown>, env: Env) {
@@ -167,16 +171,25 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     msclkid: inquiry.MSCLKID,
     countryCode: context.request.cf?.country || '',
   };
-  const deliveredToSheet = context.env.GOOGLE_SHEETS_WEBHOOK_URL
+  const sheetDelivery = context.env.GOOGLE_SHEETS_WEBHOOK_URL
     ? await deliverToSheet(payload, context.env.GOOGLE_SHEETS_WEBHOOK_URL)
-    : false;
+    : { recorded: false, notificationSent: false };
 
-  // Try a verified email only when Sheets did not accept the lead. If neither
-  // channel is configured, return an error so the browser opens its mailto fallback.
-  const deliveredToEmail = deliveredToSheet ? false : await deliverToBackupEmail(payload, context.env);
-  if (!deliveredToSheet && !deliveredToEmail) {
+  // Try the email fallback when Sheets did not record the lead or its own
+  // notification failed. A recorded row is not retried just to repeat email.
+  const deliveredToEmail = !sheetDelivery.recorded || !sheetDelivery.notificationSent
+    ? await deliverToBackupEmail(payload, context.env)
+    : false;
+  if (!sheetDelivery.recorded && !deliveredToEmail) {
     return Response.json({ ok: false, error: 'The inquiry service is temporarily unavailable.' }, { status: 502 });
   }
 
-  return Response.json({ ok: true, recorded: deliveredToSheet, channel: deliveredToSheet ? 'sheets' : 'email' });
+  return Response.json({
+    ok: true,
+    recorded: sheetDelivery.recorded,
+    channel: sheetDelivery.recorded
+      ? deliveredToEmail ? 'sheets+email' : 'sheets'
+      : 'email',
+    notificationSent: sheetDelivery.notificationSent || deliveredToEmail,
+  });
 };

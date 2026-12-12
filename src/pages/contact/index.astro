@@ -186,7 +186,9 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
             });
           }
           trackingWindow.yicTrack?.('form_submit_success', { product: queryProduct, channel: String(result.channel || 'unknown') });
-          if (toast) toast.textContent = 'Thanks. Your request has been sent.';
+          if (toast) toast.textContent = result.notificationSent === false
+            ? 'Your request was recorded, but email notification failed. For a faster reply, contact us on WhatsApp.'
+            : 'Thanks. Your request has been sent.';
           toast?.classList.add('is-visible');
           form.reset();
           if (sourceInput) sourceInput.value = activeSourceUrl;

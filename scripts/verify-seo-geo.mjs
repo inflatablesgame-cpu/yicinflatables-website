@@ -33,6 +33,7 @@ const bounceHouseGuideSource = await readFile(path.resolve('src/pages/inflatable
 const waterSlideSpaceGuideSource = await readFile(path.resolve('src/pages/inflatable-water-slide-space-requirements/index.astro'), 'utf8');
 const productPageSource = await readFile(path.resolve('src/pages/products/[category]/[product].astro'), 'utf8');
 const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
+const inquiryEventsReceiverSource = await readFile(path.resolve('google-apps-script/YICInquiryEvents.gs'), 'utf8');
 if (!productPageSource.includes('const customerFacingDimensions =')
   || /<strong>\{product\.dimensions\s*\|\|\s*['"]Custom dimensions available['"]\}<\/strong>/.test(productPageSource)
   || /name: ['"]Reference dimensions['"], value: product\.dimensions/.test(productPageSource)) {
@@ -516,6 +517,14 @@ for (const eventName of ['form_start', 'form_blocked', 'form_submit_attempt', 'f
   if (!contactPageSource.includes(`'${eventName}'`) || !analyticsApiSource.includes(`'${eventName}'`)) {
     failures.push('Inquiry funnel event is missing from the contact page or analytics API: ' + eventName);
   }
+}
+for (const eventName of ['page_view', 'whatsapp_click', 'quote_click', 'email_click', 'form_start', 'form_blocked', 'form_submit_attempt', 'form_submit_success', 'form_submit_error']) {
+  if (!inquiryEventsReceiverSource.includes(`'${eventName}'`)) {
+    failures.push('Inquiry event is accepted by the API but not handled by the Google Sheets receiver: ' + eventName);
+  }
+}
+if (!inquiryEventsReceiverSource.includes("const TARGET_SHEET_NAME = '工作表2'")) {
+  failures.push('Inquiry event receiver must preserve the existing production event table');
 }
 const moqLeadTimeArticle = blogArticles.find((article) => article.slug === 'inflatable-moq-lead-time-and-quotation');
 if (!moqLeadTimeArticle || !/minimum order quantity is 1 unit|orders starting at 1 unit/i.test(moqLeadTimeArticle.intro + ' ' + moqLeadTimeArticle.sections.map((section) => section.body).join(' '))) {
