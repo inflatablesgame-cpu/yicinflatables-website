@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { categories, categoryPath, company, policyLinks } from '../data/site';
 import { blogArticles } from '../data/blog';
+import { pageMetadata } from '../data/seo-metadata';
 
 interface Props {
   title?: string;
@@ -35,14 +36,16 @@ const canonicalUrl = new URL(currentPath, `https://${company.domain}`).href;
 const socialImage = new URL(image, `https://${company.domain}`).href;
 const quickWhatsAppMessage = `Hello YIC, I would like to discuss a commercial inflatable. Page URL: ${canonicalUrl}`;
 // Preserve the editor's complete title; search engines choose their own display width.
-const compactTitle = title.trim().replace(/[\s|:;–—-]+$/, '');
-const compactDescription = description.length > 158
-  ? `${description.slice(0, 157)
+const reviewedMetadata = pageMetadata(currentPath);
+const compactTitle = (reviewedMetadata.title ?? title).trim().replace(/[\s|:;–—-]+$/, '');
+const fullDescription = reviewedMetadata.description ?? description;
+const compactDescription = fullDescription.length > 158
+  ? `${fullDescription.slice(0, 157)
     .replace(/\s+\S*$/, '')
     .replace(/\s+(and|or|with|for|from|to|the|a|an|of|in)$/i, '')
     .replace(/[,:;\-–—.]+$/, '')
     .trim()}.`
-  : description;
+  : fullDescription;
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',

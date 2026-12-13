@@ -1,5 +1,6 @@
 import { buyerQuestionArticles } from './buyer-question-articles.ts';
 import rentalBusinessArticlesData from './rental-business-articles.json' with { type: 'json' };
+import { pageMetadata } from './seo-metadata.ts';
 
 export type BlogSection = { heading: string; body: string; paragraphs?: string[]; bullets?: string[]; table?: { caption: string; columns: string[]; rows: string[][] } };
 export type BlogFaq = { question: string; answer: string };
@@ -789,11 +790,16 @@ export const blogArticles: BlogArticle[] = [
   ...(rentalBusinessArticlesData as BlogArticle[]),
   ...buyerQuestionArticles,
   ...existingBlogArticles.filter((article) => !buyerQuestionSlugs.has(article.slug)),
-].map((article) => ({
-  ...article,
-  imageProductSlug: article.imageProductSlug ?? legacyArticleVisuals[article.slug],
-  shortTitle: article.shortTitle ?? shortTitles[article.slug],
-}));
+].map((article) => {
+  const reviewed = pageMetadata(`/blog/${article.slug}/`);
+  return {
+    ...article,
+    description: reviewed.description ?? article.description,
+    metaTitle: reviewed.title?.replace(/ \| YIC$/, '') ?? article.metaTitle,
+    imageProductSlug: article.imageProductSlug ?? legacyArticleVisuals[article.slug],
+    shortTitle: reviewed.heading ?? article.shortTitle ?? shortTitles[article.slug],
+  };
+});
 
 // Editorial topic groups use the site's existing article coverage. The first
 // item is the current hub; remaining articles are spokes. Groups are based on

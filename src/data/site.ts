@@ -1,6 +1,7 @@
 import catalogData from './catalog.json' with { type: 'json' };
 import onPageRefinements from './on-page-refinements.json' with { type: 'json' };
 import onPageCategories from './on-page-categories.json' with { type: 'json' };
+import { pageMetadata } from './seo-metadata.ts';
 
 export type Product = {
   slug: string;
@@ -4469,8 +4470,15 @@ export function categorySemrushTopics(category: string) {
 }
 
 export function categorySeoProfile(category: string): CategorySeoProfile {
+  const reviewed = pageMetadata(categoryPath(categories.find((item) => item.name === category)?.slug ?? ''));
+  const applyReviewed = (profile: CategorySeoProfile): CategorySeoProfile => ({
+    ...profile,
+    title: reviewed.title ?? profile.title,
+    h1: reviewed.heading ?? profile.h1,
+    description: reviewed.description ?? profile.description,
+  });
   const refined = onPageCategories[category as keyof typeof onPageCategories];
-  if (refined) return refined as CategorySeoProfile;
+  if (refined) return applyReviewed(refined as CategorySeoProfile);
   const profile = categorySeoProfiles[category] ?? {
     title: `Commercial ${category} | OEM Manufacturer | YIC`,
     description: `Factory-supplied commercial ${category.toLowerCase()} from YIC for importers, distributors, venues, events and global B2B buyers. OEM and custom production available.`,
@@ -4486,13 +4494,13 @@ export function categorySeoProfile(category: string): CategorySeoProfile {
   const categoryFaqs = profile.faq.length >= 6
     ? profile.faq
     : [...profile.faq, categoryFourthFaqs[category], categoryFifthFaqs[category], categorySixthFaqs[category]].filter((faq): faq is { question: string; answer: string } => Boolean(faq));
-  return {
+  return applyReviewed({
     ...profile,
     buyers,
     faq: categorySemrushFaqs[category]
       ? [...categoryFaqs.slice(0, 5).filter((faq) => faq.question !== categorySemrushFaqs[category].question), categorySemrushFaqs[category]]
       : categoryFaqs,
-  };
+  });
 }
 
 /** Keep a rental operator visible as a valid equipment buyer without allowing
@@ -9350,6 +9358,8 @@ for (const product of products) {
 }
 
 export function productHeadingTitle(product: Product) {
+  const reviewed = pageMetadata(productPath(product));
+  if (reviewed.heading) return reviewed.heading;
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
   if (refined) return refined.heading;
   const base = productHeadingBases.get(product.slug) ?? productHeadingBase(product);
@@ -9381,6 +9391,8 @@ function initializeProductSeoTitles() {
 }
 
 export function productSeoTitle(product: Product) {
+  const reviewed = pageMetadata(productPath(product));
+  if (reviewed.title) return reviewed.title;
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
   if (refined) return refined.title;
   initializeProductSeoTitles();
@@ -9447,6 +9459,8 @@ function initializeProductMetaDescriptions() {
 }
 
 export function productMetaDescription(product: Product) {
+  const reviewed = pageMetadata(productPath(product));
+  if (reviewed.description) return reviewed.description;
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
   if (refined) return refined.meta;
   if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') {

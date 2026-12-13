@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { caseStudyCards } from '../../data/case-studies';
 import { categories, categoryPath, company, productPath, products } from '../../data/site';
+import { pageMetadata } from '../../data/seo-metadata';
 
 export function getStaticPaths() {
   return caseStudyCards.map((caseStudy) => ({ params: { id: caseStudy.id }, props: { caseStudy } }));
@@ -16,7 +17,7 @@ const relatedLink = product
   ? { href: productPath(product), label: product.title }
   : { href: categoryPath(category!), label: `${category!.name} products` };
 const title = `${caseStudy.title} Project in ${caseStudy.country} | YIC`;
-const description = `${caseStudy.productType} project reference for ${caseStudy.application} in ${caseStudy.country}. Review visible configuration, buyer planning points and a related YIC commercial inflatable product.`;
+const description = pageMetadata(Astro.url.pathname).description ?? caseStudy.description;
 const canonical = `${origin}/case-studies/${caseStudy.id}/`;
 const schema = {
   '@context': 'https://schema.org',

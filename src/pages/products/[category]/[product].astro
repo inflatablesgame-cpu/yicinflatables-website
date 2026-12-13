@@ -7,6 +7,7 @@ import type { Product } from '../../../data/site';
 import { productBuyerSupplements } from '../../../data/priority-followup';
 import secondBatchBuyerContent from '../../../data/gsc-second-50.json';
 import onPageRefinements from '../../../data/on-page-refinements.json';
+import { pageMetadata } from '../../../data/seo-metadata';
 import type { BuyerSupplement } from '../../../data/priority-followup';
 type ResearchedBuyerSupplement = BuyerSupplement & {
   copyCorrections?: {
@@ -73,7 +74,7 @@ const detail = {
 const categoryTemplate = productCategoryTemplate(product);
 const batchTemplate = productBatch(product);
 const description = clean(copyCorrections?.description ?? productDescription(product));
-const metaDescription = clean(copyCorrections?.metaDescription ?? productMetaDescription(product));
+const metaDescription = clean(pageMetadata(Astro.url.pathname).description ?? copyCorrections?.metaDescription ?? productMetaDescription(product));
 const buyerSupplement = onPageRefined ? undefined : secondBatchSupplement ?? productBuyerSupplements[product.productSlug];
 const originalFaqs = productFaqs(product).map((faq, index) => ({ ...faq, ...copyCorrections?.faqReplacements[index] }));
 const faqs = [...originalFaqs, ...(buyerSupplement?.faqs ?? [])].map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
