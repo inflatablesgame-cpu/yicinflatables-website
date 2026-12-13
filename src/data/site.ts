@@ -1,4 +1,6 @@
 import catalogData from './catalog.json' with { type: 'json' };
+import onPageRefinements from './on-page-refinements.json' with { type: 'json' };
+import onPageCategories from './on-page-categories.json' with { type: 'json' };
 
 export type Product = {
   slug: string;
@@ -4467,6 +4469,8 @@ export function categorySemrushTopics(category: string) {
 }
 
 export function categorySeoProfile(category: string): CategorySeoProfile {
+  const refined = onPageCategories[category as keyof typeof onPageCategories];
+  if (refined) return refined as CategorySeoProfile;
   const profile = categorySeoProfiles[category] ?? {
     title: `Commercial ${category} | OEM Manufacturer | YIC`,
     description: `Factory-supplied commercial ${category.toLowerCase()} from YIC for importers, distributors, venues, events and global B2B buyers. OEM and custom production available.`,
@@ -4716,6 +4720,8 @@ function initializeProductDescriptions() {
 }
 
 export function productDescription(product: Product) {
+  const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
+  if (refined) return refined.description;
   const researched = findProductResearch(product);
   if (researched) return normalizeCustomDimensionWording(researched.summary);
   initializeProductDescriptions();
@@ -9344,6 +9350,8 @@ for (const product of products) {
 }
 
 export function productHeadingTitle(product: Product) {
+  const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
+  if (refined) return refined.heading;
   const base = productHeadingBases.get(product.slug) ?? productHeadingBase(product);
   const group = productHeadingGroups.get(normalizedProductText(base)) ?? [];
   if (group.length < 2) return base;
@@ -9373,6 +9381,8 @@ function initializeProductSeoTitles() {
 }
 
 export function productSeoTitle(product: Product) {
+  const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
+  if (refined) return refined.title;
   initializeProductSeoTitles();
   if (product.productSlug === 'human-bubble-ball-rental'
     || product.productSlug === 'commercial-castle-bounce-house-with-slide'
@@ -9437,6 +9447,8 @@ function initializeProductMetaDescriptions() {
 }
 
 export function productMetaDescription(product: Product) {
+  const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
+  if (refined) return refined.meta;
   if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') {
     return normalizeCustomDimensionWording(buildProductMetaDescription(product));
   }
@@ -11384,6 +11396,8 @@ function buildProductDetailContent(product: Product): DetailContent {
 }
 
 export function productDetailContent(product: Product): DetailContent {
+  const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
+  if (refined) return refined.detail as DetailContent;
   const researched = findProductResearch(product);
   const detail = researched
     ? {
@@ -12884,6 +12898,8 @@ function initializeProductFaqs() {
 }
 
 export function productFaqs(product: Product) {
+  const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
+  if (refined) return refined.faqs;
   const researched = findProductResearch(product);
   if (researched) return researched.faqs.map((faq, index) => index === researched.faqs.length - 1
     ? { ...faq, answer: /minimum order quantity.{0,40}1 unit/i.test(faq.answer) ? faq.answer : `YIC’s minimum order quantity is 1 unit. ${faq.answer}` }

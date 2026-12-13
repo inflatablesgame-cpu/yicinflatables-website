@@ -101,7 +101,7 @@ for (const [slug, product] of Object.entries(pilotProducts)) {
   }
 }
 const whiteBouncePilot = pilotProducts['commercial-grade-white-bounce-house'];
-if (whiteBouncePilot && (!productSeoTitle(whiteBouncePilot).toLowerCase().includes('commercial bounce house for sale')
+if (whiteBouncePilot && (!productSeoTitle(whiteBouncePilot).toLowerCase().includes('commercial white bounce house')
   || !productMetaDescription(whiteBouncePilot).includes(whiteBouncePilot.dimensions))) {
   failures.push('Phase 5 white bounce-house pilot must retain its mapped purchase query and catalog reference dimensions');
 }

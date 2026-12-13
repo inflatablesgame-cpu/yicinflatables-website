@@ -56,7 +56,7 @@ const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': 'https://yicinflatables.com/products/#collection',
-  name: 'Commercial Inflatable Products',
+  name: 'Wholesale Commercial Inflatables',
   url: 'https://yicinflatables.com/products/',
   description: 'Commercial inflatables from YIC Inflatable Sports, an OEM manufacturer and factory for global B2B buyers.',
   isPartOf: { '@id': 'https://yicinflatables.com/#organization' },
@@ -82,15 +82,15 @@ const breadcrumbSchema = {
 ---
 
 <SiteLayout
-  title="Commercial Inflatables for Sale | Wholesale Factory | YIC"
-  description="Browse commercial inflatables for sale from YIC’s wholesale factory catalog. Compare bounce houses, water slides, aqua parks, games, and OEM/ODM models; MOQ 1."
+  title="Wholesale Commercial Inflatables | YIC Manufacturer"
+  description="Buy wholesale commercial inflatables from YIC’s Guangzhou factory. Compare bounce houses, combos, slides and interactive games. MOQ 1; request a quote."
   image={pageProducts[0]?.images[0] ?? '/assets/commercial-inflatable-manufacturer-hero.webp'}
   imageAlt={pageProducts[0] ? productImageAlt(pageProducts[0]) : 'Commercial inflatable product range'}
   keywords="commercial inflatable products manufacturer, inflatable products manufacturer, wholesale inflatable products, OEM inflatable products factory, commercial inflatable product catalog, custom inflatables"
 >
   <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Products</div><p class="eyebrow">Wholesale OEM Manufacturer &amp; Factory</p><h1>Commercial Inflatables for Sale from a Wholesale Factory</h1><p>Browse commercial inflatables for sale by category, business application, and model. Compare bounce houses, wholesale water slides, inflatable aqua parks, games, and other commercial formats, then send YIC your product list, quantity, destination, and customization requirements for a factory quotation.</p></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Products</div><p class="eyebrow">Wholesale OEM Manufacturer &amp; Factory</p><h1>Wholesale Commercial Inflatables from the Manufacturer</h1><p>Source commercial inflatables directly from YIC’s Guangzhou factory. Browse bounce houses, combo units, water slides, obstacle courses and interactive inflatable games for your rental fleet or venue. Choose model references and send your quantities and destination for a quote.</p></div></section>
   <section class="section product-hub-search"><div class="container"><form class="catalog-search hub-catalog-search" action="/search/" method="get" role="search"><label for="hub-product-search">Search the full commercial inflatable catalog</label><div class="catalog-search-row"><input id="hub-product-search" name="q" type="search" placeholder="Try bounce house, water slide, obstacle course…" /><button class="button" type="submit">Search catalog</button></div></form></div></section>
 
 
