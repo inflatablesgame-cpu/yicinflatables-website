@@ -1,7 +1,7 @@
 ---
-import { company, productCardImage, productDetailContent, productHeadingTitle, productImageAlt, productPath, sanitizeB2BCopy } from '../data/site';
+import { company, productCardDescription, productCardImage, productCardLabel, productDetailContent, productHeadingTitle, productPath, productPrimaryKeyword, productImageAlt, sanitizeB2BCopy } from '../data/site';
 import type { Product } from '../data/site';
-import { catalogReferenceSize, catalogMaterial } from '../data/catalog-presentation';
+import { catalogReferenceSize } from '../data/catalog-presentation';
 
 interface Props {
   product: Product;
@@ -13,9 +13,12 @@ const displayTitle = productHeadingTitle(product);
 const imageLabel = productImageAlt(product);
 const url = productPath(product);
 const detail = productDetailContent(product);
-const applications = sanitizeB2BCopy(product, detail.applications[0]?.title || detail.primaryBuyer);
-const size = catalogReferenceSize(product);
+const referenceSize = catalogReferenceSize(product);
 const quoteUrl = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I am interested in ${displayTitle}. Product URL: https://${company.domain}${url}\nPlease quote this model. Quantity: __. Delivery country/city: __.`)}`;
+
+const applications = sanitizeB2BCopy(product, detail.applications.slice(0, 2).map((application) => application.title).join(' · ') || detail.primaryBuyer);
+const cardDescription = sanitizeB2BCopy(product, productCardDescription(product));
+const cardLabel = sanitizeB2BCopy(product, productCardLabel(product));
 // The quote should identify the page where the buyer clicked the card
 // (home, product hub, category, or related-products section), not silently
 // replace it with the destination product URL.
@@ -30,11 +33,18 @@ const sourcePageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).h
   <div class="product-card-body">
     <p class="eyebrow">{product.category}</p>
     <h3><a href={url}>{displayTitle}</a></h3>
-    <dl class="product-selector-meta">
-      <div><dt>{size.label}</dt><dd>{size.value}</dd></div>
-      <div><dt>Material</dt><dd>{catalogMaterial(product)}</dd></div>
-      <div><dt>Application</dt><dd>{applications}</dd></div>
-    </dl>
+    {variant === 'selector' ? (
+      <dl class="product-selector-meta">
+        <div><dt>Application</dt><dd>{applications}</dd></div>
+        <div><dt>{referenceSize.label}</dt><dd>{referenceSize.value}</dd></div>
+        <div><dt>Customization</dt><dd>Custom artwork &amp; dimensions · OEM/ODM</dd></div>
+      </dl>
+    ) : (
+      <>
+        <p class="product-card-description">{cardDescription}</p>
+        <small class="product-card-material">{cardLabel}</small>
+      </>
+    )}
     <div class="card-actions"><a href={url} aria-label={`View ${displayTitle} details`}>View details</a><a href={quoteUrl} data-contact-product={displayTitle} data-contact-source={sourcePageUrl} target="_blank" rel="noopener" aria-label={`Ask for a ${displayTitle} quote on WhatsApp`}>WhatsApp quote</a></div>
   </div>
 </article>
