@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { categories, categoryPath, company, policyLinks } from '../data/site';
 import { blogArticles } from '../data/blog';
 import { pageMetadata } from '../data/seo-metadata';
@@ -218,9 +219,9 @@ const websiteSchema = {
     </footer>
     <div class="conversion-rail" aria-label="Quick contact options">
       <a class="rail-quote" href="/contact/" aria-label="Request a quotation"><span>Get a quote</span><strong>RFQ</strong></a>
-      <a class="rail-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp"><span>WhatsApp</span><strong>WA</strong></a>
+      <a class="rail-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp"><span>WhatsApp</span><strong><WhatsAppIcon /></strong></a>
     </div>
-    <a class="mobile-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp about this page"><span aria-hidden="true">↗</span> WhatsApp</a>
+    <a class="mobile-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppMessage)}`} target="_blank" rel="noopener" aria-label="Chat with YIC on WhatsApp about this page"><WhatsAppIcon /><span>WhatsApp</span></a>
     <script>
       const menuButton = document.querySelector('.menu-toggle');
       const navigation = document.querySelector('#main-nav');
