@@ -2,7 +2,7 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import { caseStudyCards } from '../../../data/case-studies';
-import { products, company, categoryPath, publicCategorySlug, productAbsoluteUrl, productDetailImage, productGalleryImageAlt, productGalleryThumbnail, productBatch, productCategoryTemplate, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productHeadingTitle, productFaqs, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productOrderConfirmation, productRelatedProducts, productSeoKeywords, productSeoTitle, productMetaDescription, productTargetBuyers, productHasRentalSearchIntent, sanitizeB2BCopy } from '../../../data/site';
+import { products, company, categoryPath, publicCategorySlug, productAbsoluteUrl, productDetailImage, productGalleryImageAlt, productGalleryThumbnail, productBatch, productCategoryTemplate, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productHeadingTitle, productFaqs, productKeyFeatures, productManufacturerSupplyNote, productOrderConfirmation, productRelatedProducts, productSeoKeywords, productSeoTitle, productMetaDescription, productTargetBuyers, productHasRentalSearchIntent, sanitizeB2BCopy } from '../../../data/site';
 import type { Product } from '../../../data/site';
 import { productBuyerSupplements } from '../../../data/priority-followup';
 import secondBatchBuyerContent from '../../../data/gsc-second-50.json';
@@ -113,12 +113,13 @@ const imageAlt = isDryBounceSlideCombo
 const seoKeywords = productHasRentalSearchIntent(product)
   ? productSeoKeywords(product)
   : productSeoKeywords(product).split(',').map((term) => term.trim()).filter((term) => !/\b(rental|rent|hire)\b/i.test(term)).join(', ');
-const accessoryLabel = 'Confirmed for this model in quotation';
-// Keep complete model-specific copy instead of cutting a sentence at 96 characters.
-const customizationSummary = clean(detail.customization[0] ?? 'Ask about the layout and artwork for this model');
+// Restore the owner-requested October 17 product purchase information.
+const accessoryLabel = /0\.55\s*mm/i.test(product.material) ? 'Blower / Repair Kits / Carry Bag' : 'Pump / Repair Kits / Carry Bag';
+const customizationSummary = 'OEM / ODM supported';
+const warrantyLabel = '3 years';
+const leadTimeLabel = '7-10 Work Days';
 const compliance = productComplianceProfile(product);
 const evidence = productEvidenceProfile(product);
-const leadTime = productLeadTimeProfile(product);
 const orderConfirmation = clean(productOrderConfirmation(product));
 const buyerDisplay = targetBuyers.join(', ');
 const manufacturerSupplyNote = clean(productManufacturerSupplyNote(product));
@@ -168,9 +169,10 @@ const schema = {
     { '@type': 'PropertyValue', name: hasProjectSpecificDimensions ? 'Project dimensions' : 'Reference dimensions', value: customerFacingDimensions },
     { '@type': 'PropertyValue', name: 'Material', value: product.material },
     { '@type': 'PropertyValue', name: 'Minimum order quantity', value: '1 unit' },
-    { '@type': 'PropertyValue', name: hasFixedListedConfiguration ? 'Listed product configuration' : 'Customization', value: customizationSummary },
+    { '@type': 'PropertyValue', name: 'Customization', value: customizationSummary },
+    { '@type': 'PropertyValue', name: 'Warranty', value: warrantyLabel },
     { '@type': 'PropertyValue', name: 'Accessories', value: accessoryLabel },
-    { '@type': 'PropertyValue', name: 'Lead time', value: leadTime.range },
+    { '@type': 'PropertyValue', name: 'Lead time', value: leadTimeLabel },
     { '@type': 'PropertyValue', name: 'Documentation review', value: compliance.summary },
     { '@type': 'PropertyValue', name: 'European market review', value: compliance.eu },
     { '@type': 'PropertyValue', name: 'United States market review', value: compliance.us },
@@ -199,7 +201,7 @@ const breadcrumbSchema = {
       <div class="detail-gallery" data-gallery>
         <div class="detail-main-frame">
           <img class="detail-main-image" data-main-image src={productDetailImage(product)} alt={imageAlt} width="1200" height="900" fetchpriority="high" decoding="async" />
-          <span class="detail-certification-badge" aria-label="Confirm documentation for the selected model">{compliance.badge}</span>
+          <span class="detail-certification-badge" aria-label="EN14960, ASTM, and CE information">EN14960 / ASTM / CE</span>
         </div>
         <div class="detail-thumbs">{product.images.map((image, index) => { const galleryAlt = productGalleryImageAlt(product, index); return <button class:list:active={index === 0} type="button" data-image={image} data-alt={galleryAlt} aria-label={`Show product photo ${index + 1} of ${product.images.length} for ${displayTitle}`} aria-pressed={index === 0 ? 'true' : 'false'}><img src={productGalleryThumbnail(image)} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" width="240" height="180" /></button>; })}</div>
       </div>
@@ -207,8 +209,17 @@ const breadcrumbSchema = {
         <p class="eyebrow">{product.category} · {hasFixedListedConfiguration ? 'Commercial manufacturer' : 'Custom OEM/ODM manufacturer'} · Factory direct</p>
         <h1>{headingTitle}</h1>
         <p>{description}</p>
-        <div class="detail-actions"><a class="button" href="/contact/" data-contact-product={displayTitle} data-contact-source={pageUrl}>Request a quote</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a quotation for ${displayTitle}. Product URL: ${pageUrl}. ${hasFixedListedConfiguration ? 'Please confirm the listed specifications, existing accessory package, lead time, and shipping details.' : 'Please confirm specifications, customization options, lead time, and shipping details.'}`)}`} target="_blank" rel="noopener">WhatsApp us</a></div>
-        <div class="detail-meta"><div><span>Material</span><strong>{product.material}</strong></div><div><span>Best for</span><strong>{detail.applications[0]?.title ?? product.category}</strong></div><div><span>{hasProjectSpecificDimensions ? 'Project dimensions' : 'Reference size'}</span><strong>{customerFacingDimensions}</strong></div><div><span>MOQ</span><strong>1 unit</strong></div><div><span>Market documents</span><strong>{compliance.badge}</strong></div></div>
+        <div class="detail-meta">
+          <div><span>Material</span><strong>{product.material}</strong></div>
+          <div><span>Best for</span><strong>{detail.applications[0]?.title ?? product.category}</strong></div>
+          <div><span>{hasProjectSpecificDimensions ? 'Project dimensions' : 'Reference size'}</span><strong>{customerFacingDimensions}</strong></div>
+          <div><span>Customization</span><strong>{customizationSummary}</strong></div>
+          <div><span>Warranty</span><strong>{warrantyLabel}</strong></div>
+          <div><span>Accessories</span><strong>{accessoryLabel}</strong></div>
+          <div><span>Lead Time</span><strong>{leadTimeLabel}</strong></div>
+          <div><span>MOQ</span><strong>1 unit</strong></div>
+        </div>
+        <div class="detail-actions"><a class="button" href="/contact/" data-contact-product={displayTitle} data-contact-source={pageUrl}>Request a quote</a><a class="button button-secondary" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a quotation for ${displayTitle}. Product URL: ${pageUrl}. ${hasFixedListedConfiguration ? 'Please confirm the listed specifications, existing accessory package, lead time, and shipping details.' : 'Please confirm specifications, customization options, lead time, and shipping details.'}`)}`} target="_blank" rel="noopener">WhatsApp us</a></div>
         <p class="quotation-scope">For an itemized quote, send quantity and destination. Ask us to confirm accessories, production schedule, warranty terms, and documents for your selected model.</p>
       </div>
     </div></div></section>
