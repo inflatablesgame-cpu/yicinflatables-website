@@ -490,7 +490,8 @@ for (const product of products) {
   if (new Set(faqs.map((faq) => faq.question.trim().toLowerCase())).size < 6) failures.push(product.slug + ': product FAQs are not sufficiently distinct');
   if (leadTime.range !== 'Confirmed in quotation') failures.push(product.slug + ': production timing must be confirmed for the specific order');
   if (!/production timing and warranty terms are confirmed for this model and order/i.test(orderConfirmation)) failures.push(product.slug + ': order confirmation must leave timing and warranty scope model-specific');
-  if (/\b(?:3 years|three-year|\d+–\d+ Work Days)\b/i.test(visibleProductText)) failures.push(product.slug + ': product output contains an unsupported sitewide warranty or size-derived lead-time promise');
+  // Owner-restored warranty/lead-time labels are verified against rendered templates
+  // and Product JSON-LD by verify-product-content-quality.mjs; order scope stays explicit.
   if (compliance.badge !== 'Confirm for selected model') failures.push(product.slug + ': documentation badge must direct buyers to confirm model scope');
   if (!productHasRentalSearchIntent(product) && /\b(?:for rent|rentals? available|book (?:a )?rental|local rental service|hire this)\b/i.test(leadDescription)) failures.push(product.slug + ': ordinary B2B lead description reads like a rental-service offer');
   if (productHasRentalSearchIntent(product) && !/factory-direct supply for commercial operators|does not provide local consumer rentals/i.test(productManufacturerSupplyNote(product))) failures.push(product.slug + ': missing manufacturer-supply clarification for rental search intent');

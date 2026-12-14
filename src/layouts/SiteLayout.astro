@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import TrackingState from '../components/TrackingState.astro';
 import { categories, categoryPath, company, policyLinks } from '../data/site';
 import { blogArticles } from '../data/blog';
 import { pageMetadata } from '../data/seo-metadata';
@@ -101,6 +102,7 @@ const websiteSchema = {
 <!doctype html>
 <html lang={lang}>
   <head>
+    <TrackingState />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GMMWMWHNMY"></script>
 <script>
@@ -114,7 +116,7 @@ const websiteSchema = {
   };
   analyticsWindow.gtag('js', new Date());
 
-  analyticsWindow.gtag('config', 'G-GMMWMWHNMY');
+  if ((window as Window & { yicGetTrackingContext?: () => { environment: string } }).yicGetTrackingContext?.().environment === 'production') analyticsWindow.gtag('config', 'G-GMMWMWHNMY');
 </script>
 
     <meta charset="UTF-8" />
@@ -144,6 +146,7 @@ const websiteSchema = {
     {currentPath !== '/' && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>}
   </head>
   <body data-page-url={canonicalUrl}>
+    <!--email_off-->
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
@@ -305,17 +308,13 @@ const websiteSchema = {
       type TrackingWindow = Window & {
         yicTrack?: (eventType: string, details?: TrackingDetails) => void;
         yicTrackingAttribution?: TrackingAttribution;
+        yicGetTrackingContext?: () => TrackingAttribution & { sessionId: string; environment: string };
         gtag?: (...args: unknown[]) => void;
       };
       const trackingWindow = window as TrackingWindow;
-      const trackingSessionKey = 'yic-tracking-session';
-      const trackingAttributionKey = 'yic-first-attribution';
-      let trackingSessionId = crypto.randomUUID();
-      try {
-        trackingSessionId = window.sessionStorage.getItem(trackingSessionKey) || trackingSessionId;
-        window.sessionStorage.setItem(trackingSessionKey, trackingSessionId);
-      } catch { /* Links and event handlers must work when storage is unavailable. */ }
+      const trackingContext = trackingWindow.yicGetTrackingContext?.() ?? { sessionId: crypto.randomUUID(), environment: 'preview' };
       const cleanTrackingUrl = (value: string) => {
+        if (!value) return '';
         try {
           const url = new URL(value, window.location.origin);
           url.search = '';
@@ -325,33 +324,6 @@ const websiteSchema = {
           return '';
         }
       };
-      const readStoredAttribution = (): TrackingAttribution | null => {
-        try {
-          const stored = window.sessionStorage.getItem(trackingAttributionKey);
-          if (!stored) return null;
-          const value = JSON.parse(stored);
-          return value && typeof value === 'object' ? value as TrackingAttribution : null;
-        } catch {
-          return null;
-        }
-      };
-      const query = new URLSearchParams(window.location.search);
-      const currentAttribution: TrackingAttribution = {
-        initialLandingPage: cleanTrackingUrl(window.location.href),
-        utmSource: query.get('utm_source') || '',
-        utmMedium: query.get('utm_medium') || '',
-        utmCampaign: query.get('utm_campaign') || '',
-        utmTerm: query.get('utm_term') || '',
-        utmContent: query.get('utm_content') || '',
-        gclid: query.get('gclid') || '',
-        msclkid: query.get('msclkid') || '',
-      };
-      const hasCampaignData = Object.entries(currentAttribution).some(([key, value]) => key !== 'initialLandingPage' && Boolean(value));
-      const trackingAttribution = readStoredAttribution() ?? currentAttribution;
-      if (!readStoredAttribution() || hasCampaignData) {
-        try { window.sessionStorage.setItem(trackingAttributionKey, JSON.stringify(trackingAttribution)); } catch { /* Use in-memory attribution. */ }
-      }
-      trackingWindow.yicTrackingAttribution = trackingAttribution;
       const sourcePage = cleanTrackingUrl(new URLSearchParams(window.location.search).get('source') || '');
       const sendAnalyticsEvent = (eventType: string, details: TrackingDetails = {}) => {
         const payload = JSON.stringify({
@@ -359,15 +331,15 @@ const websiteSchema = {
           pageUrl: cleanTrackingUrl(window.location.href),
           sourceUrl: sourcePage,
           referrer: cleanTrackingUrl(document.referrer),
-          sessionId: trackingSessionId,
-          ...trackingAttribution,
+          ...trackingContext,
+          eventId: crypto.randomUUID(),
           ...details,
         });
         const eventBlob = new Blob([payload], { type: 'application/json' });
         if (!navigator.sendBeacon('/api/analytics', eventBlob)) {
           fetch('/api/analytics', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, keepalive: true }).catch(() => undefined);
         }
-        if (eventType !== 'page_view' && eventType !== 'form_submit_success' && typeof trackingWindow.gtag === 'function') {
+        if (trackingContext.environment === 'production' && eventType !== 'page_view' && eventType !== 'form_submit_success' && typeof trackingWindow.gtag === 'function') {
           trackingWindow.gtag('event', eventType, {
             event_category: 'lead_interaction',
             link_text: details.linkLabel || '',
@@ -400,11 +372,11 @@ const websiteSchema = {
           || new URLSearchParams(window.location.search).get('product')
           || (document.querySelector('.product-detail-page h1')?.textContent ?? '').trim();
         if (linkUrl.hostname === 'wa.me' || linkUrl.hostname.endsWith('whatsapp.com')) {
-          sendAnalyticsEvent('whatsapp_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product });
+          sendAnalyticsEvent('whatsapp_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product, sourceUrl: link.getAttribute('data-contact-source') || sourcePage });
         } else if (linkUrl.pathname === '/contact/' || linkUrl.href.includes('#quote-form')) {
-          sendAnalyticsEvent('quote_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product });
+          sendAnalyticsEvent('quote_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product, sourceUrl: link.getAttribute('data-contact-source') || sourcePage });
         } else if (linkUrl.protocol === 'mailto:') {
-          sendAnalyticsEvent('email_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product });
+          sendAnalyticsEvent('email_click', { linkLabel, targetUrl: cleanTrackingUrl(linkUrl.href), product, sourceUrl: link.getAttribute('data-contact-source') || sourcePage });
         }
       }, { capture: true });
 
@@ -424,5 +396,6 @@ const websiteSchema = {
         });
       });
     </script>
+    <!--/email_off-->
   </body>
 </html>

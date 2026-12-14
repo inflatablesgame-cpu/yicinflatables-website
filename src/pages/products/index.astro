@@ -2,30 +2,11 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Pagination from '../../components/Pagination.astro';
+import { catalogPage, catalogTotalPages } from '../../data/catalog-order';
 import { categories, products, categoryPath, productAbsoluteUrl, productCardImage, productDisplayTitle, productImageAlt } from '../../data/site';
 
-const pageSize = 16;
-const totalPages = Math.ceil(products.length / pageSize);
-const featuredSlugs = [
-  // Category-balanced merchandising: two models from each core product line.
-  'bounce-house--modern-white-bounce-houses-1',
-  'bounce-house--white-wedding-bounce-house-9',
-  'bounce-house-combo--pink-bounce-house-with-slide-and-ball-pit-8',
-  'bounce-house-combo--all-white-bounce-house-with-slide-9',
-  'inflatable-obstacle-course--wipeout-inflatable-obstacle-course-for-sale-2',
-  'inflatable-obstacle-course--dinosaur-inflatable-obstacle-course-5',
-  'inflatable-slide--inflatable-pirate-ship-slide-2',
-  'inflatable-water-slide--shark-inflatable-water-slide-with-pool-20',
-  'inflatable-games--commercial-inflatable-carnival-games-2',
-  'inflatable-games--commercial-inflatable-batting-cage-6',
-  'inflatable-water-park--commercial-inflatable-paddle-boat-pool-for-sale-1',
-  'inflatable-water-park--floating-island-inflatable-water-park-2',
-  'inflatable-theme-park--adventure-play-inflatable-park-1',
-  'advertising-inflatable--inflatable-logo-display-1',
-  'inflatable-mechanical-games--commercial-mechanical-bull-for-sale-1',
-  'inflatable-tent--heavy-duty-outdoor-event-marquee-1',
-];
-const pageProducts = featuredSlugs.map((slug) => products.find((product) => product.slug === slug)).filter((product): product is (typeof products)[number] => Boolean(product));
+const totalPages = catalogTotalPages;
+const pageProducts = catalogPage(1);
 const productHubFaqs = [
   { question: 'What types of commercial inflatables does YIC manufacture?', answer: 'YIC supplies bounce houses, bounce house combos, slides, obstacle courses, inflatable games, water attractions, theme parks, advertising inflatables, tents, and other custom commercial formats for business use.' },
   { question: 'What is the minimum order quantity for a commercial inflatable?', answer: 'YIC accepts orders starting at one unit. The final quotation confirms the selected model, configuration, accessories, packing, destination and shipping scope.' },

@@ -786,6 +786,238 @@ const shortTitles: Record<string, string> = {
   'donde-comprar-toboganes-inflables-comerciales': 'Comprar Toboganes Inflables',
 };
 
+const reviewedArticleSources: Record<string, NonNullable<BlogArticle['sources']>> = {
+  "international-inflatable-compliance-documents": [
+    {
+      "label": "CPSC: Constant Air Inflatable Play Devices",
+      "href": "https://www.cpsc.gov/FAQ/Constant-Air-Inflatable-Play-Devices",
+      "note": "US regulator guidance distinguishes intended use, applicable ASTM references and children’s product obligations. Check the current text and your exact product; this is not YIC product approval."
+    },
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "ECHA: Candidate List of substances of very high concern",
+      "href": "https://echa.europa.eu/candidate-list-table",
+      "note": "Check the current REACH Candidate List and report scope. A historical material screen is not proof of every current substance or supplied batch."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "en-14960-and-astm-inflatable-safety": [
+    {
+      "label": "CPSC: Constant Air Inflatable Play Devices",
+      "href": "https://www.cpsc.gov/FAQ/Constant-Air-Inflatable-Play-Devices",
+      "note": "US regulator guidance distinguishes intended use, applicable ASTM references and children’s product obligations. Check the current text and your exact product; this is not YIC product approval."
+    },
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "commercial-tpu-material-specification": [
+    {
+      "label": "ECHA: Candidate List of substances of very high concern",
+      "href": "https://echa.europa.eu/candidate-list-table",
+      "note": "Check the current REACH Candidate List and report scope. A historical material screen is not proof of every current substance or supplied batch."
+    },
+    {
+      "label": "YIC catalog model specifications",
+      "href": "/products/",
+      "note": "Primary YIC catalog references for listed materials, dimensions and model photos. Final supplied configuration belongs in the approved specification."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "choosing-inflatable-blower": [
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "CPSC: Constant Air Inflatable Play Devices",
+      "href": "https://www.cpsc.gov/FAQ/Constant-Air-Inflatable-Play-Devices",
+      "note": "US regulator guidance distinguishes intended use, applicable ASTM references and children’s product obligations. Check the current text and your exact product; this is not YIC product approval."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "calculate-landed-cost-commercial-inflatable": [
+    {
+      "label": "ICC: Incoterms rules",
+      "href": "https://iccwbo.org/business-solutions/incoterms-rules/",
+      "note": "Official explanation of Incoterms allocation of delivery tasks, costs and risks; name the agreed rule and place in the contract."
+    },
+    {
+      "label": "YIC shipping, warranty and support",
+      "href": "/shipping/",
+      "note": "Public production and support information; freight, warranty scope and payment milestones are agreed in the written quotation."
+    }
+  ],
+  "shipping-commercial-inflatables-internationally": [
+    {
+      "label": "ICC: Incoterms rules",
+      "href": "https://iccwbo.org/business-solutions/incoterms-rules/",
+      "note": "Official explanation of Incoterms allocation of delivery tasks, costs and risks; name the agreed rule and place in the contract."
+    },
+    {
+      "label": "YIC shipping, warranty and support",
+      "href": "/shipping/",
+      "note": "Public production and support information; freight, warranty scope and payment milestones are agreed in the written quotation."
+    }
+  ],
+  "commercial-inflatable-maintenance-and-repair": [
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "product-specifications-for-inflatable-buyers": [
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "YIC catalog model specifications",
+      "href": "/products/",
+      "note": "Primary YIC catalog references for listed materials, dimensions and model photos. Final supplied configuration belongs in the approved specification."
+    }
+  ],
+  "commercial-inflatable-slide-buying-guide": [
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "YIC catalog model specifications",
+      "href": "/products/",
+      "note": "Primary YIC catalog references for listed materials, dimensions and model photos. Final supplied configuration belongs in the approved specification."
+    }
+  ],
+  "how-to-plan-an-inflatable-water-park": [
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    },
+    {
+      "label": "YIC catalog model specifications",
+      "href": "/products/",
+      "note": "Primary YIC catalog references for listed materials, dimensions and model photos. Final supplied configuration belongs in the approved specification."
+    }
+  ],
+  "water-walking-ball-vs-water-ball": [
+    {
+      "label": "YIC catalog model specifications",
+      "href": "/products/",
+      "note": "Primary YIC catalog references for listed materials, dimensions and model photos. Final supplied configuration belongs in the approved specification."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "oem-odm-inflatable-manufacturing-process": [
+    {
+      "label": "YIC manufacturing process",
+      "href": "/about/",
+      "note": "Primary factory video and process images support the manufacturing workflow described here."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "how-to-choose-commercial-inflatable-manufacturer": [
+    {
+      "label": "YIC manufacturing process",
+      "href": "/about/",
+      "note": "Primary factory video and process images support the manufacturing workflow described here."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ],
+  "commercial-inflatable-pre-shipment-quality-checks": [
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    },
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    }
+  ],
+  "inflatable-moq-lead-time-and-quotation": [
+    {
+      "label": "YIC shipping, warranty and support",
+      "href": "/shipping/",
+      "note": "Public production and support information; freight, warranty scope and payment milestones are agreed in the written quotation."
+    },
+    {
+      "label": "YIC manufacturing process",
+      "href": "/about/",
+      "note": "Primary factory video and process images support the manufacturing workflow described here."
+    }
+  ],
+  "inflatable-rfq-checklist-for-factory-quotation": [
+    {
+      "label": "YIC catalog model specifications",
+      "href": "/products/",
+      "note": "Primary YIC catalog references for listed materials, dimensions and model photos. Final supplied configuration belongs in the approved specification."
+    },
+    {
+      "label": "YIC shipping, warranty and support",
+      "href": "/shipping/",
+      "note": "Public production and support information; freight, warranty scope and payment milestones are agreed in the written quotation."
+    }
+  ],
+  "what-defines-high-quality-commercial-inflatables": [
+    {
+      "label": "HSE: Bouncy castles and other play inflatables",
+      "href": "https://www.hse.gov.uk/entertainment/fairgrounds/bouncy-castles-other-inflatables.htm",
+      "note": "UK regulator guidance on inflatable selection, setup, anchoring, operation and inspection. Destination rules and the supplied instructions still apply."
+    },
+    {
+      "label": "YIC factory evidence and document scope",
+      "href": "/factory-evidence/",
+      "note": "Primary YIC process photos and historical document summaries. Request evidence for the selected model and order rather than treating this page as universal certification."
+    }
+  ]
+};
+
 export const blogArticles: BlogArticle[] = [
   ...(rentalBusinessArticlesData as BlogArticle[]),
   ...buyerQuestionArticles,
@@ -794,6 +1026,7 @@ export const blogArticles: BlogArticle[] = [
   const reviewed = pageMetadata(`/blog/${article.slug}/`);
   return {
     ...article,
+    sources: article.sources ?? reviewedArticleSources[article.slug],
     description: reviewed.description ?? article.description,
     metaTitle: reviewed.title?.replace(/ \| YIC$/, '') ?? article.metaTitle,
     imageProductSlug: article.imageProductSlug ?? legacyArticleVisuals[article.slug],

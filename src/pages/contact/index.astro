@@ -4,7 +4,8 @@ import { company } from '../../data/site';
 
 const product = Astro.url.searchParams.get('product') ?? '';
 const pageUrl = new URL(Astro.url.pathname, `https://${company.domain}`).href;
-const sourceUrl = Astro.url.searchParams.get('source') || pageUrl;
+const sourceCandidate = Astro.url.searchParams.get('source') || pageUrl;
+const sourceUrl = (() => { try { const parsed = new URL(sourceCandidate, `https://${company.domain}`); return parsed.origin === `https://${company.domain}` || parsed.origin === `https://www.${company.domain}` ? parsed.href : pageUrl; } catch { return pageUrl; } })();
 const presetMessage = product
   ? `Hello YIC, I would like a quotation for ${product}.`
   : 'Hello YIC, I would like a quotation for your commercial inflatable products.';
@@ -16,24 +17,29 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
 ---
 
 <SiteLayout title="Contact an Inflatable Products Supplier | YIC" description="Contact YIC, a factory-direct inflatable products supplier, for commercial product quotes, OEM/ODM development, specifications, and export coordination." keywords="inflatable products supplier contact, contact inflatable manufacturer, commercial inflatable quote, OEM inflatable supplier, factory inflatable quotation">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Contact</div><p class="eyebrow">Talk to the factory</p><h1>Contact an Inflatable Products Supplier</h1><p>Send a model, quantity, destination, and any artwork or dimensions. We will reply with the next practical step.</p><div class="hero-actions"><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppText)}`} target="_blank" rel="noopener">Chat on WhatsApp</a><a class="button" href="#quote-form">Request a quote</a></div></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Contact</div><p class="eyebrow">Talk to the factory</p><h1>Contact an Inflatable Products Supplier</h1><p>Send a model, quantity, destination, and any artwork or dimensions. We will reply with the next practical step.</p><div class="hero-actions"><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppText)}`} data-whatsapp-context target="_blank" rel="noopener">Chat on WhatsApp</a><a class="button" href="#quote-form">Request a quote</a></div></div></section>
   <section class="section"><div class="container contact-grid">
-    <div class="contact-copy"><p class="eyebrow">Direct contact</p><h2>Clear answers, from the people coordinating your order</h2><p>For the fastest response, include the product category, target quantity, country, preferred size, branding requirements, and expected delivery date.</p><div class="contact-list"><div class="contact-list-group"><span>Email</span><span>{company.teamEmails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}</span></div><div class="contact-list-group"><span>WhatsApp</span><span>{company.teamWhatsApp.map((number, index) => <a href={`https://wa.me/${number}`} target="_blank" rel="noopener">{company.teamWhatsAppDisplay[index]}</a>)}</span></div><a href={company.facebook} target="_blank" rel="noopener"><span>Facebook</span><span>YIC Inflatable Sports</span></a><a href={company.youtube} target="_blank" rel="noopener"><span>YouTube</span><span>@YICInflatables</span></a><div><span>Website</span><span>{company.domain}</span></div></div></div>
+    <div class="contact-copy"><p class="eyebrow">Direct contact</p><h2>Clear answers, from the people coordinating your order</h2><p>For the fastest response, include the product category, target quantity, country, preferred size, branding requirements, and expected delivery date.</p><div class="contact-list"><div class="contact-list-group"><span>Sales enquiries</span><span><a href={`mailto:${company.email}`}>{company.email}</a></span></div><div class="contact-list-group"><span>WhatsApp quotes</span><span><a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener">{company.whatsappDisplay}</a></span></div><details class="contact-other-contacts"><summary>Other sales contacts</summary><div class="contact-list-group"><span>Email</span><span>{company.teamEmails.filter((email) => email !== company.email).map((email) => <a href={`mailto:${email}`}>{email}</a>)}</span></div><div class="contact-list-group"><span>WhatsApp</span><span>{company.teamWhatsApp.filter((number) => number !== company.whatsapp).map((number, index) => <a href={`https://wa.me/${number}`} target="_blank" rel="noopener">{company.teamWhatsAppDisplay[company.teamWhatsApp.indexOf(number)]}</a>)}</span></div></details><a href={company.facebook} target="_blank" rel="noopener"><span>Facebook</span><span>YIC Inflatable Sports</span></a><a href={company.youtube} target="_blank" rel="noopener"><span>YouTube</span><span>@YICInflatables</span></a><div><span>Website</span><span>{company.domain}</span></div></div></div>
     <form id="quote-form" class="quote-form" data-quote-form action={formEndpoint} method="post">
       <h2>Request a factory quotation</h2><p>Share your contact details and purchasing requirements so we can prepare a focused quotation.</p>
       <div class="form-grid">
         <div class="form-field"><label for="name">Name</label><input id="name" name="Name" autocomplete="name" required /></div>
         <div class="form-field"><label for="contact-method">Business email or WhatsApp</label><input id="contact-method" name="Contact Method" type="text" autocomplete="email" placeholder="name@company.com or +1 555 123 4567" required /></div>
+        <details class="form-field full optional-purchase-details"><summary>Add purchasing details (optional)</summary><div class="form-grid optional-purchase-grid">
         <div class="form-field"><label for="company">Company <span>(optional)</span></label><input id="company" name="Company" autocomplete="organization" /></div>
         <div class="form-field"><label for="country">Country <span>(optional)</span></label><input id="country" name="Country" autocomplete="country-name" /></div>
         <div class="form-field"><label for="buyer-type">I am purchasing for <span>(optional)</span></label><select id="buyer-type" name="Buyer Type"><option value="">Select buyer type</option><option>Importer / distributor</option><option>Rental or event business</option><option>FEC, resort, or venue</option><option>Brand activation or agency</option><option>School, club, or community program</option><option>Other commercial use</option></select></div>
         <div class="form-field"><label for="quantity">Estimated quantity <span>(optional)</span></label><input id="quantity" name="Quantity" placeholder="e.g. 1 model / 10 units" /></div>
         <div class="form-field"><label for="destination">Delivery destination <span>(optional)</span></label><input id="destination" name="Destination" autocomplete="off" placeholder="Country, city or port" /></div>
         <div class="form-field"><label for="timeline">Target delivery date <span>(optional)</span></label><input id="timeline" name="Timeline" placeholder="Month or date" /></div>
+        </div></details>
         <div class="form-field full"><label for="message">Requirements <span>(optional)</span></label><textarea id="message" name="Requirements" placeholder="Quantity, size, logo, colors, delivery date, and any other details">{prefillMessage}</textarea></div>
         <div class="form-field full turnstile-field"><div class="cf-turnstile" data-sitekey="0x4AAAAAAF4ZMJcE6ROgut-Q" data-theme="light" data-appearance="interaction-only"></div></div>
         <input type="text" name="Website" tabindex="-1" autocomplete="off" aria-hidden="true" class="form-honeypot" />
         <input type="hidden" name="Form Started At" value="" />
+        <input type="hidden" name="Inquiry ID" value="" />
+        <input type="hidden" name="Tracking Session ID" value="" />
+        <input type="hidden" name="Tracking Environment" value="" />
         <input type="hidden" name="Email" value="" />
         <input type="hidden" name="Phone / WhatsApp" value="" />
         <input type="hidden" name="Product" value={product} />
@@ -46,8 +52,9 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
         <input type="hidden" name="UTM Content" value="" />
         <input type="hidden" name="GCLID" value="" />
         <input type="hidden" name="MSCLKID" value="" />
-        <div class="form-field full quote-actions-field"><div class="quote-actions"><button class="button" type="submit">Send inquiry <span aria-hidden="true">→</span></button><a class="button button-whatsapp" data-whatsapp-button href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppText)}`} target="_blank" rel="noopener">Quick WhatsApp <span aria-hidden="true">→</span></a></div><p class="quote-action-note">You can send now. Extra details help us prepare a more accurate quotation.</p></div>
+        <div class="form-field full quote-actions-field"><div class="quote-actions"><button class="button" type="submit">Send inquiry <span aria-hidden="true">→</span></button><a class="button button-whatsapp" data-whatsapp-button href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(quickWhatsAppText)}`} target="_blank" rel="noopener">Quick WhatsApp <span aria-hidden="true">→</span></a></div><p class="quote-action-note">Name and one contact method are all you need to start. You can add order details if available.</p><p class="quote-action-note" data-submit-status role="status" aria-live="polite"></p></div>
       </div>
+      <div class="quote-recovery" data-quote-recovery hidden><p>Your details are still here. Retry the form or choose another way to contact us.</p><div class="quote-actions"><a class="button button-whatsapp" data-recovery-whatsapp href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener">Continue on WhatsApp</a><button class="button button-secondary" type="button" data-copy-request>Copy request</button><a data-recovery-email href={`mailto:${company.email}`}>Open an email draft</a></div></div>
     </form>
   </div></section>
   <section class="section contact-location-section"><div class="container contact-location-grid"><div class="contact-location-copy"><p class="eyebrow">Our location</p><h2>Visit the YIC team in Guangzhou</h2><p>{company.address}</p><a class="text-link" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps ↗</a></div><div class="contact-map"><iframe title="YIC Inflatable Sports company location in Guangzhou" src={mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="map-overlay-link" href={mapUrl} target="_blank" rel="noopener">Open in Maps ↗</a></div></div></section>
@@ -57,6 +64,14 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
     const form = document.querySelector('[data-quote-form]');
     const toast = document.querySelector('[data-success-toast]');
     const whatsappButton = document.querySelector('[data-whatsapp-button]');
+    const submitButton = form?.querySelector('button[type="submit"]');
+    const submitStatus = document.querySelector('[data-submit-status]');
+    const inquiryIdInput = form?.querySelector('input[name="Inquiry ID"]');
+    const recovery = document.querySelector('[data-quote-recovery]');
+    const recoveryWhatsApp = document.querySelector('[data-recovery-whatsapp]');
+    const recoveryEmail = document.querySelector('[data-recovery-email]');
+    let submitPending = false;
+    let previousRequestDetails = '';
     const productInput = document.querySelector('input[name="Product"]');
     const messageInput = document.querySelector('#message');
     const sourceInput = document.querySelector('input[name="Source page URL"]');
@@ -69,8 +84,9 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       trackingWindow.yicTrack?.('form_start', { product: queryProduct });
     }, { once: true });
     if (formStartedAtInput) formStartedAtInput.value = String(Date.now());
-    const attribution = window.yicTrackingAttribution ?? {};
-    const attributionFields = {
+    const getAttributionFields = () => {
+      const attribution = trackingWindow.yicGetTrackingContext?.() ?? trackingWindow.yicTrackingAttribution ?? {};
+      return {
       'Initial Landing Page': attribution.initialLandingPage ?? '',
       'UTM Source': attribution.utmSource ?? '',
       'UTM Medium': attribution.utmMedium ?? '',
@@ -79,7 +95,12 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       'UTM Content': attribution.utmContent ?? '',
       GCLID: attribution.gclid ?? '',
       MSCLKID: attribution.msclkid ?? '',
+      'Tracking Session ID': attribution.sessionId ?? '',
+      'Tracking Environment': attribution.environment ?? 'preview',
     };
+    };
+    let activeInquiryId = inquiryIdInput?.value || crypto.randomUUID();
+    if (inquiryIdInput) inquiryIdInput.value = activeInquiryId;
     const query = new URLSearchParams(window.location.search);
     let storedContext = {};
     try {
@@ -125,17 +146,31 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       contactMethodInput?.setCustomValidity(value && !isEmail && !isPhone ? 'Enter a valid work email or WhatsApp number.' : '');
     };
     contactMethodInput?.addEventListener('input', syncContactMethod);
-    Object.entries(attributionFields).forEach(([name, value]) => {
+    const syncContextWhatsApp = () => document.querySelectorAll('a[href^="https://wa.me/"]').forEach((button) => { const url = new URL(button.href); url.searchParams.set('text', initialMessage); button.href = url.href; });
+    syncContextWhatsApp();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncContextWhatsApp, { once: true });
+    const syncAttributionFields = () => Object.entries(getAttributionFields()).forEach(([name, value]) => {
       const input = document.querySelector(`input[name="${name}"]`);
       if (input) input.value = value;
     });
+    syncAttributionFields();
     const buildMessage = () => {
+      syncContactMethod();
       const data = new FormData(form);
       const productName = String(data.get('Product') || queryProduct || 'Commercial inflatable products');
       const requirements = String(data.get('Requirements') || initialMessage);
       const pageUrlLine = /Page URL:/i.test(requirements) ? '' : `\n\nPage URL: ${activeSourceUrl}`;
       return `${requirements}${pageUrlLine}\n\nProduct: ${productName}\nName: ${String(data.get('Name') || '')}\nEmail: ${String(data.get('Email') || '')}\nPhone / WhatsApp: ${String(data.get('Phone / WhatsApp') || '')}\nCompany: ${String(data.get('Company') || '')}\nBuyer type: ${String(data.get('Buyer Type') || '')}\nCountry: ${String(data.get('Country') || '')}\nQuantity: ${String(data.get('Quantity') || '')}\nDestination: ${String(data.get('Destination') || '')}\nTimeline: ${String(data.get('Timeline') || '')}`;
     };
+    const showRecovery = (subject, message) => {
+      if (recovery) recovery.hidden = false;
+      if (recoveryWhatsApp) recoveryWhatsApp.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+      if (recoveryEmail) recoveryEmail.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    };
+    document.querySelector('[data-copy-request]')?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(buildMessage()); if (submitStatus) submitStatus.textContent = 'Request copied. Paste it into your preferred email or chat.'; }
+      catch { if (submitStatus) submitStatus.textContent = 'Copy is unavailable. You can select your requirements above or continue on WhatsApp.'; }
+    });
     whatsappButton?.addEventListener('click', (event) => {
       event.preventDefault();
       const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(buildMessage())}`;
@@ -143,6 +178,7 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
     });
     form?.addEventListener('submit', (event) => {
       event.preventDefault();
+      if (submitPending) return;
       if (!form.reportValidity()) return;
       syncContactMethod();
       if (!emailInput?.value.trim() && !phoneInput?.value.trim()) {
@@ -154,31 +190,48 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
       if (!turnstileToken) {
         trackingWindow.yicTrack?.('form_blocked', { product: queryProduct, reason: 'turnstile_token_missing' });
         if (toast) toast.textContent = 'Please complete the spam check before sending.';
+        if (submitStatus) submitStatus.textContent = 'Please complete the spam check before sending, or continue on WhatsApp.';
+        showRecovery('Quotation request', buildMessage());
         toast?.classList.add('is-visible');
         return;
       }
       const data = new FormData(form);
       const subject = `Quotation request: ${String(data.get('Product') || queryProduct || 'Commercial inflatables')}`;
       const message = buildMessage();
+      // Reuse an ID for an unchanged retry; an edited request is a new request.
+      const requestDetails = JSON.stringify([...data.entries()].filter(([key]) => !['cf-turnstile-response', 'Form Started At', 'Inquiry ID'].includes(key)));
+      if (previousRequestDetails && previousRequestDetails !== requestDetails) activeInquiryId = crypto.randomUUID();
+      previousRequestDetails = requestDetails;
       const payload = new URLSearchParams();
       for (const [key, value] of data.entries()) payload.set(key, String(value));
       payload.set('Subject', subject);
       payload.set('Message', message);
+      payload.set('Inquiry ID', activeInquiryId);
+      syncAttributionFields();
+      for (const [key, value] of Object.entries(getAttributionFields())) payload.set(key, value);
+      submitPending = true;
+      if (recovery) recovery.hidden = true;
       trackingWindow.yicTrack?.('form_submit_attempt', { product: queryProduct });
-      fetch(formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: payload })
+      if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Sending…'; }
+      if (submitStatus) submitStatus.textContent = 'Sending your request… Please keep this page open.';
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 45000);
+      fetch(formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: payload, signal: controller.signal })
         .then(async (response) => {
           const result = await response.json().catch(() => ({}));
+          if (response.ok && result.ok !== true) throw new Error('Unconfirmed form response');
           if (!response.ok) {
             trackingWindow.yicTrack?.('form_submit_error', { product: queryProduct, statusCode: String(response.status) });
             if (response.status === 400 || response.status === 403) {
-              if (response.status === 403) window.turnstile?.reset?.();
+              if (response.status === 403) { window.turnstile?.reset?.(); if (formStartedAtInput) formStartedAtInput.value = String(Date.now()); }
               if (toast) toast.textContent = result.error || 'Please check the form and try again.';
+              if (submitStatus) submitStatus.textContent = result.error || 'Please check the form and try again. Your details are still here.';
               toast?.classList.add('is-visible');
               return;
             }
             throw new Error('Form submission failed');
           }
-          if (typeof window.gtag === 'function') {
+          if (!result.test && !result.duplicate && typeof window.gtag === 'function') {
             window.gtag('event', 'generate_lead', {
               currency: 'USD',
               value: 1,
@@ -186,29 +239,51 @@ const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.
             });
           }
           trackingWindow.yicTrack?.('form_submit_success', { product: queryProduct, channel: String(result.channel || 'unknown') });
-          if (toast) toast.textContent = result.notificationSent === false
+          if (toast) toast.textContent = result.test ? 'Test complete. No enquiry or notification was sent.' : result.notificationSent === false
             ? 'Your request was recorded, but email notification failed. For a faster reply, contact us on WhatsApp.'
             : 'Thanks. Your request has been sent.';
           toast?.classList.add('is-visible');
+          if (submitStatus) submitStatus.textContent = toast?.textContent || 'Thanks. Your request has been recorded.';
           form.reset();
           if (sourceInput) sourceInput.value = activeSourceUrl;
           if (productInput) productInput.value = queryProduct;
           if (messageInput) messageInput.value = initialMessage;
           if (formStartedAtInput) formStartedAtInput.value = String(Date.now());
+          activeInquiryId = crypto.randomUUID();
+          previousRequestDetails = '';
+          if (inquiryIdInput) inquiryIdInput.value = activeInquiryId;
           window.turnstile?.reset?.();
           syncContactMethod();
-          Object.entries(attributionFields).forEach(([name, value]) => {
-            const input = document.querySelector(`input[name="${name}"]`);
-            if (input) input.value = value;
-          });
+          syncAttributionFields();
         })
         .catch(() => {
           trackingWindow.yicTrack?.('form_submit_error', { product: queryProduct, reason: 'delivery_or_network_failure' });
-          window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-          if (toast) toast.textContent = 'The request could not be sent automatically. Your email draft is ready to send.';
+          window.turnstile?.reset?.();
+          if (formStartedAtInput) formStartedAtInput.value = String(Date.now());
+          if (toast) toast.textContent = 'The request could not be sent automatically. Your details are still here. Please retry or continue on WhatsApp.';
+          if (submitStatus) submitStatus.textContent = 'We could not confirm delivery. Your details are still here. Use WhatsApp to avoid sending a duplicate.';
+          showRecovery(subject, message);
           toast?.classList.add('is-visible');
         })
-        .finally(() => window.setTimeout(() => toast?.classList.remove('is-visible'), 3500));
+        .finally(() => {
+          window.clearTimeout(timeout);
+          if (submitButton) { submitButton.disabled = false; submitButton.innerHTML = 'Send inquiry <span aria-hidden="true">→</span>'; }
+          submitPending = false;
+        });
     });
   </script>
 </SiteLayout>
+
+<style>
+  .optional-purchase-details { border-block: 1px solid var(--line); padding-block: 15px; }
+  .optional-purchase-details summary, .contact-other-contacts summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+  .optional-purchase-grid { padding-top: 18px; }
+  .quote-recovery { margin-top: 18px; padding: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .quote-recovery[hidden] { display: none; }
+  .quote-recovery p { margin-bottom: 12px; }
+  .quote-recovery .quote-actions { flex-wrap: wrap; }
+  button:disabled { cursor: wait; opacity: .7; }
+  .contact-other-contacts { margin-block: 14px; }
+  .contact-other-contacts[open] summary { margin-bottom: 15px; }
+  [data-submit-status]:empty { display: none; }
+</style>

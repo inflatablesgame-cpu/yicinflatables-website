@@ -4528,6 +4528,8 @@ function buildProductDescription(product: Product) {
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') {
     return 'YIC manufactures this dry-use jungle bounce house and slide combo for event venues, family entertainment centers and distributors. The 9 x 5 x 6 m reference has a central orange climbing ladder flanked by two side slides, a raised front entry and mesh side panels. The green and orange design features jungle animal artwork. Use the approved drawing to check access, overhead clearance and space at both slide exits.';
   }
+  const bull = mechanicalBullBuyerFacts(product);
+  if (bull) return `The catalog shows ${bull.visual}. ${bull.sizeSentence} Compare the inflatable arena separately from the motion base, bull body, controls and electrical package; the complete equipment list determines the quoted ride system.`;
   const foamProfile = foamProductProfile(product);
   if (foamProfile) {
     return `YIC manufactures this ${foamProfile.productType} for ${foamProfile.buyer}. ${foamProfile.purpose} The catalog lists ${product.dimensions.trim()} and ${product.material}. Before production, confirm ${foamProfile.focus}; machine compatibility and operating procedures must match the approved site and order specification.`;
@@ -4629,7 +4631,6 @@ function buildProductDescriptionSummary(product: Product) {
     compactCustomization ? `Customization options include ${compactCustomization.charAt(0).toLowerCase()}${compactCustomization.slice(1)}.` : '',
     buildProductDescription(product),
     ...productKeyFeatures(product).filter((feature) => /^(?:visible format|visible layout|format shown|play concept|play features|activity format):/i.test(feature)),
-    productCardDescription(product),
     ...detail.applications.map((application) => application.text),
   ];
   const sentences = candidates
@@ -4648,7 +4649,8 @@ function buildProductDescriptionSummary(product: Product) {
     })) continue;
     const nextLength = length + sentence.length + (selected.length ? 1 : 0);
     if (selected.length && nextLength > 360) continue;
-    selected.push(sentence.length > 260 ? truncateMeta(sentence, 257, '') + '.' : sentence);
+    // Lead copy is selected as complete sentences, never trimmed like metadata.
+    selected.push(sentence);
     length = selected.reduce((total, item) => total + item.length, 0) + Math.max(0, selected.length - 1);
     if (selected.length >= 3 || length >= 280) break;
   }
@@ -4700,7 +4702,6 @@ function cleanProductSummarySentence(value: string, product: Product) {
       sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
     }
   }
-  if (sentence.length > 230) sentence = truncateMeta(sentence, 227, '...');
   sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
   sentence = sentence.replace(/\.\s*\./g, '.').replace(/\s+([,.;:])/g, '$1');
   return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
@@ -4720,9 +4721,8 @@ function initializeProductDescriptions() {
     productDescriptionCache = new Map(products.map((product) => {
       const summary = summaries.get(product.slug) ?? '';
       if ((counts.get(normalizedProductText(summary)) ?? 0) < 2) return [product.slug, summary];
-      const listingName = productHeadingTitle(product).replace(/\b(\w+)(?:\s+\1\b)+/gi, '$1');
-      const duplicateSafeSummary = truncateMeta(summary, 320, '');
-      return [product.slug, `${duplicateSafeSummary.replace(/[\s,;:.!?-]+$/g, '')}. Listed as ${listingName}.`];
+      const modelSentence = `${productHeadingTitle(product)} is shown as ${productCatalogVisual(product)}.`;
+      return [product.slug, `${modelSentence} ${summary}`];
     }));
   });
 }
@@ -5764,7 +5764,7 @@ const legacyWaterSlideProfiles: Record<string, WaterSlideProfile> = {
   'inflatable-water-slide-hawaii': {
     keywords: ['tiki water slide', 'tropical water slide', 'tropical splash water slide', 'commercial water slide', 'Hawaii theme inflatable water slide'],
     visual: 'a green-and-blue Hawaii-inspired multi-level water slide with palm-tree decoration, colorful tropical panels, and a wide pool finish',
-    purpose: 'The visible Hawaii-inspired tropical treatment creates a theme-specific product page for commercial buyers, without relying on a generic non-themed water-slide description.',
+    purpose: 'Palm-tree decorations, green-and-blue tropical panels and a wide pool finish give this multi-level water slide a Hawaii-inspired presentation for resorts, beach clubs and supervised summer events.',
     buyer: 'resorts, beach clubs, party-rental fleets, tropical-event operators, and commercial inflatable distributors',
     application: 'Hawaii-themed events, beach-club recreation, resort activity programs, and supervised tropical water-slide rentals',
     options: 'Hawaii or tropical artwork, palm trees, tiki-inspired details, slide layout, pool finish, logos, water inlet, and packing',
@@ -6799,7 +6799,38 @@ function themedRideProfile(primary: string, second: string, third: string, fourt
 }
 
 function interactiveGameProfile(product: Product) {
-  return mechanicalGameProfiles[product.productSlug] ?? interactiveGameProfiles[product.productSlug];
+  const profile = mechanicalGameProfiles[product.productSlug] ?? interactiveGameProfiles[product.productSlug];
+  if (!profile || !/mechanical-bull|bull-rid|rodeo-bull/.test(product.productSlug)) return profile;
+  // Existing curated catalog-photo descriptions carry actual visual differences.
+  // Do not invent controller features or rider limits to distinguish similar units.
+  return { ...profile, visibleLayout: productCatalogVisual(product) };
+}
+
+function mechanicalBullBuyerFacts(product: Product) {
+  if (product.category !== 'Inflatable Mechanical Games' || !/mechanical-bull|bull-rid|rodeo-bull/.test(product.productSlug)) return undefined;
+  const custom = /custom dimensions available/i.test(product.dimensions);
+  const diameter = /dia/i.test(product.dimensions);
+  return {
+    visual: productCatalogVisual(product),
+    sizeSentence: custom
+      ? 'This is a made-to-order arena reference; send the available venue dimensions for a proposed layout.'
+      : diameter
+        ? `The listed ${product.dimensions.trim()} reference is the arena diameter; the operating layout also needs space for the controller, attendant, entry and spectator boundary.`
+        : `The catalog reference is ${product.dimensions.trim()}; use the drawing to identify the arena footprint and overall inflatable height where listed, then add the operator and spectator areas.`,
+    comparison: diameter
+      ? 'Compare the circular arena diameter, wall and entrance layout, and motion-system scope with other round bull arenas.'
+      : custom
+        ? 'Compare the proposed arena layout, ride system and controller position with the available site rather than choosing by an image alone.'
+        : 'Compare the listed length, width and overall inflatable height with circular arenas; a similar bull body does not mean the surrounding arena has the same setup envelope.',
+  };
+}
+
+function productCatalogVisual(product: Product) {
+  const curated = product.imageAlts?.[0] ?? productGalleryImageAltOverrides[product.productSlug]?.[0];
+  const visual = curated?.replace(/^.*?:\s*/, '').replace(/[.!?]+$/, '').trim();
+  if (!visual) return `the catalog configuration of ${productHeadingTitle(product)}`;
+  const lowerVisual = visual.charAt(0).toLowerCase() + visual.slice(1);
+  return /^(?:a|an|the)\b/i.test(lowerVisual) ? lowerVisual : `${/^[aeiou]/i.test(lowerVisual) ? 'an' : 'a'} ${lowerVisual}`;
 }
 
 function bubbleTentProfile(product: Product) {
@@ -10540,11 +10571,14 @@ function buildProductDetailContent(product: Product): DetailContent {
     const templateIndex = Math.max(0, position) % 30;
     const template: DetailTemplate = templateIndex < 10 ? 'specification' : templateIndex < 20 ? 'application' : 'custom-project';
     const footprint = /custom dimensions available/i.test(product.dimensions) ? 'a made-to-order footprint based on the venue plan' : `the listed ${product.dimensions.trim()} footprint`;
+    const bullFacts = mechanicalBullBuyerFacts(product);
     return {
       template,
       productType: interactiveProfile.productType,
       primaryBuyer: interactiveProfile.primaryBuyer,
-      purpose: `This ${interactiveProfile.keywords[0]} listing shows ${interactiveProfile.visibleLayout.replace(/^(?:a|an)\s+/i, '')}. The layout establishes a ${interactiveProfile.productType} for ${interactiveProfile.application}; confirm game rules and compatible accessories in the approved specification.`,
+      purpose: bullFacts
+        ? `The reference shows ${interactiveProfile.visibleLayout}. ${bullFacts.sizeSentence} ${bullFacts.comparison}`
+        : `This ${interactiveProfile.keywords[0]} shows ${interactiveProfile.visibleLayout}. ${interactiveProfile.gameMechanic.charAt(0).toUpperCase()}${interactiveProfile.gameMechanic.slice(1)}.`,
       applications: [
         { title: 'Commercial event play', text: `Use the format for ${interactiveProfile.application}, with a clear operator position, guest queue, and approved participation rules.` },
         { title: 'Rental and venue programs', text: `Plan ${footprint}, access, setup, turnover, and storage around the expected audience and repeat-use schedule.` },
@@ -11835,9 +11869,12 @@ export function productCardDescription(product: Product) {
   const baseDescription = selected.join(' ') || `${productHeadingTitle(product)} for commercial applications.`;
   const detail = productDetailContent(product);
   const application = detail.applications[0]?.title || detail.primaryBuyer;
-  const applicationPhrase = application.length > 48
-    ? application.slice(0, 48).replace(/\s+\S*$/, '').replace(/[,;:. ]+$/, '')
-    : application;
+  // Keep complete application items. Character slicing produced fragments such
+  // as "community." and "school." in cards and then in product lead paragraphs.
+  const applicationItems = application.split(/,\s*|;\s*/).map((item) => item.trim().replace(/^and\s+/i, '')).filter(Boolean);
+  const applicationPhrase = application.length <= 70 ? application
+    : applicationItems.length > 1 ? applicationItems.slice(0, 2).join(' and ')
+      : product.category.toLowerCase() + ' projects';
   const readableApplicationPhrase = applicationPhrase.replace(/^[A-Z]/, (letter) => letter.toLowerCase());
   const suffix = ` Suited to ${readableApplicationPhrase}.`;
   const availableLength = 220 - suffix.length;
@@ -12407,14 +12444,19 @@ function buildProductFaqs(product: Product) {
     const terms = interactiveProfile.keywords;
     const customSize = /custom dimensions available/i.test(product.dimensions);
     const searchable = `${product.productSlug} ${product.sourceName} ${product.title}`.toLowerCase();
-    const mechanismDetails = /mechanical-bull|bull-rid|rodeo-bull/.test(searchable)
+    const mechanicalRide = Boolean(mechanicalGameProfiles[product.productSlug]);
+    const mechanismDetails = !mechanicalRide
+      ? `the original play layout, compatible accessories, player approach and scoring or turn rules for this ${interactiveProfile.productType}`
+      : /mechanical-bull|bull-rid|rodeo-bull/.test(searchable)
       ? 'the bull unit, operator control system, ride cycle settings, safety-arena dimensions, entry opening, and emergency-stop arrangement'
       : /wipeout|sweeper|meltdown/.test(searchable)
         ? 'the rotating-arm mechanism, arm clearance, player positions, operator control station, speed settings, and arena layout'
         : /surfboard|surf-simulator/.test(searchable)
           ? 'the surfboard platform, movement-control system, operator settings, safety-bed dimensions, and participant turn format'
           : 'the themed ride figure, movement mechanism, operator control position, safety-area dimensions, and participant turn format';
-    const operatingChecks = /mechanical-bull|bull-rid|rodeo-bull/.test(searchable)
+    const operatingChecks = !mechanicalRide
+      ? `Follow the supplied instructions for this ${interactiveProfile.productType}. Before use, inspect the inflatable, seams, anchoring, inflation equipment and original game accessories; keep the player approach, exit and waiting area clear. Match the participant rules, supervision and reset procedure to the original play format.`
+      : /mechanical-bull|bull-rid|rodeo-bull/.test(searchable)
       ? 'Follow the approved operator instructions for the bull control system and ride settings. Before each session, inspect the bull, arena, entry area, emergency stop, power connections, and clear spectator perimeter; use trained supervision and the site-specific participant rules.'
       : /wipeout|sweeper|meltdown/.test(searchable)
         ? 'Follow the approved operator instructions for the rotating arm and speed settings. Before each session, inspect the arm and its clearance, player stations, arena, control position, power connections, and spectator perimeter; use trained supervision and the site-specific participant rules.'
@@ -12832,29 +12874,6 @@ function buildProductFaqs(product: Product) {
   ];
 }
 
-function productFaqPlanningContext(product: Product, question: string, answer: string) {
-  if (interactiveGameProfile(product)) return '';
-  const detail = productDetailContent(product);
-  const q = question.toLowerCase();
-  let candidates: string[];
-  if (product.category === 'Bumper Ball') {
-    const term = bumperBallKeywordSet(product)[0] || product.title;
-    candidates = [`${term} reference: verify the listed ${product.dimensions.trim()}, participant group, activity format, and accessory count`];
-  } else if (/custom|artwork|theme|color|brand|logo/.test(q)) {
-    candidates = [...detail.customization, ...detail.quoteItems];
-  } else if (/space|site|footprint|plan|install|setup|clearance|indoor|outdoor/.test(q)) {
-    candidates = [...detail.planningPoints, ...detail.quoteItems];
-  } else if (/operate|operation|maintain|clean|inspect|safety|supervision|storage/.test(q)) {
-    candidates = [detail.planningPoints[1], detail.operationNote, ...detail.customization].filter(Boolean);
-  } else if (/quote|order|send|price|purchase|delivery/.test(q)) {
-    candidates = [...detail.quoteItems, ...detail.customization];
-  } else {
-    candidates = [detail.applications[0]?.text ?? '', detail.purpose, ...detail.customization];
-  }
-  const normalizedAnswer = normalizedProductText(answer);
-  return candidates.find((candidate) => candidate && !normalizedAnswer.includes(normalizedProductText(candidate))) ?? '';
-}
-
 function normalizeProductFaqWording(faqs: Array<{ question: string; answer: string }>) {
   return faqs.map((faq) => ({
     ...faq,
@@ -12868,46 +12887,10 @@ let productFaqCache: Map<string, Array<{ question: string; answer: string }>> | 
 function initializeProductFaqs() {
   if (productFaqCache) return;
   return withCatalogFallback(() => {
-    const baseFaqs = new Map(products.map((product) => [product.slug, buildProductFaqs(product)]));
-    const questionCounts = new Map<string, number>();
-    for (const faqs of baseFaqs.values()) {
-      for (const faq of faqs) {
-        const key = normalizedProductText(faq.question);
-        questionCounts.set(key, (questionCounts.get(key) ?? 0) + 1);
-      }
-    }
-
-    const faqDrafts = new Map(products.map((product) => {
-      const label = productHeadingTitle(product);
-      const faqs = (baseFaqs.get(product.slug) ?? []).map((faq) => {
-        const key = normalizedProductText(faq.question);
-        if ((questionCounts.get(key) ?? 0) < 2) return faq;
-        return {
-          ...faq,
-          question: `${faq.question} (${label})`,
-        };
-      });
-      return [product.slug, faqs];
-    }));
-
-    const answerCounts = new Map<string, number>();
-    for (const faqs of faqDrafts.values()) {
-      for (const faq of faqs) {
-        const key = normalizedProductText(faq.answer);
-        answerCounts.set(key, (answerCounts.get(key) ?? 0) + 1);
-      }
-    }
-
-    productFaqCache = new Map(products.map((product) => {
-      const faqs = (faqDrafts.get(product.slug) ?? []).map((faq) => {
-        const key = normalizedProductText(faq.answer);
-        if ((answerCounts.get(key) ?? 0) < 2 || /material|TPU|thickness|certificate|compliance/i.test(faq.question)) return faq;
-        const context = productFaqPlanningContext(product, faq.question, faq.answer);
-        if (!context) return faq;
-        return { ...faq, answer: `${faq.answer.replace(/[.\s]+$/g, '')}. Model-specific planning: ${context.replace(/[.\s]+$/g, '').charAt(0).toUpperCase()}${context.replace(/[.\s]+$/g, '').slice(1)}.` };
-      });
-      return [product.slug, faqs];
-    }));
+    // A shared factual answer is allowed across related models. Appending the
+    // product title or another planning checklist solely for uniqueness makes
+    // the page longer without helping a buyer understand the original question.
+    productFaqCache = new Map(products.map((product) => [product.slug, buildProductFaqs(product)]));
   });
 }
 

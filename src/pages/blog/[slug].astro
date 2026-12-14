@@ -135,13 +135,13 @@ const breadcrumbSchema = {
         <h1>{displayTitle}</h1>
         <p>{article.intro}</p>
         {isRentalProcurementGuide && <p class="article-procurement-note"><strong>{labels.rentalNote}</strong></p>}
-        <div class="article-meta"><span>{labels.published} {article.published}</span>{article.updated && article.updated !== article.published && <span>{labels.updated} {article.updated}</span>}<span>{labels.resource}</span></div>
+        <div class="article-meta"><span>{labels.published} {article.published}</span>{article.updated && article.updated !== article.published && <span>{labels.updated} {article.updated}</span>}<span>By <a href="/about/">{company.name}</a></span></div>
       </div>
     </header>
 
     <div class="container article-layout">
       <div class="article-content">
-        {article.answer && <section class="article-direct-answer"><p class="eyebrow">{labels.quickAnswer}</p><p>{article.answer}</p></section>}
+        <aside class="article-procurement-note"><strong>About this guide</strong><p>{article.language === 'es' ? 'Guía de compra de YIC. Consulte las fuentes y la especificación del modelo; confirme los requisitos de su mercado con la autoridad o asesor competente.' : 'Prepared as a YIC buyer resource. Sources explain their stated topics; product specifications and the approved order define your supplied equipment. For a model-specific technical question, contact the factory with the product link.'}</p><a href="/factory-evidence/">Manufacturing and document evidence →</a></aside>{article.answer && <section class="article-direct-answer"><p class="eyebrow">{labels.quickAnswer}</p><p>{article.answer}</p></section>}
         <figure class:list={['article-feature-image', article.image?.fit === 'contain' && 'is-contained']}><img src={image} alt={imageAlt} width="1200" height="800" fetchpriority="high" />{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>
         {article.sections.length >= 4 && <nav class="article-toc" aria-label={labels.contents}><strong>{labels.contents}</strong><ol>{article.sections.map((section) => <li><a href={`#${sectionId(section.heading)}`}>{section.heading}</a></li>)}</ol></nav>}
         {article.sections.map((section) => <section id={sectionId(section.heading)}><h2>{section.heading}</h2>{section.body && <p>{section.body}</p>}{section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}{section.table && <div style="overflow-x:auto"><table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}

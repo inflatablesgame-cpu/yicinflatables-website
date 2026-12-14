@@ -6,12 +6,13 @@
     "dev": "astro dev",
     "verify:images": "node scripts/verify-product-images.mjs",
     "verify:seo-geo": "node --experimental-strip-types scripts/verify-seo-geo.mjs",
-    "build": "npm run verify:images && npm run verify:seo-geo && astro build",
+    "build": "npm run verify:images && npm run verify:seo-geo && npm run verify:quality && astro build",
     "preview": "astro preview",
     "sync:assets": "node scripts/sync-assets.mjs",
     "optimize:images": "node scripts/optimize-page-images.mjs",
     "optimize:case-studies": "node scripts/optimize-case-studies.mjs",
-    "build:site": "npm run sync:assets && astro build"
+    "build:site": "npm run sync:assets && astro build",
+    "verify:quality": "node --experimental-strip-types scripts/verify-product-content-quality.mjs && node --experimental-strip-types scripts/verify-quality-regressions.mjs && node --experimental-strip-types scripts/verify-inquiry-flow.mjs"
   },
   "dependencies": {
     "astro": "latest"

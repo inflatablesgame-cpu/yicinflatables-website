@@ -129,23 +129,13 @@ export const buyerReferences = [
   { country: 'United States', image: referenceImage('usa-6') },
 ];
 
-const referencesByCountry = buyerReferences.reduce((groups, reference) => {
-  const references = groups.get(reference.country) ?? [];
-  references.push(reference);
-  groups.set(reference.country, references);
-  return groups;
-}, new Map<string, typeof buyerReferences>());
-
-const usedBuyerReferences = new Set<string>();
-const projectIndexByCountry = new Map<string, number>();
-
-// Numbered customer references match the same-country project photo sequence.
+// Country/filename order is not evidence that a testimonial belongs to a project.
+// Add only order-verified associations here; keep other references in the market gallery.
+const verifiedProjectBuyerReferences: Record<string, string> = {};
 export const caseStudyCards = caseStudies.map((caseStudy) => {
-  const projectIndex = projectIndexByCountry.get(caseStudy.country) ?? 0;
-  projectIndexByCountry.set(caseStudy.country, projectIndex + 1);
-  const buyerReference = referencesByCountry.get(caseStudy.country)?.[projectIndex];
-  if (buyerReference) usedBuyerReferences.add(buyerReference.image);
+  const image = verifiedProjectBuyerReferences[caseStudy.id];
+  const buyerReference = image ? buyerReferences.find((reference) => reference.image === image) : undefined;
   return { ...resolveRelatedProduct(caseStudy), buyerReference };
 });
-
+const usedBuyerReferences = new Set(caseStudyCards.flatMap((item) => item.buyerReference ? [item.buyerReference.image] : []));
 export const unmatchedBuyerReferences = buyerReferences.filter((reference) => !usedBuyerReferences.has(reference.image));

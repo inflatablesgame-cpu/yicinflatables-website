@@ -1,96 +1,146 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import { categories, products, productCatalogSearchText } from '../../data/site';
-import { blogArticles } from '../../data/blog';
-
-const searchItems = products.map((product) => ({
-  product,
-  searchText: productCatalogSearchText(product),
-}));
+import { categories, categoryPath, company } from '../../data/site';
 ---
 
-<SiteLayout
-  title="Search Commercial Inflatables | YIC Inflatable Sports"
-  description="Search YIC's commercial inflatable catalog and B2B buying guides by product name, category, application, or industry topic."
-  keywords="search commercial inflatables, bounce house supplier, inflatable products catalog, inflatable buying guides"
-  robots="noindex, follow"
->
-  <section class="page-hero">
-    <div class="container">
-      <div class="breadcrumbs"><a href="/">Home</a> / Search</div>
-      <p class="eyebrow">Product search</p>
-      <h1>Find the right commercial inflatable</h1>
-      <p>Search by product name, category, material, or topic to find matching products and inflatable industry guides.</p>
-    </div>
-  </section>
-
-  <section class="section search-page">
-    <div class="container">
-      <form class="catalog-search" id="catalog-search" role="search">
-        <label for="product-search">Search products and Blog resources</label>
-        <div class="catalog-search-row">
-          <input id="product-search" name="q" type="search" placeholder="Try: bounce house, water slide, obstacle course…" autocomplete="off" />
-          <button class="button" type="submit">Search</button>
-        </div>
-        <label for="search-category">Product category</label>
-        <select id="search-category" name="category"><option value="">All categories and guides</option>{categories.map((category) => <option value={category.slug}>{category.name}</option>)}</select>
-        <p class="search-summary" id="search-summary" aria-live="polite">Showing all {products.length} products and {blogArticles.length} articles.</p>
-      </form>
-      <div class="search-result-grid" id="search-results">
-        {searchItems.map(({ product, searchText }) => <div class="search-result-item" data-result-type="product" data-category={product.categorySlug} data-search-text={searchText}><ProductCard product={product} /></div>)}
-        {blogArticles.map((article) => <article class="search-result-item search-article-card article-card" data-result-type="article" data-search-text={`${article.title} ${article.description} ${article.category} ${article.keywords}`.toLowerCase()}><div class="article-card-top"><span>Blog · {article.category}</span><span>{article.readTime}</span></div><h3><a href={`/blog/${article.slug}/`}>{article.title}</a></h3><p>{article.description}</p><a class="text-link" href={`/blog/${article.slug}/`}>Read the guide →</a></article>)}
-      </div>
-      <p class="search-empty" id="search-empty" hidden>No products or articles matched that search. Try a broader keyword or <a href="/contact/">send us your request</a>.</p>
-    </div>
-  </section>
+<SiteLayout title="Search Commercial Inflatables | YIC Inflatable Sports" description="Search YIC's commercial inflatable catalog and B2B buying guides by product name, category, application, or industry topic." robots="noindex, follow">
+  <section class="page-hero"><div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / Search</div>
+    <p class="eyebrow">Product search</p><h1>Find the right commercial inflatable</h1>
+    <p>Search by product name, category, material, or topic to find matching products and inflatable industry guides.</p>
+  </div></section>
+  <section class="section search-page"><div class="container">
+    <form class="catalog-search" id="catalog-search" role="search" action="/search/" method="get">
+      <label for="product-search">Search products and buying guides</label>
+      <div class="catalog-search-row"><input id="product-search" name="q" type="search" placeholder="Try: bounce house, water slide, obstacle course…" autocomplete="off" /><button class="button" type="submit">Search</button></div>
+      <label for="search-category">Product category</label>
+      <select id="search-category" name="category"><option value="">All categories and guides</option>{categories.map((category) => <option value={category.slug}>{category.name}</option>)}</select>
+      <p class="search-summary" id="search-summary" role="status" aria-live="polite">Use a keyword or choose a product category.</p>
+    </form>
+    <div class="search-result-grid" id="search-results" aria-busy="true" data-whatsapp={company.whatsapp}></div>
+    <p class="search-empty" id="search-empty" hidden>No products or articles matched that search. Try a broader keyword or <a href="/contact/">send us your request</a>.</p>
+    <p class="search-empty" id="search-error" hidden>Search is temporarily unavailable. <button class="button button-secondary" id="search-retry" type="button">Try again</button> or <a href="/products/">browse all product categories</a>.</p>
+    <nav class="pagination search-pagination" id="search-pagination" aria-label="Search result pages" hidden></nav>
+    <noscript><p>Use the product categories below to browse our catalog. Interactive keyword search requires JavaScript.</p><ul>{categories.map(category => <li><a href={categoryPath(category)}>{category.name}</a></li>)}<li><a href="/blog/">Browse buying guides</a></li></ul></noscript>
+  </div></section>
 </SiteLayout>
 
+<style>.search-pagination[hidden] { display: none; }</style>
+
 <script>
-  const form = document.querySelector('#catalog-search');
-  const input = document.querySelector('#product-search');
-  const category = document.querySelector('#search-category');
-  const summary = document.querySelector('#search-summary');
-  const empty = document.querySelector('#search-empty');
-  const cards = [...document.querySelectorAll('.search-result-item')];
-  const params = new URLSearchParams(window.location.search);
-  const initialQuery = params.get('q')?.trim() ?? '';
-  if (category && [...category.options].some((option) => option.value === params.get('category'))) category.value = params.get('category');
+  import { searchCatalog, readSearchState, searchUrl, searchPageSize } from '../../lib/catalog-search';
+  import type { SearchEntry } from '../../lib/catalog-search';
 
-  const normalize = (value) => value.toLowerCase().normalize('NFKC').replace(/[^a-z0-9.]+/g, ' ').trim();
-  const singular = (word) => word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word;
+  const form = document.querySelector<HTMLFormElement>('#catalog-search');
+  const input = document.querySelector<HTMLInputElement>('#product-search');
+  const category = document.querySelector<HTMLSelectElement>('#search-category');
+  const summary = document.querySelector<HTMLElement>('#search-summary');
+  const results = document.querySelector<HTMLElement>('#search-results');
+  const pagination = document.querySelector<HTMLElement>('#search-pagination');
+  const empty = document.querySelector<HTMLElement>('#search-empty');
+  const error = document.querySelector<HTMLElement>('#search-error');
+  const retry = document.querySelector<HTMLButtonElement>('#search-retry');
+  if (form && input && category && summary && results && pagination && empty && error && retry) {
+    const allowedCategories = Array.from(category.options).map(option => option.value);
+    let state = readSearchState(window.location.search, allowedCategories);
+    let entries: SearchEntry[] = [];
+    input.value = state.query;
+    category.value = state.category;
 
-  const renderResults = (rawQuery) => {
-    const query = normalize(rawQuery);
-    const terms = query.split(/\s+/).filter(Boolean).map(singular);
-    let visible = 0;
-    cards.forEach((card) => {
-      const words = normalize(card.dataset.searchText ?? '').split(/\s+/).map(singular);
-      const matchesCategory = !category?.value || card.dataset.category === category.value;
-      const matches = matchesCategory && terms.every((term) => words.some((word) => word.includes(term)));
-      card.hidden = !matches;
-      if (matches) visible += 1;
-    });
-    const productsFound = cards.filter((card) => !card.hidden && card.dataset.resultType === 'product').length;
-    const articlesFound = cards.filter((card) => !card.hidden && card.dataset.resultType === 'article').length;
-    if (summary) summary.textContent = `${productsFound} product${productsFound === 1 ? '' : 's'} and ${articlesFound} guide${articlesFound === 1 ? '' : 's'}${query ? ` matching “${rawQuery.trim()}”` : ''}${category?.value ? ` in ${category.selectedOptions[0].textContent}` : ''}.`;
-    if (empty) empty.hidden = visible !== 0;
-  };
+    function element<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
 
-  if (input) {
-    input.value = initialQuery;
-    renderResults(initialQuery);
-    input.addEventListener('input', () => renderResults(input.value));
+    function renderCard(item: SearchEntry) {
+      const wrapper = element('article', item.type === 'product' ? 'search-result-item product-card' : 'search-result-item search-article-card article-card');
+      if (item.type === 'product') {
+        const imageLink = element('a', 'product-card-image');
+        imageLink.href = item.url;
+        const image = element('img');
+        image.src = item.image ?? '';
+        image.alt = item.alt ?? item.title;
+        image.width = 720; image.height = 540; image.loading = 'lazy'; image.decoding = 'async';
+        imageLink.append(image, element('span', 'image-label', 'View product'));
+        wrapper.append(imageLink);
+      }
+      const body = element('div', item.type === 'product' ? 'product-card-body' : 'search-guide-body');
+      body.append(element('p', 'eyebrow', item.type === 'product' ? item.categoryName : `Buying guide · ${item.categoryName}`));
+      const heading = element('h3');
+      const link = element('a', '', item.title); link.href = item.url; heading.append(link); body.append(heading);
+      if (item.type === 'product') {
+        const meta = element('dl', 'product-selector-meta');
+        for (const [label, value] of [[item.sizeLabel ?? 'Reference size', item.size ?? ''], ['Material', item.material ?? '']]) {
+          const row = element('div'); row.append(element('dt', '', label), element('dd', '', value)); meta.append(row);
+        }
+        body.append(meta);
+      } else body.append(element('p', '', item.description ?? ''));
+      const actions = element('div', 'card-actions');
+      const detailLink = element('a', '', item.type === 'product' ? 'View details and request a quote' : 'Read the guide');
+      detailLink.href = item.url; actions.append(detailLink);
+      if (item.type === 'product') {
+        detailLink.textContent = 'View details';
+        const quote = element('a', '', 'WhatsApp quote');
+        const message = `Hello YIC, I am interested in ${item.title}. Product URL: ${window.location.origin}${item.url}\nPlease quote this model. Quantity: __. Delivery country/city: __.`;
+        quote.href = `https://wa.me/${results!.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
+        quote.target = '_blank'; quote.rel = 'noopener'; quote.dataset.contactProduct = item.title;
+        quote.dataset.contactSource = `${window.location.origin}/search/`;
+        quote.setAttribute('aria-label', `Ask for a ${item.title} quote on WhatsApp`);
+        actions.append(quote);
+      }
+      body.append(actions); wrapper.append(body);
+      return wrapper;
+    }
+
+    function render(updateUrl = true) {
+      const matches = searchCatalog(entries, state.query, state.category);
+      const totalPages = Math.max(1, Math.ceil(matches.length / searchPageSize));
+      state.page = Math.min(state.page, totalPages);
+      const start = (state.page - 1) * searchPageSize;
+      results!.replaceChildren(...matches.slice(start, start + searchPageSize).map(renderCard));
+      const productsFound = matches.filter(item => item.type === 'product').length;
+      const guidesFound = matches.length - productsFound;
+      summary!.textContent = `${productsFound} product${productsFound === 1 ? '' : 's'} and ${guidesFound} guide${guidesFound === 1 ? '' : 's'}${state.query ? ` matching “${state.query}”` : ''}${state.category ? ` in ${category!.selectedOptions[0].textContent}` : ''}.${matches.length ? ` Showing ${start + 1}–${Math.min(start + searchPageSize, matches.length)}.` : ''}`;
+      empty!.hidden = matches.length > 0;
+      pagination!.replaceChildren();
+      for (const [label, page] of [['Previous', state.page - 1], ['Next', state.page + 1]] as const) {
+        if (page < 1 || page > totalPages) {
+          const disabled = element('span', 'pagination-disabled', label); disabled.setAttribute('aria-disabled', 'true'); pagination!.append(disabled);
+        } else {
+          const link = element('a', '', label); link.href = searchUrl(state.query, state.category, page);
+          link.addEventListener('click', event => { event.preventDefault(); state.page = page; render(); results!.scrollIntoView({block:'start'}); results!.querySelector('a')?.focus({preventScroll:true}); });
+          pagination!.append(link);
+        }
+        if (label === 'Previous') pagination!.append(element('span', '', `Page ${state.page} of ${totalPages}`));
+      }
+      pagination!.hidden = totalPages <= 1;
+      results!.setAttribute('aria-busy', 'false');
+      if (updateUrl) window.history.replaceState({}, '', searchUrl(state.query, state.category, state.page));
+    }
+
+    async function load() {
+      summary!.textContent = 'Loading products and buying guides…';
+      error!.hidden = true; results!.setAttribute('aria-busy', 'true'); retry!.disabled = true;
+      try {
+        const response = await fetch('/search/index.json', { signal: AbortSignal.timeout(15000) });
+        if (!response.ok) throw new Error('Search index unavailable');
+        entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error('Invalid search index');
+        render();
+      } catch {
+        summary!.textContent = 'Search could not load. You can retry or browse by category.';
+        error!.hidden = false; results!.setAttribute('aria-busy', 'false');
+      } finally { retry!.disabled = false; }
+    }
+    let inputTimer: ReturnType<typeof setTimeout>;
+    const update = () => { state = {query: input!.value.trim(), category: category!.value, page: 1}; render(); };
+    input.addEventListener('input', () => { clearTimeout(inputTimer); inputTimer = setTimeout(update, 150); });
+    category.addEventListener('change', () => { clearTimeout(inputTimer); update(); });
+    form.addEventListener('submit', event => { event.preventDefault(); clearTimeout(inputTimer); update(); });
+    retry.addEventListener('click', load);
+    window.addEventListener('popstate', () => { state = readSearchState(window.location.search, allowedCategories); input!.value = state.query; category!.value = state.category; render(false); });
+    void load();
   }
-  category?.addEventListener('change', () => renderResults(input?.value ?? ''));
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const query = input?.value.trim() ?? '';
-    const nextParams = new URLSearchParams();
-    if (query) nextParams.set('q', query);
-    if (category?.value) nextParams.set('category', category.value);
-    const nextUrl = `/search/${nextParams.size ? `?${nextParams}` : ''}`;
-    window.history.replaceState({}, '', nextUrl);
-    renderResults(query);
-  });
 </script>

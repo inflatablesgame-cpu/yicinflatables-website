@@ -2,13 +2,14 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Pagination from '../../../components/Pagination.astro';
-import { products, productAbsoluteUrl, productDisplayTitle } from '../../../data/site';
+import { productAbsoluteUrl, productDisplayTitle } from '../../../data/site';
+import { catalogPage, catalogPageSize, catalogTotalPages } from '../../../data/catalog-order';
 
-const pageSize = 16;
-const totalPages = Math.ceil(products.length / pageSize);
+const pageSize = catalogPageSize;
+const totalPages = catalogTotalPages;
 
 export function getStaticPaths() {
-  const pageCount = Math.ceil(products.length / 16);
+  const pageCount = catalogTotalPages;
   return Array.from({ length: pageCount - 1 }, (_, index) => {
     const page = index + 2;
     return { params: { page: String(page) }, props: { page } };
@@ -16,7 +17,7 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props as { page: number };
-const pageProducts = products.slice((page - 1) * pageSize, page * pageSize);
+const pageProducts = catalogPage(page);
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',

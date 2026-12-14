@@ -1,9 +1,12 @@
+import { identifier, sameOriginRequest, trafficContext, hasPersistentReceiver } from '../_shared/tracking';
 interface Env {
   GOOGLE_SHEETS_WEBHOOK_URL?: string;
 }
 
 type AnalyticsEvent = {
   eventType: string;
+  eventId?: string;
+  environment?: string;
   pageUrl?: string;
   sourceUrl?: string;
   referrer?: string;
@@ -47,6 +50,8 @@ function cleanEvent(value: unknown): AnalyticsEvent | null {
   if (!allowedEvents.has(eventType)) return null;
   return {
     eventType,
+    eventId: identifier(input.eventId) || crypto.randomUUID(),
+    environment: input.environment === 'internal' ? 'internal' : '',
     pageUrl: cleanText(input.pageUrl),
     sourceUrl: cleanText(input.sourceUrl),
     referrer: cleanText(input.referrer),
@@ -69,6 +74,7 @@ function cleanEvent(value: unknown): AnalyticsEvent | null {
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
+  if (!sameOriginRequest(context.request)) return Response.json({ ok: false, error: 'Invalid origin.' }, { status: 403 });
   if (!context.env.GOOGLE_SHEETS_WEBHOOK_URL) {
     return Response.json({ ok: false, error: 'Analytics is not configured.' }, { status: 503 });
   }
@@ -86,13 +92,29 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   // create a second, empty lead and send a duplicate notification email.
   if (event.eventType === 'form_submit_success') return new Response(null, { status: 204 });
 
+  const traffic = trafficContext(context.request, event.environment === 'internal');
+  try {
+    const page = new URL(event.pageUrl || '');
+    if (page.host !== new URL(context.request.url).host) return Response.json({ ok: false, error: 'Page host does not match request.' }, { status: 400 });
+  } catch { return Response.json({ ok: false, error: 'Invalid page URL.' }, { status: 400 }); }
+
+  // Legacy receivers cannot separate environments or retain audit columns.
+  // Do not pollute their production sheet; structured audit rows activate only
+  // after the versioned receiver has been deployed.
+  if ((traffic.environment !== 'production' || traffic.trafficClass === 'suspected_bot') && !await hasPersistentReceiver(context.env.GOOGLE_SHEETS_WEBHOOK_URL)) {
+    console.info(JSON.stringify({ eventId: event.eventId, environment: traffic.environment, trafficClass: traffic.trafficClass, exclusionReason: traffic.exclusionReason, receiver: 'legacy_or_unknown' }));
+    return new Response(null, { status: 204 });
+  }
+
   let response: Response;
   try {
     response = await fetch(context.env.GOOGLE_SHEETS_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         ...event,
+        ...traffic,
         receivedAt: new Date().toISOString(),
         country: context.request.cf?.country || '',
       }),
