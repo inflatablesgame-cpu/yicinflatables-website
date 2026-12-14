@@ -1,6 +1,6 @@
 # Production inquiry tracking
 
-The production Apps Script receiver was upgraded to version 15 on 2026-12-12.
+The production Apps Script receiver remains version 15 as last inspected on 2026-12-14. The revised receiver code is prepared but not deployed; see `google-apps-script/DEPLOY-2026-12-14.md`. Website functions support this legacy receiver with a single POST per attempt. Full structured Events v2 and persistent inquiry-ID deduplication activate only after the revised receiver is deployed.
 
 - The existing 工作表2 tab is retained. It records page_view, whatsapp_click, quote_click, email_click, form_start, form_blocked, form_submit_attempt, form_submit_error, and form_submit_success.
 - The source/button field includes error status and reason for diagnostic events.

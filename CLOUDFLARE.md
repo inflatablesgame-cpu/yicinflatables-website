@@ -31,5 +31,4 @@ The quote form posts to the first-party Cloudflare Pages Function at
 quantity, destination, target timeline, and requirements. Configure
 `GOOGLE_SHEETS_WEBHOOK_URL` in Pages so confirmed submissions reach the lead
 register. Configure the three `RESEND`/`INQUIRY_*` variables as a backup when
-the Sheets webhook is unavailable. If both delivery channels are unavailable,
-the browser opens a `mailto:` draft instead of reporting a false success.
+the Sheets webhook is unavailable. If delivery cannot be confirmed, the form retains the request and offers explicit retry, WhatsApp, copy and email-draft options. It does not open a mail application automatically or report an unconfirmed success.

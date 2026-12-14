@@ -38,4 +38,3 @@ export async function hasPersistentReceiver(webhookUrl: string): Promise<boolean
   receiverCapabilities.set(webhookUrl, { persistentIdempotency, expiresAt: Date.now() + 5 * 60 * 1000 });
   return persistentIdempotency;
 }
-
