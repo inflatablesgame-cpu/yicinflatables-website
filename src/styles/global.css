@@ -94,6 +94,9 @@ h3 { font-size: 1.25rem; }
 
 .stats { position: relative; z-index: 2; margin-top: -62px; }
 .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); box-shadow: var(--shadow); }
+.stats-source-note { padding: 10px 16px 0; color: var(--muted); font-size: .82rem; text-align: right; }
+.stats-source-note p { margin: 0; }
+.stats-source-note a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 .stat { padding: 28px 26px; border-right: 1px solid var(--line); }
 .stat:last-child { border-right: 0; }
 .stat strong { display: block; color: var(--ink-strong); font-size: 2.25rem; line-height: 1; }

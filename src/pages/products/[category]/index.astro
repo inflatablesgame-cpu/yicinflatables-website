@@ -6,7 +6,7 @@ import Pagination from '../../../components/Pagination.astro';
 import onPageCategories from '../../../data/on-page-categories.json';
 import gscPriorityPages from '../../../data/gsc-priority-50.json';
 import { categoryBuyerSupplements } from '../../../data/priority-followup';
-import { categories, products, categoryImageAlt, categoryPath, publicCategorySlug, categorySeoProfile, categoryBuyingGuide, categoryCustomization, categoryOptionDescription, company, productAbsoluteUrl, productDisplayTitle } from '../../../data/site';
+import { categories, products, categoryImageAlt, categoryPath, productPath, publicCategorySlug, categorySeoProfile, categoryBuyingGuide, categoryCustomization, categoryOptionDescription, company, productAbsoluteUrl, productDisplayTitle } from '../../../data/site';
 
 export function getStaticPaths() {
   return categories.map((category) => ({ params: { category: publicCategorySlug(category.slug) }, props: { category } }));
@@ -36,6 +36,11 @@ const catalogIntroductions: Record<string, string> = {
 };
 const catalogIntroduction = gscPriority?.intro ?? (category.name in onPageCategories ? profile.intro : catalogIntroductions[category.slug] ?? categoryCopy.intro);
 const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
+const basketballGameProducts = category.slug === 'inflatable-games'
+  ? ['inflatable-connect-4-basketball', 'inflatable-basketball-connect-4-game', 'connect-four-basketball-inflatable', '4-in-1-inflatable-interactive-sports-game-with-blower']
+    .map((slug) => products.find((product) => product.productSlug === slug))
+    .filter((product) => product !== undefined)
+  : [];
 const pageSize = 16;
 const totalPages = Math.ceil(categoryProducts.length / pageSize);
 const pageProducts = categoryProducts.slice(0, pageSize);
@@ -129,6 +134,8 @@ const collectionSchema = {
 
 <SiteLayout title={gscPriority?.title ?? categoryCopy.title} description={gscPriority?.description ?? categoryCopy.description} prioritizeProps={Boolean(gscPriority)} image={category.heroImage} imageAlt={categoryImageAlt(category)} keywords={profile.keywords ?? `${category.name.toLowerCase()}, commercial ${category.name.toLowerCase()}, ${category.name.toLowerCase()} manufacturer, custom ${category.name.toLowerCase()}, OEM inflatables`}>
   <section class="page-hero category-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / {category.name}</div><p class="eyebrow">Commercial {category.name} · OEM factory</p><h1>{gscPriority?.h1 ?? categoryCopy.h1}</h1><p>{catalogIntroduction}</p>{category.name === 'Inflatable Slide' && <p>Need wet-use equipment? <a href="/products/inflatable-water-slide/">Compare wholesale water slides and splash-pool models</a>.</p>}<div class="hero-actions"><a class="button button-secondary" href="#catalog">Browse {category.name} models</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a ${category.name.toLowerCase()} quotation. Page URL: ${pageUrl}`)}`} target="_blank" rel="noopener">WhatsApp for a quote</a></div></div></section>
+
+  {basketballGameProducts.length > 0 && <section class="section section-muted category-basketball-guide"><div class="container"><div class="section-heading"><div><p class="eyebrow">Commercial game selection</p><h2>How to choose an inflatable basketball game</h2></div><p>A commercial inflatable basketball game is an event activity station built around a shooting target or game layout. It is different from a novelty inflatable basketball, a floating pool hoop, or a giant promotional ball. Choose by the activity and venue workflow, then verify the exact model details.</p></div><div class="category-guide-grid"><article><h3>Compare the game format</h3><p>YIC’s listed options include Connect Four-style shooting targets and multi-activity sports games. Compare the goal, target arrangement, player turns, reset method, and whether the model fits indoor or outdoor use.</p></article><article><h3>Plan the full play area</h3><p>Include the inflatable footprint, shooting approach, ball-return area, queue, operator position, and spectator clearance. Match the site plan to the exact product drawing and operating instructions.</p></article><article><h3>Confirm what the quotation includes</h3><p>Ball quantity and compatibility, blower configuration, anchoring, artwork, packing, and other accessories are model- and order-specific. Ask YIC to state the selected configuration and included equipment in writing.</p></article></div><div class="related-category-grid category-basketball-links">{basketballGameProducts.map((product) => <a href={productPath(product)}><strong>{productDisplayTitle(product)}</strong><span>Review the model, use and quotation details →</span></a>)}</div></div></section>}
 
   <section class="section category-options-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Category overview</p><h2>{headings.options}</h2></div><p>Compare formats by activity, site requirements, buyer application, and customization potential before selecting models.</p></div><div class="category-option-grid">{categoryCopy.options.map((option, index) => <article><span>0{index + 1}</span><h3>{option}</h3><p>{categoryOptionDescription(category.name, option)}</p></article>)}</div></div></section>
 
