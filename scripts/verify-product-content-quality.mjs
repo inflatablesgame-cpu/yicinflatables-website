@@ -9,7 +9,12 @@ for (const product of products) {
   const purchase = getProductPurchaseDetails(product.productSlug);
   assert.equal(purchase.accessorySource, 'owner-restored-catalog-2026-12-14', product.productSlug + ': accessory source missing');
   const summary = productDescription(product);
+  const detail = productDetailContent(product);
   assert.doesNotMatch(summary, /\.\.\.|theme-specific product page|generic non-themed|\. Listed as /i, product.productSlug + ': unfinished or internal editorial lead copy');
+  assert.doesNotMatch(detail.purpose, /format is presented as|dedicated activity format organized around|model-specific play layout, participant flow/i, product.productSlug + ': generic filler in product purpose');
+  if (product.category === 'Inflatable Slide' || product.category === 'Inflatable Games' || product.category === 'Advertising Inflatable' || product.category === 'Inflatable Theme Park' || product.category === 'Inflatable Tent') {
+    assert.ok(detail.purpose.length > 100, product.productSlug + ': product purpose is too thin to help a commercial buyer');
+  }
   if (product.category === 'Inflatable Games') {
     const faq = productFaqs(product).map(item => item.answer).join(' ');
     assert.doesNotMatch(faq, /themed ride figure|ride mechanism and movement settings|inspect the ride figure/i, product.productSlug + ': ordinary game received mechanical-ride instructions');

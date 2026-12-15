@@ -45,13 +45,14 @@ const breadcrumbSchema = {
 };
 ---
 
-<SiteLayout title={`Commercial Inflatable Product Catalog | Page ${page} | YIC`} description={`Browse additional commercial inflatable models in the YIC product catalog. Open any model for product details and a factory quotation.`} keywords="commercial inflatable products, OEM inflatable factory, custom inflatables" robots="noindex, follow">
+<SiteLayout title={`Commercial Inflatable Product Catalog | Page ${page} | YIC`} description={`Browse page ${page} of the YIC commercial inflatable catalog. Compare additional models and open product pages for specifications and a factory quotation.`} keywords="commercial inflatable products, OEM inflatable factory, custom inflatables" robots="noindex, follow">
   <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / Page {page}</div><p class="eyebrow">Product catalog · Page {page}</p><h1>More Commercial Inflatable Models</h1><p>Compare additional catalog models, then open the product page for specifications, customization scope, and a factory quotation request.</p></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / Page {page}</div><p class="eyebrow">Product catalog · Page {page}</p><h1>More Commercial Inflatable Models — Page {page}</h1><p>Compare additional catalog models, then open the product page for specifications, customization scope, and a factory quotation request.</p></div></section>
   <section class="section catalog-page"><div class="container">
     <div class="section-heading catalog-heading"><div><p class="eyebrow">Factory catalog</p><h2>Models on this page</h2></div><p>Choose a model to view all photos, specifications, customization options, and buyer FAQs.</p></div>
     <div class="product-grid">{pageProducts.map((product) => <ProductCard product={product} />)}</div>
     <Pagination currentPage={page} totalPages={totalPages} basePath="/products/" />
   </div></section>
+  <section class="section category-faq-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Buying questions</p><h2>Commercial inflatable equipment FAQ</h2></div><p>Start with the use case and the model’s own specification.</p></div><div class="faq-list"><article class="faq-item"><h3>How should I compare commercial inflatable models?</h3><p>Compare the intended use, listed layout, dimensions, material and included components on each product page. Confirm that the model fits your site, transport, storage, and operating plan.</p></article><article class="faq-item"><h3>What should I include in a factory quote request?</h3><p>Send the product links, quantities, destination, intended application, and any artwork or customization brief. Ask YIC to confirm the selected models’ specifications, accessories, packing, and delivery scope in writing.</p></article></div><a class="text-link" href="/products/">View the complete product catalog →</a></div></section>
 </SiteLayout>

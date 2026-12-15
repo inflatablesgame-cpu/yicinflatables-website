@@ -1,0 +1,50 @@
+{
+  "football-dart-board-inflatable": {
+    "0": { "question": "What should I confirm before ordering this football dartboard inflatable?", "answer": "Ask YIC to confirm the target layout, ball type, operating area, included equipment and written supply scope for this exact model." },
+    "4": { "question": "Can this football dartboard be planned for a branded event?", "answer": "Share the event artwork and use plan with YIC, then approve the confirmed design and included items in the factory quotation before production." }
+  },
+  "inflatable-carnival-game": {
+    "0": { "question": "How do I choose this inflatable carnival game for a venue?", "answer": "Match the listed game format to your booth layout, participant flow and operating area, then confirm included accessories and supply scope with YIC." },
+    "3": { "question": "What should a factory quote for this carnival game specify?", "answer": "Request a written quote that identifies the selected configuration, artwork requirements, quantity, destination and all included equipment." }
+  },
+  "4-in-1-inflatable-carnival-games": {
+    "0": { "question": "Which game functions are included in this four-in-one listing?", "answer": "Ask YIC to identify each function and the corresponding accessories for the selected configuration; confirm the final package in writing before ordering." },
+    "3": { "question": "How should a venue plan space for a four-in-one carnival game?", "answer": "Use your site plan to review the operating footprint, access and participant flow, then confirm the final layout with YIC." }
+  },
+  "commercial-inflatable-carnival-games": {
+    "0": { "question": "Can YIC supply commercial inflatable carnival games to businesses?", "answer": "YIC manufactures and supplies inflatable equipment to commercial buyers. Send the game format, quantity and destination to request a model-specific factory quote." },
+    "4": { "question": "What details help YIC quote carnival-game equipment?", "answer": "Include your event or venue use, preferred configuration, branding needs, quantity and destination; confirm the itemized supply scope in the quotation." }
+  },
+  "used-commercial-carnival-games-for-sale": {
+    "0": { "question": "Does this page confirm that used carnival-game equipment is in stock?", "answer": "No. The search wording does not verify used inventory. Contact YIC to confirm whether the requested item is new factory production or verified second-hand stock." },
+    "4": { "question": "What should I verify before buying a used commercial carnival game?", "answer": "Confirm the equipment condition, included items, provenance, current availability and written terms directly with the seller. This page alone does not certify used stock." }
+  },
+  "inflatable-soccer-dart-board": {
+    "0": { "question": "What should buyers compare on a soccer dartboard inflatable?", "answer": "Compare the target layout, ball type, play area and included equipment for the exact listing, then confirm those details with YIC before purchase." },
+    "4": { "question": "Can this soccer dartboard be used for a commercial event program?", "answer": "Buyers should match the model to their event format, supervision plan and venue requirements, and confirm the intended operating details with YIC." }
+  },
+  "commercial-inflatable-batting-cage-commercial": {
+    "0": { "question": "What site details should I check for this inflatable batting cage?", "answer": "Compare the listed footprint with usable floor space, entry access, batting direction and surrounding clearance; confirm the planned setup with YIC." },
+    "4": { "question": "What equipment is included with this batting cage?", "answer": "Check the exact product record and ask YIC to list the cage, blower and any other included items in the written quotation." }
+  },
+  "human-foosball-inflatable-rental": {
+    "0": { "question": "Can I book this human foosball inflatable for local rental?", "answer": "This is a product listing for businesses to purchase equipment for their own events or fleets; it is not a local rental booking. Contact YIC for factory supply." },
+    "4": { "question": "What should operators check before buying this human foosball arena?", "answer": "Review the listed court layout, site footprint, player flow, access and itemized supply scope with YIC before placing an order." }
+  },
+  "human-foosball-inflatable-for-sale": {
+    "0": { "question": "How can an event business request a quote for this human foosball inflatable?", "answer": "Send YIC the selected model, quantity, venue plan and delivery destination, then confirm the written equipment scope and final configuration." },
+    "4": { "question": "What venue space should I review for a human foosball court?", "answer": "Check the listed court footprint plus the access, team movement and spectator clearance your venue needs; confirm the plan with YIC." }
+  },
+  "inflatable-hungry-hippo-game-for-sale": {
+    "0": { "question": "What should I confirm about this inflatable Hungry Hippo game?", "answer": "Ask YIC to confirm the activity format, participant flow, operating area and included equipment for the exact model before ordering." },
+    "4": { "question": "What information should I send for a factory quotation?", "answer": "Share the planned venue or event use, quantity, destination and any artwork request so YIC can confirm the model-specific quotation." }
+  },
+  "inflatable-axe-throwing-game-for-sale": {
+    "0": { "question": "What should I verify before buying an inflatable axe-throwing game?", "answer": "Confirm the target setup, throwing equipment, supervised play area and operating requirements with YIC for the selected product." },
+    "4": { "question": "Can this game be planned for a commercial event?", "answer": "Share your event plan and venue conditions with YIC, and verify the intended use, supervision needs and written supply scope before purchase." }
+  },
+  "inflatable-basketball-connect-4-game": {
+    "0": { "question": "What details should I compare on this basketball Connect 4 game?", "answer": "Confirm the grid and target configuration, balls, operating area and included equipment listed for this model with YIC before ordering." },
+    "4": { "question": "How should a venue plan space for this inflatable game?", "answer": "Review the listed product footprint alongside the shooting area, access and participant flow required at your venue, then confirm the layout with YIC." }
+  }
+}

@@ -8,6 +8,7 @@ const waterParkCategory = categories.find((category) => category.slug === 'infla
 const waterSlide = products.find((product) => product.categorySlug === 'inflatable-water-slide');
 const waterPark = products.find((product) => product.categorySlug === 'inflatable-water-park');
 const title = 'Inflatable Water Slide Space Requirements: Site Planning Checklist';
+const metaTitle = 'Commercial Inflatable Water Slide Site Planning';
 const description = 'Plan inflatable water slide space requirements around product dimensions, clearance, access, landing, water supply, drainage, anchoring, queues, and supervision.';
 const faqs = [
   { question: 'How much space does an inflatable water slide need?', answer: 'Start with the exact product dimensions, then add the clearance and operating areas required by its manufacturer and venue. Include access, entry and exit, landing or pool, blower, anchoring, queue, operator, and spectator areas. There is no single clearance number that applies to every slide or site.' },
@@ -38,7 +39,7 @@ const breadcrumbSchema = {
 ---
 
 <SiteLayout
-  title={title}
+  title={metaTitle}
   description={description}
   image={waterSlide ? productDetailImage(waterSlide) : undefined}
   imageAlt="Commercial inflatable water slide model used for site and space planning"

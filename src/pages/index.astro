@@ -54,8 +54,8 @@ const proofSteps = [
 ];
 const faqs = [
   {
-    "question": "Does YIC sell commercial inflatable equipment to rental businesses?",
-    "answer": "Yes. YIC manufactures bounce houses, combos, slides, obstacle courses, and games for rental companies buying equipment for their fleets. Choose catalog models or discuss a custom design with the factory. Share your product list, quantity, and delivery country to request a quotation."
+    "question": "Can rental companies buy commercial inflatables wholesale directly from YIC?",
+    "answer": "Yes. YIC is a commercial inflatable manufacturer and factory supplier for rental companies, importers, and distributors. Buyers can source bounce houses, combos, slides, obstacle courses, and games from the catalog or discuss an OEM/ODM design. Send the selected models, quantity, and destination to request a factory quote."
   },
   {
     "question": "Can I order one commercial inflatable from YIC?",
@@ -99,19 +99,19 @@ const homeSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': `https://${company.domain}/#website`, name: 'YIC Inflatable Sports', url: `https://${company.domain}/`, publisher: { '@id': `https://${company.domain}/#organization` }, potentialAction: { '@type': 'SearchAction', target: `https://${company.domain}/search/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
-    { '@type': 'WebPage', '@id': `https://${company.domain}/#webpage`, name: 'Commercial Inflatable Equipment for Rental Businesses | YIC', description: 'Factory-direct commercial inflatable equipment for rental businesses, with model-specific product details and OEM/ODM support.', url: `https://${company.domain}/`, isPartOf: { '@id': `https://${company.domain}/#website` }, about: { '@id': `https://${company.domain}/#organization` } },
+    { '@type': 'WebPage', '@id': `https://${company.domain}/#webpage`, name: 'Commercial Inflatable Equipment Manufacturer | YIC', description: 'YIC manufactures commercial inflatable equipment for rental businesses, distributors, and venues to purchase direct from the Guangzhou factory.', url: `https://${company.domain}/`, isPartOf: { '@id': `https://${company.domain}/#website` }, about: { '@id': `https://${company.domain}/#organization` } },
   ],
 };
 ---
 
-<SiteLayout title="Commercial Inflatable Equipment for Rental Businesses | YIC" description="Source commercial inflatable equipment for your rental business directly from YIC. Compare bounce houses, combos, slides, obstacle courses and games; request a factory quote." image={heroImage} imageAlt="Commercial inflatable park with bounce houses, slides, and family entertainment attractions" keywords="commercial inflatable equipment for rental businesses, inflatables for rental companies, commercial inflatable manufacturer, commercial inflatables wholesale, inflatable bounce house manufacturer, commercial water slides, inflatable obstacle courses, YIC Inflatable Sports">
+<SiteLayout title="Commercial Inflatable Equipment Manufacturer | YIC" description="YIC manufactures commercial inflatables for rental businesses, distributors, and venues to purchase direct from our Guangzhou factory. Browse models and request a factory quotation." image={heroImage} imageAlt="Commercial inflatable park with bounce houses, slides, and family entertainment attractions" keywords="commercial inflatable manufacturer, commercial inflatable equipment manufacturer, commercial inflatable equipment for rental businesses, commercial inflatable supplier, commercial inflatables wholesale, inflatable bounce house manufacturer, commercial water slides, inflatable obstacle courses, YIC Inflatable Sports">
   <section class="hero">
     <picture class="hero-media"><source media="(max-width: 700px)" srcset="/assets/optimized/home/hero-mobile.webp" type="image/webp" /><img src={heroImage} alt="Commercial inflatable park with bounce houses, slides, and family entertainment attractions" width="1365" height="768" fetchpriority="high" /></picture>
     <div class="container hero-content">
       <p class="eyebrow">Factory Direct · OEM &amp; ODM · Commercial Inflatables</p>
-      <h1>Commercial Inflatable Equipment for Rental Businesses</h1>
-      <p>Build your rental fleet with commercial bounce houses, combos, slides, obstacle courses, and games—manufactured in Guangzhou, China. Choose a catalog design or create a custom inflatable with YIC.</p>
-      <p class="hero-supporting">Choose an existing design or send us your dimensions, artwork, reference image, and quantity. We coordinate design review, production, quality checks, export packing, and delivery planning.</p>
+      <h1>Commercial Inflatable Equipment Manufacturer for Rental Businesses</h1>
+      <p>YIC manufactures and exports commercial inflatables for rental companies to purchase as business equipment. Compare bounce houses, combos, slides, obstacle courses, and games, or discuss an OEM/ODM design directly with our Guangzhou factory.</p>
+      <p class="hero-supporting">Select a catalog model or send the product reference, quantity, destination, and artwork brief. The factory can review the requested configuration, production details, export packing, and delivery plan for a written quotation.</p>
       <div class="hero-actions"><a class="button" href="/products/">Explore Commercial Inflatables</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a factory quotation. Page URL: https://${company.domain}/`)}`} target="_blank" rel="noopener">Get a WhatsApp Quote</a></div>
       <div class="hero-note"><span><i></i> 15+ years manufacturing experience</span><span><i></i> Product-specific material options</span><span><i></i> OEM/ODM · Global export support</span></div>
     </div>

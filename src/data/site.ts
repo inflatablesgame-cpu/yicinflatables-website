@@ -1,6 +1,8 @@
 import catalogData from './catalog.json' with { type: 'json' };
 import onPageRefinements from './on-page-refinements.json' with { type: 'json' };
 import onPageCategories from './on-page-categories.json' with { type: 'json' };
+import bumperBallCopy from './bumper-ball-copy.json' with { type: 'json' };
+import inflatableGamesCopy from './inflatable-games-copy.json' with { type: 'json' };
 import { pageMetadata } from './seo-metadata.ts';
 
 export type Product = {
@@ -3992,7 +3994,8 @@ export function sanitizeB2BCopy(product: Product, value: string) {
       .replace(/\bTPU\s+(construction|options|colors|panels)\b/gi, `${product.material} $1`)
       .replace(/\bTPU\b/gi, product.material);
   return normalizeCustomDimensionWording(materialAwareCopy)
-    .replace(/\s*Related buyer searches include [^.;]+[.;]\s*/gi, ' ')
+    .replace(/\s*Related (?:buyer|buying|product )?searches include [^.;]+[.;]\s*/gi, ' ')
+    .replace(/\s*Related buyer terms include [^.;]+[.;]\s*/gi, ' ')
     .replace(/\b([\w'-]+)(?:\s+\1)+\b/gi, '$1');
 }
 
@@ -4237,11 +4240,11 @@ export function categoryCustomization(category: string) {
 
 const categorySeoProfiles: Record<string, CategorySeoProfile> = {
   'Advertising Inflatable': {
-    title: 'Inflatable Kiosk Manufacturer & Event Displays | YIC',
+    title: 'Commercial Inflatable Advertising Manufacturer | YIC',
     description: 'Inflatable kiosks, displays, bars, mascots, and promotional structures for agencies, venues, and distributors. Custom OEM manufacturing from YIC.',
     keywords: 'inflatable kiosk, inflatable kiosks, inflatable kiosk manufacturer, dancers for sale, inflatable air dancer, inflatable pool bar, blow up pool bar, inflatable pool tiki bar, inflatable tiki bar, inflatable cocktail bar, inflatable dog mascot, inflatable cat mascot manufacturer, football team spirit inflatable tunnel, inflatable food truck',
-    h1: 'Inflatable Kiosks, Pool Bars, Mascots & Brand Displays',
-    intro: 'YIC manufactures commercial advertising inflatables for exhibitions, retail promotions, resort events, product launches, sampling, and hospitality activations. The range includes poolside inflatable bars, tiki and cocktail counters, food trucks, concession stands, kiosks, air dancers, custom mascots, and sports-team entry tunnels. Confirm your artwork, functional layout, footprint, intended workflow, material, and installation plan with the factory before production.',
+    h1: 'Custom Inflatable Advertising Manufacturer for Events and Brands',
+    intro: 'YIC manufactures commercial advertising inflatables for exhibitions, retail promotions, resort events, product launches, sampling, and hospitality activations. The range includes poolside bars, food-truck and concession displays, kiosks, air dancers, custom mascots, and team tunnels. These are factory-made event and brand-display structures, not consumer party decorations. Confirm artwork, function, footprint and installation requirements with YIC before production.',
     options: ['Poolside inflatable bars, tiki bars, and cocktail counters', 'Inflatable food trucks, concession stands, and kiosk booths', 'Event mascots, team tunnels, air dancers, and promotional displays', 'Custom logo and campaign structures'],
     buyers: [{ title: 'Event and activation agencies', text: 'Create a high-visibility hospitality, sampling, retail, or branded interaction point with customer flow planned around the event footprint.' }, { title: 'Resort, food, and beverage brands', text: 'Develop recognizable tiki bars, cocktail counters, food trucks, kiosks, or air dancers for promotions, launches, seasonal events, and campaign tours.' }, { title: 'Rental and venue operators', text: 'Add visible themed bars, service counters, and promotional structures to festivals, mall events, pool parties, hospitality zones, and repeat rental packages.' }],
     oem: 'Send a logo, product theme, reference image, dimensions, functional brief, intended event use, quantity, and destination. YIC can support 3D layout, printed artwork, custom shapes, accessories, production inspection, and export packing for a campaign-ready advertising inflatable.',
@@ -4257,7 +4260,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     options: ['Classic commercial bounce houses', 'White wedding and luxury bouncers', 'Themed and character jump houses', 'Custom color and artwork designs'],
     buyers: [{ title: 'Bounce house rental companies', text: 'Select recognizable styles for birthday, school, community, and wedding packages. Compare each model’s footprint, entry, play layout, transport needs, and listed accessories before adding it to a fleet.' }, { title: 'Rental-fleet buyers building a range', text: 'Balance classic jump areas with themed or premium white designs according to your customer mix, storage capacity, setup crew, and seasonal booking calendar.' }, { title: 'Distributors serving rental operators', text: 'Develop a model range with clear product specifications, optional brand artwork, private-label discussion, and export packing coordinated for your market.' }, { title: 'FECs and event operators', text: 'Match the selected bounce format to the venue footprint, intended users, access, supervision plan, and event program.' }],
     oem: 'For a rental-fleet or resale order, send the selected model references, target quantities, destination, brand assets, and requested options. YIC can review colors, banners, character or theme artwork, dimensions, accessories, and packing against the actual model specification before production.',
-    faq: [{ question: 'What makes a bounce house suitable for commercial rental?', answer: 'Commercial planning considers material selection, reinforced seams, anchoring, blower requirements, access, supervision, packing, and the expected frequency of setup and use.' }, { question: 'Can I order a white bounce house for weddings or luxury events?', answer: 'Yes. White and neutral designs can be developed with clean artwork, refined color accents, and dimensions suited to wedding venues, event planners, and premium rental packages.' }, { question: 'Can the bounce house be customized with our logo or theme?', answer: 'Yes. YIC can review brand colors, printed panels, themed artwork, size, entrance details, and optional play features before production.' }],
+    faq: [{ question: 'Where can rental companies buy commercial bounce houses wholesale?', answer: 'Rental companies can source commercial bounce houses directly from YIC, a factory supplier. Compare the catalog models and their listed configurations, then send your selected references, quantity, destination, and any customization brief for a factory quotation.' }, { question: 'Can I order a white bounce house for weddings or luxury events?', answer: 'Yes. White and neutral designs can be developed with clean artwork, refined color accents, and dimensions suited to wedding venues, event planners, and premium rental packages.' }, { question: 'Can the bounce house be customized with our logo or theme?', answer: 'Yes. YIC can review brand colors, printed panels, themed artwork, size, entrance details, and optional play features before production.' }],
     related: ['Bounce House Combo', 'Inflatable Slide', 'Inflatable Obstacle Course'],
   },
   'Bounce House Combo': {
@@ -4269,7 +4272,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     options: ['Bounce house and slide combos', 'Ball-pit and basketball combos', 'Themed multi-play inflatables', 'Custom combo layouts for venues'],
     buyers: [{ title: 'Bounce house rental businesses', text: 'Compare slide-and-play combinations for package differentiation, setup time, storage, transport, and the footprint commonly available at customer sites.' }, { title: 'Fleet managers', text: 'Check each combo’s included features, entry and exit, dimensions, target users, and accessory list before comparing models for repeat bookings.' }, { title: 'FECs and indoor play venues', text: 'Plan how bounce, climb, slide, and any other listed feature fit venue clearance, guest circulation, access, and staff sightlines.' }, { title: 'Distributors and private-label buyers', text: 'Request model-level specifications and discuss artwork, order mix, packing, and destination requirements for a coherent combo range.' }],
     oem: 'For a custom combo, send the required play features, venue footprint, reference artwork, target age, and preferred dimensions. YIC can develop the layout, confirm materials, and coordinate production and packing.',
-    faq: [{ question: 'What features can be combined in one inflatable?', answer: 'Depending on the brief, a combo can include a bounce area, slide, basketball hoop, climbing section, ball pit, obstacle element, or themed play details.' }, { question: 'How do I plan a combo for a rental venue?', answer: 'Confirm the available footprint, ceiling height, access route, user age group, supervision plan, anchoring surface, blower position, and expected event flow.' }, { question: 'Can a combo be made in a custom theme?', answer: 'Yes. YIC can adapt colors, characters, printed panels, slide layout, feature placement, dimensions, and branding for an OEM or ODM project.' }],
+    faq: [{ question: 'Can rental businesses buy commercial bounce house combos wholesale from YIC?', answer: 'Yes. YIC manufactures commercial bounce house combos for rental companies, distributors, and venues to purchase direct from the factory. Compare each model’s listed play features and dimensions, then send the model reference, quantity, destination, and any approved artwork brief for a quotation.' }, { question: 'What features can be combined in one inflatable?', answer: 'Depending on the brief, a combo can include a bounce area, slide, basketball hoop, climbing section, ball pit, obstacle element, or themed play details.' }, { question: 'Can a combo be made in a custom theme?', answer: 'Yes. YIC can adapt colors, characters, printed panels, slide layout, feature placement, dimensions, and branding for an OEM or ODM project.' }],
     related: ['Bounce House', 'Inflatable Slide', 'Inflatable Games'],
   },
   'Bumper Ball': {
@@ -4277,7 +4280,7 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     description: 'Commercial bumper balls for rental and activity businesses. Compare adult, youth and bubble-soccer sets, then request a factory quote.',
     keywords: 'bumper balls for sale, adult bumper balls, commercial bumper balls, inflatable bumper balls, human bubble balls, inflatable bubble soccer balls, commercial zorb balls, TPU bumper ball wholesale',
     h1: 'Commercial Bumper Balls for Rental and Activity Businesses',
-    intro: 'YIC supplies commercial inflatable bumper balls for rental fleets and supervised activity operators to purchase as group-play equipment. Compare adult, youth, bubble-soccer, and zorb-style products by the actual model, intended participant group, playing surface, set quantity, and practical carrying and storage plan. The US Semrush keyword set confirms meaningful interest in bumper balls, but its broad matches include unrelated intent, so this page focuses on inflatable equipment buyers—not local event-rental searches. Send the model, quantity, destination, and accessory requirements for a factory quotation.',
+    intro: 'YIC supplies commercial inflatable bumper balls for rental fleets and supervised activity operators to purchase as group-play equipment. Compare adult, youth, bubble-soccer, and zorb-style products by the actual model, intended participant group, playing surface, set quantity, and practical carrying and storage plan. This is a factory-supply catalog for equipment buyers, not a local event-rental service. Send the model, quantity, destination, and accessory requirements for a factory quotation.',
     options: ['Inflatable bumper ball sets', 'Human bubble balls for adults and kids', 'Zorb soccer and bubble-soccer formats', 'Custom TPU colors, logos, and accessories'],
     buyers: [{ title: 'Bumper-ball rental businesses', text: 'Plan set quantity, participant mix, carrying method, inflation equipment, cleaning, inspection, and dry storage between bookings.' }, { title: 'Bubble-soccer operators', text: 'Match the ball format and set size to the session rules, playing surface, run-off, group size, and supervision plan.' }, { title: 'Schools and team-event providers', text: 'Select a group-play set around participant ages, activity format, surface, transport, and the number of players scheduled per session.' }, { title: 'Distributors and sports suppliers', text: 'Confirm the product model, material stated for that model, available sizes, accessories, quantity, and destination before building a range.' }],
     oem: 'YIC can review ball diameter, quantity, TPU construction, colors, printed logos, accessories, packaging, and intended user group for a custom inflatable bumper ball or human bubble ball set.',
@@ -4288,20 +4291,20 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     title: 'Commercial Inflatable Games Manufacturer | YIC',
     description: 'Commercial inflatable sports and carnival games for distributors, venues, schools, and events. Ask YIC about custom layouts, artwork, and wholesale orders.',
     keywords: 'commercial inflatable games, inflatable sports games manufacturer, custom inflatable games manufacturer, human foosball, blow up soccer, inflatable soccer field for sale, inflatable carnival games, inflatable boxing ring, inflatable jousting, inflatable soccer, connect four basketball, inflatable dart board, inflatable games wholesale',
-    h1: 'Custom Commercial Inflatable Games from a B2B Manufacturer',
+    h1: 'Commercial Inflatable Games Manufacturer | OEM Factory',
     intro: 'YIC is a commercial inflatable games manufacturer for importers, distributors, family entertainment centers, sports programs, festivals, and event buyers. The catalog covers inflatable sports games, target challenges, carnival play, and repeat-play activity stations. OEM/ODM projects can adapt the game objective, player flow, artwork, and footprint. Share the intended application, target players, quantity, and destination for a factory quotation.',
     options: ['Interactive carnival games', 'Inflatable sports challenges', 'Target and accuracy games', 'Custom branded activity stations'],
     buyers: [{ title: 'Family entertainment centers', text: 'Add repeat-play activities that complement jumping attractions and help organize guest flow.' }, { title: 'Event and rental operators', text: 'Build a flexible game package for festivals, team days, school events, and corporate activations.' }, { title: 'Sports and education programs', text: 'Adapt the challenge, player capacity, and branding to organized activities and community programs.' }],
     oem: 'Share the game concept, player flow, target age, venue size, logo, and artwork. YIC can support the structure, scoring or target layout, printed graphics, accessories, and export-ready packing.',
-    faq: [{ question: 'Which inflatable game is right for a rental fleet?', answer: 'Choose according to the player age, venue footprint, setup time, repeat-play value, supervision plan, and whether the attraction is a target, sports, or competitive game.' }, { question: 'Can the game rules or target layout be customized?', answer: 'Yes. The play objective, target positions, colors, graphics, dimensions, and branded instructions can be reviewed for an OEM or ODM design.' }, { question: 'Are inflatable games suitable for indoor venues?', answer: 'Many formats can be adapted for indoor use when the height, access route, floor protection, blower position, ventilation, and local venue rules are confirmed.' }],
+    faq: [{ question: 'Where can commercial buyers source inflatable games wholesale?', answer: 'YIC manufactures commercial inflatable games for rental businesses, importers, distributors, venues, and event operators to purchase direct from the factory. Send the game model or concept, quantity, destination, and any artwork brief to request a model-specific quotation.' }, { question: 'Can the game rules or target layout be customized?', answer: 'Yes. The play objective, target positions, colors, graphics, dimensions, and branded instructions can be reviewed for an OEM or ODM design.' }, { question: 'Are inflatable games suitable for indoor venues?', answer: 'Many formats can be adapted for indoor use when the height, access route, floor protection, blower position, ventilation, and local venue rules are confirmed.' }],
     related: ['Bumper Ball', 'Bounce House Combo', 'Inflatable Obstacle Course'],
   },
   'Inflatable Mechanical Games': {
-    title: 'Custom Inflatable Mechanical Games Manufacturer | YIC',
+    title: 'Commercial Mechanical Inflatable Game Manufacturer | YIC',
     description: 'Custom inflatable mechanical games and operator-led challenges for FECs and events. Confirm controls, power, accessories, and export documents with YIC.',
     keywords: 'commercial inflatable mechanical games, custom inflatable games manufacturer, mechanical bull for sale, mechanical bull ride, inflatable mechanical bull, wipeout inflatable game, rodeo bull machine wholesale, commercial mechanical rides',
-    h1: 'Commercial Mechanical Inflatable Games for High-Energy Attractions',
-    intro: 'YIC supplies operator-led inflatable mechanical games for family entertainment centers, event companies, rental operators, festivals, and attraction venues. These high-energy formats require clear player zones, power planning, supervision, access, and site coordination. Select a model below, then send the venue details, operating concept, theme, quantity, and destination so the factory can prepare a practical quotation.',
+    h1: 'Commercial Mechanical Inflatable Game Manufacturer for Venues',
+    intro: 'YIC manufactures and supplies commercial inflatable mechanical games for family entertainment centers, event companies, rental operators, festivals, and attraction venues to purchase. This is factory equipment supply, not a local event-rental service. These operator-led formats require clear player zones, power planning, supervision, access, and site coordination. Select a model below, then send the venue details, operating concept, theme, quantity, and destination for a factory quotation.',
     options: ['Mechanical bull attractions', 'Wipeout and challenge games', 'Operator-led event inflatables', 'Custom themed mechanical attractions'],
     buyers: [{ title: 'Family entertainment centers', text: 'Create a supervised headline attraction with clear player, operator, queue, and spectator zones.' }, { title: 'Event and rental operators', text: 'Add an energetic activity to festivals, corporate days, fairs, and temporary event packages.' }, { title: 'Attraction developers', text: 'Coordinate layout, power, accessories, artwork, transport, and operator requirements at project level.' }],
     oem: 'YIC can review the attraction concept, theme, player capacity, power and accessory requirements, site footprint, and branded artwork for a custom mechanical game project.',
@@ -4309,15 +4312,15 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     related: ['Inflatable Games', 'Bumper Ball', 'Inflatable Theme Park'],
   },
   'Inflatable Obstacle Course': {
-    title: 'Commercial Inflatable Obstacle Courses for Sale | YIC',
+    title: 'Commercial Inflatable Obstacle Course Manufacturer | YIC',
     description: 'Commercial inflatable obstacle courses for venues, events, and distributors. Compare race and challenge layouts, then request a custom factory quote.',
     keywords: 'commercial inflatable obstacle course for sale, adult inflatable obstacle course, 5k inflatable obstacle course, blow up maze, inflatable race track, ninja obstacle course, commercial fun run inflatables, inflatable obstacle run',
-    h1: 'Commercial Inflatable Obstacle Courses for Rental Fleets',
-    intro: 'YIC manufactures inflatable obstacle courses for rental companies and other commercial buyers to purchase for repeat event use. The catalog spans compact themed courses, Jungle and Beach layouts, Tractor and Panda designs, Ninja and Army challenges, adult formats, fun runs, white wedding styles, and modular race sections. These are distinct products, not interchangeable layouts: compare the actual course length, obstacle sequence, entry and exit, participant flow, and listed dimensions. Share the site footprint, intended users, model, quantity, and destination when requesting a factory quote.',
+    h1: 'Commercial Inflatable Obstacle Course Manufacturer for Wholesale Buyers',
+    intro: 'YIC manufactures commercial inflatable obstacle courses for rental businesses, venues, event operators, importers and distributors to purchase. The catalog spans compact themed courses, Jungle and Beach layouts, Tractor and Panda designs, Ninja and Army challenges, adult formats, fun runs and modular race sections. These are distinct products, not interchangeable layouts: compare the selected course route, obstacle sequence, entry and exit, participant flow and listed dimensions. This is a factory-supply catalog for commercial equipment buyers, not a local course-rental service. Share your model, quantity, site needs and destination for a factory quote.',
     options: ['Compact themed obstacle courses and bounce routes', 'Adult, Ninja, Army, Jungle, and race-ready inflatables', '5K-style fun-run and modular challenge sections', 'Custom modular obstacle sequences with OEM branding'],
     buyers: [{ title: 'Obstacle-course rental companies', text: 'Compare course length, packing and transport needs, setup footprint, challenge sequence, and event types before adding a course to a rental fleet.' }, { title: 'Race and event organizers', text: 'Match the start-to-finish route, participant flow, sponsor artwork, and event-specific footprint to the available site.' }, { title: 'FECs and activity venues', text: 'Plan lanes, obstacles, entry and exit around throughput, supervision, guest circulation, and venue clearance.' }, { title: 'Importers and distributors', text: 'Source themed or modular course models with product-level specifications, optional OEM artwork, and export packing.' }],
     oem: 'Send a site plan, target length, obstacle preferences, age group, artwork, and expected participants. YIC can develop a custom course layout and coordinate materials, inspection, packing, and shipment.',
-    faq: [{ question: 'How do I choose the right obstacle course size?', answer: 'Start with the available footprint, height clearance, access route, participant age, desired throughput, supervision plan, and transport or storage limits.' }, { question: 'Can the obstacles and race layout be changed?', answer: 'Yes. YIC can review obstacle sequence, lane count, length, climbing or sliding features, theme artwork, and branded sections for an OEM design.' }, { question: 'Can an obstacle course be used for timed races?', answer: 'Many layouts can support timed or team challenges when the start, finish, supervision, queue, and participant flow are planned for the venue.' }],
+    faq: [{ question: 'Where can I buy a commercial inflatable obstacle course wholesale?', answer: 'YIC supplies commercial inflatable obstacle courses directly from its factory to rental companies, venues, importers, and distributors. Compare the listed course layout and dimensions, then send the selected model references, quantity, and destination for a factory quotation.' }, { question: 'Can the obstacles and race layout be changed?', answer: 'Yes. YIC can review obstacle sequence, lane count, length, climbing or sliding features, theme artwork, and branded sections for an OEM design.' }, { question: 'Can an obstacle course be used for timed races?', answer: 'Many layouts can support timed or team challenges when the start, finish, supervision, queue, and participant flow are planned for the venue.' }],
     related: ['Inflatable Games', 'Bounce House Combo', 'Inflatable Slide'],
   },
   'Inflatable Slide': {
@@ -4329,15 +4332,15 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     options: ['Dry inflatable slides', 'Commercial water slides', 'Themed and character slides', 'Slide and bounce-house combos'],
     buyers: [{ title: 'Family entertainment centers and event venues', text: 'Plan height, queue, landing, supervision, and guest flow around a busy indoor or outdoor attraction area.' }, { title: 'Water parks and resorts', text: 'Coordinate wet-use layout, water supply, anchoring, drainage, access, and seasonal operations.' }, { title: 'Importers and distributors', text: 'Develop a commercial slide range with custom themes, defined specifications, and destination-ready packing.' }],
     oem: 'For a custom slide, share the desired height, footprint, landing arrangement, theme, color, artwork, use environment, and quantity. YIC can review the structure, accessories, testing, and export packing.',
-    faq: [{ question: 'What is the difference between a dry slide and a water slide?', answer: 'A dry slide is planned for dry landing and general event or rental use, while a water slide requires suitable water flow, wet-use planning, landing, drainage, anchoring, and local operating procedures.' }, { question: 'How should I plan the site for an inflatable slide?', answer: 'Confirm the footprint, height clearance, access route, landing area, anchoring surface, queue, supervision, blower position, and any water or drainage requirements.' }, { question: 'Can the slide be made in a custom theme or height?', answer: 'Yes. YIC can review theme artwork, colors, slide height, platform and landing layout, branding, and other project-specific requirements.' }],
+    faq: [{ question: 'Can rental businesses and distributors buy commercial inflatable slides wholesale from YIC?', answer: 'Yes. YIC supplies commercial inflatable slides direct from its factory to equipment buyers. Compare the listed model and its dry or wet-use configuration, then send the model reference, quantity, destination, and artwork requirements for a quotation.' }, { question: 'What is the difference between a dry slide and a water slide?', answer: 'A dry slide is planned for dry landing and general event or rental use, while a water slide requires suitable water flow, wet-use planning, landing, drainage, anchoring, and local operating procedures.' }, { question: 'Can the slide be made in a custom theme or height?', answer: 'Yes. YIC can review theme artwork, colors, slide height, platform and landing layout, branding, and other project-specific requirements.' }],
     related: ['Bounce House Combo', 'Inflatable Water Slide', 'Inflatable Water Park', 'Inflatable Obstacle Course'],
   },
   'Inflatable Tent': {
-    title: 'Commercial Inflatable Tent Manufacturer | YIC',
+    title: 'Commercial Inflatable Tent Manufacturer for Events | YIC',
     description: 'OEM commercial inflatable tent manufacturer for event agencies, exhibitors, distributors, and hospitality brands. Plan a branded shelter with YIC.',
     keywords: 'commercial inflatable tent, outdoor inflatable shelter manufacturer, commercial inflatable tents, commercial inflatable tent for sale, inflatable event tent wholesale, white wedding castle inflatable, commercial bubble tent, inflatable dome tent for events, blow up party tent',
-    h1: 'Commercial Inflatable Tents for Events, Exhibitions and Activations',
-    intro: 'YIC is an OEM commercial inflatable tent manufacturer serving event agencies, exhibitors, distributors, and hospitality brands. The range includes inflatable event tents, marquees, dome shelters, branded bars, and tunnels for activations, sports promotions, and temporary commercial spaces. Share the intended use, footprint, entrance and window layout, artwork, anchoring plan, quantity, and destination so the factory can scope a quotation around the project.',
+    h1: 'Commercial Inflatable Tent Manufacturer for Events and Exhibitions',
+    intro: 'YIC is an OEM commercial inflatable tent manufacturer for event agencies, exhibitors, distributors and hospitality brands. The range includes event shelters, marquees, dome structures, branded bars and tunnels for exhibitions, activations, sports promotions and temporary commercial spaces. This page covers event and branded structures rather than consumer camping tents. Share the event use, footprint, openings, artwork, anchoring plan, quantity and destination for a factory quotation.',
     options: ['Inflatable dome tents', 'Branded exhibition shelters', 'Inflatable bars and tunnels', 'Custom pop-up event spaces'],
     buyers: [{ title: 'Exhibitors and event agencies', text: 'Create a distinctive branded space that can be packed, transported, and reused across campaigns.' }, { title: 'Retail and hospitality brands', text: 'Plan entrances, counters, graphics, and guest flow around a promotion, sampling area, or temporary venue.' }, { title: 'Distributors', text: 'Build a private-label event shelter range with repeatable specifications, artwork, and packing options.' }],
     oem: 'Send your reference image, footprint, use environment, branding, openings, windows, lighting, quantity, and destination. YIC can support layout, artwork, production checks, and export preparation.',
@@ -4345,15 +4348,15 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
     related: ['Advertising Inflatable', 'Inflatable Theme Park', 'Bounce House'],
   },
   'Inflatable Theme Park': {
-    title: 'Inflatable Park Supplier & Theme Park Manufacturer | YIC',
-    description: 'YIC supplies custom inflatable parks and modular play attractions for FECs, malls and resorts. Plan zones, guest flow and site fit with the factory.',
-    keywords: 'inflatable park supplier, inflatable park manufacturer, inflatable theme park manufacturer, indoor inflatable playground for sale, commercial inflatable park, giant inflatable theme park, custom modular inflatable park, inflatable park cost',
-    h1: 'Commercial Inflatable Theme Parks for FECs and Attractions',
-    intro: 'YIC manufactures commercial inflatable theme parks and themed playground attractions for family entertainment centers, malls, parks, resorts, and destination venues. These larger projects combine themed artwork, multiple play modules, guest flow, supervision, access, and site planning. Review the available concepts, then share your footprint, theme, target age, capacity, quantity, and destination for a project quotation.',
+    title: 'Commercial Inflatable Parks for Attractions | YIC Factory',
+    description: 'Custom inflatable parks and modular play attractions for FECs, malls, resorts, and destination venues. Plan zones and site fit with YIC’s Guangzhou factory.',
+    keywords: 'inflatable park supplier, inflatable park manufacturer, indoor inflatable playground for sale, commercial inflatable park, inflatable playground manufacturer, custom modular inflatable park, inflatable park cost',
+    h1: 'Commercial Inflatable Parks for Family Attractions',
+    intro: 'YIC is a Guangzhou, China factory manufacturing commercial inflatable parks and themed playground attractions for family entertainment centers, malls, parks, resorts, and destination venues. These larger projects combine themed artwork, multiple play modules, guest flow, supervision, access, and site planning. Review the available concepts, then share your footprint, theme, target age, capacity, quantity, and destination for a project quotation.',
     options: ['Indoor inflatable playgrounds', 'Themed adventure parks', 'Modular play attractions', 'Custom multi-zone entertainment projects'],
     buyers: [{ title: 'Family entertainment centers', text: 'Build an immersive play environment with multiple activity zones and a clear guest-flow plan.' }, { title: 'Malls and destination venues', text: 'Use a themed attraction to create a recognizable family destination with custom artwork and layout.' }, { title: 'Park and resort developers', text: 'Coordinate modules, capacity, access, storage, installation, and project documentation for a larger venue.' }],
     oem: 'YIC can support concept development, 3D layouts, character artwork, module planning, custom dimensions, production, inspection, packing, and project-level export coordination.',
-    faq: [{ question: 'What information is needed for a theme park project quote?', answer: 'Share the venue footprint, ceiling or height limits, target age, expected capacity, theme references, modules, destination, installation plan, and target opening date.' }, { question: 'Can YIC create a complete custom themed layout?', answer: 'Yes. The factory can coordinate concept references, 3D layout, artwork approval, module arrangement, dimensions, production, and project documentation.' }, { question: 'How should guest flow and supervision be planned?', answer: 'Plan visible entry and exit points, age-appropriate zones, queue and spectator areas, operator access, emergency routes, and local venue procedures.' }],
+    faq: [{ question: 'Does YIC provide local inflatable-park rentals or manufacture equipment for purchase?', answer: 'YIC manufactures and exports inflatable attractions for venues, distributors, and project buyers to purchase. Local park operation and event rentals are handled by the venue or local operator. Share the project site, module needs, and destination for a factory quotation.' }, { question: 'What information is needed for an inflatable park project quote?', answer: 'Share the venue footprint, ceiling or height limits, target age, expected capacity, theme references, modules, destination, installation plan, and target opening date.' }, { question: 'Can YIC create a complete custom themed layout?', answer: 'Yes. The factory can coordinate concept references, 3D layout, artwork approval, module arrangement, dimensions, production, and project documentation.' }, { question: 'How should guest flow and supervision be planned?', answer: 'Plan visible entry and exit points, age-appropriate zones, queue and spectator areas, operator access, emergency routes, and local venue procedures.' }],
     related: ['Inflatable Games', 'Inflatable Obstacle Course', 'Inflatable Water Park'],
   },
   'Inflatable Water Park': {
@@ -4378,10 +4381,10 @@ const categorySeoProfiles: Record<string, CategorySeoProfile> = {
 };
 
 categorySeoProfiles['Inflatable Water Slide'] = {
-  title: 'Wholesale Water Slides for Commercial Buyers | YIC',
-  description: 'Commercial inflatable water slides for rental fleets and water venues. Compare wet-use layouts, landing plans, and lane options with YIC.',
+  title: 'Commercial Inflatable Water Slide Manufacturer | YIC',
+  description: 'YIC manufactures commercial inflatable water slides for rental businesses, venues, resorts, and distributors. Compare models and request a factory quote.',
   keywords: 'wholesale water slides, wholesale inflatable water slides, water slides for sale, commercial inflatable water slides, buy inflatable water slide, commercial water slide, bouncy water slide for sale, water slide bounce house, water slide blow up, commercial water slide for sale, large inflatable water slides, inflatable water slides wholesale',
-  h1: 'Commercial Inflatable Water Slides for Rental Fleets',
+  h1: 'Commercial Inflatable Water Slide Manufacturer for B2B Buyers',
   intro: 'YIC manufactures commercial inflatable water slides for rental companies, water venues, resorts, and distributors to purchase. The catalog includes themed wet-use models, wet-dry formats where specified, pool-finish designs, and dual- or triple-lane layouts. Choose by the exact product configuration, then verify usable footprint, clearance, water supply, drainage, landing or splash-pool arrangement, access, supervision, and transport plan. For a quotation, identify the model, quantity, destination, and any artwork requirements; wet-use capability and included components must be confirmed from that model’s specification.',
   options: ['Commercial water slides for sale and OEM ranges', 'Tropical, jungle, princess, shark, dolphin, rainbow, and wave themes', 'Wet dry water slides with splash-pool or landing options', 'Double, dual-lane, and triple-lane inflatable water-slide layouts'],
   buyers: [
@@ -4392,6 +4395,7 @@ categorySeoProfiles['Inflatable Water Slide'] = {
   ],
   oem: 'Send the site plan, usable footprint, height clearance, water supply and drainage details, desired height, lane count, landing or splash-pool format, theme references, logo artwork, quantity, and destination. YIC can review tropical, jungle, princess, palm tree, shark, dolphin, rainbow, wave, wet-dry, single-lane, dual-lane, and triple-lane water-slide concepts, then coordinate layout approval, production inspection, packing, and export requirements.',
   faq: [
+    { question: 'Can rental businesses and water venues buy commercial inflatable water slides directly from YIC?', answer: 'Yes. YIC manufactures commercial inflatable water slides for rental businesses, water venues, resorts, and distributors to purchase. Share the selected model, quantity, destination, and any project or artwork requirements for a factory quotation; YIC supplies equipment and does not book local slide rentals.' },
     { question: 'What is the difference between a commercial water slide and a dry inflatable slide?', answer: 'A commercial water slide is planned around wet-use water flow, landing or splash-pool layout, drainage, anchoring, supervision, and site conditions. A dry inflatable slide uses a dry landing and does not require the same water infrastructure.' },
     { question: 'How do I choose single-lane, double water slide, or dual lane water slide formats?', answer: 'Review the usable footprint, height clearance, target age group, guest throughput, queue area, landing space, water supply, drainage, and staffing plan. A double water slide or dual lane water slide should be selected only when the real site supports the wider landing and participant flow.' },
     { question: 'Can YIC make a tropical, jungle, palm tree, or princess water slide?', answer: 'Yes. YIC can review themed inflatable water slide artwork, colors, decorative elements, slide height, lane count, splash-pool or landing arrangement, logos, and accessories for a custom OEM project.' },
@@ -4452,6 +4456,16 @@ const categorySemrushResearchTopics: Record<string, string[]> = {
   'Advertising Inflatable': ['Custom and Advertising Inflatables', 'Inflatable Food and Advertising', 'Inflatable Party Props and Accessories', 'Inflatable Decorations and Accessories', 'Inflatable Pillars and Advertising Structures'],
   'Inflatable Slide': ['Inflatable Water Slides for Outdoor Fun', 'Inflatable Water Slides and Parks', 'Water Slides and Inflatable Play Areas', 'Inflatable Water Slides and Bouncers', 'Water Slides and Inflatable Pools'],
   'Inflatable Theme Park': ['Inflatable Entertainment and Parks', 'Inflatable Parks and Family Entertainment Centers', 'Inflatable Play Zones and Parks', 'Inflatable Water Slides and Parks', 'Inflatable Playspaces'],
+  'Inflatable Obstacle Course': ['Obstacle Course Inflatables', 'Commercial Obstacle Course', 'Inflatable Obstacle Courses for Sale', 'Commercial Inflatable Obstacle Course'],
+  'Inflatable Tent': ['Tents & Shelters', 'Custom Hexagonal Inflatable Tent', 'Festival Tents', 'Trade Fairs & Industry Shows', 'Branded Inflatable Tents'],
+  // Saved Semrush US Prompt Research notes for "commercial inflatable water slides"
+  // (not independently rechecked in this release): 880 US monthly volume, KD 21,
+  // commercial intent, and 4,672 prompts. Relevant
+  // prompts included "commercial water slides for sale", "water slide manufacturer",
+  // "water slide sizes", and "double lane tropical water slide". Consumer, retailer-price,
+  // material, size, and certification claims from AI summaries are not treated as YIC facts.
+  'Inflatable Water Slide': ['Commercial Inflatable Water Slides for Sale', 'Inflatable Water Slide Manufacturer', 'Water Slide Sizes and Site Planning', 'Double-Lane and Tropical Water-Slide Layouts'],
+  'Inflatable Mechanical Games': ['Commercial Inflatable Games', 'Sports Inflatables', 'Inflatable Games', 'Event Venue Rentals'],
 };
 
 const categorySemrushFaqs: Record<string, { question: string; answer: string }> = {
@@ -4459,7 +4473,8 @@ const categorySemrushFaqs: Record<string, { question: string; answer: string }> 
   'Bounce House Combo': { question: 'What should I compare when a bounce-house combo is described as multi-in-one?', answer: 'Verify each play feature in the product photographs, dimensions, and approved drawing. Compare the bounce area, any slide, ball pit or hoop, direction of entry and exit, and whether a water-use configuration is actually specified.' },
   'Bumper Ball': { question: 'How should a rental company distinguish bumper balls from zorb balls when sourcing equipment?', answer: 'Searches for bumper-ball games, bubble-football rentals, and zorb-ball rentals can refer to different activity formats. Identify the exact product design and intended use, then compare the listed diameter, participant group, set quantity, material specification, carrying and inflation equipment, repair items, packed dimensions, and storage plan. Confirm the playing surface, run-off, and supervision plan with the venue before building a rental set.' },
   'Inflatable Water Park': { question: 'How does a commercial inflatable water park differ from a consumer pool inflatable?', answer: 'A commercial water park is a connected project layout planned around a verified water area, depth, access, anchoring, modules, capacity, and supervision. Individual consumer pool inflatables do not establish a suitable commercial park configuration.' },
-  'Inflatable Games': { question: 'How can a rental business compare inflatable games with different play rules?', answer: 'Compare the actual objective, target or player layout, scoring, ball or accessory scope, round and reset time, staffing, queue, footprint, transport, and storage. Similar search phrases can describe unrelated toy, pool, or arcade equipment.' },
+  'Inflatable Games': { question: 'How can a rental business compare inflatable games with different play rules?', answer: 'Compare the actual objective, target or player layout, scoring, ball or accessory scope, round and reset time, staffing, queue, footprint, transport, and storage. Product names may overlap with toy, pool, or arcade equipment, so verify the exact model format.' },
+  'Inflatable Mechanical Games': { question: 'Can event-rental operators buy commercial mechanical inflatables directly from YIC?', answer: 'Yes. YIC manufactures and supplies mechanical inflatable equipment for businesses to purchase; it does not book local mechanical-bull rentals. Send the selected model, quantity, destination, power requirements, and venue footprint for a factory quotation. Confirm the actual controls, accessories, and operating scope against the model specification.' },
   'Advertising Inflatable': { question: 'What should a buyer confirm when selecting an inflatable advertising display?', answer: 'Define whether the model is a kiosk, service counter, bar, mascot, air dancer, tunnel, or logo display. Then verify viewing direction, function, counter or access layout, artwork panels, lighting or power if required, anchoring, and included accessories in the selected product specification.' },
   'Inflatable Slide': { question: 'How should buyers distinguish commercial water slides from pool or dry-slide products?', answer: 'Check the exact listing and drawing for wet-use approval, water delivery, landing or pool layout, drainage, anchoring, and operating instructions. A nearby pool or a slide in a combo does not by itself confirm a water-slide configuration.' },
   'Inflatable Theme Park': { question: 'What turns a set of inflatable attractions into a theme-park project?', answer: 'A project brief coordinates the site plan, activity zones, target users, module sequence, guest circulation, access and exits, supervision positions, artwork, installation, and expansion plan. Confirm each attraction against its own specification.' },
@@ -4539,56 +4554,55 @@ function buildProductDescription(product: Product) {
   }
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) {
-    return `YIC manufactures ${obstacleCourse.keywords[0]} for ${prioritizedBuyerDisplay(obstacleCourse.buyer)}. This ${product.dimensions.trim()} model is shown as ${obstacleCourse.visual}. ${obstacleCourse.purpose} The listing specifies ${product.material}. Buyers can review customization options, including ${inlineCustomizationCopy(obstacleCourse.customization)}. Related buyer searches include ${obstacleCourse.keywords.slice(1).join(', ')}. Confirm the final site plan, access, anchoring, supervision, artwork, accessories, and event requirements before production.`;
+    return `YIC manufactures ${obstacleCourse.keywords[0]} for ${prioritizedBuyerDisplay(obstacleCourse.buyer)}. This ${product.dimensions.trim()} model is specified in ${product.material}. ${obstacleCourse.purpose} Project options may cover ${inlineCustomizationCopy(obstacleCourse.customization)}. Confirm the site plan, access, anchoring, supervision, artwork, and included accessories in the written quotation.`;
   }
   const advertisingDisplay = advertisingDisplayProfile(product);
   if (advertisingDisplay) {
-    return `YIC manufactures ${advertisingDisplay.keywords[0]} for ${prioritizedBuyerDisplay(advertisingDisplay.buyer)}. This ${product.dimensions.trim()} model is shown as ${advertisingDisplay.visual}. ${advertisingDisplay.purpose} The listing specifies ${product.material}. Buyers can review customization options, including ${inlineCustomizationCopy(advertisingDisplay.options)}. Related buyer searches include ${advertisingDisplay.keywords.slice(1).join(', ')}. Confirm the final site plan, artwork, accessories, anchoring, access, supervision, and event requirements before production.`;
+    return `YIC manufactures ${advertisingDisplay.keywords[0]} for ${prioritizedBuyerDisplay(advertisingDisplay.buyer)}. This ${product.dimensions.trim()} model is specified in ${product.material}. ${advertisingDisplay.purpose} Project options may cover ${inlineCustomizationCopy(advertisingDisplay.options)}. Confirm the artwork, counter or display layout, access, anchoring, supervision, and included accessories in the written quotation.`;
   }
   const foodService = foodServiceProfile(product);
   if (foodService && !isAirDancerProfile(product)) {
-    return `YIC manufactures ${foodService.keywords[0]} for ${prioritizedBuyerDisplay(foodService.buyer)}. This ${product.dimensions.trim()} model is shown as ${foodService.visual}. ${foodService.purpose} The listing specifies ${product.material}. Buyers can review customization options, including ${inlineCustomizationCopy(foodService.options)}. Related buyer searches include ${foodService.keywords.slice(1).join(', ')}. Confirm the final site plan, service workflow, branded artwork, included equipment, anchoring, and event requirements before production.`;
+    return `YIC manufactures ${foodService.keywords[0]} for ${prioritizedBuyerDisplay(foodService.buyer)}. This ${product.dimensions.trim()} model is specified in ${product.material}. ${foodService.purpose} Project options may cover ${inlineCustomizationCopy(foodService.options)}. Confirm the site plan, service workflow, branded artwork, equipment scope, and anchoring in the written quotation.`;
   }
   if (isAirDancerProfile(product)) {
     const profile = foodServiceProfiles[product.productSlug];
-    return 'YIC manufactures ' + profile.keywords[0] + ' for ' + prioritizedBuyerDisplay(profile.buyer) + '. This ' + product.dimensions.trim() + ' model is shown as ' + profile.visual + '. ' + profile.purpose + ' The listing specifies ' + product.material + '. Buyers can review customization options, including ' + inlineCustomizationCopy(profile.options) + '. Related buyer searches include ' + profile.keywords.slice(1).join(', ') + '. Confirm the final site, blower compatibility, electrical setup, secure positioning, weather conditions, artwork, and event requirements before production.';
+    return 'YIC manufactures ' + profile.keywords[0] + ' for ' + prioritizedBuyerDisplay(profile.buyer) + '. This ' + product.dimensions.trim() + ' model is specified in ' + product.material + '. ' + profile.purpose + ' Project options may cover ' + inlineCustomizationCopy(profile.options) + '. Confirm blower compatibility, electrical setup, secure positioning, weather conditions, and artwork in the written quotation.';
   }
   const waterSlide = waterSlideProfile(product);
   if (waterSlide) {
     const siteChecks = waterSlide.wetUse === false
       ? 'Confirm the site footprint, access route, clear zones, anchoring, supervision, and final configuration before ordering.'
       : 'Confirm the site footprint, water supply, drainage, landing or pool plan, anchoring, supervision, and final configuration before ordering.';
-    return `YIC manufactures ${waterSlide.keywords[0]} for ${prioritizedBuyerDisplay(waterSlide.buyer)}. This ${product.dimensions.trim()} model is shown as ${waterSlide.visual}. ${waterSlide.purpose} The listing specifies ${product.material}. Buyers can review customization options, including ${inlineCustomizationCopy(waterSlide.options)}. Related buying searches include ${waterSlide.keywords.slice(1).join(', ')}. ${siteChecks}`;
+    return `YIC manufactures ${waterSlide.keywords[0]} for ${prioritizedBuyerDisplay(waterSlide.buyer)}. This ${product.dimensions.trim()} model is specified in ${product.material}. ${waterSlide.purpose} Project options may cover ${inlineCustomizationCopy(waterSlide.options)}. ${siteChecks}`;
   }
   const flyingFish = flyingFishProfile(product);
   if (flyingFish) {
     const planning = flyingFish.isTowable
       ? 'Confirm tow-boat compatibility, water conditions, supervision, tow-point details, and the final configuration before ordering.'
       : 'Confirm the launch area, water conditions, participant access, supervision, equipment details, and final configuration before ordering.';
-    return `YIC manufactures ${flyingFish.keywords[0]} for ${prioritizedBuyerDisplay(flyingFish.buyer)}. This ${product.dimensions.trim()} model is shown as ${flyingFish.visual}. ${flyingFish.purpose} The listing specifies ${product.material}. Related searches include ${flyingFish.keywords.slice(1).join(', ')}. ${planning}`;
+    return `YIC manufactures ${flyingFish.keywords[0]} for ${prioritizedBuyerDisplay(flyingFish.buyer)}. This ${product.dimensions.trim()} model is specified in ${product.material}. ${flyingFish.purpose} ${planning}`;
   }
   const newWaterPark = newWaterParkProfile(product);
   if (newWaterPark) {
-    return `YIC manufactures ${newWaterPark.keywords[0]} for ${prioritizedBuyerDisplay(newWaterPark.buyer)}. This ${product.dimensions.trim()} concept is shown as ${newWaterPark.visual}. ${newWaterPark.purpose} The listing specifies ${product.material}. Project options include ${newWaterPark.options}. Related buying searches include ${newWaterPark.keywords.slice(1).join(', ')}. Confirm water depth, site access, supervision, anchoring, operating conditions, and the final configuration before ordering.`;
+    return `YIC manufactures ${newWaterPark.keywords[0]} for ${prioritizedBuyerDisplay(newWaterPark.buyer)}. This ${product.dimensions.trim()} concept is specified in ${product.material}. ${newWaterPark.purpose} Project options include ${newWaterPark.options}. Confirm water depth, site access, supervision, anchoring, operating conditions, and the final configuration before ordering.`;
   }
   const newThemePark = newThemeParkProfile(product);
   if (newThemePark) {
-    return `YIC manufactures ${newThemePark.coreKeyword} for ${prioritizedBuyerDisplay(newThemePark.buyer)}. This ${product.dimensions.trim()} attraction is shown as ${newThemePark.visual}. ${newThemePark.purpose} The listing specifies ${product.material}. Custom project options include ${newThemePark.options}. Related buyer searches include ${newThemePark.keywords.slice(1).join(', ')}. Confirm the venue footprint, height clearance, access route, anchoring, staffing, supervision, and final specification before production.`;
+    return `YIC manufactures ${newThemePark.coreKeyword} for ${prioritizedBuyerDisplay(newThemePark.buyer)}. This ${product.dimensions.trim()} attraction is specified in ${product.material}. ${newThemePark.purpose} Custom project options include ${newThemePark.options}. Confirm the venue footprint, height clearance, access route, anchoring, staffing, supervision, and final specification before production.`;
   }
   const newTent = newInflatableTentProfile(product);
   if (newTent) {
     const detail = productDetailContent(product);
-    return `YIC manufactures ${newTent.keywords[0]} for ${prioritizedBuyerDisplay(detail.primaryBuyer)}. The design is presented as ${newTent.visual}. ${newTent.purpose} The product is specified in ${product.material}; buyers can discuss dimensions, layout, branding, access, anchoring, and packing for their project. Related searches include ${newTent.keywords.slice(1).join(', ')}. Confirm the final site plan, materials, equipment, and operating requirements before production.`;
+    return `YIC manufactures ${newTent.keywords[0]} for ${prioritizedBuyerDisplay(detail.primaryBuyer)}. ${newTent.purpose} The product is specified in ${product.material}. Buyers can discuss layout, branding, access, anchoring, and packing for their project. Confirm the final site plan and equipment requirements before production.`;
   }
   if (product.category === 'Bounce House' || product.category === 'Bounce House Combo') {
     const comboProfile = bounceComboSeoProfile(product);
     if (comboProfile) {
-      return `YIC manufactures ${comboProfile.keywords[0]} for ${prioritizedBuyerDisplay(comboProfile.buyer)}. The reference imagery shows ${comboProfile.visual}. ${comboProfile.purpose} This listing specifies ${product.material}. Buyers can discuss OEM or ODM colors, artwork, dimensions, entry and exit layout, play features, accessories, and packing. Related buyer searches include ${comboProfile.keywords.slice(1).join(', ')}. Confirm the final footprint, access route, anchoring, supervision, approved graphic rights, and destination requirements before production.`;
+      return `YIC manufactures ${comboProfile.keywords[0]} for ${prioritizedBuyerDisplay(comboProfile.buyer)}. ${comboProfile.purpose} This listing specifies ${product.material}. OEM or ODM discussions can cover colors, artwork, dimensions, entry and exit layout, play features, accessories, and packing. Confirm the final footprint, access route, anchoring, supervision, approved graphic rights, and destination requirements before production.`;
     }
     const core = bounceHouseCoreKeyword(product);
     const bounceProfile = bounceHouseProductProfile(product)!;
-    const variants = productKeywordVariants(product).filter((term) => term !== core).slice(0, 3).join(', ');
-    return `YIC manufactures ${core} for ${prioritizedBuyerDisplay(bounceProfile.primaryBuyer)}. The listed ${product.dimensions.trim()} model uses ${product.material}. ${bounceProfile.purpose} The buyer specification can identify ${bounceProfile.customization.slice(0, 2).join('; ')}, plus artwork, anchoring, and packing. Related buyer terms include ${variants}. Confirm the final footprint, user group, and destination requirements before production.`;
+    return `YIC manufactures ${core} for ${prioritizedBuyerDisplay(bounceProfile.primaryBuyer)}. The listed ${product.dimensions.trim()} model uses ${product.material}. ${bounceProfile.purpose} The written specification should identify ${bounceProfile.customization.slice(0, 2).join('; ')}, plus artwork, anchoring, and packing. Confirm the final footprint, user group, and destination requirements before production.`;
   }
   const details = productDetailContent(product);
   const focusedTerms = productSearchTerms(product);
@@ -4611,6 +4625,18 @@ function buildProductDescription(product: Product) {
  */
 function buildProductDescriptionSummary(product: Product) {
   const detail = productDetailContent(product);
+  if (product.category === 'Bounce House' || product.category === 'Bounce House Combo') {
+    const displayTitle = productDisplayTitle(product);
+    const coreBuyers = productTargetBuyers(product)
+      .filter((buyer) => !/\b(?:rental|rent|hire)\b/i.test(buyer))
+      .slice(0, 3);
+    const buyerText = coreBuyers.length ? coreBuyers.join(', ') : 'distributors, venues, and event operators';
+    const firstCharacter = displayTitle.charAt(0);
+    const productName = firstCharacter === firstCharacter.toUpperCase() && firstCharacter !== firstCharacter.toLowerCase()
+      ? `${firstCharacter.toLowerCase()}${displayTitle.slice(1)}`
+      : displayTitle;
+    return `YIC manufactures this ${productName} for commercial buyers such as ${buyerText}. Rental companies can purchase the equipment for their own fleets. Compare the model’s listed play layout and specifications, then confirm the configuration and included items in a factory quotation.`;
+  }
   const customizationScope = (detail.customization[0] ?? '')
     .replace(/^(?:adjust|review|add|include|plan|select|confirm|customize|specify)\s+(?:the\s+)?/i, '')
     .replace(/[.]+$/g, '')
@@ -4721,7 +4747,7 @@ function initializeProductDescriptions() {
     productDescriptionCache = new Map(products.map((product) => {
       const summary = summaries.get(product.slug) ?? '';
       if ((counts.get(normalizedProductText(summary)) ?? 0) < 2) return [product.slug, summary];
-      const modelSentence = `${productHeadingTitle(product)} is shown as ${productCatalogVisual(product)}.`;
+      const modelSentence = `The catalog lists ${product.dimensions.trim()} and ${product.material} for this model.`;
       return [product.slug, `${modelSentence} ${summary}`];
     }));
   });
@@ -4729,11 +4755,91 @@ function initializeProductDescriptions() {
 
 export function productDescription(product: Product) {
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
-  if (refined) return refined.description;
   const researched = findProductResearch(product);
-  if (researched) return normalizeCustomDimensionWording(researched.summary);
   initializeProductDescriptions();
-  return normalizeCustomDimensionWording(productDescriptionCache!.get(product.slug) ?? buildProductDescriptionSummary(product));
+  const rawSummary = refined?.description
+    ?? (bumperBallCopy as Record<string, string>)[product.productSlug]
+    ?? (inflatableGamesCopy as Record<string, string>)[product.productSlug]
+    ?? researched?.summary
+    ?? productDescriptionCache!.get(product.slug)
+    ?? buildProductDescriptionSummary(product);
+  const summary = normalizeCustomDimensionWording(rawSummary);
+  const buyers = productTargetBuyers(product)
+    .filter((buyer) => !/\b(?:rental|rent|hire)\b/i.test(buyer))
+    .slice(0, 3)
+    .map((buyer) => buyer
+    .replace(/party-rental companies/gi, 'inflatable rental companies')
+    .replace(/party-rental operators/gi, 'inflatable rental operators')
+    .replace(/event-rental companies/gi, 'inflatable rental companies'));
+  const buyerText = buyers.length > 1 ? `${buyers.slice(0, -1).join(', ')} and ${buyers.at(-1)}` : buyers[0] ?? 'commercial venues and event operators';
+  const productName = productDisplayTitle(product)
+    .replace(/\b(?:for sale|for rent|rentals?|manufacturer|supplier|factory supply)\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const normalizedProductName = productName.toLowerCase();
+  const isPlural = /(?:games|tunnels|cages|pools|tents|courts|slides|houses|inflatables|obstacles|arenas|rides|boats|mascots)$/.test(normalizedProductName);
+  const article = isPlural ? '' : /^[aeiou]/i.test(normalizedProductName) && !/^(?:unicorn|university|uniform|universal|unit|use\b)/i.test(normalizedProductName) ? 'an ' : 'a ';
+  const lead = `YIC manufactures ${article}${productName} at its Guangzhou factory for commercial buyers such as ${buyerText}. Rental businesses can purchase this equipment for their own fleets.`;
+  const splitSentences = (value: string) => value
+    .replace(/(\d)\.(\d)/g, '$1\uE000$2')
+    .match(/[^.!?]+[.!?]+|[^.!?]+$/g)
+    ?.map((sentence) => sentence.replace(/\uE000/g, '.').trim())
+    .filter(Boolean) ?? [];
+  const summarySentences = splitSentences(summary);
+  const detail = productDetailContent(product);
+  const usefulCustomization = detail.customization
+    .filter((item) => !/^(?:game-specific layout|review|confirm|plan|specify|select|choose|add|include|check|send|provide)\b/i.test(item))
+    .filter((item) => !/activity layout and play rules/i.test(item))
+    .slice(0, 1)
+    .map((item) => item.replace(/[.]+$/g, '').replace(/^([A-Z])/, (letter) => letter.toLowerCase()));
+  const customizationSentence = usefulCustomization.length && usefulCustomization[0].length <= 120
+    ? `Customization options include ${usefulCustomization.join(' and ')}.`
+    : '';
+  const sentences = [...summarySentences, ...splitSentences(detail.purpose), ...splitSentences(customizationSentence)]
+    .filter(Boolean)
+    .filter((sentence) => !/\b(?:YIC\s+(?:manufactures|supplies)|rental companies can purchase|compare the model.s listed play layout|confirm the configuration and included items in a factory quotation)\b/i.test(sentence))
+    .filter((sentence) => !/\bcommercial inflatable game format organized around\b/i.test(sentence))
+    .filter((sentence) => !/^(?:define|confirm|plan|review|check|request|send|provide|buyers should confirm)\b/i.test(sentence))
+    .filter((sentence) => !/\b(?:image|imagery|photos?)\s+(?:shows?|showing)\b|\bshown as\b|\bpictured as\b|\bmanufacturer shows\b/i.test(sentence))
+    .filter((sentence) => !/^(?:this|the)\s+(?:listed\s+)?(?:model\s+)?(?:x\s|is shown as\b|is pictured as\b|is configured around an?\s+x\b)/i.test(sentence))
+    .filter((sentence) => !/\b(?:catalog reference is\s+and|listed construction is\s*\.|listed at\s+(?:in|for|as)|specified in\s*\.|listed (?:dimensions|size) (?:are|is)\s+(?:and|\.)|listed (?:dimensions|size) are\s+\d+(?:\.\s+\d+){1,})/i.test(sentence))
+    .filter((sentence) => !/\b(?:This|The)\s+\d+(?:\.\s+\d+){1,}\s*(?:m|cm|mm|ft|in)\b/i.test(sentence))
+    .filter((sentence) => !/\b(?:a|an)\s+(?:open|enclosed|outdoor|inflatable|commercial)\b/i.test(sentence) || !/\b(?:shows|creates|provides|pairs|includes|features)\b/i.test(sentence))
+    .filter((sentence) => sentence.length >= 45);
+  const selected: string[] = [];
+  let used = lead.length;
+  for (const sentence of sentences) {
+    const candidate = sentence
+      .replace(/\bInflatable soccer dart board is shown as\b/i, 'This soccer dartboard has')
+      .replace(/\bfor rentals\b/gi, 'for commercial event programs')
+      .replace(/\bfor rental packages\b/gi, 'for rental-company inventories')
+      .replace(/\bwith integrated (slide|water slide|basketball hoop|ball pit|climbing wall)\b/gi, 'with an integrated $1')
+      .replace(/\bCustomization options include adjust(?: the)?\s+/gi, 'Customization can cover ')
+      .replace(/\bCustomization options include review(?:ing)?\s+/gi, 'Customization can cover ')
+      .replace(/\bCustomization options include confirm(?:ing)?\s+/gi, 'Customization can cover ')
+      .replace(/\ba football ball\b/gi, 'a football')
+      .replace(/\bThis x inflatable\b/gi, 'This inflatable')
+      .replace(/\bcommercial inflatable sports games shows\b/gi, 'commercial inflatable sports game presents')
+      .replace(/\ba open\b/gi, 'an open')
+      .replace(/\bto for commercial event programs\b/gi, 'for commercial event programs')
+      .replace(/\bfor for commercial event programs\b/gi, 'for commercial event programs')
+      .replace(/\bAn?\s+(?:inflatable\s+)?([a-z][a-z -]{2,48})\s+is shown as\s+(?:an?\s+)?/i, 'The $1 is presented as ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const candidateTokens = new Set(normalizedProductText(candidate).split(' ').filter((token) => token.length > 3));
+    const repeatsExistingPoint = selected.some((current) => {
+      const currentTokens = new Set(normalizedProductText(current).split(' ').filter((token) => token.length > 3));
+      const shared = [...candidateTokens].filter((token) => currentTokens.has(token)).length;
+      return Math.min(candidateTokens.size, currentTokens.size) > 5 && shared / Math.min(candidateTokens.size, currentTokens.size) >= 0.68;
+    });
+    if (repeatsExistingPoint) continue;
+    if (used + candidate.length + 1 > 470) continue;
+    selected.push(candidate);
+    used += candidate.length + 1;
+    if (selected.length === 2) break;
+  }
+  if (!selected.length && customizationSentence && customizationSentence.length < 180) selected.push(customizationSentence);
+  return [lead, ...selected].join(' ');
 }
 
 function normalizeCustomDimensionWording(value: string) {
@@ -4798,20 +4904,20 @@ type FoodServiceProfile = {
 
 const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   'inflatable-tiki-bar-for-sale': {
-    keywords: ['inflatable tiki bar for sale', 'inflatable tiki bar rental', 'commercial inflatable poolside bar', 'portable inflatable event bar'],
+    keywords: ['inflatable tiki bar for sale', 'commercial inflatable poolside bar', 'portable inflatable event bar'],
     researchTopics: ['Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Portable and Mobile Tiki Bar Rentals', 'Inflatable Pub and Bar Rentals', 'Outdoor Tiki Bar and Hut Ideas', 'Tiki Bar and Signage Decor'],
     visual: 'a tiki-themed inflatable bar display with a tropical hospitality presentation for poolside and event settings',
-    purpose: 'This inflatable tiki bar is a portable event bar or hospitality display, not a floating boat or a complete licensed bar installation. Rental operators, resorts, and event teams can plan it as a branded poolside or tropical-party service point; confirm counter layout, access, utilities, anchoring, and included accessories in the approved order specification.',
-    buyer: 'party-rental companies, resorts, pool venues, hospitality operators, beverage brands, and event producers',
+    purpose: 'YIC supplies this tiki-themed inflatable display for commercial buyers planning a tropical event or poolside hospitality area. Confirm the service opening, venue access, anchoring and equipment scope against the approved order; the listing does not establish that it floats or is a complete bar installation.',
+    buyer: 'resorts, hospitality operators, beverage brands, event producers, and rental equipment businesses',
     application: 'poolside hospitality, tropical-themed parties, resort events, branded beverage activations, and rental event packages',
     options: 'tropical artwork, palm or thatch-style visual details where shown, counter arrangement, colors, logo panels, service opening, anchoring, accessories, and export packing',
-    faqQuestions: ['What is this inflatable tiki bar supplied as, and is it a floating tiki bar boat?', 'How can rental businesses position a portable tiki bar for poolside events?', 'What venue access and service layout should a resort plan around the 4 x 3 x 3 m unit?', 'Can tiki signage, artwork, and branding be tailored for a rental fleet or event?', 'Does the inflatable tiki bar include a working bar, beverages, or service equipment?', 'What details should a buyer provide when requesting a tiki bar rental-equipment quote?'],
+    faqQuestions: ['What kind of inflatable tiki bar does YIC supply?', 'Who can buy this inflatable tiki bar?', 'How should a buyer plan the venue and service layout?', 'Can tiki signage and branding be customized?', 'Does the inflatable tiki bar include beverages or service equipment?', 'What should I provide for a factory quotation?'],
   },
   'pop-up-tent-food-truck': {
     keywords: ['pop up tent food truck', 'inflatable food truck display', 'food truck event display', 'inflatable vendor booth'],
-    researchTopics: ['Food Truck and Culinary Entertainment', 'Food Truck and Mobile Food Services (event-display use only)', 'Food Trucks and Mobile Food Vendors', 'Food Truck and Vendor Tent Solutions', 'Pop-up Party Tents'],
+    researchTopics: ['Food truck manufacturer (vehicle intent excluded)', 'Food truck event display', 'Custom inflatable advertising', 'Food and beverage brand activations'],
     visual: 'a pop-up tent and food-truck themed inflatable display for event branding and visitor-facing promotion',
-    purpose: 'This inflatable food-truck display is a branded event structure, not a road vehicle or a complete mobile kitchen. It can give a food brand, festival, or rental operator a recognizable frontage for promotions, sampling, guest wayfinding, or a vendor-themed activation; confirm the actual service-window and interior layout from the approved product drawing.',
+    purpose: 'YIC manufactures this inflatable food-truck display as a branded event structure for food and beverage brands, festivals, venues and rental businesses to purchase. It is not a road vehicle or a complete mobile kitchen. Use it as a recognizable frontage for promotions, sampling, guest wayfinding or a vendor-themed activation; confirm the service-window and interior layout from the approved product drawing.',
     buyer: 'food and beverage brands, festival producers, event-rental companies, pop-up market organizers, and promotional agencies',
     application: 'food-truck themed brand activations, festival displays, vendor-market promotions, product sampling, and temporary event wayfinding',
     options: 'truck-themed artwork, logo and sponsor panels, color palette, service-window treatment where shown, display orientation, anchoring, blower arrangement, accessories, and export packing',
@@ -4819,7 +4925,7 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   },
   'inflatable-concession-stand': {
     keywords: ['inflatable concession stand', 'inflatable food truck', 'inflatable vendor booth', 'commercial food service inflatable'],
-    researchTopics: ['Inflatable Concession Stands', 'Concession Stand and Food Service', 'Inflatable Lemonade Stands', 'Party Concession Stand Ideas', 'Inflatable Food and Advertising'],
+    researchTopics: ['Inflatable concession stands', 'Food and beverage event displays', 'Custom inflatable advertising', 'Commercial inflatable games and event equipment'],
     visual: 'a compact blue-and-white service-truck facade with a striped serving awning, open counter, and a clearly defined front customer zone',
     purpose: 'The compact truck-style frontage gives event operators a recognizable serving, sampling, registration, or branded hospitality point without presenting it as a certified food-preparation facility.',
     buyer: 'event-rental companies, food and beverage brands, festival organizers, catering teams, malls, and promotional agencies',
@@ -4831,58 +4937,61 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     keywords: ['inflatable christmas taco truck', 'christmas taco truck inflatable', 'inflatable taco truck', 'seasonal inflatable concession stand'],
     researchTopics: ['inflatable Christmas trucks and Santas', 'Inflatable Christmas Decorations', 'Christmas Vacation Inflatable Decorations', 'Inflatable Christmas Trains', 'Inflatable Concession Stands'],
     visual: 'a green-and-white inflatable concession truck with a large triangular PIZZA roof sign, striped serving awning, visible front counter, and wheel graphics',
-    purpose: 'The supplied reference image is a green-and-white pizza-truck-style inflatable concession display, despite the catalog title containing “Christmas Taco Truck.” Buyers should approve the intended food theme, seasonal artwork, roof sign, service opening, and final graphics in the production drawing rather than assuming the pictured design already shows a taco or Christmas treatment.',
-    buyer: 'Christmas market organizers, seasonal event producers, food-promotion teams, rental businesses, shopping centers, and hospitality agencies',
+    purpose: 'YIC manufactures this seasonal truck-style inflatable display for commercial buyers planning holiday markets, food promotions and branded event counters. The catalog title and current artwork should be reconciled in the approved production drawing so the roof sign, service opening and final seasonal graphics match the order.',
+    buyer: 'Christmas market organizers, seasonal event producers, food-promotion teams, shopping centers, hospitality agencies, and rental equipment businesses',
     application: 'holiday markets, taco or pizza promotions, seasonal sampling, branded food-service counters, and festival activations',
     options: 'seasonal roof sign, taco or pizza artwork, serving-window treatment, colors, printed holiday graphics, logo panels, counter arrangement, and packing',
-    faqQuestions: ['What does the current inflatable Christmas taco truck reference image actually show?', 'How should I plan the 4.5 x 3 x 3.6 m event footprint?', 'Can the pictured pizza roof sign be changed to approved taco or holiday artwork?', 'Does this inflatable truck include cooking equipment or a complete mobile kitchen?', 'What should a seasonal-market or event operator confirm before setup?', 'What information is needed for an inflatable Christmas taco truck factory quote?'],
+    faqQuestions: ['What is this inflatable Christmas taco truck intended for?', 'How should I plan the 4.5 x 3 x 3.6 m event footprint?', 'Can the roof sign and artwork be customized for a holiday campaign?', 'Does this inflatable truck include cooking equipment or a complete mobile kitchen?', 'What should a seasonal-market or event operator confirm before setup?', 'What information is needed for an inflatable Christmas taco truck factory quote?'],
   },
   'inflatable-concession-booth': {
     keywords: ['inflatable concession booth', 'inflatable vendor booth', 'inflatable candy shop', 'commercial concession stand'],
     researchTopics: ['Inflatable Concession Stands', 'Concession Stand and Food Service', 'Party Concession Equipment Rentals', 'Concession Equipment and Supplies', 'Inflatable Food and Advertising', 'Party Concession Stand Ideas'],
     visual: 'a chocolate-and-white candy-shop truck facade with a striped awning, raised themed sign, and broad front service window',
-    purpose: 'The confectionery-style inflatable concession booth is a branded service, sampling, or product-display structure for family events, vendor settings, and commercial activations. It is the inflatable booth only: food preparation, vending approvals, utilities, and service equipment must be confirmed separately against the approved layout and order specification.',
-    buyer: 'candy brands, dessert vendors, party-rental companies, family entertainment venues, malls, and experiential marketing teams',
+    purpose: 'YIC manufactures this confectionery-themed inflatable concession booth for commercial buyers planning product displays, sampling and branded event presentations. Review the service opening, customer approach and equipment requirements against the approved layout and order specification.',
+    buyer: 'candy brands, dessert vendors, family entertainment venues, malls, experiential marketing teams, and rental equipment businesses',
     application: 'candy sampling, dessert displays, pop-up sales counters, family events, retail promotions, and branded hospitality zones',
     options: 'candy or dessert sign, color palette, striped awning, menu panel, logo graphics, service opening, counter treatment, and export packing',
-    faqQuestions: ['Where can rental and event buyers source a high-quality inflatable concession booth?', 'What material and product details should I compare when buying this inflatable concession booth?', 'How should I plan this booth for a party, food-service, or vendor event?', 'Can a rental business use the candy-shop booth for repeat event packages?', 'Which concession-booth details can be customized for a food or advertising campaign?', 'What should buyers include when requesting an inflatable concession booth quote?'],
+    faqQuestions: ['Who can buy this inflatable concession booth from YIC?', 'What material and product details should I compare when buying this inflatable concession booth?', 'How should I plan this booth for a party, food-service, or vendor event?', 'What should operators check before repeat events?', 'Which concession-booth details can be customized for a food or advertising campaign?', 'What should buyers include when requesting an inflatable concession booth quote?'],
   },
   'inflatable-candy-shop': {
     keywords: ['inflatable candy shop', 'inflatable candy shop for sale', 'candy shop inflatable booth', 'inflatable confectionery display'],
-    researchTopics: ['inflatable lollipop', 'Candyland Inflatables and Party Rentals', 'Inflatable Decorations and Accessories', 'Inflatable and Themed Party Decorations', 'Candy Display Stands for Parties'],
+    // Saved Semrush notes say the exact manufacturer query had no match; broader
+    // "inflatable candy" results were consumer decorations, not booth sourcing.
+    // Treat this as cached research, not a live query for the current release.
+    researchTopics: ['Custom inflatable advertising', 'Inflatable marketing products', 'Trade fairs and event displays'],
     visual: 'a brown-and-white candy-shop truck facade with a raised Candy Shop sign, striped awning, and broad customer-facing service counter',
-    purpose: 'This confectionery-themed inflatable booth gives candy brands, event-rental businesses, and family venues a recognizable frontage for supervised product displays, sampling, themed packages, and promotional events. It is the inflatable booth only, not a fitted shop or food-preparation unit.',
+    purpose: 'YIC manufactures this inflatable candy shop as a confectionery-themed event display for brands, promotional agencies, venues and rental businesses to purchase. It can provide a recognizable frontage for supervised product displays, sampling and retail promotions. Confirm the service layout and supplied equipment in the quotation; the inflatable is not a fitted shop or food-preparation unit.',
     buyer: 'confectionery brands, family entertainment venues, party-rental operators, shopping centers, festival vendors, and promotional agencies',
     application: 'candy and dessert displays, sampling, Candyland-themed events, family festivals, retail promotions, and rental packages',
     options: 'Candy Shop roof sign, confectionery artwork, brown-and-white color treatment, striped awning, service opening, counter presentation, menu or message panel, logo graphics, and packing',
     faqQuestions: ['What is this inflatable candy shop designed to present at an event?', 'How should I plan its candy-shop counter, queue, and booth footprint?', 'Can this candy-shop inflatable support sampling or a rental package?', 'Which Candy Shop sign and storefront details can be customized?', 'What food-service equipment and operating approvals are not included by default?', 'What should I send when requesting an inflatable candy shop quotation?'],
   },
   'blow-up-concession-stand': {
-    keywords: ['blow up concession stand', 'inflatable pizza truck', 'blow up food stand', 'inflatable concession booth'],
+    keywords: ['blow up concession stand', 'inflatable concession booth', 'blow up food stand', 'inflatable event display'],
     researchTopics: ['Concession Stand and Food Service', 'Inflatable Concession Stands', 'Party Concession Stand Ideas', 'Concession Stand Signage and Banners', 'Pizza Food Truck Industry', 'Pizza Food Trucks and Mobile Pizzerias'],
-    visual: 'a green-and-white pizza-truck style counter with a large pizza roof feature, striped serving awning, and an open customer-facing window',
-    purpose: 'This blow-up concession stand uses a pizza-truck visual to create a recognizable counter frontage for supervised events, promotions, sampling, or a rental package. It is an inflatable event display rather than a road vehicle or complete mobile pizzeria; cooking equipment, utilities, food-safety approvals, and vending permissions must be confirmed separately.',
-    buyer: 'pizza promotions, food-event organizers, rental fleets, shopping centers, festival vendors, and brand-activation agencies',
-    application: 'pizza promotions, food festivals, sampling campaigns, outdoor markets, sponsor activations, and temporary service counters',
-    options: 'pizza sign or alternative roof feature, artwork, window placement, counter details, menu board area, colors, sponsor logos, and packing',
-    faqQuestions: ['What is this pizza-truck-style blow-up concession stand intended for?', 'How should I plan an event layout around the listed concession-stand footprint?', 'Can the pizza roof feature and signage be adapted for a different campaign?', 'What material and product details should I compare before buying this inflatable concession stand?', 'How can a party-rental business package the concession display for repeat events?', 'What should I include when requesting a blow up concession stand quote?'],
+    visual: 'a truck-style inflatable concession display with a customer-facing service opening',
+    purpose: 'YIC manufactures this blow-up concession stand for commercial buyers planning branded displays, sampling and event promotions. Review the desired theme, serving layout and venue requirements in the approved drawing before ordering.',
+    buyer: 'food-event organizers, shopping centers, festival vendors, brand-activation agencies, and rental equipment businesses',
+    application: 'food festivals, sampling campaigns, outdoor markets, sponsor activations, and temporary service counters',
+    options: 'artwork, window placement, counter details, menu board area, colors, sponsor logos, and packing',
+    faqQuestions: ['What is this blow-up concession stand intended for?', 'How should I plan an event layout around the listed concession-stand footprint?', 'Can the signage and artwork be adapted for a campaign?', 'What material and product details should I compare before buying this inflatable concession stand?', 'What should commercial operators check before repeat events?', 'What should I include when requesting a blow up concession stand quote?'],
   },
   'inflatable-concession-stand-for-sale': {
-    keywords: ['inflatable concession stand for sale', 'inflatable snack corner', 'inflatable concession stand rental', 'commercial inflatable food truck'],
+    keywords: ['inflatable concession stand for sale', 'inflatable snack corner', 'commercial inflatable food truck display', 'inflatable event booth'],
     researchTopics: ['Inflatable Concession Stands', 'Inflatable Lemonade Stands', 'Concession Stand and Food Service', 'Party Concession Stand Ideas', 'Concession Equipment and Supplies', 'Party Concession Equipment Rentals'],
     visual: 'a pink-and-white Snack Corner truck booth with a striped service awning, open counter, and bright family-event presentation',
-    purpose: 'This pink Snack Corner inflatable concession stand gives rental operators, snack brands, and event teams a recognizable frontage for supervised snack displays, sampling, promotions, and family-event packages. It is the themed inflatable structure only; food equipment, utilities, permits, and the operating workflow must be confirmed separately.',
-    buyer: 'party-rental businesses, snack brands, school-event suppliers, family entertainment centers, festival organizers, and event agencies',
+    purpose: 'YIC manufactures this Snack Corner inflatable concession stand for commercial buyers seeking a themed frontage for displays, sampling and family events. The inflatable display is not a road trailer or fitted kitchen; confirm the service workflow, equipment and venue requirements before ordering.',
+    buyer: 'snack brands, school-event suppliers, family entertainment centers, festival organizers, event agencies, and rental equipment businesses',
     application: 'snack service, family days, school fairs, branded sampling, pop-up hospitality, and commercial rental packages',
-    options: 'Snack Corner signage, colors, logo artwork, counter opening, menu-board area, entry layout, accessories, and export packing',
-    faqQuestions: ['What event and rental uses suit this pink Snack Corner inflatable concession stand?', 'How should I plan the Snack Corner booth footprint and guest flow?', 'Can this concession stand support lemonade, snack, or vendor-themed promotions?', 'What equipment and supplies are separate from the inflatable structure?', 'Can YIC customize the Snack Corner signage and service-window presentation?', 'What should I send when requesting an inflatable concession stand quotation?'],
+    options: 'logo artwork, colors, Snack Corner signage, counter opening, menu-board area, entry layout, accessories, and export packing',
+    faqQuestions: ['What is this inflatable concession stand designed for?', 'How should I plan the Snack Corner booth footprint and guest flow?', 'Can this concession stand support lemonade, snack, or vendor-themed promotions?', 'What equipment and operating requirements should buyers confirm?', 'Can YIC customize the Snack Corner signage and service-window presentation?', 'What should I send when requesting an inflatable concession stand quotation?'],
   },
   'inflatable-kiosk-booth-for-sale': {
     keywords: ['inflatable kiosk booth for sale', 'inflatable kiosk', 'inflatable ice cream truck', 'inflatable vendor booth'],
     researchTopics: ['Portable Kiosk Booths', 'Kiosk Stands and Desks', 'Mall Kiosks and Retail Booths', 'Ticket Booths and Kiosks', 'Kiosk Advertising and Marketing', 'Inflatable Concession Stands'],
     visual: 'a white-and-pink ice-cream-truck kiosk with a large ice-cream roof sign, striped serving awning, and open retail counter',
-    purpose: 'This inflatable kiosk booth uses an ice-cream-truck design to create a portable retail-style frontage for seasonal promotions, sampling, guest service, or event display. It is a themed inflatable kiosk, not a road vehicle or complete retail/food-service fit-out; counter equipment and utilities are subject to the approved order specification.',
-    buyer: 'ice cream brands, resort operators, mall-promotion teams, party-rental companies, food-event producers, and family venues',
+    purpose: 'YIC manufactures this ice-cream-themed inflatable kiosk booth for commercial buyers planning seasonal promotions, sampling, guest service and event displays. It is a themed inflatable structure, not a road vehicle or fitted retail shop; confirm the counter workflow and equipment scope in the approved order.',
+    buyer: 'ice cream brands, resort operators, mall-promotion teams, food-event producers, family venues, and rental equipment businesses',
     application: 'ice cream promotions, resort kiosks, mall activations, sweet-treat sampling, outdoor events, and branded retail displays',
     options: 'ice-cream roof sign, product graphics, color treatment, service window, menu-board area, brand logos, internal counter plan, and packing',
     faqQuestions: ['What commercial uses suit this ice-cream-truck inflatable kiosk booth?', 'How should I plan the kiosk footprint, counter access, and customer queue?', 'Can this portable kiosk be adapted for mall, ticketing, or retail promotions?', 'What is included in the inflatable kiosk booth and what must be quoted separately?', 'Which signage and advertising details can be customized on this kiosk?', 'What should buyers provide for an inflatable kiosk booth factory quotation?'],
@@ -4891,8 +5000,8 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     keywords: ['inflatable vendor booth', 'inflatable concession booth', 'inflatable candy shop', 'inflatable food truck display'],
     researchTopics: ['Vendor Booths and Art Show Tents', 'Inflatable Concession Stands', 'Inflatable Tents and Canopies', 'Inflatable Tents and Structures', 'Concession Stand and Food Service', 'Party Concession Equipment Rentals'],
     visual: 'a chocolate-and-white vendor truck with a candy-shop roof sign, striped awning, and a wide serving or display counter',
-    purpose: 'This dessert-themed inflatable vendor booth gives brands and rental operators a truck-shaped, counter-facing display point for supervised sampling, market promotion, and event hospitality. It is an inflatable booth rather than a conventional framed art-show tent or a complete concession fit-out; confirm the actual counter, service opening, anchoring, and supplied accessories from the approved drawing.',
-    buyer: 'vendor-market operators, confectionery brands, event-rental companies, retail promoters, hospitality teams, and festival organizers',
+    purpose: 'YIC manufactures this dessert-themed inflatable vendor booth as a counter-facing display point for sampling, market promotion and event hospitality. It is an inflatable booth, not a conventional framed tent or complete concession fit-out; confirm the opening, anchoring and supplied accessories from the approved drawing.',
+    buyer: 'vendor-market operators, confectionery brands, retail promoters, hospitality teams, festival organizers, and rental equipment businesses',
     application: 'vendor markets, candy displays, sampling counters, dessert promotions, brand launches, and event hospitality',
     options: 'vendor signage, candy or dessert graphics, awning colors, logo panels, menu display, service opening, counter setup, and packing',
     faqQuestions: ['How can an inflatable vendor booth serve a market or art-show event?', 'How should I plan the vendor booth footprint, entry, and customer approach?', 'How does this inflatable concession booth differ from a standard vendor tent?', 'Can the candy-shop display be branded for another vendor or product line?', 'What booth details should rental operators verify for repeat events?', 'What information is needed for an inflatable vendor booth quotation?'],
@@ -4901,8 +5010,8 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     keywords: ['inflatable food truck for sale', 'inflatable food truck', 'inflatable concession stand', 'commercial inflatable food truck'],
     researchTopics: ['Food Trucks and Trailers Market', 'Food Trucks for Sale and Rental', 'Food Trucks and Vans for Sale', 'Inflatable Food and Advertising', 'Food Trucks and Truck Rentals', 'Food Trucks for Sale in Florida'],
     visual: 'a blue-and-white truck-style event facade with a striped serving awning, front service counter, and a compact, recognizable mobile-food silhouette',
-    purpose: 'This purchase-focused inflatable food truck creates a portable branded frontage for supervised promotions, rentals, sampling, ticketing, merchandise, and hospitality, while food preparation equipment and regulatory requirements remain outside the inflatable structure specification.',
-    buyer: 'event-rental fleets, experiential marketing agencies, food and beverage brands, festival suppliers, shopping centers, hospitality teams, and commercial event operators',
+    purpose: 'YIC manufactures this inflatable food-truck display for commercial buyers planning promotions, sampling, ticketing, merchandise and hospitality presentations. It is a branded inflatable frontage, not a road vehicle or complete mobile kitchen; confirm equipment interfaces and venue requirements separately.',
+    buyer: 'experiential marketing agencies, food and beverage brands, festival suppliers, shopping centers, hospitality teams, commercial event operators, and rental equipment businesses',
     application: 'brand sampling, festival service counters, retail launches, registration desks, ticketing, merchandise, sponsor activations, and food-themed promotional displays',
     options: 'food-truck graphics, striped awning colors, logo panels, counter opening, menu or message boards, entrance position, internal layout, lighting provision, and export packing',
     faqQuestions: ['What is this inflatable food truck for sale, and how does it differ from a road vehicle?', 'How should buyers plan the inflatable food-truck footprint and customer flow?', 'Can this display support food-truck rental or promotional packages?', 'What food-truck artwork and branding can be customized?', 'Which equipment, utilities, and approvals are not established by the inflatable listing?', 'What project information helps YIC quote a commercial inflatable food truck?'],
@@ -4911,7 +5020,7 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     keywords: ['inflatable tiki bar', 'inflatable cocktail bar', 'tiki inflatable bar', 'commercial tropical bar'],
     researchTopics: ['Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Portable and Mobile Tiki Bar Rentals', 'Tiki Bar Decor and Accessories', 'Inflatable Pub and Bar Rentals', 'Inflatable and Poolside Bars'],
     visual: 'a yellow tropical counter with two palm-tree columns, a striped front bar, and an open service window designed around a lively island-party look',
-    purpose: 'The palm-and-tropical design creates a recognizable hospitality, drinks-display, sampling, or sponsor counter for supervised resort, pool-party, festival, and event use; included equipment is defined only in the approved order specification.',
+    purpose: 'YIC manufactures this tropical-themed inflatable tiki bar display for commercial buyers planning hospitality, sampling and brand activations. Review the service layout, site access and equipment scope in the approved order.',
     buyer: 'resorts, beach clubs, event-rental fleets, beverage brands, festival organizers, hospitality agencies, and pool-party operators',
     application: 'resort hospitality, tropical parties, branded beverage sampling, festival bars, poolside activations, and themed rental packages',
     options: 'palm-tree details, tropical colors, front-bar graphics, serving-window treatment, logo panels, counter configuration, lighting provision, accessories, and export packing',
@@ -4919,11 +5028,11 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
   },
   'inflatable-cocktail-bar': {
     keywords: ['inflatable cocktail bar', 'tiki inflatable bar', 'inflatable tiki bar', 'commercial cocktail counter'],
-    researchTopics: ['Inflatable Pub and Bar Rentals', 'Inflatable Nightclub and Party Rentals', 'Mobile Cocktail Bars', 'Inflatable and Poolside Bars', 'Inflatable Nightlife and Party Rentals'],
+    researchTopics: ['Inflatable manufacturers', 'Commercial inflatable products', 'Inflatable wholesale', 'Commercial inflatable event displays', 'Custom inflatable manufacturing'],
     visual: 'a brown bamboo-look cocktail counter with a thatched canopy, three palm-tree features, colorful tiki-mask panels, and a wide front serving area',
-    purpose: 'The thatched tropical-bar format gives event teams a polished focal point for a non-cooking hospitality counter, drinks presentation, sampling, reception, or branded guest interaction.',
-    buyer: 'cocktail-event planners, resorts, beach venues, promotional agencies, wedding and party-rental companies, beverage brands, and festival operators',
-    application: 'cocktail receptions, beach events, tropical wedding parties, beverage launches, resort guest service, and premium event rentals',
+    purpose: 'YIC manufactures this thatched tropical-themed inflatable cocktail bar display for commercial buyers sourcing branded event equipment. The structure provides a themed counter frontage for hospitality, beverage presentation and promotional activations; it is a product for purchase from an inflatable manufacturer, not a local bar, rental or event-service provider. Confirm the counter layout and included equipment in the approved order.',
+    buyer: 'event production companies, resorts, beverage brands, festival organizers, promotional agencies, distributors, and rental-equipment businesses purchasing inflatable displays',
+    application: 'branded beverage presentations, resort hospitality, festival activations, cocktail receptions, tropical-themed events, and event-equipment fleets',
     options: 'canopy finish, tiki-mask artwork, bamboo-look panels, colors, logo placement, counter openings, branded menu area, accessories, and packing',
     faqQuestions: ['What is an inflatable cocktail bar used for?', 'How much event space should I reserve for this 4 x 3 x 3 m bar?', 'Can the canopy, tiki masks, and front graphics carry my campaign branding?', 'Does this tiki inflatable bar include drink-making or electrical equipment?', 'How should an event team manage setup and guest flow around the counter?', 'What details are needed for an inflatable cocktail bar quote?'],
   },
@@ -4981,7 +5090,7 @@ const foodServiceProfiles: Record<string, FoodServiceProfile> = {
     keywords: ['inflatable pool bar', 'commercial inflatable pool bar', 'poolside inflatable bar', 'inflatable bar for poolside events'],
     researchTopics: ['Inflatable and Poolside Bars', 'Inflatable Pub and Bar Rentals', 'Inflatable Tiki Bar and Poolside Tiki Bar Rentals', 'Pool Bars and Swim-Up Bars', 'Pool House and Cabana Bar Ideas'],
     visual: 'a red-and-white pavilion-style inflatable bar with a broad open service counter and canopy, presented as a poolside event display',
-    purpose: 'This inflatable pool bar is a commercial poolside hospitality display for rental programs, resort events, and branded activations. The listed 6 x 6 x 4.5 m size and commercial-grade 0.55 mm (1000D, 18 oz) PVC are catalog specifications; the name and image do not establish flotation, water use, or included beverage equipment.',
+    purpose: 'YIC supplies this commercial inflatable bar display to buyers planning poolside hospitality, resort events and branded activations. The listed 6 x 6 x 4.5 m size and commercial-grade 0.55 mm (1000D, 18 oz) PVC are catalog specifications; the name and image do not establish flotation, water use, or included beverage equipment.',
     buyer: 'event-rental operators, resorts, pool venues, hospitality teams, beverage brands, and corporate event producers',
     application: 'poolside hospitality displays, resort events, rental packages, beverage promotions, and branded event counters',
     options: 'canopy fascia artwork, red-and-white color treatment, counter opening, logo panels, service layout, blower and anchoring arrangement, accessories, and export packing',
@@ -5010,9 +5119,9 @@ const advertisingDisplayProfiles: Record<string, AdvertisingDisplayProfile> = {
     displayTitle: 'Inflatable Logo Display',
     kind: 'logo-display',
     keywords: ['inflatable logo display', 'custom inflatable logo display', 'inflatable advertising structure', 'inflatable branded display'],
-    researchTopics: ['Custom and Advertising Inflatables', 'Inflatable Pillars and Advertising Structures', 'Inflatable product replicas', 'Logo Display and Presentation', 'Inflatable Party Props and Accessories'],
+    researchTopics: ['Inflatable logos', 'Custom logo inflatables for trade shows and storefronts', 'Inflatable advertising'],
     visual: 'a freestanding illuminated oval logo panel on a broad red inflatable plinth, shown with a blue central graphic and a customer brand mark',
-    purpose: 'This 3 x 3 x 4 m inflatable logo display presents a brand mark as a freestanding event focal point. The supplied image shows an illuminated oval panel over a red base; lighting effects, artwork, power, blower and anchoring details must be confirmed in the approved specification.',
+    purpose: 'YIC manufactures this inflatable logo display for brands, exhibition teams and event suppliers to purchase for trade shows, store promotions and sponsor activations. The 3 x 3 x 4 m reference model presents a brand mark as a freestanding display. Confirm artwork, viewing direction, lighting, power and anchoring in the approved specification.',
     buyer: 'brand activation agencies, exhibition teams, event-rental companies, retailers, venue marketers, and sports or hospitality sponsors',
     application: 'exhibition branding, retail launches, sponsor visibility, event entrances, photo points, and indoor or outdoor promotional displays subject to site approval',
     options: 'oval or alternate display silhouette, logo scale and placement, print colors, base proportions, lighting treatment where specified, viewing direction, blower interface, anchoring, accessories, and export packing',
@@ -5671,7 +5780,7 @@ const legacyWaterSlideProfiles: Record<string, WaterSlideProfile> = {
     options: 'height and lane layout, white or custom colors, landing or pool configuration, logos, water routing, anchoring, and export packing',
     customizationFocus: 'commercial slide dimensions, lane configuration, neutral or branded colors, landing layout, logos, and factory accessory package',
     faqQuestions: [
-      'Which commercial programs suit this white water slide?',
+      'Can commercial buyers source this water slide wholesale from YIC?',
       'How should buyers plan the 8 x 4.5 x 6 m reference footprint?',
       'Which material is listed for this commercial water slide?',
       'Can the white slide layout and branding be customized?',
@@ -6250,7 +6359,7 @@ const obstacleCourseProfiles: Record<string, ObstacleCourseProfile> = {
 const boxingRingKeywordSets: Record<string, string[]> = {
   'inflatable-boxing-ring-rental': ['inflatable boxing ring rental', 'inflatable boxing ring rental near me', 'blow up boxing ring rental', 'boxing inflatable rentals'],
   'inflatable-boxing-ring-for-sale': ['inflatable boxing ring for sale', 'inflatable boxing ring for adults', 'inflatable boxing ring and gloves', 'boxing ring bounce house for sale'],
-  'boxing-ring-inflatable-rentals': ['boxing ring inflatable rentals', 'bouncy boxing ring rental', 'boxing ring with giant gloves', 'inflatable boxing ring for adults rental'],
+  'boxing-ring-inflatable-rentals': ['commercial inflatable boxing ring', 'inflatable boxing ring for sale', 'boxing ring with giant gloves', 'commercial boxing activity equipment'],
   'inflatable-boxing-area': ['inflatable boxing arena', 'inflatable fighting ring', 'blow up fighting ring', 'boxing ring bouncer'],
 };
 
@@ -6666,7 +6775,7 @@ const interactiveGameProfiles: Record<string, InteractiveGameProfile> = {
     customizationFocus: 'opening size, lane colors, target panels, ball set, prize or score rules, carnival graphics, sponsor logos, and packing configuration',
   },
   'inflatable-sports-games-rentals': {
-    keywords: ['inflatable sports games rentals', 'multi sport inflatable challenge', 'basketball football target game', 'commercial sports carnival booth'],
+    keywords: ['commercial inflatable sports games', 'multi sport inflatable challenge', 'basketball football target game', 'commercial sports carnival booth'],
     productType: 'multi-station inflatable sports challenge',
     visibleLayout: 'a 6 x 2.2 x 2.6 m open sports booth with basketball, football, and target-style activity zones arranged along the front',
     gameMechanic: 'participants rotate through visible ball-skill stations for timed attempts, score comparisons, or supervised group challenges',
@@ -6940,10 +7049,55 @@ function truncateMeta(value: string, maxLength: number, punctuation = '.') {
   return `${shortened}${punctuation}`;
 }
 
+function normalizeProductMetaForB2B(product: Product, value: string) {
+  const core = normalizeCoreKeyword(productPrimaryKeyword(product));
+  let normalized = value
+    .replace(/\bYIC makes\b/gi, 'YIC manufactures')
+    .replace(/\bRelated (?:buyer |buying |product )?searches include[^.]*\.?/gi, '')
+    .replace(/\b(?:review|check)\s+the\s+.*?;\s*request a factory quote/gi, 'Compare the selected model and request a factory quotation')
+    .replace(/\bReview the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote/gi, 'Compare the selected model and send your quantity and destination for a factory quotation')
+    .replace(/\bReview the listed model, equipment scope and packing; send your quantity and destination for a factory quote/gi, 'Compare the selected model and send your quantity and destination for a factory quotation')
+    .replace(/\binflatable bumper ball for adults rental\b/gi, 'commercial inflatable bumper ball for adults')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.])/g, '$1')
+    .trim();
+  if (!/\b(?:YIC|manufacturer|supplier|factory|wholesale|commercial)\b/i.test(normalized)) {
+    normalized = `YIC manufactures ${core} for commercial buyers. ${normalized}`;
+  }
+  if (product.dimensions.trim() && !/custom dimensions available/i.test(product.dimensions) && !/\b\d+(?:\.\d+)?\s*(?:m|cm|mm|ft|in)\b/i.test(normalized)) {
+    normalized = `${normalized.replace(/[.\s]+$/g, '')}. Model reference: ${product.dimensions.trim()}.`;
+  }
+  return truncateMeta(normalized, 158);
+}
+
 export function seoTitle(title: string, suffix = 'YIC') {
   // Search-result titles should end cleanly; a truncation period looks like
   // accidental copy and was appearing on a few long product titles.
-  return truncateMeta(`${title} | ${suffix}`, 62, '').replace(/\s*\|\s*$/u, '').trim();
+  return formatProductSeoTitle(truncateMeta(`${title} | ${suffix}`, 62, '').replace(/\s*\|\s*$/u, '').trim());
+}
+
+function formatProductSeoTitle(title: string) {
+  const minorWords = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+  const brandAndInitialisms: Record<string, string> = {
+    barbie: 'Barbie',
+    disney: 'Disney',
+    minions: 'Minions',
+    paw: 'Paw',
+    pokemon: 'Pokémon',
+    tiktok: 'TikTok',
+    tpu: 'TPU',
+    pvc: 'PVC',
+    oem: 'OEM',
+    odm: 'ODM',
+    yic: 'YIC',
+  };
+  return title.replace(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g, (word, offset: number) => {
+    if (/[A-ZÀ-ÖØ-Þ]/.test(word.slice(1))) return word;
+    const normalized = word.toLowerCase();
+    if (brandAndInitialisms[normalized]) return brandAndInitialisms[normalized];
+    if (offset > 0 && minorWords.has(normalized)) return normalized;
+    return `${normalized.charAt(0).toUpperCase()}${normalized.slice(1)}`;
+  });
 }
 
 function productIntentLabel(product: Product) {
@@ -7057,6 +7211,26 @@ function buildProductSeoTitle(product: Product) {
 }
 
 function buildProductMetaDescription(product: Product) {
+  const commercialPurchaseMeta: Record<string, string> = {
+    'rocket-bounce-house-rental': `YIC manufactures the Rocket bounce house for commercial fleets. ${product.dimensions.trim()}, ${product.material}. Request a factory quote.`,
+    'unicorn-bouncer-with-slide': `YIC manufactures this Unicorn bounce house with slide for commercial buyers. ${product.dimensions.trim()}, ${product.material}. Request a factory quote.`,
+    'commercial-bouncy-castle-with-slide': `YIC supplies this commercial bouncy castle with slide to fleet buyers. ${product.dimensions.trim()}, ${product.material}. Request a factory quote.`,
+    'human-bubble-ball-rental': `YIC supplies commercial zorb bumper balls for event operators. ${product.dimensions.trim()}, ${product.material}. Confirm set quantity and included equipment in the quote.`,
+    'inflatable-bumper-balls-for-adults-rental': `YIC supplies adult inflatable bumper balls for commercial operators. ${product.dimensions.trim()}, ${product.material}. Request a wholesale quote.`,
+    'inflatable-climbing-mountain': `YIC manufactures this inflatable climbing mountain for commercial venues. ${product.dimensions.trim()}, ${product.material}. Request a factory quote.`,
+    'inflatable-soccer-field-for-rent': `YIC manufactures commercial inflatable soccer fields for sports clubs and event operators. ${product.dimensions.trim()}, ${product.material}. Request a quote.`,
+    'slip-and-slide-soccer-field-rent': `YIC supplies this wet-play soccer field to commercial buyers. ${product.dimensions.trim()}, ${product.material}. Request a factory quotation.`,
+    'human-foosball-inflatable-rental': `YIC supplies the human foosball inflatable for event operators and fleet buyers. ${product.dimensions.trim()}. Request the itemized factory quote.`,
+    'inflatable-dart-board-rental': `YIC manufactures the inflatable dart board for commercial event programs. ${product.dimensions.trim()}, ${product.material}. Request an OEM quote.`,
+    'inflatable-boxing-ring-rental': `YIC manufactures this inflatable boxing ring for commercial venues. ${product.dimensions.trim()}, ${product.material}. Request a factory quote.`,
+    'inflatable-foam-party-pit-rental': `YIC supplies this foam-party enclosure to commercial event operators. ${product.dimensions.trim()}, ${product.material}. Confirm equipment scope in the quote.`,
+    'inflatable-axe-throw': `YIC manufactures inflatable axe-throw games for event and venue operators. Review the listed model and equipment scope; request a factory quote.`,
+    'inflatable-foam-pit-rental': `YIC supplies commercial inflatable foam pits for venues and event operators. Review the listed model, equipment scope and packing; request a factory quote.`,
+    'inflatable-candy-land-bubble-foam-pit-rental': `YIC manufactures this themed inflatable foam pit for commercial venues. Review the listed dimensions, material and accessories; request a factory quote.`,
+    'inflatable-wipeout-obstacle-course-rental': `YIC supplies this Wipeout inflatable obstacle course to commercial operators. ${product.dimensions.trim()}. Confirm equipment scope and request a factory quote.`,
+    'tropical-inflatable-water-slide-rental': `YIC manufactures this tropical inflatable water slide for commercial buyers. ${product.dimensions.trim()}, ${product.material}. Request a factory quote.`,
+  };
+  if (commercialPurchaseMeta[product.productSlug]) return truncateMeta(commercialPurchaseMeta[product.productSlug], 158);
   if (product.productSlug === 'commercial-grade-white-bounce-house') {
     return truncateMeta(`Commercial bounce house for sale in white event styling for weddings and venues. ${product.dimensions.trim()} reference; customize artwork. Request a factory quote.`, 158);
   }
@@ -8606,7 +8780,7 @@ const priorityProductResearch: Record<string, SearchConsoleProductResearch> = {
       ],
     },
     faqs: [
-      { question: 'Is this listing for a local Hello Kitty bounce-house rental?', answer: 'No. YIC supplies commercial inflatable equipment for purchase. Local rental prices and availability in Semrush answers describe party-rental providers and do not represent YIC factory pricing or local rental service.' },
+      { question: 'Can I rent this Hello Kitty bounce house from YIC?', answer: 'No. YIC manufactures commercial inflatable equipment for purchase by rental businesses, distributors and venues. Send the model link, quantity and destination to request a factory quotation.' },
       { question: 'What configuration does this Hello Kitty bounce house have?', answer: 'The product reference shows a character graphic, an enclosed bounce section, an integrated side slide, and a front play area. Refer to the product photos and listed model when comparing its existing configuration.' },
       { question: 'What size and material are listed for this Hello Kitty bounce house?', answer: 'The catalog lists 6.5 × 4 × 4 m and commercial grade 0.55mm (1000D, 18 OZ) PVC. Use the listed size to plan site access, clearance, queue space, and slide run-out.' },
       { question: 'Can the size, design, material, or existing accessories be changed?', answer: 'This page describes the listed product as configured: 6.5 × 4 × 4 m, with its pictured design, listed PVC material, and existing accessory package. It does not offer changes to those product details.' },
@@ -8637,7 +8811,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'What does the Christmas inflatable gingerbread house add to a seasonal event?', answer: 'Its confectionery house theme creates a recognizable holiday photo point or event landmark for Christmas markets, malls, and family attractions. The final use should be matched to the venue plan and approved artwork.' },
       { question: 'Does the gingerbread house include the play area shown nearby?', answer: 'The adjacent imagery does not by itself define the supplied scope. Ask the quotation to list the gingerbread structure and any separate play equipment as distinct items before ordering.' },
       { question: 'What dimensions should I plan for this gingerbread-house inflatable?', answer: 'The catalog lists project-specific dimensions rather than a fixed reference size. Send the venue plan and required envelope so YIC can confirm the proposed footprint and height in the approved drawing.' },
-      { question: 'Which seasonal decoration topics are relevant to this product?', answer: 'The closest Semrush themes include inflatable gingerbread decorations, giant gingerbread inflatables, Christmas inflatable decorations, and themed party decorations. This product is an event-scale house structure, so toy sets and unrelated yard ornaments do not describe its procurement use.' },
+      { question: 'What seasonal uses suit this gingerbread inflatable?', answer: 'The event-scale house structure can be considered for Christmas markets, seasonal displays and family holiday programs. Confirm the exact layout and artwork in the product specification before ordering.' },
       { question: 'What should a seasonal rental operator confirm before adding it to a fleet?', answer: 'Confirm the packaged contents, setup time and access, artwork, anchoring, blower, weather plan, storage volume, cleaning, inspection, and the venue rules for visitor queues and photo areas.' },
       { question: 'What information should I send for a gingerbread-house quotation?', answer: 'Share the site plan, indoor or outdoor setting, desired project dimensions, quantity, destination, target event date, artwork, visitor use, and a clear list of accessories or adjacent equipment to quote.' },
     ],
@@ -8661,7 +8835,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
     faqs: [
       { question: 'What size and material are listed for this adult bumper ball?', answer: `The catalog lists a 1.55 m diameter and ${'Commercial TPU'}. Confirm participant fit, construction details, and the final material specification for the ordered unit.` },
       { question: 'How should a rental operator choose a set quantity?', answer: 'Base the quantity on simultaneous players, participant rotation, session size, spare-unit policy, storage capacity, and the format of the planned bubble-soccer or bumper-ball activity.' },
-      { question: 'Which Semrush topics match adult inflatable bumper balls?', answer: 'The closest themes include inflatable bumper balls and body bumpers, inflatable push bumpers, and inflatable interactive party games. Children’s bouncing toys and bumper-car rides describe different equipment.' },
+      { question: 'What should buyers compare when sourcing adult bumper balls?', answer: 'Compare the listed diameter and material for each model, participant fit, set quantity, inflation method, carry arrangement and repair items. Confirm the intended activity and playing surface with the venue before purchase.' },
       { question: 'What playing-area information matters for a bumper-ball session?', answer: 'Confirm the participant group, surface, boundaries, run-off, staff position, queue, and venue operating rules. Follow the instructions for the selected ball and the activity rather than assuming all formats share the same requirements.' },
       { question: 'What should I check between rental bookings?', answer: 'Follow the care instructions and inspect the shell, handles, closure or valve, inflation condition, and visible damage. Clean, dry, repair, and store the ball as directed before returning it to service.' },
       { question: 'What needs to be listed in a bumper-ball quote?', answer: 'YIC’s minimum order quantity is 1 unit. Ask the quotation to itemize diameter, TPU specification, inflation equipment, carry bags, repair items, packing dimensions, care instructions, destination, and delivery timing.' },
@@ -8687,7 +8861,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'Is this Wipeout product a linear inflatable obstacle course?', answer: 'No. The catalog and product imagery identify an 8 m diameter circular challenge arena with a central rotating obstacle. Plan it as a Wipeout mechanical game, not as a straight obstacle-course race lane.' },
       { question: 'What footprint should an operator reserve?', answer: 'The listed reference is 8 m in diameter. Add space for access, participant entry and exit, queueing, spectators, operator controls, anchoring, and any venue-required clear zone.' },
       { question: 'Which Wipeout equipment details should the quotation confirm?', answer: 'Ask YIC to identify the rotating obstacle drive and controls, power voltage and frequency, plug, operator station, included accessories, and any excluded venue or operator equipment.' },
-      { question: 'Which Semrush topics are relevant to this attraction?', answer: 'The closest topics include inflatable obstacle-course rentals, Wipeout and water-slide rentals, amusement-park Wipeout rides, and inflatable race-track attractions. The page should explain the circular mechanical challenge shown by this model.' },
+      { question: 'How should I plan a Wipeout-style inflatable attraction?', answer: 'Review the model drawing, obstacle sequence, participant route, entry and exit, operator position, queue, spectator boundary and required operating equipment. Confirm the venue footprint and included equipment with YIC before ordering.' },
       { question: 'How can a rental company plan participant flow?', answer: 'Use the approved layout to separate entry, exit, waiting participants, spectators, and the operator. Confirm activity rules, session changeover, sightlines, and supervision for the actual equipment.' },
       { question: 'What should I send when requesting a Wipeout quote?', answer: 'YIC’s minimum order quantity is 1 unit. Send the site plan, 8 m reference footprint, event schedule, intended participant group, destination, power details, artwork, and a list of controls and accessories that must be included.' },
     ],
@@ -8712,7 +8886,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'What is the listed size of this inflatable basketball Connect Four game?', answer: 'The catalog lists 3.6 × 3 × 3.6 m. Check the height, shooting approach, access, target view, queue, and spectator clearance against the venue plan.' },
       { question: 'Does the product include basketballs?', answer: 'The listing does not confirm a basketball quantity. Ask the quotation to state ball size, number, storage, and whether the balls are included.' },
       { question: 'What game rules should a buyer decide before ordering?', answer: 'Specify the target grid, how a successful shot registers, team or player turns, winning sequence, ball retrieval, and reset process so the activity matches the intended event.' },
-      { question: 'Which Semrush themes fit an inflatable Connect Four basketball game?', answer: 'Relevant topics include basketball Connect 4 games, inflatable basketball games, basketball arcade games, and interactive party games. Pool hoops and miniature table versions describe different products.' },
+      { question: 'How does the inflatable Connect Four basketball game work?', answer: 'Players shoot basketballs toward the target grid to create a four-in-a-row pattern. Confirm the grid, number of targets, compatible balls and game rules against the selected model specification.' },
       { question: 'How should an operator arrange the shooting and queue areas?', answer: 'Mark a shooting line, ball-return path, waiting queue, operator position, and spectator boundary on the site plan. Keep the target visible and follow the approved operating instructions.' },
       { question: 'What should I include in a quotation request?', answer: 'YIC’s minimum order quantity is 1 unit. Share the intended event, 3.6 × 3 × 3.6 m reference, target rules and grid, ball requirements, artwork, destination, event date, blower, anchoring, and packing needs.' },
     ],
@@ -8720,7 +8894,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
   'connect-four-basketball-inflatable': {
     keyword: 'custom-size inflatable Connect Four basketball game',
     topics: ['Basketball Connect 4 Games', 'Inflatable Basketball Games and Accessories', 'Inflatable and Interactive Party Games', 'Basketball Arcade Games and Hoops', 'Inflatable Games and Carnival Inflatables'],
-    summary: 'This custom-size Connect Four basketball game supports a made-to-order model for FEC programs, events, and rentals. Confirm the target grid, hoops, ball compatibility, game rules, shooting lane, and site dimensions in the drawing; Semrush Connect Four themes fit when interpreted as this full-size inflatable target game.',
+    summary: 'This custom-size Connect Four basketball game is a made-to-order model for FEC programs, events, and rental businesses to purchase. Confirm the target grid, hoops, ball compatibility, game rules, shooting lane, and site dimensions in the approved drawing.',
     detail: {
       productType: 'custom-size inflatable basketball Connect Four game', primaryBuyer: 'event rental companies, family entertainment centers, schools, and custom attraction buyers', purpose: 'This made-to-order model is sized around the approved venue plan. It combines basketball shooting with a Connect Four-style objective; target layout, game rules, ball scope, and accessory details need written approval.',
       applications: [
@@ -8737,7 +8911,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'How does the custom-size basketball Connect Four game work?', answer: 'The made-to-order inflatable combines basketball shooting with a Connect Four-style target objective. Send the venue plan, required height, access route, shooting distance, and target footprint so YIC can prepare a project-specific drawing.' },
       { question: 'How does the basketball version use the Connect Four objective?', answer: 'The design combines basketball shooting with a Connect Four-style target objective. Confirm how shots register, the target-grid arrangement, and the winning rule in the approved game specification.' },
       { question: 'What basketball and target details must be specified?', answer: 'Agree on hoop positions, grid layout, compatible ball size and quantity, ball return, scoring explanation, turn-taking, and whether balls are part of the supply.' },
-      { question: 'Which research topics can inform this custom game page?', answer: 'Semrush shows basketball Connect 4 games, inflatable basketball games, interactive party games, and basketball arcade games. They support coverage of the game objective and player flow; miniature games and pool hoops do not match this product.' },
+      { question: 'What should be confirmed for a custom Connect Four basketball layout?', answer: 'Confirm the target-grid size and position, hoop count and placement, compatible balls, shooting lane, game rules, participant flow and available footprint in the approved drawing.' },
       { question: 'What venue information helps the factory design the layout?', answer: 'Provide usable width and length, height clearance, shooting distance, access, target audience, session format, queue, operator position, and the planned indoor or outdoor setting.' },
       { question: 'What should the quotation and drawing confirm?', answer: 'YIC’s minimum order quantity is 1 unit. The drawing and quotation should identify the project dimensions, target and hoop layout, rules, ball scope, graphics, blower, anchoring, accessories, packing, and destination.' },
     ],
@@ -8761,7 +8935,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
     faqs: [
       { question: 'What size and material are listed for this inflatable foam pit?', answer: `The catalog lists 10 × 10 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm wall height, internal layout, seams, reinforcement, and final specification in the approved drawing.` },
       { question: 'Are foam cubes included with the inflatable pit?', answer: 'The product listing does not confirm foam cubes or other fill as included. Ask the quotation to state the fill material, quantity, sourcing responsibility, and whether it is a separate supply item.' },
-      { question: 'Which foam-pit research topics match this commercial product?', answer: 'The closest topics include inflatable foam pits and air-play equipment, gymnastics foam-pit equipment, and adult inflatable pits. Children’s ball pits and decorative inflatables are separate intents.' },
+      { question: 'Is this inflatable foam pit supplied with foam cubes or a foam machine?', answer: 'The listing describes an inflatable enclosure and does not confirm foam cubes, a foam machine, or staffing as included. Ask YIC to itemize the enclosure, fill, equipment, and any other requested supply in the quotation.' },
       { question: 'What should a gymnastics venue check before selecting the pit?', answer: 'Review the intended training activity, enclosure dimensions and wall layout, access, landing plan, fill, supervision, inspection, and compatibility with venue-approved procedures.' },
       { question: 'How should a rental or event operator plan transport?', answer: 'Request packed dimensions and gross weight, then check vehicle capacity, crew handling, loading route, storage space, setup access, floor surface, blower, anchoring, and drying or cleaning workflow.' },
       { question: 'What details should I send for a foam-pit quotation?', answer: 'YIC’s minimum order quantity is 1 unit. Send the venue drawing, 10 × 10 m reference, required wall layout, intended activity and fill type, destination, target date, and a list of blower, anchoring, accessories, and packing requirements.' },
@@ -8770,7 +8944,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
   'inflatable-foam-pit-rental': {
     keyword: 'inflatable foam pit rental',
     topics: ['Inflatable Foam Pits and Air Play Equipment', 'Gymnastics Foam Pit Equipment', 'Foam Party Equipment and Rentals', 'Inflatable Nightlife and Party Rentals', 'Inflatable Rentals and Bounce Houses'],
-    summary: 'This project-size inflatable foam pit is listed with custom dimensions available. Rental businesses should plan the enclosure and fill as separate scope items, then quote by venue footprint, transport, setup, cleaning, staffing, and event duration; Semrush foam-party rental topics should not imply that foam machines are included.',
+    summary: 'This project-size inflatable foam pit is made to fit the buyer’s site plan. Rental businesses should define the enclosure and fill as separate scope items, then quote around venue footprint, transport, setup, cleaning, staffing and event duration. Confirm whether foam equipment is included in the selected order.',
     detail: {
       productType: 'custom-size inflatable foam pit enclosure for event and venue programs', primaryBuyer: 'event rental companies, gymnastics facilities, FECs, and foam-play operators', purpose: 'The catalog leaves the dimensions project-specific. The page supports commercial purchase and rental-fleet planning for an inflatable enclosure; it does not establish that foam cubes, a foam machine, or event staffing are included.',
       applications: [
@@ -8786,7 +8960,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
     faqs: [
       { question: 'Does the inflatable foam pit rental listing include foam or a foam machine?', answer: 'The product listing describes an inflatable foam-pit enclosure and does not establish that foam cubes, a foam machine, or event staffing are included. Request an itemized scope before booking or purchasing.' },
       { question: 'How do rental businesses determine the pit size?', answer: 'The catalog lists project-specific dimensions. Share the venue footprint, access route, surrounding clearance, activity format, fill, and packed transport limits to establish a workable proposal.' },
-      { question: 'Which rental topics are relevant to this foam pit?', answer: 'Semrush surfaces inflatable foam-pit equipment, gymnastics foam pits, foam-party rentals, nightlife party rentals, and general inflatable rentals. Only the enclosure and separately confirmed equipment belong in this product’s scope.' },
+      { question: 'Does this foam pit quotation include foam equipment?', answer: 'Do not assume that foam machines, foam material or other event equipment are included. Ask YIC for an itemized list confirming the enclosure and each accessory or separately supplied item.' },
       { question: 'What costs and logistics should a rental operator account for?', answer: 'Confirm transport, crew, setup and strike, anchoring, blower, fill or machine scope, cleaning, drying, inspection, storage, staffing, and the duration and location of each event.' },
       { question: 'Can the enclosure be customized for a venue or rental package?', answer: 'The project-specific dimensions allow the buyer to discuss footprint, wall height, access, colors, graphics, and operating layout. Approve the final drawing and equipment list before production.' },
       { question: 'What should I provide for an inflatable foam-pit quotation?', answer: 'YIC’s minimum order quantity is 1 unit. Send the site plan, event schedule, desired footprint, intended fill and activity, whether equipment or staffing is needed, destination, and transport, setup, cleaning, and packing details.' },
@@ -8811,7 +8985,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
     faqs: [
       { question: 'What dimensions and material are listed for this Pokémon bounce house?', answer: `The catalog lists 5 × 5.5 × 4 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm these references and construction details against the approved drawing.` },
       { question: 'Does this Pokémon-themed model include a slide or ball pit?', answer: 'The catalog category alone does not confirm those features. Check the product photographs and approved drawing, and ask the quote to list every included play section.' },
-      { question: 'Which Semrush themes are useful for this product page?', answer: 'Relevant themes include Pokémon-themed inflatable bouncers, party accessories, inflatable bounce houses and events, rentals, and ball-pit bounce houses. Toy products and unrelated licensed decor do not establish this model’s configuration.' },
+      { question: 'What should buyers verify about the themed artwork?', answer: 'Confirm the approved artwork and any required usage authorization for the destination market. Use the selected model drawing to verify the play sections and features included.' },
       { question: 'Can a rental operator use Pokémon character artwork?', answer: 'Confirm the right to use the requested character artwork in the intended territory and obtain approval before production. YIC should work from approved files and a confirmed rights brief.' },
       { question: 'How should a rental company assess the model for its fleet?', answer: 'Compare the 5 × 5.5 × 4 m reference, actual play layout, venue access, transport, setup, cleaning, storage, anchoring, blower, and customer demand for character-themed bookings.' },
       { question: 'What information belongs in the quotation request?', answer: 'YIC’s minimum order quantity is 1 unit. Send the site plan, intended use, confirmed play features, destination, delivery date, approved artwork and rights status, plus blower, anchoring, accessories, and packing requirements.' },
@@ -8820,7 +8994,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
   'inflatable-foam-pit': {
     keyword: 'inflatable foam pit',
     topics: ['Inflatable Foam Pits and Air Play Equipment', 'Gymnastics Foam Pit Equipment', 'Adult Inflatable Ball Pits', 'Inflatable Party Supplies', 'Inflatable Dome Bubbles'],
-    summary: 'This inflatable foam pit is listed as a 5 × 5 m commercial PVC enclosure. Distinguish it from children’s ball pits and specify whether foam, padding, or other fill is supplied; buyers should evaluate the intended activity, enclosure access, fill depth, supervision, and facility fit.',
+    summary: 'This inflatable enclosure is designed for foam-pit activity areas. Confirm whether foam, padding, or other fill is included, and review access, fill depth, supervision, and venue fit before ordering.',
     detail: {
       productType: '5 × 5 m inflatable foam-pit enclosure', primaryBuyer: 'gymnastics and activity facilities, FECs, commercial event operators, and rental businesses', purpose: 'The catalog lists a 5 × 5 m enclosure in commercial-grade 0.55 mm PVC. The listing does not confirm foam fill or a gymnastics landing system, so the planned activity and any fill must be agreed separately.',
       applications: [
@@ -8837,7 +9011,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'What size is listed for this inflatable foam pit?', answer: `The catalog lists 5 × 5 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm wall height, internal area, and entry layout in the approved drawing.` },
       { question: 'Does the product include foam blocks or gymnastics padding?', answer: 'The listing confirms the inflatable pit structure but does not specify foam blocks, padding, or a landing system as included. Ask for each fill or accessory to be listed separately.' },
       { question: 'How does this product differ from an inflatable ball pit?', answer: 'The catalog identifies it as a foam-pit enclosure. Children’s ball-pit search themes do not establish the fill, user group, or activity for this model; specify the intended use and supplied contents.' },
-      { question: 'Which research themes help buyers evaluate an inflatable foam pit?', answer: 'The closest Semrush themes include inflatable foam pits, gymnastics foam-pit equipment, adult inflatable pits, and inflatable party supplies. The page should explain enclosure, fill scope, facility use, and operating logistics.' },
+      { question: 'How should a venue plan an inflatable foam pit?', answer: 'Plan the approved footprint, intended user group, access, supervision position, cleaning, drying and storage. Confirm the enclosure, fill and any other equipment as separate line items in the quotation.' },
       { question: 'What should a venue verify before installation?', answer: 'Check the footprint, wall height, entry, access, activity and fill, supervision, clear zones, anchoring, blower, cleaning, inspection, and the venue’s approved operating procedures.' },
       { question: 'What should I send for a 5 × 5 m foam-pit quote?', answer: 'YIC’s minimum order quantity is 1 unit. Provide the venue plan, activity, fill type and supply responsibility, required wall and entry layout, destination, date, blower, anchoring, accessories, and packing needs.' },
     ],
@@ -8861,7 +9035,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
     faqs: [
       { question: 'What dimensions are listed for this inflatable foam-party pit?', answer: `The catalog lists 5 × 5 × 2.3 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Check the opening, full footprint, access, and surrounding guest area in the site plan.` },
       { question: 'Does this inflatable enclosure include a foam-party machine?', answer: 'The product listing does not establish that a machine, foam solution, staffing, or cleanup service is included. Ask the quotation to itemize the enclosure and any event equipment or services separately.' },
-      { question: 'Which Semrush topics are relevant to a foam-party pit?', answer: 'Relevant themes include inflatable foam pits, foam-party equipment and rentals, big bubble and foam events, and inflatable pits. Those themes support planning the enclosure and event scope without implying that machines or consumables are supplied.' },
+      { question: 'What does the foam-party pit supply scope cover?', answer: 'The supply scope depends on the selected model and written quotation. Confirm whether the enclosure, foam machine, consumables, drainage items and other accessories are included or need to be arranged separately.' },
       { question: 'How should event operators plan cleanup and site use?', answer: 'Confirm the medium and equipment first, then review the surface, water or drainage needs if applicable, access, supervision, venue cleanup procedures, weather exposure, drying, and storage.' },
       { question: 'Can the 5 × 5 m enclosure work in a rental package?', answer: 'It can be evaluated for a rental package by checking the 5 × 5 m reference footprint, 2.3 m height, packing, transport, crew, setup, event duration, cleaning, drying, and the operator’s service scope.' },
       { question: 'What information helps YIC quote this product?', answer: 'YIC’s minimum order quantity is 1 unit. Share the site plan, intended foam or fill format, whether equipment or staffing is needed, event duration, participant flow, destination, date, and blower, anchoring, cleanup, and packing requirements.' },
@@ -8887,7 +9061,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'What dimensions are listed for this commercial inflatable pool?', answer: `The catalog lists 1.5 × 1.5 × 0.4 m and ${'Commercial grade 0.55mm (1000D, 18 OZ) PVC'}. Confirm the interior dimensions, wall height, seams, and final construction in the approved specification.` },
       { question: 'Is this a full-size swimming pool?', answer: 'The listed 1.5 × 1.5 × 0.4 m model is a compact pool component, not a full-size swimming pool. Confirm the intended activity and site fit before ordering.' },
       { question: 'Can it connect to an inflatable water slide?', answer: 'Compatibility is not established by the category alone. Identify the slide model and confirm the landing interface, pool position, water depth, inlet, drainage, and connection in the approved drawing.' },
-      { question: 'Which Semrush pool themes help buyers compare it?', answer: 'The tool shows inflatable pools, pool sets, and above-ground pool topics. These are broad consumer-intent matches; this listing should clarify its compact commercial role and any specific slide or event application.' },
+      { question: 'How does this model differ from a consumer pool?', answer: 'Compare the selected model’s listed dimensions, use and configuration with the intended venue and application. Do not treat consumer pool listings as equivalent commercial equipment; confirm the product-specific specification before ordering.' },
       { question: 'What water and site details should operators plan?', answer: 'Confirm water supply, filling time, drain route, surface, anchoring, access, exit, supervision, cleaning, drying, and local venue rules for the planned use.' },
       { question: 'What information should I send for a pool quotation?', answer: 'Share the site plan, intended pool role, 1.5 × 1.5 × 0.4 m reference, slide model if relevant, water inlet and drain needs, quantity, destination, date, accessories, anchoring, and packing.' },
     ],
@@ -8912,7 +9086,7 @@ const searchConsoleProductResearch: Record<string, SearchConsoleProductResearch>
       { question: 'What size and layout are listed for the inflatable Hungry Hippo game?', answer: 'The catalog lists 12 m and the product reference shows four colored player bays around a central play area. Ask YIC to clarify exactly what the 12 m measurement represents in the approved drawing.' },
       { question: 'How many players does the layout appear to support?', answer: 'The supplied reference shows four player positions. Confirm the intended player count, simultaneous use, round rules, and changeover procedure before planning event throughput.' },
       { question: 'Are balls or launchers included?', answer: 'The listing does not state the included game-piece or launcher scope. Ask the quote to identify the balls or pieces, launcher mechanism, quantities, storage, scoring, and reset process.' },
-      { question: 'Which Semrush topics should this product page address?', answer: 'The closest themes include the Hungry Hungry Hippos game, game launchers, inflatable interactive party games, and carnival rental equipment. This large inflatable event format should be distinguished from tabletop toy versions.' },
+      { question: 'What should buyers confirm about this inflatable game’s play format?', answer: 'Review the model’s play objective, player positions, included game components, setup footprint and supervision needs. Compare the full-size inflatable layout with the intended event program before requesting a quote.' },
       { question: 'How should a rental operator plan the event footprint?', answer: 'Confirm what the 12 m figure measures, then add entry and exit, access, queue, spectators, staff visibility, anchoring, blower, and transport handling to the site plan.' },
       { question: 'What should I send for a Hungry Hippo attraction quote?', answer: 'YIC’s minimum order quantity is 1 unit. Share the venue drawing, intended player format, rules, ball or launcher needs, destination, event date, color or sponsor artwork, blower, anchoring, accessories, and packing requirements.' },
     ],
@@ -8944,7 +9118,11 @@ export function productSemrushResearchTopics(product: Product) {
     ?? bounceHouseSemrushTopics[product.productSlug]
     ?? foodServiceProfiles[product.productSlug]?.researchTopics
     ?? advertisingDisplayProfiles[product.productSlug]?.researchTopics
-    ?? [];
+    // Most catalog models have product-specific copy and FAQ records but no
+    // dedicated keyword-tool row. Attach only the verified category research
+    // cluster so those pages inherit relevant topic coverage without claiming
+    // that Semrush returned an exact-match prompt for every model.
+    ?? categorySemrushTopics(product.category);
 }
 
 function bounceHouseCoreKeyword(product: Product) {
@@ -9037,6 +9215,29 @@ function initializeUniquePrimaryKeywords() {
 // Keep the canonical phrase consistent across visible headings and image labels.
 export function productPrimaryKeyword(product: Product) {
   if (product.productSlug === 'inflatable-connect-4-basketball') return 'outdoor inflatable basketball Connect Four game';
+  const commercialBuyerKeywords: Record<string, string> = {
+    'rocket-bounce-house-rental': 'commercial rocket bounce house',
+    'unicorn-bouncer-with-slide': 'unicorn bounce house with slide for sale',
+    'commercial-bouncy-castle-with-slide': 'commercial bouncy castle with slide',
+    'human-bubble-ball-rental': 'commercial zorb bumper balls',
+    'inflatable-bumper-balls-for-adults-rental': 'adult commercial inflatable bumper balls',
+    'inflatable-climbing-mountain': 'commercial inflatable climbing mountain',
+    'inflatable-soccer-field-for-rent': 'commercial inflatable soccer field for sale',
+    'slip-and-slide-soccer-field-rent': 'inflatable soccer slip and slide',
+    'human-foosball-inflatable-rental': 'commercial human foosball inflatable',
+    'inflatable-dart-board-rental': 'commercial inflatable dart board',
+    'inflatable-boxing-ring-rental': 'commercial inflatable boxing ring',
+    'inflatable-foam-party-pit-rental': 'commercial inflatable foam party pit',
+    'inflatable-axe-throw': 'commercial inflatable axe throwing game',
+    'inflatable-foam-pit-rental': 'commercial inflatable foam pit for sale',
+    'inflatable-candy-land-bubble-foam-pit-rental': 'themed inflatable foam pit for commercial venues',
+    'inflatable-wipeout-obstacle-course-rental': 'commercial inflatable wipeout obstacle course',
+    'tropical-inflatable-water-slide-rental': 'commercial tropical inflatable water slide',
+    'inflatable-sports-games-rentals': 'commercial inflatable sports games',
+    'boxing-ring-inflatable-rentals': 'commercial inflatable boxing ring',
+    'inflatable-boxing-ring-rental': 'inflatable boxing ring for event buyers',
+  };
+  if (commercialBuyerKeywords[product.productSlug]) return commercialBuyerKeywords[product.productSlug];
   const researched = findProductResearch(product);
   if (researched) return researched.keyword;
   if (product.productSlug === 'commercial-inflatable-water-slide-manufacturer') return 'commercial water slide manufacturer';
@@ -9291,6 +9492,8 @@ export function productKeywordVariants(product: Product) {
 
 export function productDisplayTitle(product: Product) {
   if (isAirDancerProfile(product)) return 'Inflatable Air Dancer for Sale';
+  if (product.productSlug === 'inflatable-sports-games-rentals') return 'Commercial Inflatable Sports Games';
+  if (product.productSlug === 'boxing-ring-inflatable-rentals') return 'Commercial Inflatable Boxing Ring';
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return obstacleCourse.displayTitle;
   if (product.productSlug === 'inflatable-pool-tiki-bar') return 'Inflatable Pool Tiki Bar';
@@ -9411,6 +9614,45 @@ function productSeoDifferentiator(product: Product) {
 let baseProductSeoTitles: Map<string, string> | undefined;
 let productSeoTitleCounts: Map<string, number> | undefined;
 
+// Convert slugs written for local hire searches into clear product-sourcing titles.
+// Preserve the model identity while making YIC's factory-supply role explicit.
+const productProcurementTitleOverrides: Record<string, string> = {
+  'inflatable-tiki-bar-for-sale': 'Inflatable Tiki Bar for Sale | Manufacturer | YIC',
+  'inflatable-pool-bar': 'Commercial Inflatable Poolside Bar | Manufacturer | YIC',
+  'inflatable-concession-stand-for-sale': 'Inflatable Concession Stand for Sale | Manufacturer | YIC',
+  'inflatable-christmas-taco-truck': 'Inflatable Christmas Taco Truck Display | Manufacturer | YIC',
+  'inflatable-concession-booth': 'Inflatable Concession Booth Manufacturer | YIC',
+  'blow-up-concession-stand': 'Blow Up Concession Stand | Manufacturer | YIC',
+  'inflatable-kiosk-booth-for-sale': 'Inflatable Kiosk Booth for Sale | Manufacturer | YIC',
+  'inflatable-vendor-booth': 'Inflatable Vendor Booth Manufacturer | YIC',
+  'inflatable-food-truck-for-sale': 'Inflatable Food Truck Display | Manufacturer | YIC',
+  'inflatable-tiki-bar': 'Inflatable Tiki Bar Display | Manufacturer | YIC',
+  'inflatable-cocktail-bar': 'Inflatable Cocktail Bar Display | Manufacturer | YIC',
+  'pop-up-tent-food-truck': 'Inflatable Food Truck Display Manufacturer | YIC',
+  'inflatable-concession-stand': 'Inflatable Concession Stand Manufacturer | YIC',
+  'inflatable-logo-display': 'Custom Inflatable Logo Display Manufacturer | YIC',
+  'inflatable-candy-shop': 'Inflatable Candy Shop Booth Manufacturer | YIC',
+  'inflatable-sports-games-rentals': 'Commercial Inflatable Sports Games Manufacturer | YIC',
+  'boxing-ring-inflatable-rentals': 'Commercial Inflatable Boxing Ring | Manufacturer | YIC',
+  'rocket-bounce-house-rental': 'Rocket Bounce House | Manufacturer | YIC',
+  'unicorn-bouncer-with-slide': 'Unicorn Bounce House with Slide | Manufacturer | YIC',
+  'commercial-bouncy-castle-with-slide': 'Commercial Bouncy Castle with Slide | Factory | YIC',
+  'human-bubble-ball-rental': 'Commercial Zorb Bumper Balls | Factory Supply | YIC',
+  'inflatable-bumper-balls-for-adults-rental': 'Adult Inflatable Bumper Balls | Wholesale Factory | YIC',
+  'inflatable-climbing-mountain': 'Inflatable Climbing Mountain | Commercial Manufacturer | YIC',
+  'inflatable-soccer-field-for-rent': 'Commercial Inflatable Soccer Field | Manufacturer | YIC',
+  'slip-and-slide-soccer-field-rent': 'Inflatable Soccer Slip and Slide | Factory | YIC',
+  'human-foosball-inflatable-rental': 'Human Foosball Inflatable | Factory Supply | YIC',
+  'inflatable-dart-board-rental': 'Inflatable Dart Board | Commercial Game Manufacturer | YIC',
+  'inflatable-boxing-ring-rental': 'Commercial Inflatable Boxing Ring | Factory Supply | YIC',
+  'inflatable-axe-throw': 'Inflatable Axe Throw Game | Commercial Manufacturer | YIC',
+  'inflatable-foam-party-pit-rental': 'Commercial Inflatable Foam Party Pit | YIC',
+  'inflatable-foam-pit-rental': 'Commercial Inflatable Foam Pit | Factory | YIC',
+  'inflatable-candy-land-bubble-foam-pit-rental': 'Themed Inflatable Foam Pit | Manufacturer | YIC',
+  'inflatable-wipeout-obstacle-course-rental': 'Wipeout Inflatable Obstacle Course | Factory | YIC',
+  'tropical-inflatable-water-slide-rental': 'Tropical Inflatable Water Slide | Manufacturer | YIC',
+};
+
 function initializeProductSeoTitles() {
   if (baseProductSeoTitles && productSeoTitleCounts) return;
   baseProductSeoTitles = new Map(products.map((item) => [item.slug, buildProductSeoTitle(item)]));
@@ -9422,10 +9664,12 @@ function initializeProductSeoTitles() {
 }
 
 export function productSeoTitle(product: Product) {
+  const procurementTitle = productProcurementTitleOverrides[product.productSlug];
+  if (procurementTitle) return formatProductSeoTitle(procurementTitle);
   const reviewed = pageMetadata(productPath(product));
-  if (reviewed.title) return reviewed.title;
+  if (reviewed.title) return formatProductSeoTitle(reviewed.title);
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
-  if (refined) return refined.title;
+  if (refined) return formatProductSeoTitle(refined.title);
   initializeProductSeoTitles();
   if (product.productSlug === 'human-bubble-ball-rental'
     || product.productSlug === 'commercial-castle-bounce-house-with-slide'
@@ -9437,20 +9681,20 @@ export function productSeoTitle(product: Product) {
     || product.productSlug === 'blow-up-rock-climbing-wall'
     || product.productSlug === 'inflatable-rock-climbing-wall-for-sale'
     || product.productSlug === 'human-foosball-inflatable-rental') {
-    return buildProductSeoTitle(product);
+    return formatProductSeoTitle(buildProductSeoTitle(product));
   }
   const candidate = baseProductSeoTitles!.get(product.slug) ?? buildProductSeoTitle(product);
   const core = normalizeCoreKeyword(productPrimaryKeyword(product));
   const normalizedCore = normalizedProductText(core);
   const normalizedCandidate = normalizedProductText(candidate);
   if ((productSeoTitleCounts!.get(normalizedCandidate) ?? 0) < 2
-    && normalizedCandidate.includes(normalizedCore)) return candidate;
+    && normalizedCandidate.includes(normalizedCore)) return formatProductSeoTitle(candidate);
 
   const qualifier = productSeoDifferentiator(product);
   const coreWithQualifier = `${core} | ${qualifier}`;
   // A core phrase is more important than a generic suffix. Keep it whole even
   // when the result is slightly longer than the usual desktop title target.
-  return seoTitle(coreWithQualifier.length <= 58 ? coreWithQualifier : core);
+  return formatProductSeoTitle(seoTitle(coreWithQualifier.length <= 58 ? coreWithQualifier : core));
 }
 
 let baseProductMetaDescriptions: Map<string, string> | undefined;
@@ -9491,26 +9735,26 @@ function initializeProductMetaDescriptions() {
 
 export function productMetaDescription(product: Product) {
   const reviewed = pageMetadata(productPath(product));
-  if (reviewed.description) return reviewed.description;
+  if (reviewed.description) return normalizeProductMetaForB2B(product, reviewed.description);
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
-  if (refined) return refined.meta;
+  if (refined) return normalizeProductMetaForB2B(product, refined.meta);
   if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') {
-    return normalizeCustomDimensionWording(buildProductMetaDescription(product));
+    return normalizeProductMetaForB2B(product, normalizeCustomDimensionWording(buildProductMetaDescription(product)));
   }
   if (['blow-up-rock-climbing-wall', 'inflatable-rock-climbing-wall-for-sale', 'human-foosball-inflatable-rental'].includes(product.productSlug)) {
-    return normalizeCustomDimensionWording(buildProductMetaDescription(product));
+    return normalizeProductMetaForB2B(product, normalizeCustomDimensionWording(buildProductMetaDescription(product)));
   }
   initializeProductMetaDescriptions();
   const description = normalizeCustomDimensionWording(finalProductMetaDescriptions!.get(product.slug) ?? buildProductMetaDescription(product));
-  if (!/custom dimensions available/i.test(product.dimensions)) return description;
-  return description
+  if (!/custom dimensions available/i.test(product.dimensions)) return normalizeProductMetaForB2B(product, description);
+  return normalizeProductMetaForB2B(product, description
     .replace(/\s*(?:project-specific (?:size|dimensions)|custom dimensions)(?=[,.]|$)/gi, '')
     .replace(/([.!?]),\s*/g, '$1 ')
     .replace(/([.!?])\1+/g, '$1')
     .replace(/\s+([,.])/g, '$1')
     .replace(/\s+/g, ' ')
     .replace(/[,.\s]+$/g, '')
-    .trim();
+    .trim());
 }
 
 const productApplications: Record<string, string> = {
@@ -10048,7 +10292,7 @@ function bounceHouseProductProfile(product: Product): Omit<DetailContent, 'templ
     : /white|wedding|luxury/.test(searchable) && !features.length
     ? `The ${coreKeyword} uses white event styling as a clean visual backdrop for weddings, receptions, brand events, and family venues; buyers can coordinate its footprint and artwork with the wider event design.`
     : isCombo
-      ? `The ${coreKeyword} combines ${theme} with ${playFeatures} to create active play and a recognizable themed focal point; the final feature list should follow the supplied product image and approved drawing.`
+      ? `The ${coreKeyword} pairs ${theme} with ${playFeatures} for commercial event and venue programs. Confirm the exact play features and supplied accessories for this model in the written specification.`
       : features.length
         ? `The ${coreKeyword} pairs ${theme} and ${playFeatures} with an enclosed bounce area for supervised family entertainment, school programs, and event venues; confirm the arrangement against the approved model layout.`
         : `The ${coreKeyword} uses ${theme} to create a recognizable bounce area for supervised family entertainment, school programs, and event venues; confirm any additional play feature only when it appears in the approved model layout.`;
@@ -10090,7 +10334,11 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
   if (!['Advertising Inflatable', 'Inflatable Games', 'Inflatable Slide', 'Inflatable Tent', 'Inflatable Theme Park'].includes(product.category)) return undefined;
   const searchable = `${product.title} ${product.sourceName} ${product.productSlug}`.toLowerCase();
   const title = product.title.trim();
-  const displayTitle = title.replace(/\s+display$/i, '');
+  const displayTitle = title
+    .replace(/\s+display$/i, '')
+    .replace(/\s+(?:for sale|for rent|rentals?|manufacturer|supplier|factory(?:-direct)?|wholesale)$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   const isSlide = product.category === 'Inflatable Slide';
   const isTent = product.category === 'Inflatable Tent';
   const isAdvertising = product.category === 'Advertising Inflatable';
@@ -10105,16 +10353,16 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
               : /bungee/.test(searchable) ? 'lane count, elastic-line arrangement, start and finish, and player rotation'
                 : /boxing|joust|gladiator/.test(searchable) ? 'participant zones, protective boundary, accessories, and supervised turns'
                   : /foam/.test(searchable) ? 'contained foam-play area, access, clean-up, and drainage or dry-use plan'
-                    : `the activity layout and play rules for ${title}`;
+                    : 'supervised group activities using the listed game layout';
   const purpose = isAdvertising
     ? `The ${displayTitle} display gives campaign teams a recognizable visual landmark for retail promotions, exhibitions, public events, and brand activations. Confirm its viewing direction, artwork, site exposure, blower or power needs, and anchoring for the campaign.`
     : isThemePark
       ? `The ${title} is planned as a themed play destination for a venue or event project. Match its visible modules, guest route, access points, height clearance, staffing, and supervision plan to the available site.`
     : isSlide
-    ? `The ${title} format is presented as a ${isWetSlide ? 'water-play' : 'dry-play'} slide attraction. Buyers should plan the approach, run-out or landing area, height clearance, queue, and water interface only where the approved model requires it.`
+    ? `The ${displayTitle} is a ${isWetSlide ? 'water-play' : 'dry-play'} slide model for commercial buyers planning venue or event equipment. Use the catalog footprint and approved drawing to plan the approach, landing area, queue, height clearance, and water interface where applicable.`
     : isTent
       ? `The ${title} format creates a project-specific shelter or display space. Match its footprint, entrance orientation, interior use, branding area, anchoring, and installation conditions to the actual venue plan.`
-      : `The ${title} is a commercial inflatable game format organized around ${activity}. Define the player sequence, accessory compatibility, scoring or operating rules, and staff position for the intended venue before production.`;
+      : `The ${displayTitle} gives commercial buyers an inflatable format for ${activity}. Match participant flow, game rules, compatible accessories, and operator position to the intended venue before confirming the order.`;
   const buyers = isAdvertising ? 'brand activation agencies, exhibition contractors, retail campaign teams, and event producers'
     : isThemePark ? 'theme parks, family entertainment centers, malls, resorts, and project integrators'
     : isSlide ? 'family entertainment centers, distributors, resorts, event venues, and commercial fleet operators'
@@ -10152,7 +10400,7 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
     };
   }
   if (product.productSlug === 'inflatable-pool-bar') {
-    const purpose = 'This inflatable pool bar is a commercial event display for poolside hospitality themes, rental packages, and branded activations. It is an inflatable structure, not a floating bar or a complete beverage-service installation; buyers should confirm counter layout, access, anchoring, and included equipment against the approved drawing.';
+    const purpose = 'YIC manufactures this inflatable poolside bar display for resorts, event producers, brands and rental equipment businesses to purchase. Plan the service layout, access and anchoring for the venue, and confirm equipment included in the approved order.';
     return {
       ...base,
       productType: 'commercial inflatable poolside bar display',
@@ -10197,7 +10445,7 @@ function namedCatalogProfile(product: Product): Omit<DetailContent, 'template'> 
       `Approve the material (${product.material}), dimensions, artwork, colorway, accessories, blower or power arrangement, and export packing in the production drawing`,
     ],
     customization: [
-      isAdvertising ? 'Display profile, viewing direction, logo location, campaign panels, and lighting coordination' : isThemePark ? 'Play modules, theme treatment, guest route, entrances, exits, and project footprint' : isSlide ? 'Slide height, lane count, theme, landing area, and wet- or dry-use configuration' : isTent ? 'Footprint, entrance and window positions, interior zoning, lighting coordination, and anchoring details' : `Game-specific layout: ${activity}`,
+      isAdvertising ? 'Display profile, viewing direction, logo location, campaign panels, and lighting coordination' : isThemePark ? 'Play modules, theme treatment, guest route, entrances, exits, and project footprint' : isSlide ? 'Slide height, lane count, theme, landing area, and wet- or dry-use configuration' : isTent ? 'Footprint, entrance and window positions, interior zoning, lighting coordination, and anchoring details' : /soccer|football/.test(searchable) ? 'Field boundary, goal openings, markings, and entry points' : /basketball/.test(searchable) ? 'Hoop position, target layout, shooting line, and scoring format' : /dart|target|toss|throw/.test(searchable) ? 'Target layout, scoring zones, compatible soft-play items, and throwing line' : /volleyball/.test(searchable) ? 'Court boundary, net position, player flow, and play surface' : /billiard|snooker|pool table/.test(searchable) ? 'Playing-area layout, perimeter, and compatible game pieces' : 'Play-zone layout, participant flow, and game-specific accessories',
       'Color palette, printed panels, logo placement, and event or sponsor artwork',
       'Blower or equipment interface, anchoring, repair kit, accessories, storage, and export packing',
     ],
@@ -11473,7 +11721,11 @@ export function productSeoKeywords(product: Product) {
   const researched = findProductResearch(product);
   if (researched) {
     const related = researched.topics.slice(0, 4).map((topic) => topic.toLowerCase());
-    return [...new Set([researched.keyword, `${researched.keyword} manufacturer`, `commercial ${researched.keyword}`, ...related, 'YIC Inflatable Sports'])].join(', ');
+    const commercialVariant = /^commercial\b/i.test(researched.keyword) ? researched.keyword : `commercial ${researched.keyword}`;
+    const keywords = [researched.keyword, `${researched.keyword} manufacturer`, commercialVariant, ...related, 'YIC Inflatable Sports']
+      .map((keyword) => keyword.replace(/\b([a-z]+)\s+\1\b/gi, '$1').trim())
+      .filter((keyword, index, all) => keyword && all.findIndex((candidate) => candidate.toLowerCase() === keyword.toLowerCase()) === index);
+    return keywords.join(', ');
   }
   const obstacleCourse = obstacleCourseProfile(product);
   if (obstacleCourse) return [...obstacleCourse.keywords, `${obstacleCourse.keywords[0]} manufacturer`, `custom ${obstacleCourse.keywords[0]}`, `${obstacleCourse.keywords[0]} for rental`, 'YIC Inflatable Sports'].join(', ');
@@ -12022,7 +12274,7 @@ function buildProductFaqs(product: Product) {
       { question: 'Which material is specified for this all-white castle bounce house?', answer: `The catalog lists ${product.material}. Confirm the material grade, seams, reinforcement, white panel construction, blower interface, anchoring, and included accessories in the approved production specification before ordering.` },
       { question: 'Can rental businesses customize the turret styling or branding?', answer: 'YIC can review the white color treatment, pointed turret profile, approved accent colors, and event or fleet branding. Provide the artwork and use case, then confirm print locations and the final bounce-only layout in the production drawing.' },
       { question: 'Is this white castle configured with a slide or ball pit?', answer: 'No slide or ball pit is visible in the supplied product images, and the listing presents an enclosed bounce unit. Treat it as bounce-only unless YIC confirms a different configuration in the written quotation and approved drawing.' },
-      { question: 'What should I send when requesting a commercial quotation?', answer: `Share your intended rental or venue use, the ${product.dimensions.trim()} reference, access and clearance details, white finish or artwork brief, order quantity, destination, packing needs, and blower or anchoring requirements. Ask the quotation to confirm final dimensions, configuration, material, and included accessories.` },
+      { question: 'Can rental companies buy this commercial white bounce house wholesale from YIC?', answer: `Yes. YIC supplies this catalog model directly from its factory. Share your intended fleet or venue use, the ${product.dimensions.trim()} reference, access and clearance details, white finish or artwork brief, order quantity, and destination to request a model-specific quotation. Ask the written quote to confirm the final configuration and included accessories.` },
     ];
   }
   if (product.productSlug === 'solid-blue-bounce-house') {
@@ -12056,7 +12308,7 @@ function buildProductFaqs(product: Product) {
   }
   if (product.productSlug === 'inflatable-pool-bar') {
     return [
-      { question: 'What is an inflatable pool bar used for in commercial event programs?', answer: `It is a bar-themed inflatable display for poolside hospitality themes, rental packages, and branded activations—not a floating structure. The catalog lists ${product.dimensions.trim()} and ${product.material}; confirm the counter, opening, blower, and included accessories in the approved specification.` },
+      { question: 'What is an inflatable pool bar used for in commercial event programs?', answer: `YIC supplies this bar-themed inflatable display for poolside hospitality and branded events. The catalog lists ${product.dimensions.trim()} and ${product.material}; confirm the counter, opening, blower, and included accessories in the approved specification. The listing does not establish flotation or in-water use.` },
       { question: `How should a buyer plan the ${product.dimensions.trim()} poolside-bar footprint?`, answer: 'Allow extra space beyond the listed reference for the service-facing side, staff, guest queue, blower access, anchoring, entry and exit, and spectator separation. Check the venue plan and delivery route before selecting the final placement.' },
       { question: 'Does the inflatable pool bar float or include a complete beverage station?', answer: 'The product name and image do not establish flotation or a complete operating bar. Confirm separately whether counters, refrigeration, plumbing, power, beverage equipment, or other service accessories are included; do not plan water use unless the factory confirms it in writing.' },
       { question: 'Can the poolside bar display be customized for a rental fleet or brand activation?', answer: 'YIC can review the bar profile, opening layout, color palette, logo placement, and sponsor artwork against the project brief. Send brand files, venue plan, viewing direction, quantity, destination, and delivery timing so the final options can be confirmed.' },
@@ -12111,7 +12363,7 @@ function buildProductFaqs(product: Product) {
     const terms = obstacleCourse.keywords;
     const questions = obstacleCourse.faqQuestions;
     return [
-      { question: questions[0], answer: `${obstacleCourse.purpose} The reference imagery shows ${obstacleCourse.visual}. Related buyer searches include ${terms.slice(1).join(', ')}; confirm the approved obstacle, slide, artwork, and accessory scope in the production specification.` },
+      { question: questions[0], answer: `${obstacleCourse.purpose} Buyers should compare the route, play components, and intended venue against the selected model. Confirm the obstacle and slide scope, artwork, and included accessories in the written specification.` },
       { question: questions[1], answer: `${/custom dimensions available/i.test(product.dimensions) ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} Reserve practical clearance for the entrance, exit, queue, blower, anchoring, staff position, spectator separation, and safe run-off. Confirm the final layout from the actual site plan.` },
       { question: questions[2], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(obstacleCourse.customization)}. Send reference artwork, colors, logo files, target footprint, participant group, venue conditions, quantity, destination, and delivery timing for a project-specific proposal.` },
       { question: questions[3], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final TPU grade, reinforcement, seams, slide surface, netting, blower interface, anchoring, accessories, and included equipment in the approved order specification.` },
@@ -12135,7 +12387,7 @@ function buildProductFaqs(product: Product) {
       ];
     }
     return [
-      { question: questions[0], answer: `${advertisingDisplay.purpose} The reference imagery shows ${advertisingDisplay.visual}. Related buyer searches include ${terms.slice(1).join(', ')}; confirm the approved artwork, accessories, and final operating scope in the production specification.` },
+      { question: questions[0], answer: `${advertisingDisplay.purpose} Compare the intended display, tunnel, or event use with the venue plan. Confirm artwork, accessories, and the final operating scope in the written specification.` },
       { question: questions[1], answer: `${/custom dimensions available/i.test(product.dimensions) ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference.`} Reserve practical clearance for ${isTunnel ? 'the entry and exit route, athletes, spectators, blower, anchoring, and emergency access' : advertisingDisplay.kind === 'logo-display' ? 'the 4 m overall height, viewing distance, visitor photos, blower and any specified power access, anchoring, staff access, and visitor separation' : 'viewing, visitor photos, the blower, anchoring, staff access, and visitor separation'}. Confirm the final layout from the actual site plan.` },
       { question: questions[2], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(advertisingDisplay.options)}. Send reference artwork, preferred colors, logo files, target height or footprint, venue conditions, quantity, destination, and delivery timing for a project-specific proposal.` },
       { question: questions[3], answer: `The catalog lists ${product.material}${product.dimensions ? ` and ${product.dimensions.trim()}` : ''}. Confirm the final fabric grade, seams, printed graphics, base treatment, blower interface, accessories, and included equipment in the approved order specification.` },
@@ -12148,7 +12400,7 @@ function buildProductFaqs(product: Product) {
     const profile = foodServiceProfiles[product.productSlug];
     const questions = profile.faqQuestions;
     return [
-      { question: questions[0], answer: profile.purpose + ' The reference imagery shows ' + profile.visual + '. Related buyer searches include ' + profile.keywords.slice(1).join(', ') + '; confirm the approved blower, artwork, and accessory scope in the final specification.' },
+      { question: questions[0], answer: profile.purpose + ' Confirm the compatible blower, artwork, and included accessories for this model in the written quotation.' },
       { question: questions[1], answer: 'Start with the listed ' + product.dimensions.trim() + ' reference height, then allow clearance for the base, blower, electrical cable protection, viewing direction, access route, secure positioning, and visitor separation. Confirm the final arrangement from the actual site plan.' },
       { question: questions[2], answer: 'The catalog lists ' + product.material + '. Confirm the final fabric weight, stitching, printed artwork, base connection, compatible blower, repair material, and included accessories in the approved order specification.' },
       { question: questions[3], answer: 'Yes. YIC can review project-specific options such as ' + inlineCustomizationCopy(profile.options) + '. Send the target height, character concept, logo files, preferred colors, intended display site, quantity, destination, and delivery timing for a project-specific proposal.' },
@@ -12157,12 +12409,34 @@ function buildProductFaqs(product: Product) {
     ];
   }
   if (foodService) {
+    if (product.productSlug === 'inflatable-tiki-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: 'YIC supplies this tropical-themed inflatable display for commercial hospitality, event and brand-activation buyers, including businesses purchasing equipment for rental fleets. Confirm the intended service or display use and included equipment in the approved order.' },
+        { question: q[1], answer: `Start with the listed ${product.dimensions.trim()} reference and allow additional space for the service side, staff, customer queue, access, blower and anchoring. Check the delivery route and final layout against the venue plan.` },
+        { question: q[2], answer: 'YIC can review logo panels, colors, tropical artwork and service-window presentation for a brand or event. Send artwork, viewing direction, quantity and destination so feasible options can be confirmed in the production drawing.' },
+        { question: q[3], answer: 'Buyers can discuss using the display as a backdrop for beverage presentation or sampling. Confirm the service layout and any separate equipment, utilities and local requirements before planning the activity; the listing does not establish a complete bar installation or flotation.' },
+        { question: q[4], answer: 'Review the surface, access, anchoring, blower placement, cable routing, weather plan, staff and guest circulation, cleaning and storage with the venue and the product instructions before use.' },
+        { question: q[5], answer: `Send the intended use, venue plan, ${product.dimensions.trim()} reference, artwork, service-side layout, equipment interfaces, quantity, destination and requested delivery date. Ask the factory to confirm the final configuration and supplied components.` },
+      ];
+    }
+    if (product.productSlug === 'inflatable-cocktail-bar') {
+      const q = foodService.faqQuestions;
+      return [
+        { question: q[0], answer: 'YIC manufactures this tropical inflatable cocktail-bar display for commercial buyers, including event producers, resorts, beverage brands, distributors and businesses purchasing equipment for their own event or rental fleets. It provides themed counter frontage for hospitality and brand activations. YIC sells the inflatable product; it does not provide local bar rental, bartending or event services.' },
+        { question: q[1], answer: `Use the catalog ${product.dimensions.trim()} reference for the structure, then allow additional room for the service counter, staff, queue, access, blower and anchoring. Confirm the delivery route and event circulation in the site plan.` },
+        { question: q[2], answer: 'The canopy, tiki-mask graphics, bamboo-look panels, palm details, colors and logo placement can be reviewed against the campaign brief. Provide artwork, viewing direction, counter-opening needs and venue layout for confirmation in the production drawing.' },
+        { question: q[3], answer: 'The inflatable display does not itself confirm drink-making equipment, refrigeration, plumbing, electrical connections, glassware or beverages. List any equipment or utility interfaces separately and ask the factory to specify what is included in the order.' },
+        { question: q[4], answer: 'Before use, review access, service-side workflow, guest flow, anchoring, blower placement, cable routing, setup instructions, cleaning, storage and venue rules. Confirm weather and installation limits from the applicable product documentation.' },
+        { question: q[5], answer: `Provide the ${product.dimensions.trim()} catalog reference, intended event or rental-fleet use, site plan, counter and queue layout, branding files, equipment interfaces, quantity, destination, packing and requested delivery date. Have the quotation state the final configuration and included components.` },
+      ];
+    }
     if (product.productSlug === 'inflatable-christmas-taco-truck') {
       const q = foodService.faqQuestions;
       return [
-        { question: q[0], answer: `The catalog title says “Christmas Taco Truck,” while the supplied reference image actually shows a green-and-white concession truck with a large triangular PIZZA roof sign, striped awning, serving counter, and wheel graphics. The listed reference is ${product.dimensions.trim()} in ${product.material}. Approve the intended theme and final artwork rather than assuming the current image is already a taco or Christmas design.` },
+        { question: q[0], answer: `YIC supplies this themed inflatable truck display for commercial holiday events, seasonal promotions and food-brand activations. The listed reference is ${product.dimensions.trim()} in ${product.material}. Confirm the desired food theme, seasonal graphics and service opening in the approved drawing before production.` },
         { question: q[1], answer: `Use ${product.dimensions.trim()} as the structure reference, then add clearance for the roof sign, front counter and customer queue, staff, entrance and exit, blower access, anchoring, delivery route, and spectator separation. Check overhead clearance and the approved placement against the actual event plan.` },
-        { question: q[2], answer: 'The pictured triangular pizza sign can be reviewed for replacement with approved taco, Christmas, or campaign artwork. Provide the exact wording, logo files, color references, and viewing direction; confirm final artwork, opening position, and counter layout in the approved production drawing.' },
+        { question: q[2], answer: 'YIC can review a taco, Christmas or other campaign design for the roof sign and artwork. Provide the wording, logo files, color references and viewing direction; confirm feasible changes, opening position and counter layout in the approved production drawing.' },
         { question: q[3], answer: `This is a themed inflatable event display. The listing and image do not confirm a road vehicle, commercial kitchen, cooking appliances, refrigeration, plumbing, electrical service, food-contact surfaces, or permits. Request any equipment interfaces and accessories as separate line items and confirm venue and local operating requirements.` },
         { question: q[4], answer: 'Before installation, confirm the approved theme and artwork, venue height and access, counter-side workflow, queue, blower and cable position, anchoring, weather exposure, guest separation, and setup instructions. Do not infer food-preparation capability or an operating rating from the truck styling.' },
         { question: q[5], answer: `Send the seasonal or food-brand brief, site plan, the ${product.dimensions.trim()} reference, intended roof-sign artwork, service-opening needs, logo files, blower and anchoring requirements, accessories, quantity, destination, packing, and target delivery date. Ask the quotation to confirm the final printed theme and every included component.` },
@@ -12204,7 +12478,7 @@ function buildProductFaqs(product: Product) {
     if (product.productSlug === 'inflatable-concession-stand-for-sale') {
       const q = foodService.faqQuestions;
       return [
-        { question: q[0], answer: `The pink Snack Corner truck-style booth is a themed inflatable frontage for family days, school fairs, snack promotions, sampling, and supervised event-rental packages. Buyers can use the listed ${product.dimensions.trim()} reference when planning the display and service area; this is not a road vehicle or a complete food truck.` },
+        { question: q[0], answer: `YIC supplies the Snack Corner truck-style inflatable as a themed display for family events, school fairs, snack promotions and sampling. Commercial buyers can use the listed ${product.dimensions.trim()} reference to plan the site and service area. It is an inflatable frontage, not a road vehicle or a fitted food trailer.` },
         { question: q[1], answer: `Start with the catalog ${product.dimensions.trim()} footprint, then reserve space for the service window, counter approach, staff, customer queue, entrance and exit, blower, anchoring, and separation from other event activities. Verify the actual window and interior arrangement against the approved drawing and the venue access route.` },
         { question: q[2], answer: 'The Snack Corner theme can be considered for snack, lemonade, or vendor-style promotions when the actual counter and service workflow fit the event. The product name or artwork does not establish that drink dispensers, refrigeration, food-preparation surfaces, plumbing, power, or permits are included; confirm those needs separately before using it as a service station.' },
         { question: q[3], answer: `The listed structure uses ${product.material}; equipment and operating supplies are not established by that material description. Ask the quotation to specify the blower, anchoring, counter furniture, menu/sign panels, electrical or plumbing interfaces, repair kit, and packing individually. Confirm food-contact requirements, event rules, and any local vending or health approvals with the relevant authority.` },
@@ -12215,11 +12489,11 @@ function buildProductFaqs(product: Product) {
     if (product.productSlug === 'blow-up-concession-stand') {
       const q = foodService.faqQuestions;
       return [
-        { question: q[0], answer: `This model is a green-and-white, pizza-truck-style inflatable concession display with a roof feature, striped awning, and customer-facing opening. It can provide branded frontage for pizza promotions, supervised sampling, festival counters, or event-rental packages; it is not a road vehicle or a complete mobile pizzeria.` },
+        { question: q[0], answer: 'YIC supplies this inflatable concession display to event companies, food brands, venues and rental equipment businesses. Buyers can plan it as branded frontage for sampling, promotions or an event counter; the inflatable structure is not a road vehicle or a fitted mobile kitchen.' },
         { question: q[1], answer: `Use the catalog reference ${product.dimensions.trim()} to plan the structure footprint, then add clearance for the customer-facing window, staff position, queue, entry and exit, blower access, anchoring, nearby vendors, and spectator separation. Confirm the actual opening and counter arrangement from the approved drawing and venue plan before assigning the service flow.` },
-        { question: q[2], answer: 'The pizza roof feature, menu-board area, printed graphics, colors, sponsor logos, and counter-facing presentation can be reviewed for another pizza brand or campaign theme. Send the artwork, viewing direction, service-window preference, and venue layout so the factory can confirm model-specific changes in the production drawing.' },
+        { question: q[2], answer: 'The sign, menu-board area, printed graphics, colors, sponsor logos and counter presentation can be reviewed for a campaign. Send the artwork, viewing direction, service-window preference and venue layout so the factory can confirm feasible changes in the production drawing.' },
         { question: q[3], answer: `The catalog lists ${product.material} and a ${product.dimensions.trim()} reference. Compare those stated specifications, the approved drawing, seams and construction details, blower and anchoring requirements, printed artwork, packing, and order scope. Do not infer a wind rating, food-contact suitability, cooking capability, or regulatory approval from the material description alone; request applicable documentation for the ordered model.` },
-        { question: q[4], answer: 'A party-rental operator can assess this pizza-truck format as a themed frontage for food events, sponsor activations, sampling, or a concession-style package. Before adding it to a fleet, confirm setup and anchoring instructions, included accessories, loading and storage needs, cleaning and inspection routines, service workflow, and whether separate counter equipment or local event approvals are required.' },
+        { question: q[4], answer: 'Before repeat events, review the setup and anchoring instructions, included accessories, loading and storage needs, cleaning and inspection routines, service workflow, and whether additional counter equipment or local event approvals are required.' },
         { question: q[5], answer: 'Include the intended promotion or event use, site plan, customer approach and queue, artwork, requested opening or counter arrangement, blower and anchoring needs, accessories, quantity, destination, packing, and delivery target. The listing does not establish cooking appliances, refrigeration, electrical or plumbing connections, food-service permits, or a complete mobile kitchen, so list any such requirements separately for written confirmation.' },
       ];
     }
@@ -12237,12 +12511,12 @@ function buildProductFaqs(product: Product) {
     if (product.productSlug === 'inflatable-concession-booth') {
       const q = foodService.faqQuestions;
       return [
-        { question: q[0], answer: `YIC manufactures this candy-shop-style inflatable concession booth for event, vendor-display, sampling, and rental-program use. Buyers comparing suppliers should review the actual product images and drawing, the listed ${product.dimensions.trim()} reference, ${product.material}, branding scope, blower and anchoring requirements, packing, destination, and quotation terms. The booth is an inflatable structure, not a complete food-service installation.` },
+        { question: q[0], answer: `YIC manufactures this candy-shop-style inflatable concession booth for commercial buyers including event companies, food brands, venues and rental equipment businesses. For a quotation, compare the listed ${product.dimensions.trim()} reference and ${product.material} with the venue plan, branding, anchoring requirements and destination. The inflatable booth is not a complete food-service installation.` },
         { question: q[1], answer: `The catalog specification for this model is ${product.dimensions.trim()} and ${product.material}. Keep those listed product details as the comparison baseline; do not substitute a generic PVC thickness or assume that material alone establishes a wind rating, weather resistance, food-contact suitability, or regulatory approval. Ask YIC for the applicable material and product documentation for the ordered configuration.` },
         { question: q[2], answer: `Plan the ${product.dimensions.trim()} reference footprint plus room for the front service/display opening, staff, visitor queue, entry and exit, blower access, anchoring, and separation from nearby activities. Confirm the serving-window and counter layout from the approved drawing, then check the venue route, surface, utilities, and local event or food-service requirements before assigning an operating role.` },
-        { question: q[3], answer: 'A party-rental operator can assess this candy-shop format as a themed frontage for family events, dessert displays, sampling, or a vendor-style rental package. Before adding it to a fleet, confirm the actual included components, setup and anchoring instructions, transport and storage needs, cleaning method, inspection routine, and whether the intended service activity requires separate equipment or approvals.' },
+        { question: q[3], answer: 'Event companies and rental equipment buyers can assess this candy-shop format for family events, dessert displays and sampling. Before repeat use, review the included components, setup and anchoring instructions, transport and storage needs, cleaning method, inspection routine, and any approvals required for the intended service activity.' },
         { question: q[4], answer: `The candy-shop sign, color palette, striped awning, menu panel, logo artwork, service opening, and counter treatment can be reviewed for a specific food brand or advertising campaign. Send the artwork, viewing direction, intended service/display workflow, and venue plan so the factory can confirm which changes fit this ${product.dimensions.trim()} model and document them in the final drawing.` },
-        { question: q[5], answer: 'The listing describes the inflatable booth; it does not by itself confirm a blower, anchors, counter furniture, cooking or refrigeration equipment, electrical or plumbing connections, food-safety approval, or vending permits. Ask for each required item and interface to be listed in the quotation and approved order specification, and have the venue or relevant authority confirm operating requirements.' },
+        { question: q[5], answer: 'Send the intended use, venue plan, service-window and queue layout, artwork, quantity, destination and required delivery date. Refer to the listed supply package and identify any additional counter furniture, food equipment or utility interfaces needed; confirm local event and food-service requirements with the relevant authority.' },
       ];
     }
     if (product.productSlug === 'inflatable-candy-shop') {
@@ -12259,8 +12533,8 @@ function buildProductFaqs(product: Product) {
     if (product.productSlug === 'inflatable-tiki-bar-for-sale') {
       const q = foodService.faqQuestions;
       return [
-        { question: q[0], answer: `This is an inflatable tiki-themed bar display for event or poolside presentation, not a floating tiki boat. The listed model is ${product.dimensions.trim()} and uses ${product.material}; confirm counter openings, anchoring, and supplied accessories in the approved drawing and order specification.` },
-        { question: q[1], answer: 'Rental businesses can position it as a tropical focal point or hospitality display for poolside parties, resorts, and branded activations. It may fit a portable tiki-bar rental or inflatable pub-and-bar event package when the buyer rents the display as specified; it is not equipment intended to float or function as a complete bar.' },
+        { question: q[0], answer: `This is an inflatable tiki-themed bar display for event or poolside presentation. The listing does not establish use as a floating tiki boat. The listed model is ${product.dimensions.trim()} and uses ${product.material}; confirm counter openings, anchoring, and supplied accessories in the approved drawing and order specification.` },
+        { question: q[1], answer: 'YIC supplies this inflatable structure to commercial buyers, including event companies, resorts, beverage brands and businesses purchasing equipment for rental fleets. Discuss the intended event setting, display position and service layout with the factory before ordering.' },
         { question: q[2], answer: `For outdoor tiki-bar or hut-style event planning, start with the ${product.dimensions.trim()} reference footprint, then add clear space for the service-facing side, staff, guest queue, entry and exit, blower, anchoring, and spectator separation. Confirm actual access and counter arrangement against the venue plan and approved drawing; the listing does not establish a weather rating.` },
         { question: q[3], answer: 'Tiki artwork and event branding can be discussed for a rental fleet or campaign. Share the sign concept, logo files, colors, service-opening preference, target placement, quantity, and delivery destination so the factory can confirm which details fit this model.' },
         { question: q[4], answer: 'The product listing establishes an inflatable display structure, not a complete operating bar. Do not assume that beverages, counters, refrigeration, plumbing, power, or service equipment are included; request each required item and utility interface in writing for confirmation.' },
@@ -12314,7 +12588,7 @@ function buildProductFaqs(product: Product) {
     if (product.productSlug === 'inflatable-cocktail-bar') {
       const q = foodService.faqQuestions;
       return [
-        { question: q[0], answer: `This brown bamboo-look cocktail counter has a thatched-style canopy, three palm features, colorful tiki-mask panels, and a wide front serving area. It creates a themed focal point for cocktail receptions, resort hospitality, beverage launches, and mobile-bar or event-rental packages; it is an inflatable display, not a complete fitted cocktail bar.` },
+        { question: q[0], answer: `This brown bamboo-look cocktail counter has a thatched-style canopy, three palm features, colorful tiki-mask panels, and a wide front serving area. YIC manufactures it as an inflatable event display for commercial purchase by venues, beverage brands, distributors and event or rental-equipment operators. It is a product supply offer, not a local bar-rental or bartending service, and it is not a complete fitted cocktail bar.` },
         { question: q[1], answer: `Plan around the ${product.dimensions.trim()} reference, then provide clear space for the front counter, staff movement, guest queue, entry and exit, blower and anchoring, and the venue's delivery route. For a mobile cocktail-bar package, confirm how the structure will be transported, stored, and positioned at each event.` },
         { question: q[2], answer: 'The thatched canopy, tiki-mask graphics, bamboo-look front panels, palm details, colors, and logo placement can be reviewed against a resort, wedding, or beverage-brand brief. Send the campaign artwork, preferred viewing direction, counter-opening needs, venue plan, quantity, destination, and schedule for factory confirmation.' },
         { question: q[3], answer: 'No drink-making, refrigeration, plumbing, electrical, glassware, or bar equipment is established by the inflatable product listing. If the event plan needs those items or utility interfaces, list them separately and ask the quotation to identify what is included in the inflatable order.' },
@@ -12347,7 +12621,7 @@ function buildProductFaqs(product: Product) {
     const terms = foodService.keywords;
     const questions = foodService.faqQuestions;
     return [
-      { question: questions[0], answer: `${foodService.purpose} The reference imagery shows ${foodService.visual}. Related buyer searches include ${terms.slice(1).join(', ')}; confirm the final service or display scope in the approved production specification.` },
+      { question: questions[0], answer: `${foodService.purpose} Confirm the service or display layout, branding, and included accessories for this model in the written specification.` },
       { question: questions[1], answer: `Start with the listed ${product.dimensions.trim()} reference, then reserve additional room for the service side, customer queue, staff position, entrance and exit, blower, anchoring, packing, and a separated visitor area. Confirm the final layout from the actual venue plan.` },
       { question: questions[2], answer: `It can be planned as a branded event frontage, sampling point, display counter, registration point, merchandise station, or other approved use. The image alone does not confirm food-preparation equipment, utilities, food-safety compliance, or included accessories; these must be defined in the final specification.` },
       { question: questions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(foodService.options)}. Send the reference artwork, preferred colors, logo files, service-window requirements, target footprint, quantity, destination, and delivery timing for a project-specific proposal.` },
@@ -12364,13 +12638,15 @@ function buildProductFaqs(product: Product) {
       `How should buyers plan the ${product.dimensions.trim()} reference footprint?`,
       `Which material is listed for this ${terms[0]}?`,
       `Can the theme, layout, and branding for this ${terms[1] ?? terms[0]} be customized?`,
-      `What wet-use, drainage, and supervision checks should be prepared?`,
+      isWetSlide
+        ? `What wet-use, drainage, and supervision checks should be prepared?`
+        : `What dry-use site, access, and supervision checks should be prepared?`,
       `What information is needed for a ${terms[0]} factory quotation?`,
     ];
     return [
       { question: questions[0], answer: product.productSlug === 'commercial-inflatable-water-slide-manufacturer'
-        ? `${waterSlide.purpose} The reference imagery shows ${waterSlide.visual}. Confirm the exact slide, pool, and accessory scope in the approved specification.`
-        : `${waterSlide.purpose} Related buying searches for this image-led configuration include ${terms.slice(1).join(', ')}. The approved specification should confirm the exact slide, pool, and accessory scope.` },
+        ? 'Yes. YIC manufactures and supplies this catalog model to commercial buyers, including rental businesses, distributors, resorts, and venues. Send the product reference, quantity, destination, and any artwork brief to request a factory quotation. Confirm the final model configuration and included items in writing.'
+        : `${waterSlide.purpose} Confirm whether the selected model includes a landing pool or other water-play components, and verify the exact slide and accessory scope in the written specification.` },
       { question: questions[1], answer: `Start with the listed ${product.dimensions.trim()} reference, then allow practical clearance for the entry, exit, queue, ${isWetSlide ? 'landing or pool area, blower, anchoring, water supply, drainage' : 'slide run-out, blower, anchoring, access route'}, operator position, and spectator separation. Confirm the final layout from the actual site plan.` },
       { question: questions[2], answer: `The catalog lists ${product.material}. Confirm the final material grade, thickness, reinforcement, seams, slide surface, valves, water connection, accessories, and included equipment in the approved production specification.` },
       { question: questions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(waterSlide.customizationFocus)}. Send reference artwork, preferred colors, logo files, site footprint, water and drainage plan, quantity, and destination for a project-specific proposal.` },
@@ -12404,7 +12680,7 @@ function buildProductFaqs(product: Product) {
   if (newWaterPark) {
     const customDimensions = /custom dimensions available/i.test(product.dimensions);
     return [
-      { question: newWaterPark.faqQuestions[0], answer: `The reference imagery shows ${newWaterPark.visual}. Related buying searches for this configuration include ${newWaterPark.keywords.slice(1).join(', ')}. The quoted scope should confirm the exact included sections, accessories, and final configuration.` },
+      { question: newWaterPark.faqQuestions[0], answer: `${newWaterPark.purpose} Confirm the connected sections, included accessories, water-depth requirements, and final configuration in the written quotation.` },
       { question: newWaterPark.faqQuestions[1], answer: `${customDimensions ? 'Custom dimensions are available.' : `The listed reference size is ${product.dimensions.trim()}.`} Confirm the total footprint, clear area around the pool, access route, water depth, and installation surface in the site drawing.` },
       { question: newWaterPark.faqQuestions[2], answer: `The current catalog lists ${product.material}. Confirm fabric grade, thickness, reinforcement, seams, and component details in the approved production specification before ordering.` },
       { question: newWaterPark.faqQuestions[3], answer: `YIC can review project-specific options such as ${inlineCustomizationCopy(newWaterPark.options)}. Send reference artwork, preferred colors, logo files, target footprint, and quantity for a project-specific proposal.` },
@@ -12416,7 +12692,7 @@ function buildProductFaqs(product: Product) {
   if (newThemePark) {
     const customDimensions = /custom dimensions available/i.test(product.dimensions);
     return [
-      { question: newThemePark.faqQuestions[0], answer: `The reference imagery shows ${newThemePark.visual}. It is positioned as a ${newThemePark.coreKeyword}, with supporting buyer searches such as ${newThemePark.keywords.slice(1).join(', ')}. Confirm the final feature list in the approved specification.` },
+      { question: newThemePark.faqQuestions[0], answer: `${newThemePark.purpose} Compare the layout and play components with the planned venue and intended activity. Confirm the included features in the written specification.` },
       { question: newThemePark.faqQuestions[1], answer: `${customDimensions ? 'Custom dimensions are available.' : `Start with the listed ${product.dimensions.trim()} reference footprint.`} Also plan height clearance, entry and exit, blower space, anchoring, queue, operator position, and a separate spectator area from the actual venue drawing.` },
       { question: newThemePark.faqQuestions[2], answer: `The catalog lists ${product.material}. Confirm the exact TPU grade, reinforcement, seams, valves, printed artwork, accessories, and included equipment in the final production specification.` },
       { question: newThemePark.faqQuestions[3], answer: `Yes. YIC can review project-specific options such as ${inlineCustomizationCopy(newThemePark.options)}. Send reference artwork, preferred colors, logo files, target footprint, user group, quantity, destination, and delivery timing for a project-specific proposal.` },
@@ -12444,8 +12720,11 @@ function buildProductFaqs(product: Product) {
     const terms = interactiveProfile.keywords;
     const customSize = /custom dimensions available/i.test(product.dimensions);
     const searchable = `${product.productSlug} ${product.sourceName} ${product.title}`.toLowerCase();
-    const mechanicalRide = Boolean(mechanicalGameProfiles[product.productSlug]);
-    const mechanismDetails = !mechanicalRide
+    const challengeGame = /(?:unicorn|shark)-challenge-game/.test(product.productSlug);
+    const mechanicalRide = Boolean(mechanicalGameProfiles[product.productSlug]) && !challengeGame;
+    const mechanismDetails = challengeGame
+      ? 'the approved challenge mechanic, player interaction, operator controls if supplied, accessories, and turn or reset rules'
+      : !mechanicalRide
       ? `the original play layout, compatible accessories, player approach and scoring or turn rules for this ${interactiveProfile.productType}`
       : /mechanical-bull|bull-rid|rodeo-bull/.test(searchable)
       ? 'the bull unit, operator control system, ride cycle settings, safety-arena dimensions, entry opening, and emergency-stop arrangement'
@@ -12454,7 +12733,9 @@ function buildProductFaqs(product: Product) {
         : /surfboard|surf-simulator/.test(searchable)
           ? 'the surfboard platform, movement-control system, operator settings, safety-bed dimensions, and participant turn format'
           : 'the themed ride figure, movement mechanism, operator control position, safety-area dimensions, and participant turn format';
-    const operatingChecks = !mechanicalRide
+    const operatingChecks = challengeGame
+      ? `Follow the supplied instructions for this ${interactiveProfile.productType}. Before use, inspect the inflatable, challenge components, anchoring and inflation equipment; keep the player approach and waiting area clear. Match supervision, participant rules and reset procedures to the approved game format.`
+      : !mechanicalRide
       ? `Follow the supplied instructions for this ${interactiveProfile.productType}. Before use, inspect the inflatable, seams, anchoring, inflation equipment and original game accessories; keep the player approach, exit and waiting area clear. Match the participant rules, supervision and reset procedure to the original play format.`
       : /mechanical-bull|bull-rid|rodeo-bull/.test(searchable)
       ? 'Follow the approved operator instructions for the bull control system and ride settings. Before each session, inspect the bull, arena, entry area, emergency stop, power connections, and clear spectator perimeter; use trained supervision and the site-specific participant rules.'
@@ -12518,7 +12799,7 @@ function buildProductFaqs(product: Product) {
   if (product.category === 'Bumper Ball') {
     const terms = bumperBallKeywordSet(product);
     return [
-      { question: `What is the ${name} model designed for?`, answer: `${content.purpose} Related buyer searches include ${terms[0]}, ${terms[1]}, ${terms[2]}, and ${terms[3]}.` },
+      { question: `What is the ${name} model designed for?`, answer: `${content.purpose} Match the selected size and activity format to the participant group, playing surface, supervision plan, and venue rules before ordering.` },
       { question: `How do I choose the right bumper-ball size?`, answer: `Use the listed ${product.dimensions.trim()} as the starting reference, then confirm participant age, body fit, activity format, playing surface, and local venue rules before ordering.` },
       { question: `Can this model be used for bubble soccer or zorb activities?`, answer: `The product format is intended for supervised group recreation. Confirm whether the approved application is bubble soccer, zorb-style play, youth activity, or another format, along with the required surface and operating procedures.` },
       { question: `Can YIC customize colors, logos, or quantities?`, answer: `Yes. YIC can review color combinations, team identification, printed branding, ball diameter, quantity, accessories, repair support, and packing requirements for a commercial program.` },
@@ -12867,18 +13148,51 @@ function buildProductFaqs(product: Product) {
     },
   ];
   return [
-    { question: `Which material is specified for the ${name} model?`, answer: `The listed material is ${product.material}. Confirm the final material, reinforcement, seam treatment, and component details for this model against your application, size, and destination market before production.` },
+    { question: `Which material is specified for the ${name} model?`, answer: `The catalog lists ${product.material} for this model. If your intended use or destination has a specific material or construction requirement, include it in the RFQ and ask the factory to confirm how the quoted configuration addresses it.` },
     ...productSpecificFaqs,
     { question: `What should I send for a quote and pre-shipment confirmation for ${name}?`, answer: `Send the model name, estimated quantity, destination country and city, intended use, target delivery date, and these project details: ${content.quoteItems.join('; ').toLowerCase()}. Before shipment, YIC can confirm the approved specification, production checks, inflation or appearance inspection where applicable, packing details, accessories, and applicable product or destination-market documents.` },
     deliveryFaq,
   ];
 }
 
-function normalizeProductFaqWording(faqs: Array<{ question: string; answer: string }>) {
+function normalizeProductFaqWording(faqs: Array<{ question: string; answer: string }>, product?: Product) {
+  const cleanName = product
+    ? productDisplayTitle(product).replace(/\b(?:for sale|for rent|rentals?|manufacturer|supplier|factory supply)\b/gi, '').replace(/\s+/g, ' ').trim()
+    : '';
+  if (!cleanName) return faqs;
+  const modelReference = cleanName ? `the ${cleanName} model` : 'this model';
   return faqs.map((faq) => ({
     ...faq,
-    question: normalizeCustomDimensionWording(faq.question),
-    answer: normalizeCustomDimensionWording(faq.answer),
+    question: normalizeCustomDimensionWording(faq.question)
+      .replace(/^What should I include in a (.+?) (?:quotation|quote) request\?$/i, `What details should I send to request a factory quote for ${modelReference}?`)
+      .replace(/^What information is needed for a (.+?) factory quotation\?$/i, `What information should I send for a factory quote for ${modelReference}?`)
+      .replace(/^What details should I send to request a factory quote for this model\?$/i, `What details should I send to request a factory quote for ${modelReference}?`)
+      .replace(/^What does repeated rental operation require for a (.+?)\?$/i, `What should a rental operator plan for repeated use of ${modelReference}?`)
+      .replace(/^How do I choose the right bumper-ball size\?$/i, `How do I choose the right size for ${cleanName}?`)
+      .replace(/^Can this model be used for bubble soccer or zorb activities\?$/i, `Can ${cleanName} be used for bubble soccer or zorb activities?`)
+      .replace(/^Can YIC customize colors, logos, or quantities\?$/i, `Can YIC customize the ${cleanName} with our colors or logo?`)
+      .replace(/^What should a rental operator plan for repeat sessions\?$/i, `What should a commercial operator plan for repeated use of ${modelReference}?`)
+      .replace(/^What information should I send for a bumper-ball quotation\?$/i, `What information should I send for a ${cleanName} factory quote?`)
+      .replace(/^How can commercial buyers plan this model for their venue\?$/i, `How should a commercial buyer plan ${cleanName} for a venue?`)
+      .replace(/^Which material is specified for this model\?$/i, `Which material is specified for the ${cleanName} model?`)
+      .replace(/^Can the layout and branding be customized\?$/i, `Can the ${cleanName} layout and branding be customized?`)
+      .replace(/^What site and setup details should I prepare\?$/i, `What site and setup details should I prepare for ${cleanName}?`)
+      .replace(/^What information is needed for a factory quote\?$/i, `What information should I send for a ${cleanName} factory quote?`)
+      .replace(/^What keywords and information should I include in a quotation request\?$/i, `What should I send to request a factory quote for ${modelReference}?`)
+      .replace(/^How can .+? fit a .+? program\?$/i, `How can commercial buyers plan ${modelReference} for their venue?`)
+      .replace(/\b(this|the)\s+(.+?)\s+for sale(?=\s+(?:designed|model|quote))/gi, '$1 $2'),
+    answer: normalizeCustomDimensionWording(faq.answer)
+      // Search phrases belong in internal research notes, not customer-facing
+      // FAQs. Several keyword-set lookups are intentionally empty, which used
+      // to render the broken copy “positioned around .” on product pages.
+      .replace(/\bThis model is positioned around\s*[^.]*\.?/gi, `For ${modelReference}, share the exact product link and project requirements.`)
+      .replace(/\bThe model is positioned around\s*[^.]*\.?/gi, `For ${modelReference}, share the exact product link and project requirements.`)
+      .replace(/\s*Related (?:buyer |buying |product )?searches include[^.]*\.?/gi, '')
+      .replace(/\s*The approved specification should confirm the exact slide, pool, and accessory scope\.?/gi, '')
+      .replace(/\bfit a (?:an?\s+)?inflatable\b/gi, 'support commercial use of the inflatable')
+      .replace(/\bfor commercial event programs, sports events, and group entertainment\b/gi, 'for sports events, festivals, and supervised group activities')
+      .replace(/\bto for commercial event programs\b/gi, 'for commercial event programs')
+      .replace(/\bfor for commercial event programs\b/gi, 'for commercial event programs'),
   }));
 }
 
@@ -12894,7 +13208,7 @@ function initializeProductFaqs() {
   });
 }
 
-export function productFaqs(product: Product) {
+function buildProductFaqsForPage(product: Product) {
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
   if (refined) return refined.faqs;
   const researched = findProductResearch(product);
@@ -13001,4 +13315,8 @@ export function productFaqs(product: Product) {
     { question: `What is the minimum order quantity for ${name}?`, answer: `YIC’s minimum order quantity is 1 unit. Final pricing, specifications, accessories, production timing, and shipping are confirmed for the selected configuration and destination.` },
     ...faqs,
   ];
+}
+
+export function productFaqs(product: Product) {
+  return normalizeProductFaqWording(buildProductFaqsForPage(product), product);
 }

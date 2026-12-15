@@ -1,7 +1,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { Script } from 'node:vm';
-import { categories, categoryImageAlt, categoryPath, categorySeoProfile, hasCuratedProductGalleryImageAlt, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPrimaryKeyword, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
+import { categories, categoryImageAlt, categoryPath, categorySeoProfile, hasCuratedProductGalleryImageAlt, products, productCardDescription, productCatalogSearchText, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productFaqs, productGalleryImageAlt, productHasRentalSearchIntent, productHeadingTitle, productImageAlt, productImageKeyword, productKeyFeatures, productLeadTimeProfile, productManufacturerSupplyNote, productMetaDescription, productOrderConfirmation, productPath, productPrimaryKeyword, productSeoKeywords, productSeoTitle, sanitizeB2BCopy, sanitizeNonRentalB2BCopy } from '../src/data/site.ts';
 import { blogArticles, blogTopicClusters, getRelatedBlogArticles } from '../src/data/blog.ts';
 import { buyerQuestionArticles as procurementQuestionArticles } from '../src/data/buyer-question-articles.ts';
 import { getBuyerGuideProfile } from '../src/data/buyer-guides.ts';
@@ -32,6 +32,32 @@ const responseHeadersSource = await readFile(path.resolve('public/_headers'), 'u
 const bounceHouseGuideSource = await readFile(path.resolve('src/pages/inflatable-bounce-house-guide/index.astro'), 'utf8');
 const waterSlideSpaceGuideSource = await readFile(path.resolve('src/pages/inflatable-water-slide-space-requirements/index.astro'), 'utf8');
 const productPageSource = await readFile(path.resolve('src/pages/products/[category]/[product].astro'), 'utf8');
+const productCatalogPaginationSource = await readFile(path.resolve('src/pages/products/page/[page].astro'), 'utf8');
+const categoryPaginationSource = await readFile(path.resolve('src/pages/products/[category]/page/[page].astro'), 'utf8');
+const sitemapSource = await readFile(path.resolve('src/pages/sitemap.xml.ts'), 'utf8');
+const coreSitemapPaths = [
+  '/', '/products/', '/about/', '/about/manufacturer-profile/', '/factory-evidence/',
+  '/case-studies/', '/commercial-inflatable-buyer-index/', '/commercial-inflatable-buyer-index/methodology/',
+  '/contact/', '/blog/', '/inflatable-bounce-house-guide/', '/inflatable-water-slide-space-requirements/',
+  '/faq/', '/shipping/',
+];
+const indexableSitePaths = [
+  ...coreSitemapPaths,
+  ...caseStudyCards.map((caseStudy) => `/case-studies/${caseStudy.id}/`),
+  ...blogArticles.map((article) => `/blog/${article.slug}/`),
+  ...categories.map((category) => categoryPath(category)),
+  ...products.map((product) => productPath(product)),
+];
+if (!sitemapSource.includes("...caseStudyCards.map((caseStudy) => `/case-studies/${caseStudy.id}/`)")
+  || !sitemapSource.includes("...blogArticles.map((article) => `/blog/${article.slug}/`)")
+  || !sitemapSource.includes('...categories.map((category) => categoryPath(category))')
+  || !sitemapSource.includes('...products.map((product) => productPath(product))')
+  || coreSitemapPaths.some((url) => !sitemapSource.includes(`'${url}'`))) {
+  failures.push('Canonical sitemap must include the core indexable pages and every case study, buyer guide, category, and product URL');
+}
+if (new Set(indexableSitePaths).size !== indexableSitePaths.length) {
+  failures.push('Canonical sitemap source data contains duplicate indexable page URLs');
+}
 const analyticsApiSource = await readFile(path.resolve('functions/api/analytics.ts'), 'utf8');
 const inquiryEventsReceiverSource = await readFile(path.resolve('google-apps-script/YICInquiryEvents.gs'), 'utf8');
 if (!productPageSource.includes('const customerFacingDimensions =')
@@ -71,6 +97,13 @@ duplicates('Primary keywords', products.map(productPrimaryKeyword));
 duplicates('Product H1 titles', products.map(productHeadingTitle));
 duplicates('SEO titles', products.map(productSeoTitle));
 duplicates('Meta descriptions', products.map(productMetaDescription));
+for (const product of products) {
+  if (/^[a-z]/.test(productSeoTitle(product))) failures.push(product.productSlug + ': product SEO title starts with a lowercase word');
+}
+if (!productCatalogPaginationSource.includes('More Commercial Inflatable Models — Page {page}')
+  || !categoryPaginationSource.includes('More {category.name} Models — Page {page}')) {
+  failures.push('Every noindex catalog pagination page must identify its page number in the visible H1');
+}
 duplicates('Product lead descriptions', products.map((product) => sanitizeB2BCopy(product, productDescription(product))));
 duplicates('Product image ALT descriptions', products.map(productImageAlt));
 
@@ -281,6 +314,13 @@ if (connectFourRedirectIndex < 0
 if (/complete compliance documents|without distributor markups|genuine 0\.55\s*mm|certified anchor D-rings|high-frequency heat-sealed internal baffles/i.test(homePageSource)) {
   failures.push('Homepage contains a broad material, certification, construction, or price claim that is not scoped to a confirmed product');
 }
+if (!/title="Commercial Inflatable Equipment Manufacturer \| YIC"/.test(homePageSource)
+  || !/<h1>Commercial Inflatable Equipment Manufacturer for Rental Businesses<\/h1>/.test(homePageSource)
+  || !/commercial inflatable equipment for rental businesses/i.test(homePageSource)
+  || !/Factory Direct/.test(homePageSource)
+  || !/rental companies to purchase as business equipment/i.test(homePageSource)) {
+  failures.push('Homepage must distinguish YIC as the factory manufacturer and supplier to rental-business buyers, including in its SEO title and H1');
+}
 if (!/name="Destination"/.test(contactPageSource) || !/name="Timeline"/.test(contactPageSource)) {
   failures.push('Inquiry form is missing structured destination or delivery-timing fields used in the submitted message');
 }
@@ -399,6 +439,7 @@ for (const product of products) {
   const primaryKeyword = productPrimaryKeyword(product);
   const heading = productHeadingTitle(product);
   const meta = productMetaDescription(product);
+  const structuredKeywords = productSeoKeywords(product);
   const leadDescription = sanitizeB2BCopy(product, productDescription(product));
   const faqs = productFaqs(product);
   const leadTime = productLeadTimeProfile(product);
@@ -434,6 +475,12 @@ for (const product of products) {
   const faqText = faqs.map((faq) => `${faq.question} ${faq.answer}`).join(' ');
   const faqInputText = JSON.stringify(faqs);
   if (/[.!?]{2,}/.test(faqText)) failures.push(product.slug + ': product FAQ contains repeated sentence punctuation');
+  if (faqs.some((faq) => /\b(?:for this model\?|Can this model be used for bubble soccer|How do I choose the right bumper-ball size\?|Can YIC customize colors, logos, or quantities\?|What should a commercial operator plan for repeated use of this model\?|Can  be used|for a  factory quote)\b/i.test(faq.question))) {
+    failures.push(product.slug + ': product FAQ question is generic, unpersonalized, or has a missing model name');
+  }
+  if (faqs.some((faq) => /\b(?:positioned around\s*\.|what keywords and information|related (?:buyer |buying )?searches include|search intent|keyword research)\b/i.test(faq.question + ' ' + faq.answer))) {
+    failures.push(product.slug + ': product FAQ contains internal keyword-planning language or an empty keyword list');
+  }
   const visibleProductText = [
     leadDescription,
     detail.productType,
@@ -463,6 +510,9 @@ for (const product of products) {
   if (/\b(?:search intent|search focus|search listing|lead the page'?s search|target keyword strategy)\b/i.test(visibleProductText)) {
     failures.push(product.slug + ': generated product-page copy contains internal SEO-planning language');
   }
+  if (/\b(?:related (?:buyer|buying|product )?searches include|related buyer terms include|supporting buyer searches|buyers researching this format|search interest spans|this listing is positioned for buyers searching|final feature list should follow|image-led configuration)\b/i.test(visibleProductText)) {
+    failures.push(product.slug + ': visible product copy exposes keyword-research phrasing or editorial instructions');
+  }
   if (product.productSlug === 'white-bounce-house-with-double-slide') {
     const buyerFacingProductCopy = [leadDescription, ...detail.applications.map((item) => item.text), ...features, cardDescription, catalogSearchText].join(' ');
     if (!/\b(?:built-in|includes|with)\b[^.]{0,80}\bball pit\b/i.test(buyerFacingProductCopy)) {
@@ -478,6 +528,7 @@ for (const product of products) {
     failures.push(product.slug + ': generated product-page text claims TPU although the catalog lists ' + product.material);
   }
   if (!primaryKeyword || !heading || !meta) failures.push(product.slug + ': missing a public SEO field');
+  if (/\bcommercial\s+commercial\b/i.test(structuredKeywords)) failures.push(product.slug + ': product structured-data keywords repeat the commercial qualifier');
   if (meta.length > 158) failures.push(product.slug + ': product meta description exceeds 158 characters');
   if (meta.startsWith('YIC manufactures commercial inflatables for ')) {
     failures.push(product.slug + ': product meta description falls back to generic catalog wording');
@@ -500,6 +551,8 @@ for (const product of products) {
   if (grammarIssue) failures.push(product.slug + ': generated copy contains malformed phrase “' + grammarIssue[0] + '”');
   const reviewAdjustIssue = visibleProductText.match(/\breview(?:\s+the)?\s+adjust\b/i);
   if (reviewAdjustIssue) failures.push(product.slug + ': generated product output contains malformed phrase “' + reviewAdjustIssue[0] + '”');
+  const customizationGrammarIssue = visibleProductText.match(/\bCustomization options include (?:adjust|review|confirm|plan|specify|add|include|choose|select|check|send|provide)\b/i);
+  if (customizationGrammarIssue) failures.push(product.slug + ': generated product output contains an imperative after “Customization options include”');
   if (/\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?m\s+m\b/i.test(product.dimensions)) failures.push(product.slug + ': dimensions contain a duplicated unit');
   if (!/custom dimensions available/i.test(product.dimensions) && /\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?\s*x\s*\d+(?:\.\d+)?\s*m\b/i.test(product.dimensions)
     && !/^\d+(?:\.\d+)?\s+x\s+\d+(?:\.\d+)?\s+x\s+\d+(?:\.\d+)?\s+m$/i.test(product.dimensions.trim())) {
@@ -540,9 +593,18 @@ if (whiteBounce) {
 }
 
 for (const article of blogArticles) {
+  if (/\b(?:semrush|keyword research|search results?|search intent|target keyword|prompt research|related searches|content cluster)\b/i.test(JSON.stringify(article))) {
+    failures.push('Blog ' + article.slug + ': customer-facing article data contains research-process language');
+  }
   const profile = getBuyerGuideProfile(article.category);
   if (!profile.decision || profile.checklist.length < 3 || profile.risks.length < 3 || profile.factoryQuestions.length < 3 || profile.faqs.length < 2) {
     failures.push('Blog ' + article.slug + ': missing buyer-guide decision content');
+  }
+}
+
+for (const category of categories) {
+  if (/\b(?:search interest spans|search results?|search intent|target keyword|prompt research|semrush)\b/i.test(JSON.stringify(categorySeoProfile(category.name)))) {
+    failures.push(category.name + ': customer-facing category copy contains keyword-research commentary');
   }
 }
 
@@ -669,6 +731,9 @@ if (spanishWaterSlideGuide?.language !== 'es') failures.push('Spanish water-slid
 for (const caseStudy of caseStudyCards) {
   if (!caseStudy.description || !caseStudy.buyerFocus || !caseStudy.alt) failures.push('Case study ' + caseStudy.id + ': missing citation-ready project detail');
   if (!caseStudy.relatedProductSlug && !caseStudy.relatedCategorySlug) failures.push('Case study ' + caseStudy.id + ': missing related catalog path');
+  const relatedProduct = products.find((product) => product.productSlug === caseStudy.relatedProductSlug);
+  if (caseStudy.relatedProductSlug && !relatedProduct) failures.push('Case study ' + caseStudy.id + ': related catalog product does not exist');
+  if (relatedProduct && /\bfor rent\b/i.test(relatedProduct.title)) failures.push('Case study ' + caseStudy.id + ': related catalog link targets consumer rental intent');
   for (const asset of [caseStudy.image, caseStudy.buyerReference?.image].filter(Boolean)) {
     const pathname = decodeURIComponent(asset.split('?')[0]);
     const assetPath = path.resolve(publicRoot, '.' + pathname);
@@ -690,3 +755,4 @@ if (failures.length) {
 console.log('Verified SEO/GEO release quality for ' + products.length + ' products, ' + blogArticles.length + ' buyer guides and ' + caseStudyCards.length + ' case studies.');
 console.log('Verified 60 category-specific buyer questions across the ten core categories, with dedicated water-park and water-slide FAQs retained.');
 console.log('Checked ' + productGalleryImageCount + ' product gallery images. ' + curatedProductGalleryAltCount + ' have image-specific ALT descriptions.');
+console.log('Verified canonical sitemap route coverage for ' + indexableSitePaths.length + ' indexable pages.');
