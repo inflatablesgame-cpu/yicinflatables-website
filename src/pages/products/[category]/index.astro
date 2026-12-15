@@ -4,6 +4,7 @@ import CategorySearch from '../../../components/CategorySearch.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import Pagination from '../../../components/Pagination.astro';
 import onPageCategories from '../../../data/on-page-categories.json';
+import gscPriorityPages from '../../../data/gsc-priority-50.json';
 import { categoryBuyerSupplements } from '../../../data/priority-followup';
 import { categories, products, categoryImageAlt, categoryPath, publicCategorySlug, categorySeoProfile, categoryBuyingGuide, categoryCustomization, categoryOptionDescription, company, productAbsoluteUrl, productDisplayTitle } from '../../../data/site';
 
@@ -13,8 +14,9 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const profile = categorySeoProfile(category.name);
+const gscPriority = gscPriorityPages[`/products/${Astro.params.category}/` as keyof typeof gscPriorityPages];
 const buyerSupplement = category.name in onPageCategories ? undefined : categoryBuyerSupplements[category.slug];
-const categoryFaqs = [...profile.faq, ...(buyerSupplement?.faqs ?? [])];
+const categoryFaqs = [...profile.faq, ...(buyerSupplement?.faqs ?? []), ...(gscPriority?.faqs ?? gscPriority?.faq ?? [])];
 // Category profiles already distinguish product procurement from local rental
 // services. Preserve their approved wording, including rental-business buyers.
 const categoryCopy = profile;
@@ -32,7 +34,7 @@ const catalogIntroductions: Record<string, string> = {
   'inflatable-water-park': 'Explore floating modules, connected aqua-park layouts and other listed water attractions. Compare each product’s format, dimensions and material, then share verified water-area and site details for a project quotation.',
   'advertising-inflatable': 'Find branded displays, mascots, kiosks and event structures. Choose a reference format, then send your artwork, dimensions, quantity and destination to discuss a factory quotation with YIC.',
 };
-const catalogIntroduction = category.name in onPageCategories ? profile.intro : catalogIntroductions[category.slug] ?? categoryCopy.intro;
+const catalogIntroduction = gscPriority?.intro ?? (category.name in onPageCategories ? profile.intro : catalogIntroductions[category.slug] ?? categoryCopy.intro);
 const categoryProducts = products.filter((product) => product.categorySlug === category.slug);
 const pageSize = 16;
 const totalPages = Math.ceil(categoryProducts.length / pageSize);
@@ -125,8 +127,8 @@ const collectionSchema = {
 };
 ---
 
-<SiteLayout title={categoryCopy.title} description={categoryCopy.description} image={category.heroImage} imageAlt={categoryImageAlt(category)} keywords={profile.keywords ?? `${category.name.toLowerCase()}, commercial ${category.name.toLowerCase()}, ${category.name.toLowerCase()} manufacturer, custom ${category.name.toLowerCase()}, OEM inflatables`}>
-  <section class="page-hero category-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / {category.name}</div><p class="eyebrow">Commercial {category.name} · OEM factory</p><h1>{categoryCopy.h1}</h1><p>{catalogIntroduction}</p>{category.name === 'Inflatable Slide' && <p>Need wet-use equipment? <a href="/products/inflatable-water-slide/">Compare wholesale water slides and splash-pool models</a>.</p>}<div class="hero-actions"><a class="button button-secondary" href="#catalog">Browse {category.name} models</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a ${category.name.toLowerCase()} quotation. Page URL: ${pageUrl}`)}`} target="_blank" rel="noopener">WhatsApp for a quote</a></div></div></section>
+<SiteLayout title={gscPriority?.title ?? categoryCopy.title} description={gscPriority?.description ?? categoryCopy.description} prioritizeProps={Boolean(gscPriority)} image={category.heroImage} imageAlt={categoryImageAlt(category)} keywords={profile.keywords ?? `${category.name.toLowerCase()}, commercial ${category.name.toLowerCase()}, ${category.name.toLowerCase()} manufacturer, custom ${category.name.toLowerCase()}, OEM inflatables`}>
+  <section class="page-hero category-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / {category.name}</div><p class="eyebrow">Commercial {category.name} · OEM factory</p><h1>{gscPriority?.h1 ?? categoryCopy.h1}</h1><p>{catalogIntroduction}</p>{category.name === 'Inflatable Slide' && <p>Need wet-use equipment? <a href="/products/inflatable-water-slide/">Compare wholesale water slides and splash-pool models</a>.</p>}<div class="hero-actions"><a class="button button-secondary" href="#catalog">Browse {category.name} models</a><a class="button button-whatsapp" href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello YIC, I would like a ${category.name.toLowerCase()} quotation. Page URL: ${pageUrl}`)}`} target="_blank" rel="noopener">WhatsApp for a quote</a></div></div></section>
 
   <section class="section category-options-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Category overview</p><h2>{headings.options}</h2></div><p>Compare formats by activity, site requirements, buyer application, and customization potential before selecting models.</p></div><div class="category-option-grid">{categoryCopy.options.map((option, index) => <article><span>0{index + 1}</span><h3>{option}</h3><p>{categoryOptionDescription(category.name, option)}</p></article>)}</div></div></section>
 

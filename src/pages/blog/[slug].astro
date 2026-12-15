@@ -3,14 +3,17 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { blogArticles, getBlogArticle, getRelatedBlogArticles } from '../../data/blog';
 import { getBuyerGuideProfile } from '../../data/buyer-guides';
 import { categories, categoryPath, company, products, productDetailImage, productImageAlt, productPath, seoTitle } from '../../data/site';
+import gscPriorityPages from '../../data/gsc-priority-50.json';
 
 export function getStaticPaths() {
   return blogArticles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 
 const { article: routeArticle } = Astro.props;
-const article = routeArticle ?? getBlogArticle(Astro.params.slug ?? '');
-if (!article) throw new Error('Blog article not found');
+const sourceArticle = routeArticle ?? getBlogArticle(Astro.params.slug ?? '');
+if (!sourceArticle) throw new Error('Blog article not found');
+const gscPriority = gscPriorityPages[`/blog/${Astro.params.slug}/` as keyof typeof gscPriorityPages];
+const article = gscPriority ? { ...sourceArticle, ...gscPriority } : sourceArticle;
 
 const imageProduct = article.imageProductSlug
   ? products.find((product) => product.productSlug === article.imageProductSlug)
@@ -97,10 +100,10 @@ const relatedArticles = getRelatedBlogArticles(article.slug);
 const guideProfile = getBuyerGuideProfile(article.category);
 const buyerFramework = article.buyerFramework ?? guideProfile;
 const isRentalProcurementGuide = article.category === 'Rental Business' || /\b(?:rental|rentals|for rent|hire)\b/i.test([article.title, article.keywords, article.intro].join(' '));
-const articleFaqs = article.faqs?.length ? article.faqs : [
+const articleFaqs = [...(article.faqs?.length ? article.faqs : [
   { question: 'What should a buyer confirm before acting on ' + displayTitle + '?', answer: guideProfile.decision },
   ...guideProfile.faqs,
-];
+]), ...(gscPriority?.faq ?? [])];
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -126,7 +129,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<SiteLayout title={seoTitle(article.metaTitle ?? displayTitle, 'YIC')} description={article.description} image={image} imageAlt={imageAlt} ogType="article" publishedTime={article.published} modifiedTime={article.updated ?? article.published} keywords={article.keywords} lang={article.language ?? 'en'}>
+<SiteLayout title={gscPriority?.title ?? seoTitle(article.metaTitle ?? displayTitle, 'YIC')} description={gscPriority?.description ?? article.description} prioritizeProps={Boolean(gscPriority)} image={image} imageAlt={imageAlt} ogType="article" publishedTime={article.published} modifiedTime={article.updated ?? article.published} keywords={article.keywords} lang={article.language ?? 'en'}>
   <article class:list={['article-page', (article.collection === 'rental-business' || article.standaloneGuide) && 'article-rental-guide']}>
     <header class="article-hero">
       <div class="container">

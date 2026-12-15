@@ -2,12 +2,13 @@
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import { caseStudyCards } from '../../../data/case-studies';
-import { products, company, categoryPath, publicCategorySlug, productAbsoluteUrl, productDetailImage, productGalleryImageAlt, productGalleryThumbnail, productBatch, productCategoryTemplate, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productHeadingTitle, productFaqs, productKeyFeatures, productManufacturerSupplyNote, productOrderConfirmation, productRelatedProducts, productSeoKeywords, productSeoTitle, productMetaDescription, productTargetBuyers, productHasRentalSearchIntent, sanitizeB2BCopy } from '../../../data/site';
+import { products, company, categoryPath, publicCategorySlug, productAbsoluteUrl, productDetailImage, productGalleryImageAlt, productGalleryThumbnail, productBatch, productCategoryTemplate, productComplianceProfile, productDescription, productDetailContent, productEvidenceProfile, productHeadingTitle, productFaqs, productKeyFeatures, productManufacturerSupplyNote, productOrderConfirmation, productRelatedProducts, productSeoKeywords, productSeoTitle, productMetaDescription, productTargetBuyers, productHasRentalSearchIntent, sanitizeB2BCopy, seoTitle } from '../../../data/site';
 import type { Product } from '../../../data/site';
 import { productBuyerSupplements } from '../../../data/priority-followup';
 import secondBatchBuyerContent from '../../../data/gsc-second-50.json';
 import onPageRefinements from '../../../data/on-page-refinements.json';
 import inflatableGamesFaq from '../../../data/inflatable-games-faq.json';
+import gscPriorityPages from '../../../data/gsc-priority-50.json';
 import { pageMetadata } from '../../../data/seo-metadata';
 import { getProductPurchaseDetails } from '../../../data/product-purchase-details';
 import type { BuyerSupplement } from '../../../data/priority-followup';
@@ -31,6 +32,7 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: Product };
+const gscPriority = gscPriorityPages[new URL(productAbsoluteUrl(product)).pathname as keyof typeof gscPriorityPages];
 const onPageRefined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
 const secondBatchSupplement = (secondBatchBuyerContent as Record<string, ResearchedBuyerSupplement>)[product.productSlug];
 // Reviewed product copy supersedes the earlier drafting corrections.
@@ -75,8 +77,8 @@ const detail = {
 };
 const categoryTemplate = productCategoryTemplate(product);
 const batchTemplate = productBatch(product);
-const description = clean(copyCorrections?.description ?? productDescription(product));
-const metaDescription = clean(pageMetadata(Astro.url.pathname).description ?? copyCorrections?.metaDescription ?? productMetaDescription(product));
+const description = clean(gscPriority?.intro ?? copyCorrections?.description ?? productDescription(product));
+const metaDescription = clean(gscPriority?.description ?? pageMetadata(Astro.url.pathname).description ?? copyCorrections?.metaDescription ?? productMetaDescription(product));
 const buyerSupplement = onPageRefined ? undefined : secondBatchSupplement ?? productBuyerSupplements[product.productSlug];
 const buyerIntentFaqQuestions: Record<string, Record<number, string>> = {
   'rocket-bounce-house-rental': { 1: 'Which commercial buyers purchase the Rocket bounce house model?' },
@@ -107,7 +109,7 @@ const originalFaqs = productFaqs(product).map((faq, index) => ({
   question: buyerIntentFaqQuestions[product.productSlug]?.[index] ?? inflatableGamesFaq[product.productSlug as keyof typeof inflatableGamesFaq]?.[index as 0 | 3 | 4]?.question ?? copyCorrections?.faqReplacements[index]?.question ?? faq.question,
   answer: buyerIntentFaqAnswers[product.productSlug]?.[index] ?? inflatableGamesFaq[product.productSlug as keyof typeof inflatableGamesFaq]?.[index as 0 | 3 | 4]?.answer ?? copyCorrections?.faqReplacements[index]?.answer ?? faq.answer,
 }));
-const faqs = [...originalFaqs, ...(buyerSupplement?.faqs ?? [])].map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
+const faqs = [...originalFaqs, ...(buyerSupplement?.faqs ?? []), ...(gscPriority?.faqs ?? gscPriority?.faq ?? [])].map((faq) => ({ question: clean(faq.question), answer: clean(faq.answer) }));
 const hasProjectSpecificDimensions = /custom dimensions available/i.test(product.dimensions);
 const customerFacingDimensions = hasProjectSpecificDimensions
   ? 'Confirm against the venue plan and final order specification'
@@ -226,7 +228,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<SiteLayout title={productSeoTitle(product)} description={metaDescription} image={productDetailImage(product)} imageAlt={imageAlt} keywords={seoKeywords}>
+<SiteLayout title={gscPriority?.title ?? productSeoTitle(product)} description={metaDescription} prioritizeProps={Boolean(gscPriority)} image={productDetailImage(product)} imageAlt={imageAlt} keywords={seoKeywords}>
   <article class:list={['product-detail-page', `product-template-${detail.template}`, `category-template-${categoryTemplate}`, `batch-template-${batchTemplate}`]}>
     <section class="detail-wrap"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / <a href={categoryPath(product.categorySlug)}>{product.category}</a> / {displayTitle}</div><div class="detail-grid">
       <div class="detail-gallery" data-gallery>

@@ -17,6 +17,7 @@ interface Props {
   preloadImage?: boolean;
   robots?: string;
   lang?: string;
+  prioritizeProps?: boolean;
 }
 
 const logo = '/assets/%E6%96%B0LOGO.webp';
@@ -31,6 +32,7 @@ const {
   modifiedTime,
    robots = 'index, follow, max-image-preview:large',
   lang = 'en',
+  prioritizeProps = false,
   preloadImage = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname;
@@ -39,8 +41,8 @@ const socialImage = new URL(image, `https://${company.domain}`).href;
 const quickWhatsAppMessage = `Hello YIC, I would like to discuss a commercial inflatable. Page URL: ${canonicalUrl}`;
 // Preserve the editor's complete title; search engines choose their own display width.
 const reviewedMetadata = pageMetadata(currentPath);
-const compactTitle = (reviewedMetadata.title ?? title).trim().replace(/[\s|:;–—-]+$/, '');
-const fullDescription = reviewedMetadata.description ?? description;
+const compactTitle = (prioritizeProps ? title : reviewedMetadata.title ?? title).trim().replace(/[\s|:;–—-]+$/, '');
+const fullDescription = prioritizeProps ? description : reviewedMetadata.description ?? description;
 const compactDescription = fullDescription.length > 158
   ? `${fullDescription.slice(0, 157)
     .replace(/\s+\S*$/, '')
