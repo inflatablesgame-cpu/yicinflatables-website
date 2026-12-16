@@ -141,3 +141,27 @@ ChatGPT 两条答案中的 YIC 来源 URL 指向 `yicinflatable.com`，而已抽
 - 本轮 Candy Shop 页面将核对生成标题、描述、H1、前置买家说明和六条 FAQ；第二批产品页抽查生成 HTML，确认专属买家说明已出现在产品概览后。构建还会检查 679 页、图片、SEO/GEO、产品质量和询盘流程。
 
 本报告评估的是已检查源码和本次提示结果；AI 答案会随地区、日期、平台和用户查询变化。完成代码修改不代表已部署，也不保证被 AI 推荐。
+
+## Google AI Mode 抽样与 2026-12-16 Search Console 跟进
+
+本次按用户要求抽查 Google Search AI Mode。原打开样本 `Black themed bounce house` 混合 Amazon/Walmart/Wayfair 等零售结果、Gotinflatables/Inflatable-Zone 等供应商和本地租赁商，回答侧重黑色主题的活动用途；不能直接证明 B2B 采购或工厂采购的推荐情况。
+
+随后用一个明确的买家问题继续抽样：`Where can an inflatable rental company buy commercial bounce houses directly from a manufacturer, and what should it compare before requesting a quote?` AI Mode 将答案定位成洛杉矶/南加州本地供应商推荐，提及 Jungle Jumps、EZ Inflatables、eInflatables、Bouncer Depot、Magic Jump、Tago's Jump、BounceWave 等，并摘要/引用 BounceWave 的制造商对比文章及 eInflatables、Bouncer Depot 页面。结果显示 “rental company” 单独出现仍可能让答案侧重当地采购/供应商发现，且回答混入具体材料克重、认证、质保、配件等未与 YIC 型号核实的数据。本报告只把这些名称和页面主题当作一次地区化 SERP 样本；不采纳其规格结论。
+
+对 YIC 的实际启示是继续在首屏清楚回答三件事：YIC 是中国的商业气模制造工厂；租赁公司是购买设备的 B2B 客户；按具体型号、数量、目的地和定制需求索取工厂报价。报价前比较项目可围绕型号配置、场地和安装方案、原有配件范围、包装运输以及目的地文件，并明确逐款书面核实。现有首页、产品总览、Bounce House/Combo/Water Park/Slide 分类、About、FAQ 和 Connect Four Indoor/Outdoor/Custom 页面已能表达上述定位或型号差异；本次抽查没有发现值得为追求 AI 摘录而再增加通用段落的缺口。未改动尺寸、材料、证书、交期、MOQ、质保或 Supply Package。
+
+用户提供的 2026-12-16 Search Console 页面报告含 257 个 URL，逐 URL 展现数求和为 4,280；同一日期窗口 GSC 总览显示全站 3,926 次展现、16 次点击（页面维度求和可能高于全站汇总，故两者分别报告）。浏览器中对应报告窗口为 2026-10-20 至 2026-12-13。高展现 URL 包括 `/products/bounce-house/`（401 展现、平均位置 53.99）、`/products/`（364、69.59）、`/products/inflatable-water-park/`（237、69.13）、`/blog/`（216、45.81）、室内 Connect Four 单品（211、69.65）、广告气模分类（179、81.82）和滑梯分类（123、69.37）。这些是该窗口的平均值，不是当前实时排名。
+
+另外在同一 Search Console 属性查看了 Beta“生成式 AI 功能”效果报告（同一日期窗口）。该 Google 报告涵盖 AI Overviews 和 AI Mode，界面当前显示 31 个页面有记录，合计 57 次展现、3 次点击；首页为 13 次展现、2 次点击；Wipeout 产品页为 1 次展现、1 次点击；inflatable tent 分类为 5 次展现，About 为 3 次展现。报告没有查询维度，不能把页面表现对应到某个具体提示词或本轮手工测试的 AI Mode 答案，也不能据此推断稳定的引用率。总体样本仍较少。
+
+抽查上述高展现页面和另外几条较有商业意图的页面源码后，Bounce House、Water Park、Slides、Combos 分类及 `/products/` 已有针对采购者的直接开场、分类型选购内容、FAQ 和询价路径；博客索引明确说明 YIC 制造、租赁公司购买；Connect Four 的室内、户外和定制型号分别说明其应用/配置区别，并链接相近型号；Foam Pit Rental 和 Pokemon 主题页也已澄清工厂供货与当地租赁服务、型号范围与询价资料。旧 `/product/commercial-tropical-inflatable-water-slide/` 与 `/inflatables-for-sale/` 都有明确 301 到现行 URL；Water Park 第 2 页是 `noindex, follow` 分页，不应当改成重复搜索落地页。
+
+因此本轮没有对这批已具备针对性、事实克制和清晰转化路径的页面硬加重复文案。GSC 的较低平均排名/CTR 不能单凭页面报告归因到文案：缺少查询维度，也需要结合索引、链接与外部权威信号诊断。**本次只抽查了高展现页面组，不代表 257 个 URL 或全站 679 个页面已经逐页重新审完；低展现长尾仍需分批核查。** Google AI Mode 抽样同样不能代表恒定结果、排名或将来引用。
+
+## 下一批：水滑梯尺寸与场地页（2026-12-16）
+
+在同一 GSC 日期窗口对 `/inflatable-bounce-house-guide/` 使用精确页面过滤，确认 116 次展现、0 点击、平均位置 8.9，但查询维度没有返回数据，故不基于猜测改该页。
+
+转而过滤 `/inflatable-water-slide-space-requirements/`，读到查询 `what should i consider when choosing the right size inflatable water slide?`（1 次展现、0 点击）；该页面窗口汇总为 35 次展现、1 次点击、平均位置 11.5。Google AI Mode 对这同一真实查询的回答列出目标用户、可用场地、动线、落地区、进场和预期人流等选型维度，同时混有面向消费者租赁的内容以及无法核实的身高、承重、占地和设备数字。采纳有用的决策维度，未采纳任何竞品数字。
+
+据此调整该页搜索标题与描述，让“如何选择合适尺寸的商业水滑梯”与页面主题相符；新增一个直接回答段和三步测量/核对清单，并在 FAQ 回答中强调依据型号说明和场地平面图逐项核实。页面继续说明仅看高度或通用尺寸范围无法确定适配性，未新增或改动任何产品规格、材料、认证、交期、MOQ、质保或 Supply Package。

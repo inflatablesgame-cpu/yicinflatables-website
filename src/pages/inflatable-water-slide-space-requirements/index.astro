@@ -8,9 +8,10 @@ const waterParkCategory = categories.find((category) => category.slug === 'infla
 const waterSlide = products.find((product) => product.categorySlug === 'inflatable-water-slide');
 const waterPark = products.find((product) => product.categorySlug === 'inflatable-water-park');
 const title = 'Inflatable Water Slide Space Requirements: Site Planning Checklist';
-const metaTitle = 'Commercial Inflatable Water Slide Site Planning';
-const description = 'Plan inflatable water slide space requirements around product dimensions, clearance, access, landing, water supply, drainage, anchoring, queues, and supervision.';
+const metaTitle = 'How to Choose the Right Size Inflatable Water Slide | YIC';
+const description = 'Choose a commercial water slide by matching model dimensions, users, access, landing and water needs to your site. Send your plan for a factory quote.';
 const faqs = [
+  { question: 'How do I choose the right size inflatable water slide?', answer: 'Start with the intended users and the model’s documented limits, then compare the listed inflated dimensions with the usable site and height clearance. Add the required access, landing or pool, anchoring, blower, water and drainage areas, queue, and supervision positions. Ask the factory to confirm the complete operating footprint on a model drawing; slide height alone does not determine fit.' },
   { question: 'How much space does an inflatable water slide need?', answer: 'Start with the exact product dimensions, then add the clearance and operating areas required by its manufacturer and venue. Include access, entry and exit, landing or pool, blower, anchoring, queue, operator, and spectator areas. There is no single clearance number that applies to every slide or site.' },
   { question: 'What site details should I send a water slide supplier?', answer: 'Send a measured site plan or photos, usable footprint and height limits, access route, surface, water supply, drainage, landing or pool plan, anchoring conditions, target users, expected throughput, supervision plan, destination, and preferred slide configuration.' },
   { question: 'Do water slide space requirements differ from dry inflatable slides?', answer: 'Yes. A wet-use slide also needs a suitable water supply and flow plan, drainage, wet landing or pool arrangement, surface and anchoring review, cleaning and drying plan, and operating procedures for the venue.' },
@@ -23,7 +24,7 @@ const articleSchema = {
   headline: title,
   description,
   datePublished: '2026-11-12',
-  dateModified: '2026-11-12',
+  dateModified: '2026-12-16',
   mainEntityOfPage: pageUrl,
   author: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/about/` },
   publisher: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/` },
@@ -45,7 +46,7 @@ const breadcrumbSchema = {
   imageAlt="Commercial inflatable water slide model used for site and space planning"
   ogType="article"
   publishedTime="2026-11-12"
-  modifiedTime="2026-11-12"
+  modifiedTime="2026-12-16"
   keywords="inflatable water slide space requirements, inflatable water slide site planning, commercial water slide clearance, water slide site requirements, commercial inflatable water slide"
 >
   <article class="article-page">
@@ -63,6 +64,17 @@ const breadcrumbSchema = {
       <div class="article-content">
         {waterSlide && <figure class="article-feature-image"><img src={productDetailImage(waterSlide)} alt="Commercial inflatable water slide product for venue site planning" width="1200" height="800" fetchpriority="high" /><figcaption>Use the approved product dimensions and site plan. Product photography is not a measurement drawing.</figcaption></figure>}
         <section class="article-direct-answer"><p class="eyebrow">Quick answer</p><p>Inflatable water slide space requirements depend on the exact model and site. Plan beyond the slide footprint to include required clearance, access, entry and exit, landing or pool, blower and anchoring, water supply and drainage, queues, operators, and spectators. Confirm the final layout with the manufacturer and venue before ordering.</p></section>
+
+        <section>
+          <h2>How to choose the right inflatable water slide size</h2>
+          <p>Choose by matching the model to the intended users and the complete site plan, rather than selecting by height alone. Check the product’s documented user requirements, inflated dimensions, required clearance, access route, landing or pool, and wet-use setup. Then confirm the arrangement with the venue and manufacturer before comparing quotations.</p>
+          <ol>
+            <li>Identify the intended users and activity, then verify the selected model’s documented operating limits.</li>
+            <li>Measure the usable footprint, overhead clearance, delivery route, surface, and anchoring conditions.</li>
+            <li>Allow for the full operating layout: approach, exit and runout, landing or pool, blower, water and drainage, queue, operator, and spectators.</li>
+          </ol>
+          <p>For a custom configuration, ask the factory for a dimensioned drawing that shows the approved model and its full operating footprint. A generic height range or another supplier’s capacity figure cannot establish fit for your site.</p>
+        </section>
 
         <section>
           <h2>1. Start with the approved model dimensions</h2>
