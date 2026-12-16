@@ -94,6 +94,18 @@ Google Search Console 中的 **Search generative AI** 收录设置、真实 AI �
 3. 更新报告记录本轮两条 ChatGPT 答案及其局限。篮球查询中 ChatGPT 未找到已存在的型号；对比提示又显式点名 YIC，因此答案中的入选不能算作无提示主动推荐。
 4. 本轮未修改尺寸、材料、认证、交期、MOQ、保修、配件/Supply Package 或其他规格字段，也没有新增工厂规模、产品性能或认证声明。
 
+## 本轮扩展：AI 搜索引用路径与下一批优先产品页（2026-12-16）
+
+这轮按单品词检查了 Candy Shop 页面，并在 Google 搜索和 Semrush 美国区提示研究中查看相关结果。Google 当前个性化洛杉矶样本的 AI 概览把 YIC 列在厂家候选里，但引用的是单数域名下旧的 `/products/advertising-inflatables/` 分类路径，没有引用当前复数主域的 Candy Shop 单品页。该样本同时引用 Landmark Creations 的充气 kiosk 分类和 Inflatable-Zone 的 Candy House Concession Booth 商品页。Inflatable-Zone 的结果展示了在线价格和现货等平台商品字段；这只是该卖家当时页面的公开信息，不能转写为 YIC 价格或供货承诺。
+
+Semrush 美国区 `inflatable candy shop booth display`（数据截至 2026-12-14）显示，3.1 万条相关提示中混有消费者糖果装饰等意图；相关主题里既有 `Theater and Concession Stand Candy Displays`，也有 `inflatable candy corn decorations`。因此本轮把页面明确定位为商业活动中的糖果主题充气展示亭，并保留其并非完整食品店的限制，没有用装饰品搜索量扩充页面主题。
+
+已修改当前 Candy Shop 单品的 GSC 首批内容和 SEO 元数据：标题/H1 明确写成 `Inflatable Candy Shop Booth Display`；首段在前几句说明产品类型、可核实的视觉特征、4.5 x 3 x 3.6 m 型号参考与活动用途，并说明它不是完整零售店或食品准备设备。重写了该页六条产品 FAQ，覆盖产品定义、参考尺寸、适用场景、品牌定制、设备边界和询价资料；修正原有问题中的语法错误，并移除了重复的元数据键。规格字段及配件清单未改。
+
+另将第二批 50 个 GSC 优先产品页中已有的逐型号买家说明，从页面较后位置移到产品概览之后。该批源文件有 115 个按型号写的场景/选型说明和 103 条问答；其中 3 个型号由更专门的已审定页面内容接管，不显示第二批 supplement。本轮静态构建确认其余 47 页的逐页买家说明均在产品概览之后输出，不新增重复的通用关键词段落。
+
+本轮的可验证范围是这条 Candy Shop 搜索/提示研究样本、第二批 50 页中现有逐页内容的显示顺序，以及本次生成的静态 HTML。Google AI Overview 的位置和答案会个性化；不能据单个洛杉矶样本推断美国全境的 AI 排名，也不能保证页面一定获得引用。本轮没有逐条查询 Semrush 的 679 个 URL，因此报告不声称已对全站每个 URL 都完成独立的竞争对手引用核验。
+
 ## 域名一致性待核实
 
 ChatGPT 两条答案中的 YIC 来源 URL 指向 `yicinflatable.com`，而已抽查的线上主站产品页、分类页和项目当前源代码使用 `yicinflatables.com`。浏览器中还打开了单数域名的 Search Console 属性及旧产品页。源码 middleware 只把 `www.yicinflatables.com` 规范到无 www 主域，没有发现针对单数域名的重定向规则；单数域名是否由同一个 Pages 项目或其他主机提供仍须从 Cloudflare DNS/域名配置确认。部署前后应确认 Search Console 中的目标主域、单数到复数的 HTTP 重定向和站点 canonical/sitemap 均一致。本轮未改 DNS、重定向或 canonical，避免在未确认域名归属和路径映射前误导流量。
@@ -102,6 +114,6 @@ ChatGPT 两条答案中的 YIC 来源 URL 指向 `yicinflatable.com`，而已抽
 
 - `npm run build`：完整网站构建及现有图片、SEO/GEO、内容质量、搜索与询盘流程检查。
 - `node scripts/audit-gsc-priority-50.mjs`：复核前一轮 50 个 GSC 优先页的生成标题、摘要、正文及 FAQ。
-- 本轮总目录新增入口将通过静态 HTML 检查，确认三条具体 SKU 内链和分类页链接均输出；构建还会检查标题、图片、内容质量和询盘流程。
+- 本轮 Candy Shop 页面将核对生成标题、描述、H1、前置买家说明和六条 FAQ；第二批产品页抽查生成 HTML，确认专属买家说明已出现在产品概览后。构建还会检查 679 页、图片、SEO/GEO、产品质量和询盘流程。
 
 本报告评估的是已检查源码和本次提示结果；AI 答案会随地区、日期、平台和用户查询变化。完成代码修改不代表已部署，也不保证被 AI 推荐。

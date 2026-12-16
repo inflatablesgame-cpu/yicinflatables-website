@@ -78,7 +78,6 @@
   "/products/inflatable-water-park/pool-inflatable-obstacle-course/": {"title":"Pool Inflatable Obstacle Course for Commercial Water Venues | YIC","description":"Review a pool inflatable obstacle-course listing for a commercial water venue. Confirm water-area fit, module connections and complete order scope."},
   "/products/inflatable-games/inflatable-carnival-games-for-sale/": {"title":"Inflatable Carnival Games for Sale | YIC Factory","description":"Buy inflatable carnival games for a midway, venue or event program. Compare game formats and request a model-specific factory quotation from YIC."},
   "/products/inflatable-slide/inflatable-jungle-slide/": {"title":"Inflatable Jungle Slide for Commercial Events | YIC","description":"Source a jungle-themed inflatable slide from YIC. Check the listed layout and use, then confirm site clearances, accessories and quote scope."},
-  "/products/advertising-inflatable/inflatable-candy-shop/": {"title":"Inflatable Candy Shop Display for Commercial Events | YIC","description":"Review this inflatable candy-shop display for a branded event or promotion. Confirm layout, artwork, dimensions and quoted accessories with YIC."},
   "/products/inflatable-mechanical-games/inflatable-mechanical-bull-for-sale/": {"title":"Inflatable Mechanical Bull for Sale | YIC Manufacturer","description":"Source a mechanical bull attraction for a commercial venue or event business. Confirm ride, arena, controls, power and order scope with YIC."},
   "/products/inflatable-games/foam-party-inflatable/": {"title":"Commercial Foam Party Inflatable Enclosure | YIC","description":"Review this foam-party inflatable for an event business. Confirm the enclosure, foam equipment, blower, site requirements and written supply scope."},
   "/products/advertising-inflatable/pop-up-tent-food-truck/": {"title":"Inflatable Food Truck Pop-Up Display | YIC Factory","description":"Source an inflatable food-truck display for a campaign, concession or event. Confirm the listed structure, artwork and supply scope with YIC."},
@@ -161,7 +160,9 @@
     "title": "Inflatable Igloo Party Tent | YIC"
   },
   "/products/advertising-inflatable/inflatable-candy-shop/": {
-    "description": "Inflatable candy shop for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
+    "title": "Inflatable Candy Shop Booth Display | YIC Factory",
+    "heading": "Inflatable Candy Shop Booth Display for Events",
+    "description": "YIC's 4.5 x 3 x 3.6 m inflatable candy shop booth is a branded event display for candy promotions and sampling. Confirm layout and supply scope."
   },
   "/products/advertising-inflatable/pop-up-tent-food-truck/": {
     "description": "Pop up tent food truck for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
