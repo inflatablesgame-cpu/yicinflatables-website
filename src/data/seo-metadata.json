@@ -229,7 +229,9 @@
     "description": "Inflatable candy-shop display for branded sampling, vendor markets and retail promotions. Plan the service side and request an itemized factory quotation."
   },
   "/products/advertising-inflatable/inflatable-tiki-bar-for-sale/": {
-    "description": "Inflatable tiki bar for campaigns and events. Review the 4 x 3 x 3 m model, equipment scope and packing with YIC; request a factory quote."
+    "title": "Inflatable Tiki Bar for Sale | YIC Manufacturer",
+    "heading": "Inflatable Tiki Bar for Sale",
+    "description": "YIC supplies a 4 x 3 x 3 m inflatable tiki bar for resort events, brand activations and rental fleets. Request an itemized factory quote."
   },
   "/products/advertising-inflatable/inflatable-concession-stand-for-sale/": {
     "description": "Buy the Snack Corner inflatable concession stand from YIC. Plan the serving side and guest route for a school event or family promotion.",
@@ -242,18 +244,44 @@
     "heading": "Inflatable Vendor Booth for Markets and Events"
   },
   "/products/advertising-inflatable/inflatable-tiki-bar/": {
-    "description": "Inflatable tiki bar for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
+    "title": "Inflatable Tiki Bar Display for Events | YIC",
+    "heading": "Inflatable Tiki Bar Event Display",
+    "description": "YIC's 4.5 x 3 x 3.6 m inflatable tiki bar is available for commercial event sourcing. Review venue fit and order scope."
   },
   "/products/advertising-inflatable/blow-up-cocktail-bar/": {
-    "title": "Inflatable Cocktail Bar for Events | YIC Manufacturer",
-    "description": "Blow up cocktail bar for campaigns and events. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
+    "title": "Custom Blow Up Cocktail Bar for Events | YIC",
+    "heading": "Custom Size Blow Up Cocktail Bar",
+    "description": "Source a custom-dimension blow up cocktail bar from YIC for commercial events. Share the site plan and target size for a quote."
   },
   "/products/advertising-inflatable/blow-up-pool-bar/": {
-    "title": "Inflatable Pool Bar Display | YIC Manufacturer",
-    "description": "Blow up pool bar for campaigns and events. Review the 6 x 6 m model, equipment scope and packing with YIC; request a factory quote."
+    "title": "Blow Up Pool Bar Display | YIC Manufacturer",
+    "heading": "Blow Up Pool Bar Display for Commercial Events",
+    "description": "Source a 6 x 6 m blow up pool bar display from YIC for resorts, pool parties or rental inventory. Confirm site use and scope."
   },
   "/products/advertising-inflatable/blow-up-tiki-bar/": {
-    "title": "Commercial Inflatable Tiki Bar Manufacturer | YIC"
+    "title": "Oxford Fabric Blow Up Tiki Bar | YIC",
+    "heading": "Oxford Fabric Blow Up Tiki Bar",
+    "description": "YIC's 4 x 3 x 3 m Oxford fabric blow up tiki bar is available for commercial event sourcing. Confirm setup and order scope."
+  },
+  "/products/advertising-inflatable/inflatable-pool-bar/": {
+    "title": "Commercial Inflatable Poolside Bar | YIC",
+    "heading": "Commercial Inflatable Poolside Bar Display",
+    "description": "YIC's 6 x 6 x 4.5 m commercial inflatable poolside bar is for resort events, hospitality programs and rental fleets. Request a quote."
+  },
+  "/products/advertising-inflatable/inflatable-cocktail-bar/": {
+    "title": "Inflatable Cocktail Bar Display | YIC Manufacturer",
+    "heading": "Inflatable Cocktail Bar Display for Commercial Events",
+    "description": "Source a 4 x 3 x 3 m inflatable cocktail bar display from YIC for events, hospitality or rental inventory. Confirm scope in your quote."
+  },
+  "/products/advertising-inflatable/inflatable-pool-tiki-bar/": {
+    "title": "Inflatable Pool Tiki Bar Display | YIC",
+    "heading": "Inflatable Pool Tiki Bar for Commercial Events",
+    "description": "YIC's 6 x 6 m inflatable pool tiki bar is a commercial event display for resorts, venues and rental fleets. Confirm site use and scope."
+  },
+  "/products/advertising-inflatable/inflatable-pool-bar-commercial/": {
+    "title": "Commercial Inflatable Pool Bar | YIC",
+    "heading": "Commercial Inflatable Pool Bar for Resort Events",
+    "description": "YIC's 6 x 6 m commercial inflatable pool bar is available to resorts, venues and rental operators. Review site fit and request a quote."
   },
   "/products/advertising-inflatable/inflatable-dog-mascot/": {
     "title": "Inflatable Dog Mascot Manufacturer | YIC"
