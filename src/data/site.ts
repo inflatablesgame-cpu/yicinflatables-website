@@ -7141,6 +7141,9 @@ function productIntentKeyword(product: Product) {
 
 function buildProductSeoTitle(product: Product) {
   if (product.productSlug === 'human-bubble-ball-rental') return seoTitle('Zorb Bumper Balls for Event Operators');
+  if (product.productSlug === 'human-whack-a-mole-team-building-game') return seoTitle('Inflatable Whack-a-Mole Team Game | YIC');
+  if (product.productSlug === 'inflatable-soccer-football-field') return seoTitle('Inflatable Soccer Field for Events | YIC');
+  if (product.productSlug === 'inflatable-soccer-dart-board-for-sale') return seoTitle('Inflatable Soccer Dart Board Game | YIC');
   if (product.productSlug === 'commercial-castle-bounce-house-with-slide') return seoTitle('Commercial Castle Bounce House with Slide');
   const name = productDisplayTitle(product);
   if (product.productSlug === 'blow-up-rock-climbing-wall') return seoTitle('Blow-Up Rock Climbing Wall | Commercial Model');
@@ -9542,6 +9545,9 @@ export function productDisplayTitle(product: Product) {
  */
 function productHeadingBase(product: Product) {
   if (product.productSlug === 'human-bubble-ball-rental') return 'Zorb Bumper Balls for Event Operators';
+  if (product.productSlug === 'human-whack-a-mole-team-building-game') return 'Human Whack-a-Mole Team-Building Game';
+  if (product.productSlug === 'inflatable-soccer-football-field') return 'Inflatable Soccer Field for Commercial Events';
+  if (product.productSlug === 'inflatable-soccer-dart-board-for-sale') return 'Inflatable Soccer Dart Board Game';
   if (product.productSlug === 'commercial-castle-bounce-house-with-slide') return 'Commercial Castle Bounce House with Slide';
   if (product.productSlug === 'blow-up-rock-climbing-wall') return 'Blow-Up Rock Climbing Wall';
   if (product.productSlug === 'inflatable-rock-climbing-wall-for-sale') return 'Inflatable Rock Climbing Wall for Sale';
@@ -9617,6 +9623,9 @@ let productSeoTitleCounts: Map<string, number> | undefined;
 // Convert slugs written for local hire searches into clear product-sourcing titles.
 // Preserve the model identity while making YIC's factory-supply role explicit.
 const productProcurementTitleOverrides: Record<string, string> = {
+  'human-whack-a-mole-team-building-game': 'Inflatable Whack-a-Mole Team Game | YIC',
+  'inflatable-soccer-football-field': 'Inflatable Soccer Field for Events | YIC',
+  'inflatable-soccer-dart-board-for-sale': 'Inflatable Soccer Dart Board Game | YIC',
   'inflatable-tiki-bar-for-sale': 'Inflatable Tiki Bar for Sale | Manufacturer | YIC',
   'inflatable-pool-bar': 'Commercial Inflatable Poolside Bar | Manufacturer | YIC',
   'inflatable-concession-stand-for-sale': 'Inflatable Concession Stand for Sale | Manufacturer | YIC',
@@ -13123,12 +13132,12 @@ function buildProductFaqs(product: Product) {
     {
       question: isBounceCategory
         ? `What is the ${bounceCore} format designed for?`
-        : [
+        : featuredApplication?.title && !featuredApplication.title.toLowerCase().includes(name.toLowerCase()) ? [
           `Would ${name} suit ${featuredApplication?.title.toLowerCase() || 'my venue'}?`,
           `How can ${name} fit a ${featuredApplication?.title.toLowerCase() || 'commercial'} program?`,
           `Is ${name} a practical choice for ${featuredApplication?.title.toLowerCase() || 'my business'}?`,
-        ][productBatch(product)],
-      answer: `${isBounceCategory ? `This ${bounceCore} is planned for ${content.primaryBuyer}.` : featuredApplication?.text ?? content.purpose} ${dimensions} Confirm the space, customer profile, and operating plan before selecting the final configuration.`,
+        ][productBatch(product)] : `How can commercial operators use this ${product.category.toLowerCase()} at an event?`,
+      answer: `${isBounceCategory ? `This ${bounceCore} is planned for ${content.primaryBuyer}.` : featuredApplication?.title && !featuredApplication.title.toLowerCase().includes(name.toLowerCase()) ? featuredApplication.text : content.purpose} ${dimensions} Confirm the space, customer profile, and operating plan before selecting the final configuration.`,
     },
     {
       question: [
@@ -13178,6 +13187,7 @@ function normalizeProductFaqWording(faqs: Array<{ question: string; answer: stri
       .replace(/^Can the layout and branding be customized\?$/i, `Can the ${cleanName} layout and branding be customized?`)
       .replace(/^What site and setup details should I prepare\?$/i, `What site and setup details should I prepare for ${cleanName}?`)
       .replace(/^What information is needed for a factory quote\?$/i, `What information should I send for a ${cleanName} factory quote?`)
+      .replace(/\bfor a (?=[aeiou])/gi, 'for an ')
       .replace(/^What keywords and information should I include in a quotation request\?$/i, `What should I send to request a factory quote for ${modelReference}?`)
       .replace(/^How can .+? fit a .+? program\?$/i, `How can commercial buyers plan ${modelReference} for their venue?`)
       .replace(/\b(this|the)\s+(.+?)\s+for sale(?=\s+(?:designed|model|quote))/gi, '$1 $2'),
@@ -13217,6 +13227,36 @@ function buildProductFaqsForPage(product: Product) {
     : faq);
   initializeProductFaqs();
   const faqs = normalizeProductFaqWording(productFaqCache!.get(product.slug) ?? buildProductFaqs(product));
+  if (product.productSlug === 'human-whack-a-mole-team-building-game') {
+    return [
+      { question: 'How does this inflatable Whack-a-Mole team game work?', answer: 'The round inflatable has several raised player openings around a central play area. Event teams can organize supervised turns using the approved game rules and compatible accessories.' },
+      { question: 'Which material is listed for this model?', answer: `The catalog lists ${product.material}. Confirm the final material and construction details in the approved order specification.` },
+      { question: 'What space should an event operator plan?', answer: `Allow for the ${product.dimensions.trim()} product footprint, participant entry and exit, operator access, queue, and spectator separation. Confirm the final layout and clearance against the venue plan.` },
+      { question: 'Can the game be used for team-building events?', answer: 'Its multi-player Whack-a-Mole format can support supervised group activities, company events, school programs, and festivals. Confirm player rotation, game rules, and participant limits for the ordered model.' },
+      { question: 'What can be customized for a branded event?', answer: 'YIC can review colors, printed panels, logo placement, and event artwork for the selected layout. Submit artwork and placement requirements for approval before production.' },
+      { question: 'What should I include in a factory quote request?', answer: `YIC’s minimum order quantity is 1 unit. Send this model, quantity, destination, intended event use, site plan, branding requests, and target delivery date. Confirm the model specifications and included equipment in the written quotation.` },
+    ];
+  }
+  if (product.productSlug === 'inflatable-soccer-football-field') {
+    return [
+      { question: 'What is this inflatable soccer field designed for?', answer: 'This large inflatable field defines an outdoor soccer playing area with perimeter walls and goal structures. It is intended for organized sports events, school programs, and commercial activity operators.' },
+      { question: 'What dimensions and material are listed?', answer: `The catalog lists ${product.dimensions.trim()} and ${product.material}. Confirm the complete drawing, including any installation clearances, before planning the venue.` },
+      { question: 'How much room should I allow around the field?', answer: `Use the listed ${product.dimensions.trim()} as the product reference, then allow additional room for entry, player changes, operators, spectators, anchoring, and access. Match the layout to the actual site plan.` },
+      { question: 'Does the product include turf or other playing equipment?', answer: 'The product listing does not establish that turf, balls, or other playing equipment are included. Ask the quotation to itemize the supply scope for this model.' },
+      { question: 'What should an operator check before an event?', answer: 'Review the site surface, access, goal and perimeter layout, anchoring, participant flow, supervision, and operating instructions for the ordered configuration.' },
+      { question: 'What information helps YIC prepare a quote?', answer: 'YIC’s minimum order quantity is 1 unit. Send the required field layout, site dimensions, intended use, quantity, destination, target date, and any branding request. Confirm the final specification and included items in writing.' },
+    ];
+  }
+  if (product.productSlug === 'inflatable-soccer-dart-board-for-sale') {
+    return [
+      { question: 'How is this inflatable soccer dart-board game played?', answer: 'Players kick compatible balls toward the numbered target for a score-based challenge. Confirm the target face, ball compatibility, and game rules for the selected model.' },
+      { question: 'What product size and material are listed?', answer: `The product listing identifies a 2 m height and ${product.material}. Check the complete specification and site clearance before ordering.` },
+      { question: 'How much space should I plan for the game?', answer: 'Plan for the target footprint, a clear kicking lane, player approach, queue, anchoring, and spectator separation. Provide the venue plan so the layout can be reviewed.' },
+      { question: 'Can the target graphics be branded?', answer: 'YIC can review target-face colors, scoring artwork, logos, and sponsor graphics for the selected model. Submit files and placement requests for confirmation.' },
+      { question: 'What does the quotation need to confirm?', answer: 'Ask the written quotation to identify the selected model, target and ball configuration, included items, packing, quantity, and destination.' },
+      { question: 'What should I send for a factory quote?', answer: 'YIC’s minimum order quantity is 1 unit. Send the product link, intended use, site plan, target and ball requirements, quantity, destination, branding request, and target delivery date.' },
+    ];
+  }
   if (product.productSlug === 'shell-bounce-house') {
     return [
       { question: 'What shell details are shown on this bounce house?', answer: 'The reference photos show a large scalloped shell-shaped front feature in pink and aqua, white outer walls, a side entry, and a padded approach. The pictured configuration is a bounce house; no water slide or pool is shown.' },

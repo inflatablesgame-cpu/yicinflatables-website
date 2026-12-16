@@ -106,13 +106,37 @@ Semrush 美国区 `inflatable candy shop booth display`（数据截至 2026-12-1
 
 本轮的可验证范围是这条 Candy Shop 搜索/提示研究样本、第二批 50 页中现有逐页内容的显示顺序，以及本次生成的静态 HTML。Google AI Overview 的位置和答案会个性化；不能据单个洛杉矶样本推断美国全境的 AI 排名，也不能保证页面一定获得引用。本轮没有逐条查询 Semrush 的 679 个 URL，因此报告不声称已对全站每个 URL 都完成独立的竞争对手引用核验。
 
+## 本轮继续：剩余 GSC 高展现页面与旧路径（2026-12-16）
+
+在 Search Console 历史清单中，排除已进入前两批优化的数据页后，剩余 45 条 URL 里有 6 个当前有效品类/分页入口：bounce houses（363 次展现）、inflatable water park（224）、water park 第 2 页（102）、inflatable slides（94）、bounce house combos（48）和 bumper balls（19）；其余主要为旧 `/product/`、`/product-category/` 路径或旧类别写法。上述展现与排名是该历史数据窗口，不能当作当前排名。
+
+Google 搜索抽样（洛杉矶个性化结果）：`best commercial bounce houses for rental businesses manufacturer` 的 AI Overview 推荐 Magic Jump、Cutting Edge Creations、eInflatables，并提到具体主题型号、商业材料/结构及小团队搬运等选型因素。`commercial inflatable bounce house combos manufacturer for rental companies` 的普通搜索结果强调 wholesale、rental-operator 用途和单型号游戏功能。两个查询均不能代表全美恒定结果。我们现有 bounce house 与 combo 分类页已经明确工厂直供与设备买家定位、型号配置和用户场景；本轮额外补充了两条 FAQ，提醒采购者索取型号打包尺寸/重量，并按车辆、存储、装卸团队、实际场地核对。未填写未知重量。
+
+`commercial inflatable water park manufacturer resort operator` 和 `commercial inflatable water slide manufacturer rental company` 本次没有显示 AI Overview。普通搜索结果中，Bouncia、Hushine、Yolloy、TONLE 等水上乐园页面突出项目布局、场地与度假村用途；Magic Jump、BounceWave、eInflatables 等滑梯页面突出商用/租赁买家、具体湿用/干用商品和可采购目录。YIC 当前 water-park 与 slide 分类页已经覆盖项目场地、模块、深度/锚固以及具体型号湿用范围，本轮未添加重复的通用文案。
+
+对剩余 45 条 URL 与当前静态路由及 `_redirects` 核对后，44 条有当前页面或规则匹配；`/product-category/inflatable-fun-city/` 没找到明确的一对一旧分类映射，且历史样本仅 1 次展现。本轮没有猜测重定向目标。water-park 第 2 页是分页产品目录，当前设置 `noindex, follow`，其历史展现不构成把分页内容改成独立搜索落地页的依据。
+
+## 剩余低展现单品页复查与修订（2026-12-16）
+
+按前一轮识别的 12 个现行低展现产品页逐页核对静态生成 HTML、型号目录、材料字段、页面 FAQ 和报价信息；参考已有 Google / Semrush 竞争样本中较易被提取的页面特征（型号名清楚、直接说明玩法/应用、场地要点和报价确认项），没有复制同行规格，也没有打开产品图片。Night Club、Flying Fish（两个型号）、Heavy-Duty 4-in-1、Concession Stand、Food Truck、Igloo Party Tent、Adventure Park 与 Pool Bar 的产品说明已覆盖各自购买决策和型号差异，未为增加改动而重复加文案。
+
+发现并修复三类具体问题：
+
+1. Human Whack-a-Mole 原首条场景 FAQ 把产品词重复成“是否适合 human whack a mole team building game”，答案也回声重复产品词；改成直接解释多人开孔、玩法、场地、团队活动适用性和询价资料。标题改为易读的 `Human Whack-a-Mole Team-Building Game`。
+2. Inflatable Soccer Football Field 的通用 FAQ 把足球场描述成“ball-kicking, target, or field-boundary play”，与独立足球场的页面主题错配；改为围绕 35 x 25 m 足球场地的布局、外围/球门、空间、报价范围说明，并将标题简化为 `Inflatable Soccer Field for Commercial Events`。FAQ 使用既有目录记录的尺寸与材料。
+3. Inflatable Soccer Dart Board 首条问题叠加了“soccer dart board / soccer dart game”近义关键词；改成直接解释踢球命中编号靶面的玩法，补充场地、靶面/球匹配和询价确认事项，未增加未核实的供货承诺。标题简化为 `Inflatable Soccer Dart Board Game`。
+
+这些更新仅调整页面标题、可见问答及生成文本，不改变 catalog 尺寸/材料、证书、价格、MOQ、交期、保修或 Supply Package 字段。其余被抽查页面没有发现应通过增加通用 FAQ 解决的明显缺口。该次复核覆盖上述 12 个 URL，不声称重新逐条检查 679 个站点页面，也不保证 AI 引用或搜索排名提升。
+
 ## 域名一致性待核实
 
 ChatGPT 两条答案中的 YIC 来源 URL 指向 `yicinflatable.com`，而已抽查的线上主站产品页、分类页和项目当前源代码使用 `yicinflatables.com`。浏览器中还打开了单数域名的 Search Console 属性及旧产品页。源码 middleware 只把 `www.yicinflatables.com` 规范到无 www 主域，没有发现针对单数域名的重定向规则；单数域名是否由同一个 Pages 项目或其他主机提供仍须从 Cloudflare DNS/域名配置确认。部署前后应确认 Search Console 中的目标主域、单数到复数的 HTTP 重定向和站点 canonical/sitemap 均一致。本轮未改 DNS、重定向或 canonical，避免在未确认域名归属和路径映射前误导流量。
 
 ## 构建与验证
 
-- `npm run build`：完整网站构建及现有图片、SEO/GEO、内容质量、搜索与询盘流程检查。
+- `npm run build`：通过图片、SEO/GEO、产品内容质量、询盘流程及搜索回归检查；静态输出为 679 页。
+- `node scripts/audit-gsc-priority-50.mjs`：50 个已审优先页均通过，679 个生成页面计数吻合，无失败项。
+- `git diff --check`：通过。
 - `node scripts/audit-gsc-priority-50.mjs`：复核前一轮 50 个 GSC 优先页的生成标题、摘要、正文及 FAQ。
 - 本轮 Candy Shop 页面将核对生成标题、描述、H1、前置买家说明和六条 FAQ；第二批产品页抽查生成 HTML，确认专属买家说明已出现在产品概览后。构建还会检查 679 页、图片、SEO/GEO、产品质量和询盘流程。
 
