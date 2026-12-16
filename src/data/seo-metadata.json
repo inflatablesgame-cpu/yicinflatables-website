@@ -4,52 +4,48 @@
     "description": "Source branded displays, mascots, booths and event structures from YIC. Send artwork, quantity and destination for a factory quote."
   },
   "/products/inflatable-games/": {
-    "title": "Commercial Inflatable Games Manufacturer | YIC Factory",
-    "description": "Compare commercial inflatable sports, carnival and interactive games from YIC. Shortlist models by activity and venue, then request a factory quotation."
+    "description": "Commercial inflatable games for FECs, schools and events. Compare sports and carnival models; discuss custom layouts, artwork and wholesale orders with YIC."
   },
   "/products/inflatable-tent/": {
     "title": "Commercial Inflatable Tent Manufacturer | YIC",
     "description": "Compare inflatable domes, event shelters and branded tents from YIC. Review each model’s listed configuration and request a factory quote for your project."
   },
   "/products/inflatable-theme-park/": {
-    "title": "Inflatable Theme Park Manufacturer for Commercial Venues | YIC",
-    "description": "Source themed inflatable play environments from YIC. Compare catalog modules and share your venue footprint, clearance, activity plan and destination."
+    "title": "Commercial Inflatable Theme Parks | YIC Manufacturer",
+    "description": "Source commercial inflatable theme parks from YIC. Compare modular play layouts for FECs and venues; review site fit, guest flow and project quotes."
   },
   "/products/inflatable-obstacle-course/": {
     "title": "Commercial Inflatable Obstacle Course Manufacturer | YIC",
     "description": "Compare inflatable obstacle-course models from YIC by route, footprint and intended event. Send your site plan, quantity and destination for a factory quote."
   },
   "/products/inflatable-mechanical-games/": {
-    "title": "Commercial Inflatable Mechanical Games Manufacturer | YIC",
-    "description": "Compare mechanical inflatable attractions for commercial venues and events. Confirm ride systems, arena options, controls and factory supply scope by model."
+    "heading": "Commercial Inflatable Mechanical Games for Events"
   },
   "/blog/oem-odm-inflatable-manufacturing-process/": {
-    "title": "Commercial Inflatable OEM & ODM Manufacturing Process | YIC",
-    "description": "See how YIC turns a commercial inflatable brief into an approved factory specification, production plan, inspection scope and export quotation."
+    "description": "Compare OEM and ODM inflatable manufacturing, design approval, production checks and packing. Prepare a clear custom-product brief before requesting a quote."
   },
   "/blog/choosing-inflatable-blower/": {
-    "title": "How to Choose a Blower for a Commercial Inflatable | YIC",
-    "description": "Choose a blower against the exact inflatable model and destination power supply. Confirm quantity, rating, connector, included scope and documents with the factory."
+    "description": "Choose a commercial inflatable blower by power, electrical supply, connection size and operating conditions. Confirm the specification for your selected unit."
   },
   "/blog/how-to-start-a-bounce-house-rental-business/": {
-    "title": "How to Start a Bounce House Rental Business: Equipment Planning | YIC",
-    "description": "Plan a bounce-house rental fleet around local demand, model mix, transport, storage and site requirements. Compare equipment with YIC, a factory supplier."
+    "description": "Learn how to start an inflatable rental business, select commercial bounce houses, plan a first fleet and compare equipment costs before requesting quotes."
   },
   "/blog/commercial-inflatable-maintenance-and-repair/": {
-    "title": "Commercial Inflatable Maintenance and Repair Planning | YIC",
-    "description": "Create a maintenance and repair process for commercial inflatables using model instructions, inspection records and approved repair methods."
+    "description": "Plan commercial inflatable maintenance and repair: inspect wear, assess damage, find suitable repair help and confirm when factory guidance is needed."
   },
   "/blog/international-inflatable-compliance-documents/": {
-    "title": "Commercial Inflatable Compliance Documents by Product and Market | YIC",
-    "description": "Check inflatable certificates and test reports by exact model, component, issuer and destination market before placing a commercial order."
+    "description": "Use an inflatable document checklist for US and European orders. Review applicable standards, material records and electrical reports for the exact model.",
+    "heading": "Inflatable Document Checklist for US and European Buyers",
+    "title": "Inflatable Document Checklist for US and Europe | YIC"
   },
   "/blog/commercial-inflatable-pre-shipment-quality-checks/": {
-    "title": "Pre-Shipment Quality Checks for Commercial Inflatables | YIC",
-    "description": "Agree on model-specific pre-shipment checks, inspection scope and records with the factory before an inflatable order is packed."
+    "description": "Use an inflatable pre-shipment inspection checklist for design, seams, inflation, accessories, documents and export packing before approving dispatch.",
+    "heading": "Inflatable Pre-Shipment Inspection Checklist",
+    "title": "Inflatable Pre-Shipment Inspection Checklist | YIC"
   },
   "/blog/donde-comprar-toboganes-inflables-comerciales/": {
-    "title": "Dónde comprar toboganes inflables comerciales | YIC",
-    "description": "Guía para comparar proveedores de toboganes inflables comerciales: especificaciones por modelo, documentos, accesorios, embalaje y cotización de fábrica."
+    "description": "Compara toboganes inflables comerciales por medidas, materiales, accesorios y documentos. Revisa fabricantes, distribuidores y envío antes de comprar.",
+    "heading": "Comprar Toboganes Inflables Comerciales"
   },
   "/blog/commercial-vs-residential-bounce-houses/": {
     "title": "Commercial vs Residential Bounce Houses: Buyer Checks | YIC",
@@ -60,39 +56,107 @@
     "description": "Build a landed-cost comparison from model price, packing, freight, insurance, duties and delivery scope using a confirmed destination quotation."
   },
   "/blog/what-defines-high-quality-commercial-inflatables/": {
-    "title": "How to Evaluate Commercial Inflatable Quality | YIC",
-    "description": "Evaluate commercial inflatables using model-specific material records, workmanship checks, operating instructions and inspection evidence."
+    "description": "Assess high-quality commercial inflatables through materials, construction, components, inspection evidence and documents before ordering online."
   },
-  "/products/inflatable-games/inflatable-foam-pit-for-sale/": {"title":"Inflatable Foam Pit for Commercial Venues | YIC","description":"Source an inflatable foam pit for a venue or event program. Confirm the listed enclosure, operating plan and included equipment with YIC before ordering."},
-  "/products/advertising-inflatable/inflatable-logo-display/": {"title":"Custom Inflatable Logo Display Manufacturer | YIC","description":"Order a branded inflatable logo display from YIC. Share artwork, viewing direction, event setting, quantity and destination for a factory quotation."},
-  "/products/inflatable-water-slide/commercial-inflatable-pools-for-sale/": {"title":"Commercial Inflatable Pools for Sale | YIC","description":"Compare YIC’s inflatable pool listings for commercial projects. Confirm water-use configuration, dimensions, connection details and quoted components for the selected model."},
-  "/products/inflatable-games/inflatable-foam-pit/": {"title":"Commercial Inflatable Foam Pit Enclosure | YIC","description":"Review this inflatable foam-pit enclosure for a venue or event. Confirm the model drawing, foam responsibility, blower and complete supply scope with YIC."},
-  "/products/inflatable-games/inflatable-foam-party-pit/": {"title":"Inflatable Foam Party Pit for Event Operators | YIC","description":"Source a foam-party pit enclosure from YIC for a commercial event program. Confirm water or foam equipment, setup area, operating plan and quote scope."},
-  "/products/advertising-inflatable/inflatable-christmas-taco-truck/": {"title":"Inflatable Christmas Taco Truck Display | YIC Manufacturer","description":"Source a Christmas taco-truck inflatable for a branded event or seasonal display. Confirm the listed layout, artwork and order scope with YIC."},
-  "/products/inflatable-mechanical-games/commercial-mechanical-bull-for-sale/": {"title":"Commercial Mechanical Bull for Sale | YIC Factory","description":"Source a mechanical bull attraction from YIC. Confirm the ride unit, inflatable arena, controls, power requirements and included equipment for your order."},
-  "/products/inflatable-games/fmx-landing-ramp/": {"title":"FMX Inflatable Landing Ramp for Commercial Events | YIC","description":"Review YIC’s FMX landing-ramp listing for an event or training project. Confirm intended activity, compatible equipment, site plan and operating instructions."},
-  "/products/inflatable-obstacle-course/commercial-inflatable-obstacle-course-for-sale/": {"title":"Commercial Inflatable Obstacle Course for Sale | YIC","description":"Commercial inflatable obstacle course, 9 x 3.5 x 3 m. Compare the route and confirm accessories with YIC. Request a factory quote."},
-  "/products/inflatable-games/inflatable-jousting-arena/": {"title":"Inflatable Jousting Arena for Commercial Events | YIC","description":"Source an inflatable jousting arena for events and venues. Confirm the listed arena, jousting equipment, user limits and operating scope with YIC."},
-  "/products/inflatable-obstacle-course/army-inflatable-obstacle-course/": {"title":"Army Theme Inflatable Obstacle Course | YIC Factory","description":"Review this army-themed obstacle-course model for a commercial fleet or event. Confirm its route, listed dimensions, artwork and supply scope with YIC."},
-  "/products/inflatable-games/inflatable-jacobs-ladder/": {"title":"Inflatable Jacob’s Ladder Game for Commercial Events | YIC","description":"Source an inflatable Jacob’s Ladder attraction from YIC. Confirm the listed configuration, user flow, operating requirements and included equipment."},
-  "/products/inflatable-water-park/pool-inflatable-obstacle-course/": {"title":"Pool Inflatable Obstacle Course for Commercial Water Venues | YIC","description":"Review a pool inflatable obstacle-course listing for a commercial water venue. Confirm water-area fit, module connections and complete order scope."},
-  "/products/inflatable-games/inflatable-carnival-games-for-sale/": {"title":"Inflatable Carnival Games for Sale | YIC Factory","description":"Buy inflatable carnival games for a midway, venue or event program. Compare game formats and request a model-specific factory quotation from YIC."},
-  "/products/inflatable-slide/inflatable-jungle-slide/": {"title":"Inflatable Jungle Slide for Commercial Events | YIC","description":"Source a jungle-themed inflatable slide from YIC. Check the listed layout and use, then confirm site clearances, accessories and quote scope."},
-  "/products/inflatable-mechanical-games/inflatable-mechanical-bull-for-sale/": {"title":"Inflatable Mechanical Bull for Sale | YIC Manufacturer","description":"Source a mechanical bull attraction for a commercial venue or event business. Confirm ride, arena, controls, power and order scope with YIC."},
-  "/products/inflatable-games/foam-party-inflatable/": {"title":"Commercial Foam Party Inflatable Enclosure | YIC","description":"Review this foam-party inflatable for an event business. Confirm the enclosure, foam equipment, blower, site requirements and written supply scope."},
-  "/products/advertising-inflatable/pop-up-tent-food-truck/": {"title":"Inflatable Food Truck Pop-Up Display | YIC Factory","description":"Source an inflatable food-truck display for a campaign, concession or event. Confirm the listed structure, artwork and supply scope with YIC."},
-  "/products/inflatable-games/commercial-inflatable-foam-pit/": {"title":"Commercial Inflatable Foam Pit for Events | YIC","description":"Compare this commercial foam-pit listing with your venue and activity plan. Confirm enclosure, foam, blower and accessory scope with YIC."},
-  "/products/inflatable-water-park/floating-island-inflatable-water-park/": {"title":"Floating Island Inflatable Water Park | YIC Manufacturer","description":"Review a floating-island inflatable water-park module for a resort or water venue. Confirm layout, connections, water area and project scope."},
-  "/products/bounce-house/solid-blue-bounce-house/": {"title":"Solid Blue Bounce House for Commercial Buyers | YIC","description":"Review this solid-blue bounce-house listing for a rental fleet or venue. Confirm its layout, dimensions, materials and supply scope with YIC."},
-  "/products/advertising-inflatable/football-team-spirit-inflatable-tunnel/": {"title":"Football Team Spirit Inflatable Tunnel | YIC Manufacturer","description":"Source a branded inflatable entrance tunnel for a team, sponsor or event activation. Confirm artwork, layout and quote scope with YIC."},
-  "/products/inflatable-water-park/inflatable-obstacle-course-in-water/": {"title":"Inflatable Obstacle Course in Water | YIC Factory","description":"Compare a floating inflatable obstacle-course model for a water venue. Confirm modules, connection layout, water area and operating requirements."},
-  "/products/advertising-inflatable/inflatable-kiosk-booth-for-sale/": {"title":"Inflatable Kiosk Booth for Sale | YIC Factory","description":"Buy an inflatable kiosk booth for events, promotions or branded retail. Confirm the counter layout, artwork and included components with YIC."},
-  "/products/inflatable-games/portable-inflatable-soccer-field/": {"title":"Portable Inflatable Soccer Field for Commercial Events | YIC","description":"Review this portable inflatable soccer-field listing for events and venues. Confirm the field dimensions, use, anchoring and included equipment with YIC."},
-  "/products/inflatable-games/4-in-1-inflatable-interactive-sports-game-with-blower/": {"title":"4-in-1 Inflatable Interactive Sports Game | YIC Manufacturer","description":"Compare the four sports activities and blower scope in this interactive inflatable listing. Request the model drawing and a factory quote from YIC."},
-  "/products/inflatable-obstacle-course/jungle-obstacle-course-inflatable/": {"title":"Jungle Inflatable Obstacle Course | YIC Factory Supplier","description":"Review this jungle-themed inflatable obstacle course for a commercial event or fleet. Confirm the route, dimensions, site plan and order scope."},
-  "/products/inflatable-games/inflatable-water-teeter-totter/": {"title":"Inflatable Water Teeter-Totter for Commercial Venues | YIC","description":"Evaluate this inflatable water teeter-totter for a commercial water venue. Confirm the model layout, participant limits, anchoring and project scope."},
-  "/products/bounce-house-combos/inflatable-bounce-house-water-slide/": {"title":"Inflatable Bounce House with Water Slide | YIC Commercial Supplier","description":"Review this bounce-house and water-slide listing for commercial use. Confirm wet-use configuration, pool or landing, site requirements and accessories."}
-  ,
+  "/products/inflatable-games/inflatable-foam-pit-for-sale/": {
+    "description": "Inflatable foam pit for event and venue operators. Review the 10 x 10 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/advertising-inflatable/inflatable-logo-display/": {
+    "title": "Custom Inflatable Logo Display Manufacturer | YIC",
+    "description": "Order a branded inflatable logo display from YIC. Share artwork, viewing direction, event setting, quantity and destination for a factory quotation."
+  },
+  "/products/inflatable-water-slide/commercial-inflatable-pools-for-sale/": {
+    "title": "Commercial Inflatable Pools for Sale | YIC",
+    "description": "Compare YIC’s inflatable pool listings for commercial projects. Confirm water-use configuration, dimensions, connection details and quoted components for the selected model."
+  },
+  "/products/inflatable-games/inflatable-foam-pit/": {
+    "title": "Commercial Inflatable Foam Pit Enclosure | YIC",
+    "description": "Review this inflatable foam-pit enclosure for a venue or event. Confirm the model drawing, foam responsibility, blower and complete supply scope with YIC."
+  },
+  "/products/inflatable-games/inflatable-foam-party-pit/": {
+    "description": "Inflatable foam party pit for event and venue operators. Review the 5 x 5 x 2.3 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/advertising-inflatable/inflatable-christmas-taco-truck/": {
+    "title": "Inflatable Christmas Taco Truck Display | YIC Manufacturer",
+    "description": "Source a Christmas taco-truck inflatable for a branded event or seasonal display. Confirm the listed layout, artwork and order scope with YIC."
+  },
+  "/products/inflatable-mechanical-games/commercial-mechanical-bull-for-sale/": {
+    "description": "Commercial mechanical bull for event and venue operators. Review the 5m Dia model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-games/fmx-landing-ramp/": {
+    "description": "FMX landing ramp for event and venue operators. Review the 6.1 x 3.7 x 1.8 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-obstacle-course/commercial-inflatable-obstacle-course-for-sale/": {
+    "title": "Commercial Inflatable Obstacle Course for Sale | YIC",
+    "description": "Commercial inflatable obstacle course, 9 x 3.5 x 3 m. Compare the route and confirm accessories with YIC. Request a factory quote."
+  },
+  "/products/inflatable-games/inflatable-jousting-arena/": {
+    "description": "Inflatable jousting arena for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
+  },
+  "/products/inflatable-obstacle-course/army-inflatable-obstacle-course/": {
+    "description": "Army inflatable obstacle course from YIC. Review the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote."
+  },
+  "/products/inflatable-games/inflatable-jacobs-ladder/": {
+    "description": "Inflatable Jacobs ladder for event and venue operators. Review the 7 x 4.5 x 4 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-water-park/pool-inflatable-obstacle-course/": {
+    "description": "Pool inflatable obstacle course from YIC. Review the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote."
+  },
+  "/products/inflatable-games/inflatable-carnival-games-for-sale/": {
+    "description": "Inflatable carnival games for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
+  },
+  "/products/inflatable-slide/inflatable-jungle-slide/": {
+    "description": "Inflatable jungle slide for rental fleets and venues. Review the 9 x 5 x 6 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-mechanical-games/inflatable-mechanical-bull-for-sale/": {
+    "description": "Inflatable mechanical bull for event and venue operators. Review the 5m Dia model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-games/foam-party-inflatable/": {
+    "description": "Foam party inflatable for event and venue operators. Review the 10 x 10 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/advertising-inflatable/pop-up-tent-food-truck/": {
+    "description": "Pop up tent food truck for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-games/commercial-inflatable-foam-pit/": {
+    "description": "Commercial inflatable foam pit for event and venue operators. Review the 5 x 5 x 2 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-water-park/floating-island-inflatable-water-park/": {
+    "description": "Floating island inflatable water park from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
+  },
+  "/products/bounce-house/solid-blue-bounce-house/": {
+    "title": "Solid Blue Bounce House for Commercial Buyers | YIC",
+    "description": "Review this solid-blue bounce-house listing for a rental fleet or venue. Confirm its layout, dimensions, materials and supply scope with YIC."
+  },
+  "/products/advertising-inflatable/football-team-spirit-inflatable-tunnel/": {
+    "description": "Football team spirit inflatable tunnel from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
+  },
+  "/products/inflatable-water-park/inflatable-obstacle-course-in-water/": {
+    "description": "Inflatable obstacle course in water from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
+  },
+  "/products/advertising-inflatable/inflatable-kiosk-booth-for-sale/": {
+    "title": "Ice Cream Inflatable Kiosk Booth for Sale | YIC",
+    "description": "Source an ice-cream-themed inflatable kiosk for mall promotions, resorts or sampling. Check counter access, venue approval and supplied components with YIC.",
+    "heading": "Ice Cream Inflatable Kiosk Booth for Sale"
+  },
+  "/products/inflatable-games/portable-inflatable-soccer-field/": {
+    "title": "Portable Inflatable Soccer Field for Commercial Events | YIC",
+    "description": "Review this portable inflatable soccer-field listing for events and venues. Confirm the field dimensions, use, anchoring and included equipment with YIC."
+  },
+  "/products/inflatable-games/4-in-1-inflatable-interactive-sports-game-with-blower/": {
+    "title": "4-in-1 Inflatable Interactive Sports Game | YIC Manufacturer",
+    "description": "Compare the four sports activities and blower scope in this interactive inflatable listing. Request the model drawing and a factory quote from YIC."
+  },
+  "/products/inflatable-obstacle-course/jungle-obstacle-course-inflatable/": {
+    "description": "Jungle obstacle course for rental fleets and event venues. Review the 18.3 x 3 x 6 m model, equipment scope and packing with YIC; request a factory quote."
+  },
+  "/products/inflatable-games/inflatable-water-teeter-totter/": {
+    "title": "Inflatable Water Teeter-Totter for Commercial Venues | YIC",
+    "description": "Evaluate this inflatable water teeter-totter for a commercial water venue. Confirm the model layout, participant limits, anchoring and project scope."
+  },
+  "/products/bounce-house-combos/inflatable-bounce-house-water-slide/": {
+    "title": "Inflatable Bounce House with Water Slide | YIC Commercial Supplier",
+    "description": "Review this bounce-house and water-slide listing for commercial use. Confirm wet-use configuration, pool or landing, site requirements and accessories."
+  },
   "/products/bounce-house/commercial-grade-white-bounce-house/": {
     "description": "Commercial white bounce house with four turrets and a 3 x 3 x 2.4 m reference size. Compare the enclosed jumping area and request a YIC factory quote."
   },
@@ -160,21 +224,22 @@
     "title": "Inflatable Igloo Party Tent | YIC"
   },
   "/products/advertising-inflatable/inflatable-candy-shop/": {
-    "title": "Inflatable Candy Shop Booth Display | YIC Factory",
-    "heading": "Inflatable Candy Shop Booth Display for Events",
-    "description": "YIC's 4.5 x 3 x 3.6 m inflatable candy shop booth is a branded event display for candy promotions and sampling. Confirm layout and supply scope."
-  },
-  "/products/advertising-inflatable/pop-up-tent-food-truck/": {
-    "description": "Pop up tent food truck for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
+    "title": "Inflatable Candy Shop Display for Events | YIC",
+    "heading": "Inflatable Candy Shop Display for Events",
+    "description": "Inflatable candy-shop display for branded sampling, vendor markets and retail promotions. Plan the service side and request an itemized factory quotation."
   },
   "/products/advertising-inflatable/inflatable-tiki-bar-for-sale/": {
     "description": "Inflatable tiki bar for campaigns and events. Review the 4 x 3 x 3 m model, equipment scope and packing with YIC; request a factory quote."
   },
   "/products/advertising-inflatable/inflatable-concession-stand-for-sale/": {
-    "description": "Inflatable concession stand for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
+    "description": "Buy the Snack Corner inflatable concession stand from YIC. Plan the serving side and guest route for a school event or family promotion.",
+    "title": "Snack Corner Inflatable Concession Stand | YIC",
+    "heading": "Snack Corner Inflatable Concession Stand"
   },
   "/products/advertising-inflatable/inflatable-vendor-booth/": {
-    "description": "Inflatable vendor booth for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
+    "description": "YIC inflatable vendor booth for markets and dessert promotions. Plan the customer approach and staff route with the factory before requesting a quote.",
+    "title": "Inflatable Vendor Booth for Markets | YIC",
+    "heading": "Inflatable Vendor Booth for Markets and Events"
   },
   "/products/advertising-inflatable/inflatable-tiki-bar/": {
     "description": "Inflatable tiki bar for campaigns and events. Review the 4.5 x 3 x 3.6 m model, equipment scope and packing with YIC; request a factory quote."
@@ -195,9 +260,6 @@
   },
   "/products/inflatable-water-slide/commercial-inflatable-water-slide-manufacturer/": {
     "title": "Commercial Inflatable Water Slide Model | YIC"
-  },
-  "/products/advertising-inflatable/football-team-spirit-inflatable-tunnel/": {
-    "description": "Football team spirit inflatable tunnel from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
   },
   "/products/bounce-house/modern-white-bounce-houses/": {
     "description": "White bounce house for rental fleets and venues. Review the 3 x 2.5 x 2.5 m model, equipment scope and packing with YIC; request a factory quote."
@@ -386,12 +448,6 @@
   "/products/inflatable-games/inflatable-trampoline-for-sale/": {
     "description": "Inflatable trampoline for event and venue operators. Review the 1.8m Dia model, equipment scope and packing with YIC; request a factory quote."
   },
-  "/products/inflatable-games/foam-party-inflatable/": {
-    "description": "Foam party inflatable for event and venue operators. Review the 10 x 10 m model, equipment scope and packing with YIC; request a factory quote."
-  },
-  "/products/inflatable-games/inflatable-foam-pit-for-sale/": {
-    "description": "Inflatable foam pit for event and venue operators. Review the 10 x 10 m model, equipment scope and packing with YIC; request a factory quote."
-  },
   "/products/inflatable-games/inflatable-pool-for-foam-party/": {
     "description": "10 x 10 m inflatable foam-party pool from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
   },
@@ -479,26 +535,14 @@
   "/products/inflatable-games/inflatable-bmx-landing-ramp/": {
     "description": "Inflatable bmx landing ramp for event and venue operators. Review the 5 x 3 x 1.8 m model, equipment scope and packing with YIC; request a factory quote."
   },
-  "/products/inflatable-games/inflatable-foam-party-pit/": {
-    "description": "Inflatable foam party pit for event and venue operators. Review the 5 x 5 x 2.3 m model, equipment scope and packing with YIC; request a factory quote."
-  },
-  "/products/inflatable-games/commercial-inflatable-foam-pit/": {
-    "description": "Commercial inflatable foam pit for event and venue operators. Review the 5 x 5 x 2 m model, equipment scope and packing with YIC; request a factory quote."
-  },
   "/products/inflatable-games/inflatable-rainbow-arch-bubble-foam-pit/": {
     "description": "Rainbow arch bubble foam pit for event and venue operators. Review the 5 x 5 x 4 m model, equipment scope and packing with YIC; request a factory quote."
-  },
-  "/products/inflatable-games/fmx-landing-ramp/": {
-    "description": "FMX landing ramp for event and venue operators. Review the 6.1 x 3.7 x 1.8 m model, equipment scope and packing with YIC; request a factory quote."
   },
   "/products/inflatable-games/inflatable-sports-games-rentals/": {
     "description": "Inflatable sports games for event and venue operators. Review the 6 x 2.2 x 2.6 m model, equipment scope and packing with YIC; request a factory quote."
   },
   "/products/inflatable-games/inflatable-climbing-tower-commercial/": {
     "description": "Commercial grade inflatable climbing tower from YIC. Compare the listed size, material and equipment scope; request a quote for your destination."
-  },
-  "/products/inflatable-games/inflatable-jacobs-ladder/": {
-    "description": "Inflatable Jacobs ladder for event and venue operators. Review the 7 x 4.5 x 4 m model, equipment scope and packing with YIC; request a factory quote."
   },
   "/products/inflatable-games/human-hungry-hippo-inflatable/": {
     "description": "Human hungry hippo inflatable for event and venue operators. Review the 8m Dia model, equipment scope and packing with YIC; request a factory quote."
@@ -529,9 +573,6 @@
   },
   "/products/inflatable-games/inflatable-billiards-table/": {
     "description": "Inflatable billiards table for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
-  },
-  "/products/inflatable-games/inflatable-carnival-games-for-sale/": {
-    "description": "Inflatable carnival games for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
   },
   "/products/inflatable-games/inflatable-climbing-wall-and-slide/": {
     "description": "Inflatable climbing wall and slide from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
@@ -574,9 +615,6 @@
     "description": "Inflatable hover ball game for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote.",
     "title": "Inflatable Hover Ball Game | YIC"
   },
-  "/products/inflatable-games/inflatable-jousting-arena/": {
-    "description": "Inflatable jousting arena for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
-  },
   "/products/inflatable-games/inflatable-rock-climbing-wall/": {
     "description": "Inflatable rock climbing wall from YIC. Review the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote."
   },
@@ -605,9 +643,6 @@
   "/products/inflatable-games/inflatable-landing-ramp/": {
     "description": "Inflatable landing ramp for event and venue operators. Compare the listed model, site requirements and equipment scope with YIC; request a factory quote."
   },
-  "/products/inflatable-mechanical-games/commercial-mechanical-bull-for-sale/": {
-    "description": "Commercial mechanical bull for event and venue operators. Review the 5m Dia model, equipment scope and packing with YIC; request a factory quote."
-  },
   "/products/inflatable-mechanical-games/commercial-mechanical-bull/": {
     "description": "Commercial mechanical bull for event and venue operators. Review the 5 x 4 x 2 m model, equipment scope and packing with YIC; request a factory quote.",
     "title": "Commercial Mechanical Bull | YIC"
@@ -631,9 +666,6 @@
   },
   "/products/inflatable-mechanical-games/blow-up-mechanical-bull/": {
     "description": "Blow up mechanical bull for event and venue operators. Review the 5m Dia model, equipment scope and packing with YIC; request a factory quote."
-  },
-  "/products/inflatable-mechanical-games/inflatable-mechanical-bull-for-sale/": {
-    "description": "Inflatable mechanical bull for event and venue operators. Review the 5m Dia model, equipment scope and packing with YIC; request a factory quote."
   },
   "/products/inflatable-mechanical-games/blow-up-riding-bull/": {
     "description": "Blow up riding bull for event and venue operators. Review the 5m Dia model, equipment scope and packing with YIC; request a factory quote."
@@ -687,9 +719,6 @@
   "/products/inflatable-obstacle-course/fun-run-obstacle-inflatable/": {
     "description": "Fun run obstacle course for rental fleets and event venues. Review the 15 x 4 x 3.5 m model, equipment scope and packing with YIC; request a factory quote."
   },
-  "/products/inflatable-obstacle-course/jungle-obstacle-course-inflatable/": {
-    "description": "Jungle obstacle course for rental fleets and event venues. Review the 18.3 x 3 x 6 m model, equipment scope and packing with YIC; request a factory quote."
-  },
   "/products/inflatable-obstacle-course/dinosaur-inflatable-obstacle-course/": {
     "description": "Dinosaur inflatable obstacle course from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
   },
@@ -710,9 +739,6 @@
   },
   "/products/inflatable-obstacle-course/jungle-inflatable-obstacle-course/": {
     "description": "Jungle inflatable obstacle course from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
-  },
-  "/products/inflatable-obstacle-course/army-inflatable-obstacle-course/": {
-    "description": "Army inflatable obstacle course from YIC. Review the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote."
   },
   "/products/inflatable-obstacle-course/adult-inflatable-obstacle-course/": {
     "description": "Adult inflatable obstacle course from YIC. Review the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote."
@@ -768,9 +794,6 @@
   },
   "/products/inflatable-slide/spongebob-inflatable-slide/": {
     "description": "Spongebob inflatable slide for rental fleets and venues. Review the 8 x 4 x 5.5 m model, equipment scope and packing with YIC; request a factory quote."
-  },
-  "/products/inflatable-slide/inflatable-jungle-slide/": {
-    "description": "Inflatable jungle slide for rental fleets and venues. Review the 9 x 5 x 6 m model, equipment scope and packing with YIC; request a factory quote."
   },
   "/products/inflatable-slide/giant-pirate-ship-inflatable/": {
     "description": "Giant pirate ship inflatable for rental fleets and venues. Review the 10 x 5 x 6.24 m model, equipment scope and packing with YIC; request a factory quote."
@@ -880,15 +903,6 @@
   "/products/inflatable-water-park/inflatable-water-blob-for-sale/": {
     "description": "Inflatable water blob for commercial water venues. Review the 7 x 3 m model, equipment scope and packing with YIC; request a factory quote."
   },
-  "/products/inflatable-water-park/floating-island-inflatable-water-park/": {
-    "description": "Floating island inflatable water park from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
-  },
-  "/products/inflatable-water-park/inflatable-obstacle-course-in-water/": {
-    "description": "Inflatable obstacle course in water from YIC. Check model dimensions, material and accessories; request a factory quote with your quantity and destination."
-  },
-  "/products/inflatable-water-park/pool-inflatable-obstacle-course/": {
-    "description": "Pool inflatable obstacle course from YIC. Review the listed dimensions, material and equipment scope; send your quantity and destination for a factory quote."
-  },
   "/products/inflatable-water-park/swimming-pool-inflatable-obstacle-course/": {
     "description": "Swimming pool inflatable obstacle course from YIC. Compare the listed size, material and equipment scope; request a quote for your destination."
   },
@@ -997,24 +1011,11 @@
   "/blog/rental-fleet-inflatable-equipment-register-handover/": {
     "description": "Build an inflatable equipment register linking each unit to its model, inventory, instructions, inspection status and readiness for its first booking."
   },
-  "/blog/international-inflatable-compliance-documents/": {
-    "description": "Use an inflatable document checklist for US and European orders. Review applicable standards, material records and electrical reports for the exact model.",
-    "heading": "Inflatable Document Checklist for US and European Buyers",
-    "title": "Inflatable Document Checklist for US and Europe | YIC"
-  },
   "/blog/en-14960-and-astm-inflatable-safety/": {
     "description": "Compare EN 14960 vs ASTM F2374 for commercial inflatables. Review the product, destination market and scope of the available documentation."
   },
-  "/blog/oem-odm-inflatable-manufacturing-process/": {
-    "description": "Compare OEM and ODM inflatable manufacturing, design approval, production checks and packing. Prepare a clear custom-product brief before requesting a quote."
-  },
   "/blog/inflatable-moq-lead-time-and-quotation/": {
     "description": "Plan inflatable production lead time and MOQ around model size, artwork approval, quantity, materials, inspection and packing before agreeing a delivery date."
-  },
-  "/blog/commercial-inflatable-pre-shipment-quality-checks/": {
-    "description": "Use an inflatable pre-shipment inspection checklist for design, seams, inflation, accessories, documents and export packing before approving dispatch.",
-    "heading": "Inflatable Pre-Shipment Inspection Checklist",
-    "title": "Inflatable Pre-Shipment Inspection Checklist | YIC"
   },
   "/blog/inflatable-rfq-checklist-for-factory-quotation/": {
     "description": "Use a commercial inflatable order checklist to confirm the blower, anchors, repair items, instructions, packing, shipping and documents in a factory quote.",
@@ -1023,9 +1024,6 @@
   "/blog/product-specifications-for-inflatable-buyers/": {
     "description": "Review inflatable specifications for dimensions, user capacity, blower power, electrical supply and anchoring before planning your site and factory order.",
     "title": "Inflatable Specifications: Size, Capacity and Blower | YIC"
-  },
-  "/blog/how-to-start-a-bounce-house-rental-business/": {
-    "description": "Learn how to start an inflatable rental business, select commercial bounce houses, plan a first fleet and compare equipment costs before requesting quotes."
   },
   "/blog/commercial-tpu-material-specification/": {
     "description": "Compare material records and construction for commercial TPU inflatables. Review reinforcement and model specifications before approving a factory order."
@@ -1045,12 +1043,6 @@
   "/blog/shipping-commercial-inflatables-internationally/": {
     "description": "Plan shipping commercial inflatables around packed weight, volume, accessories, freight terms and destination. Clarify the scope of an international order."
   },
-  "/blog/commercial-inflatable-maintenance-and-repair/": {
-    "description": "Plan commercial inflatable maintenance and repair: inspect wear, assess damage, find suitable repair help and confirm when factory guidance is needed."
-  },
-  "/blog/choosing-inflatable-blower/": {
-    "description": "Choose a commercial inflatable blower by power, electrical supply, connection size and operating conditions. Confirm the specification for your selected unit."
-  },
   "/blog/custom-branded-inflatable-tent/": {
     "description": "Plan custom branded inflatable tents by footprint, visibility, graphics, entrances and accessories. Prepare the layout and artwork before a factory quote."
   },
@@ -1065,19 +1057,12 @@
     "description": "Compare where to buy commercial bounce houses online: factories, distributors and auctions. Check specifications, condition, freight and seller terms.",
     "heading": "Where to Buy Commercial Bounce Houses Online"
   },
-  "/blog/what-defines-high-quality-commercial-inflatables/": {
-    "description": "Assess high-quality commercial inflatables through materials, construction, components, inspection evidence and documents before ordering online."
-  },
   "/blog/inflatable-manufacturers-in-usa-buyer-guide/": {
     "description": "Compare inflatable manufacturers in the USA, distributors and overseas factories by production location, inventory, freight, service and order scope.",
     "heading": "Compare Inflatable Manufacturers in the USA"
   },
   "/blog/commercial-inflatable-playground-and-ball-pit-buying-guide/": {
     "heading": "Commercial Inflatable Playgrounds and Ball Pits"
-  },
-  "/blog/donde-comprar-toboganes-inflables-comerciales/": {
-    "description": "Compara toboganes inflables comerciales por medidas, materiales, accesorios y documentos. Revisa fabricantes, distribuidores y envío antes de comprar.",
-    "heading": "Comprar Toboganes Inflables Comerciales"
   },
   "/case-studies/argentina-soccer-slide/": {
     "description": "Soccer-themed inflatable slide project in Argentina. Review the pictured layout and related YIC equipment; discuss dimensions and site needs for your order."
@@ -1189,16 +1174,6 @@
   "/inflatable-water-slide-space-requirements/": {
     "title": "How to Choose the Right Size Inflatable Water Slide | YIC",
     "description": "Choose a commercial water slide by matching model dimensions, users, access, landing and water needs to your site. Send your plan for a factory quote."
-  },
-  "/products/inflatable-theme-park/": {
-    "title": "Commercial Inflatable Theme Parks | YIC Manufacturer",
-    "description": "Source commercial inflatable theme parks from YIC. Compare modular play layouts for FECs and venues; review site fit, guest flow and project quotes."
-  },
-  "/products/inflatable-mechanical-games/": {
-    "heading": "Commercial Inflatable Mechanical Games for Events"
-  },
-  "/products/inflatable-games/": {
-    "description": "Commercial inflatable games for FECs, schools and events. Compare sports and carnival models; discuss custom layouts, artwork and wholesale orders with YIC."
   },
   "/products/bounce-house/inflatable-white-wedding-gazebo-bounce-house/": {
     "title": "White Wedding Bounce House Gazebo | YIC"
@@ -1359,5 +1334,25 @@
   "/products/inflatable-games/inflatable-basketball-connect-4-game/": {
     "title": "Inflatable Basketball Connect 4 | YIC",
     "description": "Source a basketball Connect 4 inflatable for venues and events. Confirm target-grid setup, balls and included equipment with YIC."
+  },
+  "/products/advertising-inflatable/inflatable-concession-stand/": {
+    "title": "Inflatable Concession Stand for Events | YIC",
+    "heading": "Inflatable Concession Stand for Events",
+    "description": "Source a YIC inflatable concession stand for sampling, ticketing or hospitality. Compare its approved layout and order scope for a factory quote."
+  },
+  "/products/advertising-inflatable/inflatable-concession-booth/": {
+    "title": "Candy-Themed Inflatable Concession Booth | YIC",
+    "heading": "Candy-Themed Inflatable Concession Booth",
+    "description": "Buy a candy-themed inflatable concession booth from YIC. Review the actual opening, venue plan and included order scope before purchase."
+  },
+  "/products/advertising-inflatable/blow-up-concession-stand/": {
+    "title": "Blow-Up Concession Stand for Events | YIC",
+    "heading": "Blow-Up Concession Stand for Events",
+    "description": "Source a truck-style blow-up concession stand from YIC. Plan its service opening, event location and repeat handling for a factory quote."
+  },
+  "/products/advertising-inflatable/inflatable-food-truck-for-sale/": {
+    "title": "Inflatable Food Truck Display for Sale | YIC",
+    "heading": "Inflatable Food Truck Display for Commercial Events",
+    "description": "Inflatable food truck display for brand activations and sampling. Ask YIC for a quotation based on the 3.73 x 2.5 m model."
   }
 }
