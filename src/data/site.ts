@@ -7152,7 +7152,7 @@ function buildProductSeoTitle(product: Product) {
   if (product.productSlug === 'commercial-inflatable-obstacle-course-for-sale') return seoTitle('Commercial Inflatable Obstacle Course for Sale');
   if (product.productSlug === 'human-foosball-game-for-sale') return seoTitle('Human Foosball Game for Sale | 10 x 5.6 m');
   if (product.productSlug === 'connect-four-basketball-inflatable') return seoTitle('Custom Inflatable Connect 4 Basketball Game');
-  if (product.productSlug === 'inflatable-connect-4-basketball') return seoTitle('Inflatable Connect 4 Basketball Game | Outdoor Event');
+  if (product.productSlug === 'inflatable-connect-4-basketball') return seoTitle('Commercial Inflatable Connect 4 Basketball Game | Outdoor Event');
   if (product.productSlug === 'inflatable-basketball-connect-4-game') return seoTitle('Inflatable Connect 4 Basketball Game | Indoor Venue');
   if (product.productSlug === 'fmx-landing-ramp') return seoTitle('FMX Landing Ramp for Action-Sports Training');
   if (product.productSlug === 'jungle-animal-inflatable-bounce-house-with-slide') {

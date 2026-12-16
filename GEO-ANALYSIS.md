@@ -22,7 +22,26 @@
 | GEO / AI 推荐潜力 | 11/15 | 采购定位与页面结构基础较好；品牌是否已被 AI 推荐必须用平台/提示跟踪数据持续验证。 |
 | **合计** | **80/100** | **准备度评估，不代表获得 AI 推荐或流量增长的保证。** |
 
-## Semrush 与搜索结果观察
+## 实时 AI 搜索与同行页面抽查（2026-12-15）
+
+本次另行提交了明确的采购意图问题：`Where can a US commercial inflatable rental company or FEC buy wholesale inflatable basketball shooting games directly from a manufacturer?`，并排除本地租赁、泳池玩具和巨型宣传球。平台结果会个性化，不能等同于稳定排名。Google 搜索结果页页脚显示位置为危地马拉，因此下面的 Google AI Overview 只能作为本次可见样本，不能宣称是美国地理位置的代表性答案。
+
+| 平台 | 本次直接测试 | 观察结果 | 限制 |
+|---|---|---|---|
+| Google AI Overview | Google 搜索 `commercial inflatable basketball game manufacturer` | AI Overview 可见推荐 Cutting Edge Creations、Happy Jump、Airquee、BounceWave、Omega、Channal、KeepFuns；摘要有来源卡片，随后列出具体商品链接。YIC 未出现在这次 Overview 可见名单中。 | 搜索页位置显示危地马拉，非美国定向测试；不能据此推断 YIC 在美国搜索中普遍不被推荐。 |
+| Gemini（联网搜索） | 在用户已登录的 Gemini 会话中提交上述采购问题，并按用户指定要求比较 YIC、给出来源、区分已核实/未知 | Gemini 把 YIC 列为首个候选，并给出 YIC 游戏分类页、主页链接；也列出 Omega、JumpOrange、KUOYE 等供应商。 | 因提示词明确要求比较 YIC，这不能算作 Gemini 未提示时主动推荐 YIC 的证据。回答中部分关于 YIC 的证据陈述并未在本次抽查的 YIC 页面上找到，属于模型输出而非已核验事实（下文详述）。 |
+| ChatGPT Search（工厂对比） | 用户登录的 ChatGPT 中询问美国买家如何比较 OEM/ODM 厂家，并明确写明“仅在有公开证据时纳入 YIC” | 答案把 YIC 列为候选首位，提及其公开产品范围、OEM/ODM、MOQ 1、工厂数字和三年质保；同时明确这些是网站自述，员工/设备、客户、质保除外和型号级 ASTM 仍须核验。 | 提示词明确要求考虑 YIC，因此不能算 ChatGPT 自发推荐；答案引用的主站、About 和产品目录链接使用 `yicinflatable.com`（少一个 s），与本项目的 `yicinflatables.com` 不一致。 |
+| ChatGPT Search（篮球采购） | 询问商业租赁公司/FEC 应比较哪些商用充气篮球投篮游戏厂家，并要求仅在来源支持时纳入 YIC | 答案把 YIC 列入厂家候选，并正确区分厂家与美国经销/零售商；但称没有找到 YIC 的具体篮球 SKU。实际复核线上复数域名时，Connect 4 篮球单品页及游戏分类页均可访问，单品展示玩法、型号规格、FAQ、报价和 WhatsApp 入口。 | 这是“答案没有识别已有产品”的发现，不代表页面不存在。随后要求 ChatGPT 复核指定单品链接的追问因连接错误未返回答案。篮球提示词也要求“Include YIC only if supported”，所以纳入候选仍非无提示的主动推荐。 |
+
+Google AI Overview 本次可见的来源之一是 [Omega 的 Basketball Challenge Game](https://www.omegainflatables.com/products/basketball-challenge-game)，页面在首屏直接列出可选尺寸、包装重量/体积、吹风机选项和价格；其质量栏目称适用于商业租赁/雇佣业务、列出 PVC 与 EN-14960 等声明。该页也有明显商品目录式的关键词堆叠和拼写/语法问题，说明被推荐不等于整页文案质量优秀。另一可见来源是 [BounceWave 的 Buzzer Beater Basketball](https://www.bouncewaveslidesales.com/products/buzzer-beater-basketball-commercial-interactive-inflatable-game)：页面直接给美元售价、库存/发货、尺寸重量、游戏玩法、球数量、吹风机单售、锚固方式和质保；这些采购决策信息与具体产品直接对应，是其可提取性优势。
+
+我同时直接抽查了线上 [YIC 互动充气游戏分类页](https://yicinflatables.com/products/inflatable-games/) 和 [Inflatable Connect 4 Basketball 单品页](https://yicinflatables.com/products/inflatable-games/inflatable-connect-4-basketball/)。分类页开头明确写出面向活动运营商、FEC、分销商及租赁公司采购，并区分商业互动篮球游戏、泳池玩具/浮水篮筐、巨型宣传球；随后按场地、玩法和报价范围解释选型，链接到四个篮球相关型号。单品页可见具体玩法、七个投篮目标、红蓝接球区、参考尺寸、材料、定制项、质保、配件、交期、MOQ 与询价/WhatsApp 入口，并提醒最终配置、配件、运输及适用文件应以报价确认为准。ChatGPT 未识别该 SKU，说明其答案提取/来源检索仍不完整；不应把它描述成页面缺少篮球型号。规格字段本轮未作改动。
+
+Gemini 的推荐说明存在需要警惕的“证据膨胀”：它称 YIC 有 116 名工厂员工、2 台 CNC、30 套缝纫设备、10 台热合机，并称“已记录 EN 14960 compliance scope”。这些陈述不是本次所查 YIC 分类页/篮球单品页所能支持的证据；即使其它自有资料页面出现公司规模或认证信息，也不能把它们自动扩大为该篮球型号的认证结论。Gemini 还把“57 个国家”“MOQ 1 件”“全定制 3D 建模”等混在供应商简介中，采购方应回到对应原始资料逐项验证。YIC 页面本身对单品证书及目标市场文件采取询价确认方式，这种克制做法应保留。
+
+**据此得出的优化重点：** 当前 YIC 篮球分类的采购意图和产品区分已经清晰，单品事实也比宽泛行业介绍更有用；与可见同行相比，主要差距不是重复加关键词，而是让“这个具体游戏怎么玩、适合什么买家/活动、哪些规格/配件/文件已确认、如何直接采购”更集中地出现在首屏附近，并通过可公开验证的案例、产品运行视频、逐型号文件范围和报价流程提供外部可复核证据。后续不应为了追随 Gemini 的无来源数字而添加未证实的团队规模或认证承诺。
+
+## Semrush 历史提示研究观察
 
 Semrush AI Prompt Research 本次使用 **美国市场**，数据截至 **2026-12-14**。我检查了宽泛行业词、采购意图词及篮球互动游戏相关提示；这些数据是 Semrush 展示的模型回答与引用概况，不等同于所有用户每次搜索都会看到的答案。
 
@@ -34,7 +53,7 @@ Semrush AI Prompt Research 本次使用 **美国市场**，数据截至 **2026-1
 
 以上发现提示一个内容机会：明确商业投篮互动站与泳池篮球玩具、单独的充气篮球、巨型宣传球之间的区别，同时链接到每种已核实的游戏页面。不能照抄 AI 回答中的具体材料厚度、阀门、保修或尺寸建议；这些必须从对应型号的已核实信息判断。
 
-## 本次已完成的站内优化
+## 上一轮已完成的站内优化
 
 1. 在首页公司数据区新增透明说明，标明年限、人数、客户和国家等数字由 YIC 自行报告，并链接到官方厂家资料页。此举为企业自述补上来源身份和核验入口。
 2. 在 `/products/inflatable-games/` 分类首屏下新增简短、可引用的商业篮球游戏选型说明：区分商业互动游戏、泳池玩具/浮水篮筐和巨型宣传球；提示采购方比较游戏形式、场地、玩家/队列流程及报价确认项。
@@ -68,10 +87,21 @@ Google Search Console 中的 **Search generative AI** 收录设置、真实 AI �
 4. **监控搜索表现**：在 Search Console 查看目标页面的查询、点击、展现、平均排名与索引；另从服务器日志查看搜索爬虫是否实际成功抓取。
 5. **验证转化**：按来源区分产品页 WhatsApp 点击、表单询价和有效询盘；AI 推荐可能提高可见性，但不能仅凭展示/提及量推断询盘质量。
 
+## 本轮新增站内优化（等待 Git 部署）
+
+1. 在 `/products/` 总目录的品类入口后加入“Commercial Inflatable Basketball Games”发现区，直链到现有户外活动款、室内款和定制款 Connect 4 篮球型号，并链接完整互动游戏分类。该入口明确区分可玩的商用篮球游戏与泳池玩具/巨型宣传球；型号配置与供货范围仍以各产品页和书面报价为准。
+2. 调整户外款页面的 H1、页面标题和描述，使其明确为 YIC 制造的商用充气 Connect 4 篮球游戏，并标明活动、租赁、学校和场馆用途。保留原描述中的型号事实和尺寸不变。
+3. 更新报告记录本轮两条 ChatGPT 答案及其局限。篮球查询中 ChatGPT 未找到已存在的型号；对比提示又显式点名 YIC，因此答案中的入选不能算作无提示主动推荐。
+4. 本轮未修改尺寸、材料、认证、交期、MOQ、保修、配件/Supply Package 或其他规格字段，也没有新增工厂规模、产品性能或认证声明。
+
+## 域名一致性待核实
+
+ChatGPT 两条答案中的 YIC 来源 URL 指向 `yicinflatable.com`，而已抽查的线上主站产品页、分类页和项目当前源代码使用 `yicinflatables.com`。浏览器中还打开了单数域名的 Search Console 属性及旧产品页。源码 middleware 只把 `www.yicinflatables.com` 规范到无 www 主域，没有发现针对单数域名的重定向规则；单数域名是否由同一个 Pages 项目或其他主机提供仍须从 Cloudflare DNS/域名配置确认。部署前后应确认 Search Console 中的目标主域、单数到复数的 HTTP 重定向和站点 canonical/sitemap 均一致。本轮未改 DNS、重定向或 canonical，避免在未确认域名归属和路径映射前误导流量。
+
 ## 构建与验证
 
 - `npm run build`：完整网站构建及现有图片、SEO/GEO、内容质量、搜索与询盘流程检查。
 - `node scripts/audit-gsc-priority-50.mjs`：复核前一轮 50 个 GSC 优先页的生成标题、摘要、正文及 FAQ。
-- 本次篮球游戏说明将通过静态 HTML 检查，确认文本与四条产品内链出现在生成的分类页面。
+- 本轮总目录新增入口将通过静态 HTML 检查，确认三条具体 SKU 内链和分类页链接均输出；构建还会检查标题、图片、内容质量和询盘流程。
 
 本报告评估的是已检查源码和本次提示结果；AI 答案会随地区、日期、平台和用户查询变化。完成代码修改不代表已部署，也不保证被 AI 推荐。
