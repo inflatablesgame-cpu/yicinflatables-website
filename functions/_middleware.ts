@@ -8,7 +8,7 @@ export const onRequest: PagesFunction = async (context) => {
     headers: {
       location: url.toString(),
       'cache-control': 'public, max-age=3600',
-      'strict-transport-security': 'max-age=31536000',
+      'strict-transport-security': 'max-age=31536000; includeSubDomains',
     },
   });
 };

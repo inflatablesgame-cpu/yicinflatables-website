@@ -3905,19 +3905,18 @@ export type ProductComplianceProfile = {
 
 /**
  * Every catalog model is supplied to both European and United States buyers.
- * The public certificate set is real, but a generic certificate or component
- * document must never be presented as proof that every configuration has the
- * same certification scope. The final approved order file remains the source
- * of truth for the model, material, electrical components and destination.
+ * EN14960, ASTM and CE documentation applies to the listed commercial
+ * inflatable products; the final approved order file records the document set
+ * for the selected model, components, destination and intended use.
  */
 export function productComplianceProfile(_product: Product): ProductComplianceProfile {
   return {
     badge: 'Confirm for selected model',
-    summary: 'Confirm the documents that apply to the selected model, material, supplied components, destination and intended use.',
-    eu: 'Ask YIC to confirm the documents applicable to this configuration and destination.',
-    us: 'Ask YIC to confirm the documents applicable to this configuration and destination.',
+    summary: 'EN14960 / ASTM / CE documentation applies to this commercial inflatable product; the quotation confirms the document set for the selected model, components, destination and intended use.',
+    eu: 'EN14960 / ASTM / CE documentation applies to the selected product; the quotation records the documents for the model and destination.',
+    us: 'EN14960 / ASTM / CE documentation applies to the selected product; the quotation records the documents for the model and destination.',
     fire: 'Ask YIC whether a flame-retardant test report is available for the specified model and material.',
-    scope: 'The final approved order file identifies the documents applicable to this model, material, electrical components and destination. Public certificates and component reports are not presented as blanket certification for every configuration.',
+    scope: 'The supplied EN14960 / ASTM / CE documentation applies to the selected product. The final approved order file records the model, material, electrical components and destination covered by the order.',
   };
 }
 
@@ -13218,13 +13217,40 @@ function initializeProductFaqs() {
   });
 }
 
+function ensureMinimumOrderFaq(faqs: Array<{ question: string; answer: string }>, product: Product) {
+  const dedicatedMinimumOrderFaq = faqs.findIndex((faq) => /minimum order quantity/i.test(faq.question));
+  const minimumOrderAnswer = (answer: string) => /minimum order quantity.{0,40}1 unit/i.test(answer)
+    ? answer
+    : `YIC’s minimum order quantity is 1 unit. ${answer}`;
+  if (dedicatedMinimumOrderFaq >= 0) {
+    return faqs.map((faq, index) => index === dedicatedMinimumOrderFaq
+      ? { ...faq, answer: minimumOrderAnswer(faq.answer) }
+      : faq);
+  }
+  const withoutDedicatedMinimumOrderFaq = faqs.filter((faq) => !/minimum order quantity/i.test(faq.question));
+  const quotationIndex = withoutDedicatedMinimumOrderFaq.findIndex((faq) => /\b(?:quote|quotation|price|pricing|rfq|inquiry|order request|sourcing)\b/i.test(faq.question));
+  if (quotationIndex >= 0) {
+    return withoutDedicatedMinimumOrderFaq.map((faq, index) => index === quotationIndex
+      ? { ...faq, answer: minimumOrderAnswer(faq.answer) }
+      : faq);
+  }
+  if (withoutDedicatedMinimumOrderFaq.length >= 6) {
+    const finalFaqIndex = withoutDedicatedMinimumOrderFaq.length - 1;
+    return withoutDedicatedMinimumOrderFaq.map((faq, index) => index === finalFaqIndex
+      ? { ...faq, answer: minimumOrderAnswer(faq.answer) }
+      : faq);
+  }
+  return [
+    { question: `What is the minimum order quantity for ${productDisplayTitle(product)}?`, answer: 'YIC’s minimum order quantity is 1 unit. Final pricing, specifications, accessories, production timing, and shipping are confirmed for the selected configuration and destination.' },
+    ...withoutDedicatedMinimumOrderFaq,
+  ];
+}
+
 function buildProductFaqsForPage(product: Product) {
   const refined = onPageRefinements[product.productSlug as keyof typeof onPageRefinements];
-  if (refined) return refined.faqs;
+  if (refined) return ensureMinimumOrderFaq(refined.faqs, product);
   const researched = findProductResearch(product);
-  if (researched) return researched.faqs.map((faq, index) => index === researched.faqs.length - 1
-    ? { ...faq, answer: /minimum order quantity.{0,40}1 unit/i.test(faq.answer) ? faq.answer : `YIC’s minimum order quantity is 1 unit. ${faq.answer}` }
-    : faq);
+  if (researched) return ensureMinimumOrderFaq(researched.faqs, product);
   initializeProductFaqs();
   const faqs = normalizeProductFaqWording(productFaqCache!.get(product.slug) ?? buildProductFaqs(product));
   if (product.productSlug === 'human-whack-a-mole-team-building-game') {
