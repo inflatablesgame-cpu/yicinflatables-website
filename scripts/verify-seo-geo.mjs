@@ -314,7 +314,7 @@ if (connectFourRedirectIndex < 0
 if (/complete compliance documents|without distributor markups|genuine 0\.55\s*mm|certified anchor D-rings|high-frequency heat-sealed internal baffles/i.test(homePageSource)) {
   failures.push('Homepage contains a broad material, certification, construction, or price claim that is not scoped to a confirmed product');
 }
-if (!/title="Commercial Inflatable Equipment Manufacturer \| YIC"/.test(homePageSource)
+if (!/title="Commercial Inflatable Equipment Manufacturer for Rental Businesses \| YIC"/.test(homePageSource)
   || !/<h1>Commercial Inflatable Equipment Manufacturer for Rental Businesses<\/h1>/.test(homePageSource)
   || !/commercial inflatable equipment for rental businesses/i.test(homePageSource)
   || !/Factory Direct/.test(homePageSource)

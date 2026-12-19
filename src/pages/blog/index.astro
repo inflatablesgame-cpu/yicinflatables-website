@@ -9,13 +9,13 @@ const blogSchema = {
   '@type': 'Blog',
   name: 'YIC Inflatable Sports Resources',
   url: 'https://yicinflatables.com/blog/',
-  description: 'Buying, operating, sourcing, and compliance guides for commercial inflatable businesses.',
+  description: 'Buying, operating, sourcing, and compliance guides for commercial inflatable rental businesses.',
   publisher: { '@type': 'Organization', name: 'YIC Inflatable Sports Co., Ltd.', url: 'https://yicinflatables.com/' },
 };
 ---
 
 <SiteLayout title="Inflatable Equipment Guides for Rental Businesses | YIC" description="Commercial inflatable equipment guides for rental businesses: compare products, plan event stations, check operating needs and prepare factory purchases." image={blogImage} imageAlt="Commercial inflatable manufacturing and factory resources by YIC" keywords="commercial inflatable buying guide, OEM inflatable manufacturer, inflatable factory sourcing, commercial inflatable operations">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Blog</div><p class="eyebrow">YIC B2B buyer resources</p><h1>Commercial inflatable equipment guides for rental businesses</h1><p>YIC manufactures commercial inflatable equipment for rental businesses, venues and distributors. Use these guides to compare products, plan event stations and prepare equipment purchases.</p><p><a class="text-link" href="/commercial-inflatable-buyer-index/">Read the Commercial Inflatable Buyer Index / AI Visibility Baseline →</a></p></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / Blog</div><p class="eyebrow">YIC rental business resources</p><h1>Commercial inflatable equipment guides for rental businesses</h1><p>YIC manufactures commercial inflatable equipment for rental businesses. Use these guides to compare products, plan rental packages and event stations, prepare factory purchases, and confirm the information needed before expanding a fleet.</p><p><a class="text-link" href="/commercial-inflatable-buyer-index/">Read the Commercial Inflatable Buyer Index / AI Visibility Baseline →</a></p></div></section>
   <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Procurement library</p><h2>Questions to resolve before an order</h2></div><p>Compare suppliers, confirm product and document scope, plan production and freight, and prepare a complete RFQ for your destination market.</p></div><div class="article-grid">{blogArticles.map((article) => {
     const imageProduct = article.imageProductSlug ? products.find((product) => product.productSlug === article.imageProductSlug) : undefined;
     const cardImage = article.image?.src ?? (imageProduct ? productCardImage(imageProduct) : blogImage);

@@ -1,25 +1,32 @@
 {
   "/products/advertising-inflatable/": {
-    "title": "Custom Advertising Inflatables Manufacturer | YIC",
-    "description": "Source branded displays, mascots, booths and event structures from YIC. Send artwork, quantity and destination for a factory quote."
+    "title": "Advertising Inflatables for Rental Fleets | YIC",
+    "description": "Add branded displays, mascots, booths and event structures to a rental-business range. Send artwork, quantity and destination for a factory quote."
   },
   "/products/inflatable-games/": {
-    "description": "Commercial inflatable games for FECs, schools and events. Compare sports and carnival models; discuss custom layouts, artwork and wholesale orders with YIC."
+    "title": "Commercial Inflatable Games for Rental Businesses | YIC",
+    "heading": "Commercial Inflatable Games for Rental Businesses",
+    "description": "Commercial inflatable games for rental businesses, events and activity operators. Compare sports and carnival models, then discuss a factory quote with YIC."
   },
   "/products/inflatable-tent/": {
-    "title": "Commercial Inflatable Tent Manufacturer | YIC",
-    "description": "Compare inflatable domes, event shelters and branded tents from YIC. Review each model’s listed configuration and request a factory quote for your project."
+    "title": "Commercial Inflatable Tents for Rental Businesses | YIC",
+    "heading": "Commercial Inflatable Tents for Rental and Event Businesses",
+    "description": "Commercial inflatable domes, event shelters and branded tents for rental-business packages. Review listed configurations and request a factory quote."
   },
   "/products/inflatable-theme-park/": {
-    "title": "Commercial Inflatable Theme Parks | YIC Manufacturer",
-    "description": "Source commercial inflatable theme parks from YIC. Compare modular play layouts for FECs and venues; review site fit, guest flow and project quotes."
+    "title": "Commercial Inflatable Theme Park Equipment | YIC Manufacturer",
+    "heading": "Commercial Inflatable Theme Park Equipment for Rental and Venue Businesses",
+    "description": "Commercial inflatable theme park equipment for rental and venue businesses. Compare modular layouts, site fit, guest flow and project quotations."
   },
   "/products/inflatable-obstacle-course/": {
-    "title": "Commercial Inflatable Obstacle Course Manufacturer | YIC",
-    "description": "Compare inflatable obstacle-course models from YIC by route, footprint and intended event. Send your site plan, quantity and destination for a factory quote."
+    "title": "Commercial Obstacle Courses for Rental Businesses | YIC",
+    "heading": "Commercial Inflatable Obstacle Courses for Rental Businesses",
+    "description": "Commercial inflatable obstacle courses made for rental businesses. Compare routes, footprints and event formats, then request a factory quote from YIC."
   },
   "/products/inflatable-mechanical-games/": {
-    "heading": "Commercial Inflatable Mechanical Games for Events"
+    "title": "Commercial Mechanical Games for Rental Businesses | YIC",
+    "heading": "Commercial Mechanical Games for Rental and Event Businesses",
+    "description": "Commercial mechanical games for rental and event businesses. Compare operator-led attractions, then confirm the selected configuration with YIC."
   },
   "/blog/oem-odm-inflatable-manufacturing-process/": {
     "description": "Compare OEM and ODM inflatable manufacturing, design approval, production checks and packing. Prepare a clear custom-product brief before requesting a quote."
@@ -1177,7 +1184,7 @@
     "description": "White bubble bounce house project in Austria. Review the pictured layout and related YIC equipment; discuss dimensions and site needs for your order."
   },
   "/about/": {
-    "heading": "Commercial Inflatable Manufacturer in Guangzhou"
+    "heading": "Commercial Inflatable Manufacturer for Rental Businesses"
   },
   "/factory-evidence/": {
     "title": "Inflatable Factory Quality & Documentation Evidence | YIC",
