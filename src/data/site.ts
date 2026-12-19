@@ -3975,6 +3975,102 @@ export function productHasRentalSearchIntent(product: Product) {
   return /\b(?:rental|rent|hire)\b/i.test([productPrimaryKeyword(product), product.productSlug].join(' '));
 }
 
+export type RentalBuyerGuide = {
+  title: string;
+  summary: string;
+  selectionChecks: string[];
+  quotePrompt: string;
+  faqs: Array<{ question: string; answer: string }>;
+};
+
+/**
+ * Product pages serve two closely related audiences: the end venue that will
+ * operate the equipment and the rental company that will buy it for a fleet.
+ * This guide deliberately uses the existing product record only. It does not
+ * infer a size, material, certificate, lead time, MOQ or supply package.
+ */
+const rentalBuyerGuidanceByCategory: Record<string, {
+  inventoryRole: string;
+  selectionChecks: string[];
+}> = {
+  'Advertising Inflatable': {
+    inventoryRole: 'a branded display or service-format option for event and activation inventory',
+    selectionChecks: ['the customer-facing function and viewing direction', 'the venue access, queue or guest-flow plan', 'the approved artwork, opening or display layout'],
+  },
+  'Bounce House': {
+    inventoryRole: 'a core children’s-event inventory option',
+    selectionChecks: ['the pictured entry, enclosed play layout and target event type', 'the site footprint, access route and supervision plan', 'the theme or color fit with the existing fleet'],
+  },
+  'Bounce House Combo': {
+    inventoryRole: 'a multi-activity option for a rental-company inventory',
+    selectionChecks: ['the listed play features, entry and exit arrangement', 'the usable site footprint, access route and supervision plan', 'whether the theme fits a gap in the existing fleet'],
+  },
+  'Bumper Ball': {
+    inventoryRole: 'a group-activity option for supervised event inventory',
+    selectionChecks: ['the intended player group and activity format', 'the playing area, staffing and supervision plan', 'the quantity and color mix needed for the program'],
+  },
+  'Inflatable Games': {
+    inventoryRole: 'a repeat-play attraction for event and activity inventory',
+    selectionChecks: ['the game objective and participant flow', 'the event footprint, queue and operating position', 'how the model complements existing game inventory'],
+  },
+  'Inflatable Mechanical Games': {
+    inventoryRole: 'an operator-led attraction for a commercial event inventory',
+    selectionChecks: ['the operator, power and supervision requirements', 'the venue access, perimeter and guest-flow plan', 'the exact equipment configuration required in the quotation'],
+  },
+  'Inflatable Obstacle Course': {
+    inventoryRole: 'a route-based attraction for event and rental inventory',
+    selectionChecks: ['the participant route, entry and exit flow', 'the available footprint, access route and operating perimeter', 'how the course length and theme fit the current fleet'],
+  },
+  'Inflatable Slide': {
+    inventoryRole: 'a slide attraction for commercial event inventory',
+    selectionChecks: ['the slide layout, landing and participant flow', 'the available footprint, access route and supervision position', 'the theme and capacity role within the existing fleet'],
+  },
+  'Inflatable Tent': {
+    inventoryRole: 'a shelter or branded-space option for event inventory',
+    selectionChecks: ['the intended function, access and guest circulation', 'the venue footprint, installation surface and weather plan', 'the required openings, layout and branding scope'],
+  },
+  'Inflatable Theme Park': {
+    inventoryRole: 'a larger attraction component for a commercial event inventory',
+    selectionChecks: ['the module layout and participant circulation', 'the site footprint, access, staffing and operating perimeter', 'how the attraction fits the wider event or venue program'],
+  },
+  'Inflatable Water Park': {
+    inventoryRole: 'a water-attraction component for commercial recreation inventory',
+    selectionChecks: ['the intended water setting and operator plan', 'the site, access, supervision and local-review requirements', 'how the module connects with the planned attraction layout'],
+  },
+  'Inflatable Water Slide': {
+    inventoryRole: 'a seasonal water-play option for commercial event inventory',
+    selectionChecks: ['the wet-use layout, landing and participant flow', 'the site footprint, water, drainage and supervision plan', 'the theme and use case within the existing fleet'],
+  },
+};
+
+export function productRentalBuyerGuide(product: Product): RentalBuyerGuide {
+  const profile = rentalBuyerGuidanceByCategory[product.category] ?? {
+    inventoryRole: 'a commercial equipment option for a rental-company inventory',
+    selectionChecks: ['the listed configuration and intended application', 'the site footprint, access and operating plan', 'the final written quotation scope'],
+  };
+  const productName = productDisplayTitle(product);
+  const pageLabel = productName.replace(/\s+/g, ' ').trim();
+  const detail = productDetailContent(product);
+  const checks = profile.selectionChecks;
+  const quotePrompt = `For a factory quotation, send YIC the ${pageLabel} product link, quantity, destination, required delivery date, and any artwork or layout brief. Ask the quotation to confirm the ordered configuration and included supply scope in writing.`;
+  return {
+    title: `How rental businesses can source ${pageLabel}`,
+    summary: `YIC is the manufacturer and supplier of ${pageLabel}, ${profile.inventoryRole}. This page is for purchasing equipment for a fleet or commercial program; it is not a local consumer rental booking page. Select the model against ${checks[0]}, ${checks[1]}, and ${checks[2]} before asking for a factory quotation.`,
+    selectionChecks: checks,
+    quotePrompt,
+    faqs: [
+      {
+        question: `Can an inflatable rental business buy ${pageLabel} directly from YIC?`,
+        answer: `Yes. YIC supplies ${pageLabel} as commercial equipment for rental businesses, distributors, venues and other B2B buyers. YIC is a manufacturer and supplier, not a local event-rental booking service. ${quotePrompt}`,
+      },
+      {
+        question: `How should a rental business evaluate ${pageLabel} for its fleet?`,
+        answer: `Start with the listed model’s intended application, then review ${checks[0]}, ${checks[1]}, and ${checks[2]}. Compare the written product configuration and existing supply package rather than assuming features from product photos or a category name. ${quotePrompt}`,
+      },
+    ],
+  };
+}
+
 /**
  * Keep rental language on pages that explicitly target a rental query, while
  * preventing ordinary factory product pages from reading like local rental
