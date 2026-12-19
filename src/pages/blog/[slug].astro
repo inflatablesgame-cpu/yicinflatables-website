@@ -100,6 +100,83 @@ const relatedArticles = getRelatedBlogArticles(article.slug);
 const guideProfile = getBuyerGuideProfile(article.category);
 const buyerFramework = article.buyerFramework ?? guideProfile;
 const isRentalProcurementGuide = article.category === 'Rental Business' || /\b(?:rental|rentals|for rent|hire)\b/i.test([article.title, article.keywords, article.intro].join(' '));
+const procurementContextByCategory: Record<string, { title: string; lead: string; actions: string[] }> = {
+  'Rental Business': {
+    title: 'Turn this guide into a rental-fleet buying brief',
+    lead: 'Use the operational decision in this guide to define the equipment role before comparing models. YIC manufactures commercial inflatables for rental businesses to purchase; it does not provide local consumer rentals.',
+    actions: ['Match the product category to the bookings and venues you actually serve.', 'Check transport, storage, crew workflow and repeat-use demands before adding a model.', 'Send the selected product links, quantities, destination and delivery target for a factory quotation.'],
+  },
+  'Buying Guide': {
+    title: 'Turn this comparison into a factory-ready choice',
+    lead: 'Use this guide to narrow the commercial equipment category, then compare the written configuration of the exact models. YIC is a manufacturer and supplier for rental companies and other B2B buyers, not a local rental service.',
+    actions: ['Choose the model based on the intended use, not a general product name or photo.', 'Keep site access, operation and the existing supply scope in the comparison.', 'Ask YIC to quote the chosen model, quantity, destination and required options in writing.'],
+  },
+  'Sourcing': {
+    title: 'Use this sourcing guide in the factory quotation process',
+    lead: 'This guide helps commercial buyers prepare a comparable supplier brief. YIC can quote commercial inflatable equipment for rental businesses, distributors and venues; it does not arrange local consumer hires.',
+    actions: ['Identify the exact model or approved reference before requesting prices.', 'Give every supplier the same quantity, destination, required date and customization scope.', 'Compare the written configuration, supply scope, packing and delivery responsibilities before approval.'],
+  },
+  'Compliance': {
+    title: 'Apply this compliance guidance to the final order',
+    lead: 'Use the article to prepare questions for your destination market and selected model. YIC supplies equipment to commercial buyers; product, component and market documentation must be checked against the final approved configuration.',
+    actions: ['State the destination, intended use and exact model when requesting documents.', 'Match every document to the named product, component and order revision.', 'Keep venue, importer and local-authority responsibilities separate from the factory supply scope.'],
+  },
+  'Materials': {
+    title: 'Use this material guidance when comparing equipment',
+    lead: 'Apply these checks to the specific product you intend to purchase, not to a generic material claim. YIC is a commercial inflatable manufacturer for B2B equipment buyers, including rental companies.',
+    actions: ['Compare the listed model and its intended operating environment.', 'Ask how the written material and construction record relates to the selected configuration.', 'Confirm the approved product scope, accessories and destination before releasing production.'],
+  },
+  'Water Attractions': {
+    title: 'Translate water-site planning into a purchase brief',
+    lead: 'Use the operating-site decisions in this guide before choosing a commercial water attraction. YIC manufactures and supplies equipment to operators and rental businesses; local water-site approvals and operation remain the buyer’s responsibility.',
+    actions: ['Document the water setting, access, supervision and planned attraction layout.', 'Match the site plan to the exact listed product rather than a generic category.', 'Send the selected model, quantity, destination and site brief for factory confirmation.'],
+  },
+  'Venue Planning': {
+    title: 'Convert the venue plan into an equipment selection',
+    lead: 'Use this guide to define the practical event or venue role before selecting a product. YIC supplies commercial inflatable equipment to rental businesses and venues; it is not a local event-hire provider.',
+    actions: ['Map entry, exit, clearance, queue and staff sight lines around the intended activity.', 'Compare models against the usable site rather than the attraction image alone.', 'Include the product link, layout brief, quantity and destination in the factory enquiry.'],
+  },
+  'Operations': {
+    title: 'Use operational checks before expanding a rental fleet',
+    lead: 'This guide addresses repeat-use decisions that affect whether equipment is practical to own and operate. YIC manufactures commercial inflatables for B2B purchase; rental businesses remain responsible for local use, supervision and maintenance programs.',
+    actions: ['Identify the handling, setup, cleaning, drying or maintenance process required for the use case.', 'Check the exact model’s written configuration and supplied operating information.', 'Use the product link, quantity, destination and operating context in the factory quotation request.'],
+  },
+  'OEM / ODM': {
+    title: 'Turn the custom concept into a controlled factory brief',
+    lead: 'Use this guide to make the custom project traceable from the initial concept to the approved order. YIC manufactures OEM and ODM commercial inflatables for B2B buyers, including rental companies and distributors.',
+    actions: ['Separate the fixed product requirements from requested customization.', 'Submit artwork, intended use, destination, quantity and approval criteria together.', 'Confirm the approved drawing and written supply scope before production begins.'],
+  },
+  'Export': {
+    title: 'Use this export guidance in the order file',
+    lead: 'Use the logistics checks here when comparing a factory supply proposal with other buying routes. YIC supplies commercial inflatable equipment to B2B buyers; freight, import and last-mile responsibilities must be confirmed in the quotation.',
+    actions: ['Request packed shipment information for the exact order.', 'Confirm the destination, delivery term and documentary responsibilities in writing.', 'Keep local customs, delivery and storage planning separate from the product purchase decision.'],
+  },
+  'Product Guide': {
+    title: 'Use this product guidance to build a rental-company shortlist',
+    lead: 'This guide helps commercial buyers choose the product role that fits their events or fleet. YIC manufactures and supplies inflatable equipment for rental businesses to purchase, not local consumer rental bookings.',
+    actions: ['Match the actual game or attraction format to the intended users and operating plan.', 'Review the selected model’s written details, site fit and existing supply scope.', 'Send the product link, quantity, destination and any artwork or layout brief for a factory quotation.'],
+  },
+  'Advertising': {
+    title: 'Turn the event concept into a branded-equipment brief',
+    lead: 'Use this guide to define the event function, viewing direction and artwork needs before requesting a custom inflatable. YIC manufactures branded event equipment for agencies, rental businesses and commercial buyers; it is not a local event-rental service.',
+    actions: ['Define whether the structure is for display, sampling, registration, hospitality or another event task.', 'Provide usable artwork, layout, access and guest-flow requirements.', 'Confirm the approved drawing, itemized supply scope, quantity and destination before production.'],
+  },
+  'Quality Control': {
+    title: 'Use these checks to define an order-specific inspection brief',
+    lead: 'Apply this quality guidance to the actual model and order, rather than to generic factory claims. YIC supplies commercial inflatable equipment to B2B buyers; the final approved specification defines the product being inspected.',
+    actions: ['Link inspection points to the selected model, approved drawing and quoted components.', 'Ask which evidence can be provided before packing for the exact order.', 'Archive the final configuration, inspection record and shipment scope for fleet handover.'],
+  },
+};
+const procurementContext = procurementContextByCategory[article.category] ?? {
+  title: 'Turn this guide into a commercial equipment brief',
+  lead: 'Use this guide to prepare a defined product and operating brief before comparing suppliers. YIC is a commercial inflatable manufacturer and supplier for B2B buyers, including rental businesses; it is not a local consumer rental service.',
+  actions: ['Identify the exact equipment need and product reference.', 'Compare written product and delivery scope on a like-for-like basis.', 'Send the selected model, quantity, destination and requirements for a factory quotation.'],
+};
+const localizedProcurementContext = article.language === 'es' ? {
+  title: 'Convierta esta guía en una solicitud de compra comercial',
+  lead: 'Utilice esta guía para definir el tobogán, el uso previsto y el plan del lugar antes de comparar proveedores. YIC fabrica y suministra equipos inflables comerciales para empresas de alquiler y otros compradores B2B; no ofrece alquileres locales al consumidor.',
+  actions: ['Relacione el modelo exacto con el uso previsto, el público y el plano real del lugar.', 'Revise la configuración escrita, el espacio operativo y el alcance de suministro indicado para el modelo.', 'Envíe a YIC el enlace del producto, la cantidad, el destino y los requisitos de entrega para solicitar una cotización de fábrica.'],
+} : procurementContext;
 const articleFaqs = [...(article.faqs?.length ? article.faqs : [
   { question: 'What should a buyer confirm before acting on ' + displayTitle + '?', answer: guideProfile.decision },
   ...guideProfile.faqs,
@@ -117,6 +194,8 @@ const articleSchema = {
   keywords: article.keywords,
   author: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/about/` },
   publisher: { '@type': 'Organization', name: company.name, url: `https://${company.domain}/`, logo: { '@type': 'ImageObject', url: `https://${company.domain}/assets/yic-logo-128.webp` } },
+  audience: { '@type': 'Audience', audienceType: 'Commercial inflatable buyers, rental businesses, distributors and venue operators' },
+  about: { '@type': 'Thing', name: `${article.category} commercial inflatable equipment purchasing` },
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -148,6 +227,7 @@ const breadcrumbSchema = {
         <figure class:list={['article-feature-image', article.image?.fit === 'contain' && 'is-contained']}><img src={image} alt={imageAlt} width="1200" height="800" fetchpriority="high" />{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>
         {article.sections.length >= 4 && <nav class="article-toc" aria-label={labels.contents}><strong>{labels.contents}</strong><ol>{article.sections.map((section) => <li><a href={`#${sectionId(section.heading)}`}>{section.heading}</a></li>)}</ol></nav>}
         {article.sections.map((section) => <section id={sectionId(section.heading)}><h2>{section.heading}</h2>{section.body && <p>{section.body}</p>}{section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}{section.table && <div style="overflow-x:auto"><table><caption>{section.table.caption}</caption><thead><tr>{section.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
+        <section class="buyer-guide-module article-procurement-context"><p class="eyebrow">{article.language === 'es' ? 'Compra de equipos comerciales' : 'Commercial equipment sourcing'}</p><h2>{localizedProcurementContext.title}</h2><p>{localizedProcurementContext.lead}</p><ol class="article-question-list">{localizedProcurementContext.actions.map((action) => <li>{action}</li>)}</ol></section>
         {article.sources?.length && <section class="article-resource-links"><h2>Sources and product references</h2><ul>{article.sources.map((source) => <li><a href={source.href} target={source.href.startsWith('https:') ? '_blank' : undefined} rel={source.href.startsWith('https:') ? 'noopener noreferrer' : undefined}>{source.label}</a><p>{source.note}</p></li>)}</ul>{article.editorialNote && <p>{article.editorialNote}</p>}</section>}
         {article.collection !== 'rental-business' && !article.standaloneGuide && <><section class="buyer-guide-module article-decision"><p class="eyebrow">{labels.decisionEyebrow}</p><h2>{labels.decisionTitle}</h2><p>{buyerFramework.decision}</p></section>
         <section class="buyer-guide-module"><p class="eyebrow">{labels.checklistEyebrow}</p><h2>{labels.checklistTitle}</h2><ul class="article-checklist">{buyerFramework.checklist.map((item) => <li>{item}</li>)}</ul></section>
